@@ -561,9 +561,13 @@ function tally(){const {n,re,ra}=stats(state[cur]||[]);const pl=(k,a,b)=>k+" "+(
   document.getElementById("prog").style.width=(n?100*re/n:0)+"%";save();}
 /* mémoire du navigateur : le rafraîchissement garde les séries ; seule « Nouvelle série » remet à zéro (aucune donnée personnelle) */
 const KEY="giromaths-6e-s7-multiplication-v1";
-function save(){try{localStorage.setItem(KEY,JSON.stringify({cur,state}));}catch(e){}}
-function restore(){try{const d=JSON.parse(localStorage.getItem(KEY)||"null");
-  if(d&&Array.isArray(d.state)&&d.state.length===TABS.length&&d.state.every((s,i)=>s===null||(Array.isArray(s)&&s.length===TABS[i].n))){d.state.forEach((s,i)=>state[i]=s);cur=d.cur|0;if(cur<0||cur>=TABS.length)cur=0;}}catch(e){}}
+/* si le navigateur refuse localStorage (page dans un cadre protégé, navigation privée), window.name survit au rafraîchissement du même onglet */
+function save(){const j=JSON.stringify({cur,state});try{localStorage.setItem(KEY,j);}catch(e){}
+  try{if(!window.name||window.name.startsWith(KEY))window.name=KEY+j;}catch(e){}}
+function load(){try{const j=localStorage.getItem(KEY);if(j)return JSON.parse(j);}catch(e){}
+  try{if(window.name.startsWith(KEY))return JSON.parse(window.name.slice(KEY.length));}catch(e){}return null;}
+function restore(){try{const d=load();
+  if(d&&Array.isArray(d.state)){TABS.forEach((t,i)=>{const s=d.state[i];state[i]=Array.isArray(s)&&s.length?s:null;});cur=d.cur|0;if(cur<0||cur>=TABS.length)cur=0;}}catch(e){}}
 function reset(j){const q=state[cur][j];q.st=null;q.fb=null;const box=document.getElementById("q"+j);box.classList.remove("ok","bad");setFb(j,"","");}
 tabs.addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(!b)return;cur=+b.dataset.tab;render();});
 list.addEventListener("click",e=>{
