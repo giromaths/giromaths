@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Droites et médiatrice : exercices interactifs · 6ème · GiroMaths</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--acc:#2563eb;--acc2:#1e40af;--soft:#e6eeff;--bg:#f7f9ff;--card:#fff;--ink:#15203a;--muted:#5b6782;--line:#d6e0f5;--ok:#15803d;--oksoft:#dcfce7;--bad:#b91c1c;--badsoft:#fee2e2;--yel:#fff23d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:16px 14px 50px}
+header.hero{background:linear-gradient(135deg,#2563eb,#1e3a8a);color:#fff;border-radius:18px;padding:16px 20px}
+.eyebrow{font:600 .78rem "Space Grotesk",sans-serif;letter-spacing:.08em;text-transform:uppercase;opacity:.9}
+h1{font:700 clamp(1.3rem,4vw,1.9rem)/1.1 "Space Grotesk",sans-serif;margin:3px 0 4px}
+header.hero p{margin:0;opacity:.95;font-size:.95rem}
+.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0 6px}
+.score{margin-left:auto;display:flex;gap:10px;font:600 .92rem "Space Grotesk",sans-serif}
+.score span{background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:4px 11px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.chip{border:2px solid var(--acc);background:#fff;color:var(--acc);border-radius:999px;padding:5px 12px;font:600 .86rem Inter,sans-serif;cursor:pointer}
+.chip.on{background:var(--acc);color:#fff}
+.lvl{display:inline-flex;border:2px solid var(--acc);border-radius:999px;overflow:hidden}
+.lvl button{border:0;background:#fff;color:var(--acc);padding:5px 13px;font:600 .86rem Inter,sans-serif;cursor:pointer}
+.lvl button.on{background:var(--acc);color:#fff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.q{font-weight:600;margin:0 0 8px}
+svg.fig{width:100%;max-width:560px;height:auto;display:block;margin:6px auto;background:#fff;border:1px solid var(--line);border-radius:10px}
+.opts{display:flex;flex-direction:column;gap:7px;margin-top:8px}
+.opt{text-align:left;border:2px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;font:500 .95rem Inter,sans-serif;color:var(--ink);cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--acc);background:var(--soft)}
+.opt.bad{border-color:var(--bad);background:var(--badsoft)}
+.opt.good{border-color:var(--ok);background:var(--oksoft)}
+.btn{border:0;background:var(--acc);color:#fff;border-radius:10px;padding:8px 16px;font:600 .93rem Inter,sans-serif;cursor:pointer}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.sec{background:#fff;color:var(--acc);border:2px solid var(--acc)}
+.fb{margin-top:10px;padding:9px 12px;border-radius:10px;font-size:.94rem}
+.fb.ok{background:var(--oksoft);border:1.5px solid var(--ok)}
+.fb.ko{background:var(--badsoft);border:1.5px solid var(--bad)}
+.fb.sol{background:#fffbd1;border:1.5px solid #d4b800}
+.red{display:grid;grid-template-columns:7.5em 1fr;gap:3px 6px;margin-top:6px}
+.red b{color:var(--acc2)}
+.fr{border:2px solid var(--line);border-radius:12px;padding:7px 11px;margin:7px 0;background:#fff}
+.fr .t{font:700 .92rem "Space Grotesk",sans-serif;color:var(--acc2)}
+select{font:inherit;border:2px solid var(--line);border-radius:8px;padding:3px 6px;background:#fff;max-width:100%}
+select.bad{border-color:var(--bad);background:var(--badsoft)}select.good{border-color:var(--ok);background:var(--oksoft)}
+input.num{font:inherit;width:6em;border:2px solid var(--line);border-radius:8px;padding:4px 8px;text-align:center}
+.steps{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.stp{border:2px solid var(--line);background:#fff;border-radius:10px;padding:7px 11px;text-align:left;font:500 .93rem Inter,sans-serif;cursor:pointer}
+.stp.used{border-color:var(--ok);background:var(--oksoft);cursor:default}
+.stp .n{display:inline-block;min-width:1.5em;font-weight:700;color:var(--ok)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.hint{color:var(--muted);font-size:.88rem}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.shake{animation:shake .3s}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero"><div class="eyebrow">6ème · Séquence 8 · Médiatrice</div>
+<h1>Droites et médiatrice : exercices interactifs</h1>
+<p>Des exercices toujours renouvelés, corrigés automatiquement, avec la rédaction On sait que / Or / Donc.</p></header>
+<div class="top">
+ <div class="lvl" id="lvl"><button data-e="0" class="on">Normal</button><button data-e="1">Expert ★★★</button></div>
+ <div class="score"><span>Réussis : <b id="okc">0</b> / <b id="tot">0</b></span><span>Série : <b id="strk">0</b> 🔥</span></div>
+</div>
+<div class="tabs" id="tabs"></div>
+<div class="card" id="box"></div>
+</div>
+<script>
+const NS='http://www.w3.org/2000/svg';
+const $=id=>document.getElementById(id);
+const rnd=(a,b)=>a+Math.random()*(b-a),ri=(a,b)=>Math.floor(rnd(a,b+1)),pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const fmt=v=>String(Math.round(v*100)/100).replace('.',',');
+const PROP={
+ A:"si deux droites sont perpendiculaires à une même troisième droite, alors elles sont parallèles entre elles.",
+ B:"si deux droites sont parallèles et qu’une troisième droite est perpendiculaire à l’une, alors elle est perpendiculaire à l’autre.",
+ C:"si deux droites sont parallèles à une même troisième droite, alors elles sont parallèles entre elles.",
+ D:"si un point appartient à la médiatrice d’un segment, alors il est à égale distance des extrémités de ce segment.",
+ E:"si un point est à égale distance des extrémités d’un segment, alors il appartient à la médiatrice de ce segment.",
+ F1:"si deux droites sont perpendiculaires à une même troisième droite, alors elles sont perpendiculaires entre elles.",
+ F2:"si deux droites sont parallèles et qu’une troisième droite est perpendiculaire à l’une, alors elle est parallèle à l’autre.",
+ F3:"si deux droites sont parallèles à une même troisième droite, alors elles sont perpendiculaires entre elles.",
+ F4:"si une droite passe par le milieu d’un segment, alors c’est la médiatrice de ce segment.",
+ F5:"si une droite est perpendiculaire à un segment, alors c’est la médiatrice de ce segment."
+};
+const LINEPROP=['A','B','C'];
+// ---------------- SVG ----------------
+function svgEl(n,a,p){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+function mkSvg(w,h){const s=svgEl('svg',{viewBox:`0 0 ${w} ${h}`,class:'fig'});s.W=w;s.H=h;return s}
+const rad=d=>d*Math.PI/180;
+function dirv(th){return[Math.cos(rad(th)),Math.sin(rad(th))]}
+function clip(P,th,W,H,m=16){const d=dirv(th);let ts=[];
+ for(const [x0,x1,idx] of [[m,W-m,0],[m,H-m,1]]){if(Math.abs(d[idx])>1e-9){ts.push((x0-P[idx])/d[idx],(x1-P[idx])/d[idx])}}
+ // garder les t pour lesquels le point est dans le cadre
+ const ok=ts.map(t=>[P[0]+t*d[0],P[1]+t*d[1],t]).filter(p=>p[0]>=m-.01&&p[0]<=W-m+.01&&p[1]>=m-.01&&p[1]<=H-m+.01);
+ ok.sort((a,b)=>a[2]-b[2]);return[ok[0],ok[ok.length-1]]}
+function inter(l1,l2){const d1=dirv(l1.th),d2=dirv(l2.th);const det=d1[0]*(-d2[1])-d1[1]*(-d2[0]);
+ const bx=l2.P[0]-l1.P[0],by=l2.P[1]-l1.P[1];const t=(bx*(-d2[1])-by*(-d2[0]))/det;return[l1.P[0]+t*d1[0],l1.P[1]+t*d1[1]]}
+const COLS=['#2563eb','#ea580c','#475569','#7c3aed'];
+function rtMark(s,pt,th1,th2,col){const a=dirv(th1),b=dirv(th2),k=15;const p0=[pt[0]+a[0]*k,pt[1]+a[1]*k],p1=[pt[0]+(a[0]+b[0])*k,pt[1]+(a[1]+b[1])*k],p2=[pt[0]+b[0]*k,pt[1]+b[1]*k];
+ svgEl('polyline',{points:[p0,p1,p2].map(p=>p.join(',')).join(' '),fill:'none',stroke:col||'#15803d','stroke-width':2.6},s)}
+function chev(s,pt,th,col){const u=dirv(th),v=[-u[1],u[0]];for(const d of[0,10]){const m=[pt[0]+u[0]*d,pt[1]+u[1]*d];
+ svgEl('polyline',{points:`${m[0]-u[0]*8+v[0]*8},${m[1]-u[1]*8+v[1]*8} ${m[0]},${m[1]} ${m[0]-u[0]*8-v[0]*8},${m[1]-u[1]*8-v[1]*8}`,fill:'none',stroke:col,'stroke-width':3.2,'stroke-linecap':'round'},s)}}
+function drawLines(c,opts={}){const s=mkSvg(600,400);
+ c.lines.forEach((l,i)=>{const [p,q]=clip(l.P,l.th,600,400);l.col=COLS[i%4];
+  svgEl('line',{x1:p[0],y1:p[1],x2:q[0],y2:q[1],stroke:l.col,'stroke-width':3.6,'stroke-linecap':'round'},s);
+  const d=dirv(l.th);const e=(d[0]>=0||(d[0]==0&&d[1]>0))?q:p,sg=e===q?1:-1;
+  const t=svgEl('text',{x:e[0]+sg*d[0]*14-(sg*d[0]>0?0:0),y:e[1]+sg*d[1]*14+5,'font-size':17,'font-weight':700,fill:l.col,'text-anchor':'middle'},s);t.textContent='('+l.name+')'});
+ for(const r of c.rel){const A=c.lines[r.a],B=c.lines[r.b];
+  if(r.t=='perp'){const I=inter(A,B);rtMark(s,I,A.th>B.th?A.th:A.th,B.th,'#15803d')}
+  else{for(const L of[A,B]){const [p,q]=clip(L.P,L.th,600,400,40);const pt=[p[0]*.72+q[0]*.28,p[1]*.72+q[1]*.28];chev(s,pt,L.th,'#64748b')}}}
+ return s}
+// ---------------- noms ----------------
+const NSETS=[["d₁","d₂","d₃","d₄"],["AB","CD","EF","GH"],["a","b","c","e"],["xy","uv","st","zw"]];
+// ---------------- cas de droites ----------------
+function lineCase(kind){
+ const nm=pick(NSETS).slice(),N=i=>'('+nm[i]+')';const th=rnd(-45,45),u=dirv(th),n=[-u[1],u[0]],C=[300,200];
+ const at=(du,dn)=>[C[0]+u[0]*du+n[0]*dn,C[1]+u[1]*du+n[1]*dn];
+ const rt=t=>({t,});let c;
+ if(kind=='A'){ // 0=Y,1=Z perp à 2=X
+  c={lines:[{name:nm[0],P:at(-rnd(90,130),0),th:th+90},{name:nm[1],P:at(rnd(80,120),0),th:th+90},{name:nm[2],P:at(0,0),th:th}],
+   rel:[{t:'perp',a:0,b:2},{t:'perp',a:1,b:2}],q:[0,1],ans:'par',steps:[{data:[[0,'⊥',2],[1,'⊥',2]],prop:'A',concl:[0,'//',1]}]}}
+ if(kind=='B'){ const sw=Math.random()<.5,Yi=sw?1:0,Zi=sw?0:1;
+  c={lines:[{name:nm[0],P:at(0,-rnd(55,80)),th:th},{name:nm[1],P:at(0,rnd(55,80)),th:th},{name:nm[2],P:at(rnd(-70,70),0),th:th+90}],
+   rel:[{t:'par',a:0,b:1},{t:'perp',a:2,b:Yi}],q:[2,Zi],ans:'perp',steps:[{data:[[0,'//',1],[2,'⊥',Yi]],prop:'B',concl:[2,'⊥',Zi]}]}}
+ if(kind=='C'){const o=shuffle([-105,0,105]);
+  c={lines:[{name:nm[0],P:at(0,o[0]),th:th},{name:nm[1],P:at(0,o[1]),th:th},{name:nm[2],P:at(0,o[2]),th:th}],
+   rel:[{t:'par',a:0,b:2},{t:'par',a:1,b:2}],q:[0,1],ans:'par',steps:[{data:[[0,'//',2],[1,'//',2]],prop:'C',concl:[0,'//',1]}]}}
+ if(kind=='N'){const w=th+pick([-1,1])*rnd(28,50);const wd=dirv(w);const Pw=at(70,85);
+  c={lines:[{name:nm[0],P:at(-rnd(70,100),0),th:th+90},{name:nm[1],P:[Pw[0]+wd[0]*rnd(-40,40),Pw[1]+wd[1]*rnd(-40,40)],th:w+90},{name:nm[2],P:at(0,0),th:th},{name:nm[3],P:Pw,th:w}],
+   rel:[{t:'perp',a:0,b:2},{t:'perp',a:1,b:3}],q:[0,1],ans:'none',steps:[]}}
+ if(kind=='E1'){ // Y//Z ; X⊥Y ; W⊥Z -> X//W
+  c={lines:[{name:nm[0],P:at(0,-60),th:th},{name:nm[1],P:at(0,60),th:th},{name:nm[2],P:at(-rnd(60,100),0),th:th+90},{name:nm[3],P:at(rnd(60,100),0),th:th+90}],
+   rel:[{t:'par',a:0,b:1},{t:'perp',a:2,b:0},{t:'perp',a:3,b:1}],q:[2,3],ans:'par',
+   steps:[{data:[[0,'//',1],[2,'⊥',0]],prop:'B',concl:[2,'⊥',1]},{data:[[2,'⊥',1],[3,'⊥',1]],prop:'A',concl:[2,'//',3]}]}}
+ if(kind=='E3'){ // Y//Z//W en chaîne ; X⊥Y -> X⊥W
+  c={lines:[{name:nm[0],P:at(0,-95),th:th},{name:nm[1],P:at(0,0),th:th},{name:nm[2],P:at(0,95),th:th},{name:nm[3],P:at(rnd(-70,70),0),th:th+90}],
+   rel:[{t:'par',a:0,b:1},{t:'par',a:1,b:2},{t:'perp',a:3,b:0}],q:[3,2],ans:'perp',
+   steps:[{data:[[0,'//',1],[3,'⊥',0]],prop:'B',concl:[3,'⊥',1]},{data:[[1,'//',2],[3,'⊥',1]],prop:'B',concl:[3,'⊥',2]}]}}
+ c.N=N;c.kind=kind;c.txt=s=>`${N(s[0])} ${s[1]} ${N(s[2])}`;return c}
+const normalKinds=['A','B','C','N'],expertKinds=['E1','E3'];
+function redactionHTML(c,steps){return steps.map((s,i)=>`${steps.length>1?`<div><b>Étape ${i+1}</b></div>`:''}<div class="red"><b>On sait que :</b><span>${s.data.map(d=>c.txt(d)).join(' et ')}.</span><b>Or :</b><span>${PROP[s.prop]}</span><b>Donc :</b><span>${c.txt(s.concl)}.</span></div>`).join('')}
+const REL={par:'parallèles',perp:'perpendiculaires',none:'on ne peut rien dire'};
+// ---------------- moteur ----------------
+let expert=0,cur=null,tabIdx=0,okc=0,tot=0,strk=0;
+const TABS=[];
+function ctxFor(box){let att=0,done=false;const fb=document.createElement('div');
+ const ctx={box,get done(){return done},
+  mcq(host,options,correct){const wrap=document.createElement('div');wrap.className='opts';const bs=options.map((o,i)=>{const b=document.createElement('button');b.className='opt';b.innerHTML=o;b.onclick=()=>pick_(i);wrap.appendChild(b);return b});host.appendChild(wrap);
+   const pick_=i=>{if(done||bs[i].disabled)return;const ok=i==correct;if(ok){bs[i].classList.add('good')}else{bs[i].classList.add('bad','shake');bs[i].disabled=true}
+    ctx.submit(ok);if(done)bs.forEach((b,j)=>{b.disabled=true;if(j==correct)b.classList.add('good')})};
+   ctx.clickOpt=i=>bs[i].click();return bs},
+  submit(ok,hint){if(done)return;if(ok){done=true;okc+=att==0?1:0;tot+=att==0?1:0;if(att==0)strk++;else strk=0;fin(true,att==0)}
+   else{att++;if(att>=2){done=true;tot++;strk=0;fin(false)}else{fb.className='fb ko';fb.innerHTML='Pas tout à fait. '+(hint||'Réessaie !')+' <span class="hint">(1 essai de plus)</span>'}}
+   score()},
+  lock:null,fb};
+ function fin(ok,first){fb.className='fb '+(ok?'ok':'sol');fb.innerHTML=(ok?(first?'<b>Bravo !</b> ':'<b>Réussi</b> (au 2e essai). '):'<b>Voici la correction.</b> ')+(cur.sol?cur.sol():'');ctx.lock&&ctx.lock();
+  nextBtn.className='btn';nextBtn.disabled=false;ctx.onDone&&ctx.onDone()}
+ const nextBtn=document.createElement('button');nextBtn.textContent='Exercice suivant ▶';nextBtn.className='btn sec';nextBtn.onclick=()=>run();ctx.nextBtn=nextBtn;return ctx}
+function score(){$('okc').textContent=okc;$('tot').textContent=tot;$('strk').textContent=strk}
+function run(){const box=$('box');box.innerHTML='';const ctx=ctxFor(box);cur=TABS[tabIdx].gen(ctx,expert);window.__cur=cur;cur.ctx=ctx;
+ const row=document.createElement('div');row.className='row';box.appendChild(ctx.fb);row.appendChild(ctx.nextBtn);box.appendChild(row)}
+function buildTabs(){const t=$('tabs');t.innerHTML='';TABS.forEach((x,i)=>{const b=document.createElement('button');b.className='chip'+(i==tabIdx?' on':'');b.textContent=x.title;b.onclick=()=>{tabIdx=i;buildTabs();run()};t.appendChild(b)})}
+$('lvl').querySelectorAll('button').forEach(b=>b.onclick=()=>{expert=+b.dataset.e;$('lvl').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));run()});
+const H=(tag,cls,html)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e};
+
+// ---------------- 1. parallèles / perpendiculaires ----------------
+TABS.push({title:'1 · Parallèles ou perpendiculaires ?',gen(ctx,ex){
+ const c=lineCase(pick(ex?expertKinds:normalKinds));const box=ctx.box;
+ box.appendChild(H('p','q',`${ex?'Expert : ':''}Sur la figure, les angles droits et les flèches codent ce que l’on sait. Que peut-on dire des droites ${c.N(c.q[0])} et ${c.N(c.q[1])} ?`));
+ box.appendChild(drawLines(c));
+ const labels=['Elles sont parallèles','Elles sont perpendiculaires','On ne peut rien dire'],keys=['par','perp','none'];
+ ctx.mcq(box,labels,keys.indexOf(c.ans));
+ const ex_={sol:()=>c.ans=='none'?`Les droites ${c.N(0)} et ${c.N(1)} sont perpendiculaires à deux droites <em>différentes</em>, dont on ne connaît pas la position : aucune propriété ne s’applique, on ne peut rien dire.`:redactionHTML(c,c.steps),
+  solve(){ctx.clickOpt(keys.indexOf(c.ans))},wrong(){ctx.clickOpt((keys.indexOf(c.ans)+1)%3)}};return ex_}});
+
+// ---------------- 2. choisir la propriété ----------------
+TABS.push({title:'2 · Choisir la propriété',gen(ctx,ex){
+ const c=lineCase(pick(ex?expertKinds:['A','B','C']));const st=pick(c.steps),box=ctx.box;
+ box.appendChild(H('p','q',`${c.steps.length>1?'Expert (une des étapes) : ':''}On veut justifier cette conclusion. Quelle propriété du cours faut-il utiliser ?`));
+ box.appendChild(H('div','fr',`<div class="t">On sait que :</div>${st.data.map(d=>c.txt(d)).join(' et ')}.`));
+ box.appendChild(H('div','fr',`<div class="t">Donc :</div>${c.txt(st.concl)}.`));
+ const other=pick(LINEPROP.filter(k=>k!=st.prop)),fake=pick(['F1','F2','F3'].filter(k=>(st.prop=='A'&&k=='F1')||(st.prop=='B'&&k=='F2')||(st.prop=='C'&&k=='F3')));
+ const opts=shuffle([st.prop,other,fake]);ctx.mcq(box,opts.map(k=>'Or : '+PROP[k]),opts.indexOf(st.prop));
+ return{sol:()=>redactionHTML(c,[st]),solve(){ctx.clickOpt(opts.indexOf(st.prop))},wrong(){ctx.clickOpt((opts.indexOf(st.prop)+1)%3)}}}});
+
+// ---------------- 3. compléter la rédaction ----------------
+TABS.push({title:'3 · Compléter la rédaction',gen(ctx,ex){
+ const c=lineCase(pick(ex?expertKinds:['A','B','C']));const box=ctx.box;
+ box.appendChild(H('p','q','Observe la figure puis complète chaque cadre avec les menus déroulants.'));box.appendChild(drawLines(c));
+ const sels=[];const sym=(good)=>{const s=document.createElement('select');s.innerHTML='<option value="">?</option><option value="⊥">⊥ (perpendiculaires)</option><option value="//">// (parallèles)</option>';s.dataset.good=good;sels.push(s);return s};
+ c.steps.forEach((st,si)=>{if(c.steps.length>1)box.appendChild(H('div','q',`Étape ${si+1}`));
+  const f1=H('div','fr','<div class="t">On sait que :</div>'),sp=document.createElement('span');
+  st.data.forEach((d,i)=>{if(i)sp.append(' et ');sp.append(c.N(d[0])+' ');sp.appendChild(sym(d[1]));sp.append(' '+c.N(d[2]))});sp.append('.');f1.appendChild(sp);box.appendChild(f1);
+  const f2=H('div','fr','<div class="t">Or :</div>');const ps=document.createElement('select');const lst=shuffle(['A','B','C','F1','F2']);ps.innerHTML='<option value="">— choisis la propriété —</option>'+lst.map(k=>`<option value="${k}">${PROP[k]}</option>`).join('');ps.dataset.good=st.prop;sels.push(ps);f2.appendChild(ps);box.appendChild(f2);
+  const f3=H('div','fr','<div class="t">Donc :</div>'),s3=document.createElement('span');s3.append(c.N(st.concl[0])+' ');s3.appendChild(sym(st.concl[1]));s3.append(' '+c.N(st.concl[2])+'.');f3.appendChild(s3);box.appendChild(f3)});
+ const b=H('button','btn','Vérifier');box.appendChild(b);
+ b.onclick=()=>{if(ctx.done)return;let ok=true;sels.forEach(s=>{const g=s.value===s.dataset.good;s.className=g?'good':(s.value?'bad':'bad');if(!g)ok=false});
+  ctx.submit(ok,'Les menus en rouge sont à revoir.');if(ctx.done)sels.forEach(s=>{s.disabled=true;s.value=s.dataset.good;s.className='good'})};
+ return{sol:()=>redactionHTML(c,c.steps),solve(){sels.forEach(s=>s.value=s.dataset.good);b.click()},wrong(){sels.forEach(s=>s.value=s.dataset.good);sels[0].value=sels[0].dataset.good=='//'?'⊥':'//';b.click()}}}});
+
+// ---------------- 4. est-ce la médiatrice ? ----------------
+const SC=40;
+TABS.push({title:'4 · Est-ce la médiatrice ?',gen(ctx,ex){
+ const L=pick([5,6,7,8])/1,len=L,x0=300-len*SC/2,Ay=240;const s=mkSvg(600,400);
+ const A=[x0,Ay],B=[x0+len*SC,Ay];
+ // type de cas
+ const permis=ex?['yes','tilt','off','none','tiltoff','tilt-mid']:['yes','tilt','off','none'];const kind=pick(permis);
+ let split=len/2,ang=90,perpCoded=true,midCoded=true,ansKey;
+ if(kind=='yes'){ansKey='yes'}
+ if(kind=='tilt'){ang=pick([55,60,65,70,110,120]);ansKey='no';}
+ if(kind=='off'){split=pick([1,1.5,2,2.5].map(v=>v*len/6.0*2).filter(v=>Math.abs(v-len/2)>.4));if(split==null)split=len/3;split=Math.round(split*2)/2;if(Math.abs(split-len/2)<.4)split=len/2-1;ansKey='no'}
+ if(kind=='none'){perpCoded=pick([true,false]);midCoded=!perpCoded;ansKey='cant';split=len/2+(midCoded?0:pick([-.5,.5]))}
+ if(kind=='tiltoff'){ang=pick([60,65,70,115]);split=len/2-1;ansKey='no'}
+ if(kind=='tilt-mid'){ang=pick([60,70,110]);ansKey='no';}
+ const I=[x0+split*SC,Ay];const dth=ang==90?-90:-ang;const dv=dirv(dth);const ext=[1.4*SC,1.6*SC];
+ svgEl('line',{x1:A[0],y1:A[1],x2:B[0],y2:B[1],stroke:'#1e293b','stroke-width':3},s);
+ for(const P of[A,B])svgEl('line',{x1:P[0],y1:P[1]-7,x2:P[0],y2:P[1]+7,stroke:'#1e293b','stroke-width':3},s);
+ const tx=(p,t,cl)=>{const e=svgEl('text',{x:p[0],y:p[1],'font-size':17,'font-weight':700,fill:cl||'#1e293b','text-anchor':'middle'},s);e.textContent=t};
+ tx([A[0]-16,A[1]+6],'A');tx([B[0]+16,B[1]+6],'B');
+ svgEl('line',{x1:I[0]-dv[0]*ext[0]*1.5,y1:I[1]-dv[1]*ext[0]*1.5,x2:I[0]+dv[0]*ext[1]*1.5,y2:I[1]+dv[1]*ext[1]*1.5,stroke:'#dc2626','stroke-width':3.6,'stroke-linecap':'round'},s);
+ tx([I[0]+dv[0]*ext[1]*1.5+(dv[0]>=0?14:-14),I[1]+dv[1]*ext[1]*1.5-6],'(d)','#dc2626');
+ // codages
+ if(ang==90){if(perpCoded)rtMark(s,I,0,-90,'#15803d')}else{ // angle donné
+  svgEl('path',{d:`M ${I[0]+30} ${I[1]} A 30 30 0 0 0 ${I[0]+30*Math.cos(rad(-ang))} ${I[1]+30*Math.sin(rad(-ang))}`,fill:'none',stroke:'#15803d','stroke-width':2.4},s);
+  tx([I[0]+50*Math.cos(rad(-ang/2)),I[1]+50*Math.sin(rad(-ang/2))+5],ang+'°','#15803d')}
+ const mk=(a,b)=>{const m=[(a+b)/2,Ay+22];tx(m,'');};
+ if(midCoded&&kind!='none'||(kind=='none'&&midCoded)){ // longueurs
+  const a1=Math.round(split*10)/10,b1=Math.round((len-split)*10)/10;
+  tx([(A[0]+I[0])/2,Ay+26],fmt(a1)+' cm','#15803d');tx([(I[0]+B[0])/2,Ay+26],fmt(b1)+' cm','#15803d')}
+ box_(ctx,'q',`${ex?'Expert : ':''}La droite (d) est-elle la médiatrice du segment [AB] ? (Les longueurs et angles codés sur la figure sont exacts ; ne te fie pas à l'aspect.)`);ctx.box.appendChild(s);
+ const labels=['Oui','Non','On ne peut pas l’affirmer'],keys=['yes','no','cant'];
+ // cas "none" : seul un des deux codages est donné
+ ctx.mcq(ctx.box,labels,keys.indexOf(ansKey));
+ const expl={yes:`<div class="red"><b>On sait que :</b><span>(d) ⊥ [AB] et I est le milieu de [AB] (AI = IB = ${fmt(len/2)} cm).</span><b>Or :</b><span>la médiatrice d’un segment est la droite perpendiculaire à ce segment qui passe par son milieu.</span><b>Donc :</b><span>(d) est la médiatrice de [AB].</span></div>`,
+  no:ang!=90?`L’angle entre (d) et (AB) mesure ${ang}° et non 90° : (d) n’est pas perpendiculaire à [AB], ce n’est donc pas sa médiatrice.`:`AI = ${fmt(split)} cm et IB = ${fmt(len-split)} cm : I n’est pas le milieu de [AB], donc (d) n’est pas sa médiatrice.`,
+  cant:`Un seul des deux renseignements est codé (${perpCoded?'(d) ⊥ [AB], mais rien sur le milieu':'les longueurs, mais rien sur la perpendicularité'}). Il faut les deux : perpendiculaire à [AB] et passant par le milieu. On ne peut pas l’affirmer.`};
+ return{sol:()=>expl[ansKey],solve(){ctx.clickOpt(keys.indexOf(ansKey))},wrong(){ctx.clickOpt((keys.indexOf(ansKey)+1)%3)}}}});
+function box_(ctx,cls,html){ctx.box.appendChild(H('p',cls,html))}
+
+// ---------------- 5. longueurs et équidistance ----------------
+TABS.push({title:'5 · Longueurs et équidistance',gen(ctx,ex){
+ const kinds=ex?['perim','chain','num']:['num','yesno','no'];const k=pick(kinds);const a=ri(25,89)/10,b=ri(25,89)/10;let q,sol,exobj;
+ const box=ctx.box;
+ if(k=='num'){const pts=pick([['M','A','B'],['P','E','F'],['N','R','S']]);const [M,A,B]=pts;
+  box.appendChild(H('p','q',`${M} appartient à la médiatrice de [${A}${B}] et ${M}${A} = ${fmt(a)} cm. Que vaut ${M}${B} ? (en cm)`));
+  const inp=H('input','num');inp.type='text';inp.placeholder='?';const bt=H('button','btn','Vérifier');const r=H('div','row');r.append(inp,' cm ',bt);box.appendChild(r);
+  const chk=()=>{const v=parseFloat(inp.value.replace(',','.'));ctx.submit(Math.abs(v-a)<1e-9,'Relis la propriété : un point de la médiatrice est équidistant des extrémités.')};bt.onclick=chk;inp.onkeydown=e=>{if(e.key=='Enter')chk()};
+  ctx.lock=()=>{inp.disabled=bt.disabled=true};
+  return{sol:()=>`<div class="red"><b>On sait que :</b><span>${M} appartient à la médiatrice de [${A}${B}] et ${M}${A} = ${fmt(a)} cm.</span><b>Or :</b><span>${PROP.D}</span><b>Donc :</b><span>${M}${B} = ${M}${A} = ${fmt(a)} cm.</span></div>`,solve(){inp.value=fmt(a);bt.click()},wrong(){inp.value=fmt(a+1);bt.click()}}}
+ if(k=='yesno'||k=='no'){const same=k=='yesno';const bb=same?a:(Math.abs(a-b)<.5?a+1:b);const Pn=pick(['P','Q','T','K']);
+  box.appendChild(H('p','q',`${Pn}A = ${fmt(a)} cm et ${Pn}B = ${fmt(bb)} cm. Le point ${Pn} appartient-il à la médiatrice de [AB] ?`));
+  const keys=['yes','no','cant'];const ans=same?'yes':'no';ctx.mcq(box,['Oui','Non','On ne peut pas savoir'],keys.indexOf(ans));
+  return{sol:()=>same?`<div class="red"><b>On sait que :</b><span>${Pn}A = ${Pn}B = ${fmt(a)} cm.</span><b>Or :</b><span>${PROP.E}</span><b>Donc :</b><span>${Pn} appartient à la médiatrice de [AB].</span></div>`:`<div class="red"><b>On sait que :</b><span>${Pn}A = ${fmt(a)} cm et ${Pn}B = ${fmt(bb)} cm, donc ${Pn}A ≠ ${Pn}B.</span><b>Or :</b><span>${PROP.D}</span><b>Donc :</b><span>${Pn} n’est pas équidistant de A et de B : il n’appartient pas à la médiatrice de [AB].</span></div>`,solve(){ctx.clickOpt(keys.indexOf(ans))},wrong(){ctx.clickOpt((keys.indexOf(ans)+1)%3)}}}
+ if(k=='perim'){const m=ri(30,70)/10,ab=ri(40,90)/10;const per=Math.round((2*m+ab)*100)/100;
+  box.appendChild(H('p','q',`Expert : M appartient à la médiatrice de [AB], MA = ${fmt(m)} cm et AB = ${fmt(ab)} cm. Quel est le périmètre du triangle MAB ? (en cm)`));
+  const inp=H('input','num');inp.type='text';const bt=H('button','btn','Vérifier');const r=H('div','row');r.append(inp,' cm ',bt);box.appendChild(r);
+  bt.onclick=()=>{const v=parseFloat(inp.value.replace(',','.'));ctx.submit(Math.abs(v-per)<1e-6,'Commence par trouver MB.')};ctx.lock=()=>{inp.disabled=bt.disabled=true};
+  return{sol:()=>`<div class="red"><b>On sait que :</b><span>M appartient à la médiatrice de [AB] et MA = ${fmt(m)} cm.</span><b>Or :</b><span>${PROP.D}</span><b>Donc :</b><span>MB = MA = ${fmt(m)} cm.</span></div>Périmètre : MA + MB + AB = ${fmt(m)} + ${fmt(m)} + ${fmt(ab)} = <b>${fmt(per)} cm</b>.`,solve(){inp.value=fmt(per);bt.click()},wrong(){inp.value=fmt(per+1);bt.click()}}}
+ // chain
+ const x=ri(30,80)/10;
+ box.appendChild(H('p','q',`Expert : O appartient à la médiatrice de [AB] et à la médiatrice de [BC]. On sait que OA = ${fmt(x)} cm. Que vaut OC ? (en cm)`));
+ const inp=H('input','num');inp.type='text';const bt=H('button','btn','Vérifier');const r=H('div','row');r.append(inp,' cm ',bt);box.appendChild(r);
+ bt.onclick=()=>{const v=parseFloat(inp.value.replace(',','.'));ctx.submit(Math.abs(v-x)<1e-9,'Utilise la propriété deux fois : OA = OB, puis OB = OC.')};ctx.lock=()=>{inp.disabled=bt.disabled=true};
+ return{sol:()=>`<div class="red"><b>On sait que :</b><span>O appartient à la médiatrice de [AB] et OA = ${fmt(x)} cm.</span><b>Or :</b><span>${PROP.D}</span><b>Donc :</b><span>OB = OA = ${fmt(x)} cm.</span><b>On sait que :</b><span>O appartient à la médiatrice de [BC] et OB = ${fmt(x)} cm.</span><b>Or :</b><span>${PROP.D}</span><b>Donc :</b><span>OC = OB = ${fmt(x)} cm.</span></div>`,solve(){inp.value=fmt(x);bt.click()},wrong(){inp.value=fmt(x+1);bt.click()}}}});
+
+// ---------------- 6. placer des points ----------------
+TABS.push({title:'6 · Placer des points',gen(ctx,ex){
+ const s=mkSvg(600,400),box=ctx.box;const A=[160,260],B=[440,260];const cm=SC;const dAB=(B[0]-A[0])/cm;
+ let task;const C3=[300,100];
+ const d=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1])/cm;
+ const tasks=ex?['circ']:['eq','mid','eqr'];const kind=pick(tasks);let rr=0;
+ if(kind=='eq')task='Clique pour placer un point M tel que MA = MB (le point doit être le plus précis possible).';
+ if(kind=='mid')task='Clique pour placer le milieu I du segment [AB].';
+ if(kind=='eqr'){rr=ri(4,6)+.0;rr=Math.max(rr,dAB/2+.5);rr=Math.round(rr*2)/2;task=`Clique pour placer un point N tel que NA = NB = ${fmt(rr)} cm.`}
+ if(kind=='circ')task='Expert : A, B et C sont trois points. Clique pour placer un point O tel que OA = OB = OC.';
+ box.appendChild(H('p','q',task+' <span class="hint">(1 cm = 40 px sur la figure)</span>'));
+ const dots=[];const P=kind=='circ'?[A,B,C3]:[A,B];
+ svgEl('line',{x1:A[0],y1:A[1],x2:B[0],y2:B[1],stroke:'#1e293b','stroke-width':3},s);
+ const names=['A','B','C'];P.forEach((p,i)=>{svgEl('circle',{cx:p[0],cy:p[1],r:5,fill:'#1e293b'},s);const t=svgEl('text',{x:p[0]-(i==0?18:i==1?-16:0),y:p[1]+(i==2?-12:22),'font-size':17,'font-weight':700,'text-anchor':'middle'},s);t.textContent=names[i]});
+ if(kind=='circ'){svgEl('line',{x1:A[0],y1:A[1],x2:C3[0],y2:C3[1],stroke:'#1e293b','stroke-width':3},s);svgEl('line',{x1:B[0],y1:B[1],x2:C3[0],y2:C3[1],stroke:'#1e293b','stroke-width':3},s)}
+ box.appendChild(s);const msgp=H('div','hint','');box.appendChild(msgp);
+ let mk=null;const tol=kind=='circ'?.22:.15;
+ const okf=p=>{if(kind=='eq')return Math.abs(d(p,A)-d(p,B))<=tol;if(kind=='mid')return d(p,[(A[0]+B[0])/2,A[1]])<=tol;if(kind=='eqr')return Math.abs(d(p,A)-rr)<=tol&&Math.abs(d(p,B)-rr)<=tol;
+  return Math.abs(d(p,A)-d(p,B))<=tol&&Math.abs(d(p,A)-d(p,C3))<=tol};
+ const goodPt=()=>{if(kind=='eq')return[300,150];if(kind=='mid')return[300,260];if(kind=='eqr'){const h=Math.sqrt(rr*rr-(dAB/2)**2);return[300,260-h*cm]}
+  const a2=B[0]-A[0],b2=B[1]-A[1],c1=A[0]*A[0]+A[1]*A[1],c2=B[0]*B[0]+B[1]*B[1],c3=C3[0]*C3[0]+C3[1]*C3[1];
+  // circumcentre de A,B,C3
+  const D=2*(A[0]*(B[1]-C3[1])+B[0]*(C3[1]-A[1])+C3[0]*(A[1]-B[1]));const ux=((c1)*(B[1]-C3[1])+c2*(C3[1]-A[1])+c3*(A[1]-B[1]))/D,uy=((c1)*(C3[0]-B[0])+c2*(A[0]-C3[0])+c3*(B[0]-A[0]))/D;return[ux,uy]};
+ let locked=false;
+ s.addEventListener('click',e=>{if(locked||ctx.done)return;const r=s.getBoundingClientRect();const p=[(e.clientX-r.left)*600/r.width,(e.clientY-r.top)*400/r.height];place(p)});
+ const place=p=>{if(mk)mk.forEach(m=>m.remove());mk=[svgEl('circle',{cx:p[0],cy:p[1],r:6,fill:'#dc2626'},s)];
+  const meas=kind=='circ'?`OA = ${fmt(d(p,A))} cm, OB = ${fmt(d(p,B))} cm, OC = ${fmt(d(p,C3))} cm`:`${kind=='eqr'?'NA':'MA'} = ${fmt(d(p,A))} cm, ${kind=='eqr'?'NB':'MB'} = ${fmt(d(p,B))} cm`;
+  msgp.textContent='Mesures de ton point : '+meas;ctx.submit(okf(p),'Regarde les mesures indiquées sous la figure.')};
+ ctx.lock=()=>{locked=true;const g=goodPt();const m=[svgEl('circle',{cx:g[0],cy:g[1],r:6,fill:'#15803d'},s)];
+  if(kind!='circ'&&kind!='mid')svgEl('line',{x1:300,y1:60,x2:300,y2:380,stroke:'#15803d','stroke-width':2,'stroke-dasharray':'6 5'},s);
+  if(kind=='circ'){svgEl('circle',{cx:g[0],cy:g[1],r:Math.hypot(g[0]-A[0],g[1]-A[1]),fill:'none',stroke:'#15803d','stroke-width':2,'stroke-dasharray':'6 5'},s)}};
+ return{sol:()=>kind=='eq'?`Les points à égale distance de A et de B sont sur la médiatrice de [AB] (droite pointillée verte, perpendiculaire à [AB] en son milieu).`:kind=='mid'?'Le milieu est à 3,5 cm de chaque extrémité (AB = '+fmt(dAB)+' cm).':kind=='eqr'?`N est sur la médiatrice de [AB], à ${fmt(rr)} cm de A : on trace un arc de cercle de centre A et de rayon ${fmt(rr)} cm, qui coupe la médiatrice (il y a deux positions possibles, de part et d’autre de [AB]).`:'Le point O est à l’intersection des médiatrices de [AB] et de [AC] : c’est le centre du cercle passant par A, B et C.',
+  solve(){place(goodPt())},wrong(){place([60,60])}}}});
+
+// ---------------- 7. remettre dans l'ordre ----------------
+const SEQS=[
+ {t:'Construire la médiatrice de [AB] à la règle non graduée et au compas',s:['Tracer le segment [AB].','Avec le compas, tracer un arc de cercle de centre A (rayon plus grand que la moitié de AB).','Avec le même écartement, tracer un arc de cercle de centre B : il coupe le premier arc en M et en N.','Tracer la droite (MN) : c’est la médiatrice de [AB].']},
+ {t:'Construire la médiatrice de [AB] à la règle graduée et à l’équerre',s:['Tracer le segment [AB] et mesurer sa longueur.','Calculer la moitié de la longueur et placer le milieu I de [AB].','Placer l’équerre pour tracer la perpendiculaire à (AB) passant par I.','Coder la figure : l’angle droit en I et les deux longueurs égales IA et IB.']},
+ {t:'Placer le milieu d’un segment [WE] au compas',s:['Tracer le segment [WE].','Tracer deux arcs de même rayon, centrés en W puis en E, qui se coupent en M et N.','Tracer la droite (MN).','Placer I à l’intersection de (MN) et de [WE] : c’est le milieu.']},
+];
+TABS.push({title:'7 · Remettre dans l’ordre',gen(ctx,ex){
+ const box=ctx.box;let items,title;
+ if(ex){const c=lineCase(pick(['A','B','C']));const st=c.steps[0];title='Expert : remets dans l’ordre les trois lignes de la rédaction.';
+  items=[`<b>On sait que :</b> ${st.data.map(d=>c.txt(d)).join(' et ')}.`,`<b>Or :</b> ${PROP[st.prop]}`,`<b>Donc :</b> ${c.txt(st.concl)}.`];}
+ else{const q=pick(SEQS);title=q.t+' : clique sur les étapes dans le bon ordre.';items=q.s}
+ box.appendChild(H('p','q',title));
+ const order=shuffle(items.map((_,i)=>i));let next=0;const wrap=H('div','steps');box.appendChild(wrap);
+ const bs=order.map(i=>{const b=H('button','stp',items[i]);b.onclick=()=>{if(b.classList.contains('used')||ctx.done)return;if(i==next){b.classList.add('used');b.insertAdjacentHTML('afterbegin',`<span class="n">${next+1}.</span> `);next++;if(next==items.length)ctx.submit(true)}else{b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),350);ctx.submit(false,'Ce n’est pas la prochaine étape.')}};wrap.appendChild(b);return b});
+ ctx.lock=()=>{bs.forEach((b,k)=>{b.disabled=true;if(!b.classList.contains('used')){}})};
+ return{sol:()=>'<ol>'+items.map(t=>`<li>${t}</li>`).join('')+'</ol>',solve(){for(let k=0;k<items.length;k++){bs[order.indexOf(k)].click()}},wrong(){const w=order.indexOf(1);bs[w].click()}}}});
+
+// ---------------- 8. vrai ou faux ----------------
+const VF=[
+ ['Si (d₁) // (d₂) et (d₂) // (d₃), alors (d₁) // (d₃).',true,'Deux droites parallèles à une même troisième sont parallèles entre elles (propriété 3).'],
+ ['Si (d₁) ⊥ (d₂) et (d₂) ⊥ (d₃), alors (d₁) ⊥ (d₃).',false,'Deux droites perpendiculaires à une même droite sont parallèles : (d₁) // (d₃).'],
+ ['Si (d₁) // (d₂) et (d₃) ⊥ (d₁), alors (d₃) ⊥ (d₂).',true,'Propriété 2 : si deux droites sont parallèles, une perpendiculaire à l’une l’est aussi à l’autre.'],
+ ['Si (d₁) // (d₂) et (d₃) ⊥ (d₁), alors (d₃) // (d₂).',false,'(d₃) est perpendiculaire à (d₂), pas parallèle.'],
+ ['Deux droites perpendiculaires à une même droite sont parallèles.',true,'Propriété 1.'],
+ ['Toute droite passant par le milieu d’un segment en est la médiatrice.',false,'Il faut aussi qu’elle soit perpendiculaire au segment.'],
+ ['Toute droite perpendiculaire à un segment en est la médiatrice.',false,'Il faut aussi qu’elle passe par le milieu du segment.'],
+ ['La médiatrice d’un segment est perpendiculaire à ce segment et passe par son milieu.',true,'C’est la définition.'],
+ ['Si M est sur la médiatrice de [AB], alors MA = MB.',true,'Un point de la médiatrice est équidistant des extrémités.'],
+ ['Si MA = MB, alors M est sur la médiatrice de [AB].',true,'Réciproque : un point équidistant des extrémités est sur la médiatrice.'],
+ ['Si PA ≠ PB, alors P n’est pas sur la médiatrice de [AB].',true,'Sinon on aurait PA = PB.'],
+ ['Si MA = 3 cm et MB = 3 cm, alors M est le milieu de [AB].',false,'M est sur la médiatrice, mais pas forcément au milieu de [AB].'],
+ ['Un segment a une seule médiatrice.',true,'C’est l’unique droite perpendiculaire au segment passant par son milieu.'],
+ ['Un point peut être équidistant de A et de B sans être sur la droite (AB).',true,'Les points de la médiatrice (hors milieu) ne sont pas sur (AB).'],
+ ['Si deux droites sont parallèles à une même droite, alors elles sont perpendiculaires entre elles.',false,'Elles sont parallèles entre elles.'],
+ ['Si (d) est la médiatrice de [AB] et M ∈ (d) avec MA = 4 cm, alors MB = 4 cm.',true,'MB = MA car M est sur la médiatrice.']
+];
+TABS.push({title:'8 · Vrai ou faux ?',gen(ctx,ex){
+ const it=pick(VF);ctx.box.appendChild(H('p','q','Vrai ou faux ?'));ctx.box.appendChild(H('div','fr',it[0]));ctx.mcq(ctx.box,['Vrai','Faux'],it[1]?0:1);
+ return{sol:()=>`<b>${it[1]?'Vrai':'Faux'}.</b> ${it[2]}`,solve(){ctx.clickOpt(it[1]?0:1)},wrong(){ctx.clickOpt(it[1]?1:0)}}}});
+
+buildTabs();run();
+</script>
+</body></html>

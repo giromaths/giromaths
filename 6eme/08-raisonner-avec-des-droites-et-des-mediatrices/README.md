@@ -11,7 +11,7 @@ Page du site : [index.html](index.html)
 
 ## Cours professeur
 
-- [Cours complet – Droites parallèles et perpendiculaires (3 propriétés dont 1 en extension), médiatrice d'un segment (définition, constructions, équidistance), modèles de rédaction « On sait que / Or / Donc »](cours-prof/cours-mediatrice-prof.pdf) (PDF)
+- [Cours complet – Droites parallèles et perpendiculaires (3 propriétés, code couleur on sait / on déduit, 5 méthodes), médiatrice d'un segment (définition, constructions, équidistance), modèles de rédaction « On sait que / Or / Donc »](cours-prof/cours-mediatrice-prof.pdf) (PDF)
 
 ## Cours élève
 
@@ -29,5 +29,6 @@ _Bientôt disponible._
 
 - [Animation : les 3 propriétés des droites parallèles et perpendiculaires](outils-interactifs/proprietes-droites-animation.html) (Interactif)
 - [Animation : les deux sens de la propriété de la médiatrice (équidistance)](outils-interactifs/mediatrice-equidistance-animation.html) (Interactif)
+- [Exercices interactifs (8 types, aléatoires, niveau expert)](outils-interactifs/exercices-interactifs.html) (Interactif)
 
 [← Toutes les séquences de 6ème](../README.md)
