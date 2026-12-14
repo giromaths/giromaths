@@ -20,6 +20,8 @@ Page du site : [index.html](index.html)
 ## Fiches d'exercices
 
 - [Fiche d'exercices (difficulté ★ à ★★★) : 11 exercices, justifications en « On sait que / Or / Donc »](exercices/fiche-exercices-mediatrice.pdf) (PDF) · [corrigé](exercices/fiche-exercices-mediatrice-corrige.pdf)
+- [Entraînement : droites (★ à ★★★), 8 exercices](exercices/fiche-entrainement-droites.pdf) (PDF) · [corrigé](exercices/fiche-entrainement-droites-corrige.pdf)
+- [Entraînement : médiatrice (★ à ★★★), 10 exercices](exercices/fiche-entrainement-mediatrice.pdf) (PDF) · [corrigé](exercices/fiche-entrainement-mediatrice-corrige.pdf)
 
 ## Vidéos
 
