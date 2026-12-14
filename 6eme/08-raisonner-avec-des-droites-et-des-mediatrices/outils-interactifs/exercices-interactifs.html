@@ -78,14 +78,14 @@ const rnd=(a,b)=>a+Math.random()*(b-a),ri=(a,b)=>Math.floor(rnd(a,b+1)),pick=a=>
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const fmt=v=>String(Math.round(v*100)/100).replace('.',',');
 const PROP={
- A:"si deux droites sont perpendiculaires à une même troisième droite, alors elles sont parallèles entre elles.",
- B:"si deux droites sont parallèles et qu’une troisième droite est perpendiculaire à l’une, alors elle est perpendiculaire à l’autre.",
- C:"si deux droites sont parallèles à une même troisième droite, alors elles sont parallèles entre elles.",
- D:"si un point appartient à la médiatrice d’un segment, alors il est à égale distance des extrémités de ce segment.",
- E:"si un point est à égale distance des extrémités d’un segment, alors il appartient à la médiatrice de ce segment.",
- F1:"si deux droites sont perpendiculaires à une même troisième droite, alors elles sont perpendiculaires entre elles.",
- F2:"si deux droites sont parallèles et qu’une troisième droite est perpendiculaire à l’une, alors elle est parallèle à l’autre.",
- F3:"si deux droites sont parallèles à une même troisième droite, alors elles sont perpendiculaires entre elles.",
+ A:"si deux droites sont perpendiculaires à une même droite, alors elles sont parallèles entre elles.",
+ B:"si deux droites sont parallèles et si une troisième droite est perpendiculaire à l’une, alors elle est perpendiculaire à l’autre.",
+ C:"si deux droites sont parallèles à une même droite, alors elles sont parallèles entre elles.",
+ D:"si un point M appartient à la médiatrice de [AB], alors il est à égale distance de A et de B : MA = MB.",
+ E:"si un point M est tel que MA = MB, alors il appartient à la médiatrice de [AB].",
+ F1:"si deux droites sont perpendiculaires à une même droite, alors elles sont perpendiculaires entre elles.",
+ F2:"si deux droites sont parallèles et si une troisième droite est perpendiculaire à l’une, alors elle est parallèle à l’autre.",
+ F3:"si deux droites sont parallèles à une même droite, alors elles sont perpendiculaires entre elles.",
  F4:"si une droite passe par le milieu d’un segment, alors c’est la médiatrice de ce segment.",
  F5:"si une droite est perpendiculaire à un segment, alors c’est la médiatrice de ce segment."
 };
@@ -372,7 +372,7 @@ const VF=[
  ['Si (d₁) ⊥ (d₂) et (d₂) ⊥ (d₃), alors (d₁) ⊥ (d₃).',false,'Deux droites perpendiculaires à une même droite sont parallèles : (d₁) // (d₃).'],
  ['Si (d₁) // (d₂) et (d₃) ⊥ (d₁), alors (d₃) ⊥ (d₂).',true,'Propriété 2 : si deux droites sont parallèles, une perpendiculaire à l’une l’est aussi à l’autre.'],
  ['Si (d₁) // (d₂) et (d₃) ⊥ (d₁), alors (d₃) // (d₂).',false,'(d₃) est perpendiculaire à (d₂), pas parallèle.'],
- ['Deux droites perpendiculaires à une même droite sont parallèles.',true,'Propriété 1.'],
+ ['Si deux droites sont perpendiculaires à une même droite, alors elles sont parallèles entre elles.',true,'Propriété 1.'],
  ['Toute droite passant par le milieu d’un segment en est la médiatrice.',false,'Il faut aussi qu’elle soit perpendiculaire au segment.'],
  ['Toute droite perpendiculaire à un segment en est la médiatrice.',false,'Il faut aussi qu’elle passe par le milieu du segment.'],
  ['La médiatrice d’un segment est perpendiculaire à ce segment et passe par son milieu.',true,'C’est la définition.'],
