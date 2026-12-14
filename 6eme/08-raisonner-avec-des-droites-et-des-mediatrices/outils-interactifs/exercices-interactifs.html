@@ -90,7 +90,7 @@ const PROP={
 const LINEPROP=['A','B','C'];
 // ---------------- SVG ----------------
 function svgEl(n,a,p){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
-function mkSvg(w,h){const s=svgEl('svg',{viewBox:`0 0 ${w} ${h}`,class:'fig'});s.W=w;s.H=h;return s}
+function mkSvg(w,h){const s=svgEl('svg',{viewBox:`-30 -20 ${w+60} ${h+40}`,class:'fig'});s.W=w;s.H=h;return s}
 const rad=d=>d*Math.PI/180;
 function dirv(th){return[Math.cos(rad(th)),Math.sin(rad(th))]}
 function clip(P,th,W,H,m=16){const d=dirv(th);let ts=[];
@@ -115,7 +115,7 @@ function drawLines(c,opts={}){const s=mkSvg(600,400);
   else{for(const L of[A,B]){const [p,q]=clip(L.P,L.th,600,400,40);const pt=[p[0]*.72+q[0]*.28,p[1]*.72+q[1]*.28];chev(s,pt,L.th,'#64748b')}}}
  return s}
 // ---------------- noms ----------------
-const NSETS=[["d₁","d₂","d₃","d₄"],["AB","CD","EF","GH"],["a","b","c","e"],["xy","uv","st","zw"]];
+const NSETS=[["d₁","d₂","d₃","d₄"]];
 // ---------------- cas de droites ----------------
 function lineCase(kind){
  const nm=pick(NSETS).slice(),N=i=>'('+nm[i]+')';const th=rnd(-45,45),u=dirv(th),n=[-u[1],u[0]],C=[300,200];
