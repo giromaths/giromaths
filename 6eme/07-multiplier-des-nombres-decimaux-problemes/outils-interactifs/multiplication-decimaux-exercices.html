@@ -28,6 +28,7 @@ header.hero p{margin:0;max-width:60ch;opacity:.95;position:relative;z-index:1}
 .tab .n{font-variant-numeric:tabular-nums;opacity:.8;font-weight:500;margin-left:4px}
 .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;border-bottom:1px solid var(--line);margin-bottom:12px}
 .score{font:700 1rem "Space Grotesk",sans-serif;font-variant-numeric:tabular-nums}
+.sok{color:var(--ok)}.sko{color:#c0392b}
 .progress{flex:1 1 160px;height:8px;background:var(--line);border-radius:4px;overflow:hidden;min-width:120px}
 .progress span{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
 .btn{border:1.5px solid var(--acc);background:var(--card);color:var(--acc);border-radius:8px;padding:5px 12px;font:600 .88rem Inter,sans-serif;cursor:pointer}
@@ -119,13 +120,13 @@ table.mult tr.top td:first-child{border-top:0}
 </header>
 <nav class="tabs" role="tablist" id="tabs"></nav>
 <div class="bar">
-  <span class="score" id="score">0 / 0</span>
+  <span class="score" id="score" aria-live="polite"></span>
   <div class="progress"><span id="prog"></span></div>
   <button class="btn" id="newSerie">Nouvelle série</button>
   <button class="btn primary" id="checkAll">Tout vérifier</button>
 </div>
 <div class="rappel" id="rappel"></div>
-<p class="aide">Écris les nombres avec une virgule, par exemple <b>3,75</b>. Pas besoin d'écrire l'unité (€, m, km…).</p>
+<p class="aide">Écris les nombres avec une virgule, par exemple <b>3,75</b>. Pas besoin d'écrire l'unité (€, m, km…). Une erreur reste comptée dans « ratés », même si tu corriges ensuite ; « Nouvelle série » remet le compteur à zéro.</p>
 <div id="list"></div>
 <footer>GiroMaths · 6ème S7 · Multiplier des nombres décimaux · © 2026</footer>
 </div>
@@ -462,8 +463,10 @@ const list=document.getElementById("list"),tabs=document.getElementById("tabs");
 const esc=s=>String(s).replace(/"/g,"&quot;");
 function serie(i){const t=TABS[i];const qs=[];const seen=new Set();let guard=0;
   while(qs.length<t.n&&guard++<300){const q=t.gen(qs.length);if(seen.has(q.txt))continue;seen.add(q.txt);q.st=null;q.val=q.kind==="order"?q.items.map(()=>null):q.kind==="pair"?["",""]:q.kind==="astuce"?{sel:null,couples:[],sums:[],fin:""}:"";q.pick=null;qs.push(q);}return qs;}
-function renderTabs(){tabs.innerHTML=TABS.map((t,i)=>{const s=state[i];const ok=s?s.filter(q=>q.st==="ok").length:0;
-  return `<button class="tab" role="tab" aria-selected="${i===cur}" data-tab="${i}">${t.name}<span class="n">${s?ok+"/"+s.length:""}</span></button>`;}).join("");}
+/* réussi = bonne réponse sans erreur avant ; raté = au moins une erreur, même corrigée ensuite */
+function stats(s){const n=s.length,ra=s.filter(q=>q.failed).length,re=s.filter(q=>q.st==="ok"&&!q.failed).length;return {n,re,ra};}
+function renderTabs(){tabs.innerHTML=TABS.map((t,i)=>{const s=state[i];let txt="";if(s){const {n,re,ra}=stats(s);txt=re+"/"+n+(ra?` · ${ra} ✗`:"");}
+  return `<button class="tab" role="tab" aria-selected="${i===cur}" data-tab="${i}">${t.name}<span class="n">${txt}</span></button>`;}).join("");}
 function ansHTML(q,j){
   if(q.kind==="qcm")return `<div class="choices">${q.opts.map(([v,l])=>`<button class="choice${q.big?" big":""}${q.val===v?" sel":""}" data-ch="${j}" data-o="${esc(v)}">${q.big?l:M(l)}</button>`).join("")}</div>`;
   if(q.kind==="order"){const sym=`<span class="sym">${q.cr?"&lt;":"&gt;"}</span>`;
@@ -544,14 +547,15 @@ function check(j,silent){
     else if(n===q.sol){st="ok";fb=["ok","Bravo !"];}
     else fb=["bad","Ce n'est pas le bon résultat."];
   }
-  q.st=st;q.fb=fb;const box=document.getElementById("q"+j);box.classList.toggle("ok",st==="ok");box.classList.toggle("bad",st==="bad");setFb(j,fb[0],fb[1]);renderTabs();tally();
+  if(st==="bad")q.failed=true;q.st=st;q.fb=fb;const box=document.getElementById("q"+j);box.classList.toggle("ok",st==="ok");box.classList.toggle("bad",st==="bad");setFb(j,fb[0],fb[1]);renderTabs();tally();
 }
 function corr(j){const q=state[cur][j];const c=document.getElementById("co"+j);
   if(!c.hidden){c.hidden=true;return;}
   if(q.left)c.innerHTML=`<div class="split"><div class="sl">${q.left.map(s=>`<span class="line">${s}</span>`).join("")}</div><div class="sr">${q.right.join("")}</div></div>`;
   else c.innerHTML=q.steps.map(s=>s.startsWith("<table")?s:`<span class="line">${s}</span>`).join("")+(q.why?`<span class="why">${q.why}</span>`:"");c.hidden=false;}
-function tally(){let tot=0,ok=0;state.forEach(s=>{if(s)s.forEach(q=>{tot++;if(q.st==="ok")ok++;});});
-  document.getElementById("score").textContent=`${ok} / ${tot} réussies`;document.getElementById("prog").style.width=(tot?100*ok/tot:0)+"%";}
+function tally(){const {n,re,ra}=stats(state[cur]||[]);const pl=(k,a,b)=>k+" "+(k>1?b:a);
+  document.getElementById("score").innerHTML=`${pl(n,"exercice","exercices")} · <span class="sok">${pl(re,"réussi","réussis")}</span> · <span class="sko">${pl(ra,"raté","ratés")}</span>`;
+  document.getElementById("prog").style.width=(n?100*re/n:0)+"%";}
 function reset(j){const q=state[cur][j];q.st=null;q.fb=null;const box=document.getElementById("q"+j);box.classList.remove("ok","bad");setFb(j,"","");}
 tabs.addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(!b)return;cur=+b.dataset.tab;render();});
 list.addEventListener("click",e=>{
