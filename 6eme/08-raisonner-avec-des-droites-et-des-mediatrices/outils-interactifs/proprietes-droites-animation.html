@@ -137,8 +137,8 @@ function ln(a1,b1,a2,b2,col,id,lab,la,lb,extra){const p=pt(a1,b1),q=pt(a2,b2);
  const l=el('line',{x1:p[0],y1:p[1],x2:q[0],y2:q[1],stroke:col,'stroke-width':4,'stroke-linecap':'round',id:id||''});
  if(lab){const r=pt(la,lb);el('text',{x:r[0],y:r[1],'font-size':18,'font-weight':700,fill:col,'text-anchor':'middle'}).textContent=lab}return l}
 function rtang(a,b,sa,sb,col,cls){const k=17,P0=pt(a+sa*k,b),P1=pt(a+sa*k,b+sb*k),P2=pt(a,b+sb*k);return el('polyline',{points:[P0,P1,P2].map(p=>p.join(',')).join(' '),fill:'none',stroke:col,'stroke-width':3,class:cls||''})}
-function chev(a,b,col,vert,cls){const f=frame(),w=vert?f.n:f.u,v=vert?f.u:f.n;const g=el('g',{class:cls||''});
- for(const d of[0,10]){const m=vert?pt(a,b+d):pt(a+d,b);el('polyline',{points:`${m[0]-w[0]*8+v[0]*8},${m[1]-w[1]*8+v[1]*8} ${m[0]},${m[1]} ${m[0]-w[0]*8-v[0]*8},${m[1]-w[1]*8-v[1]*8}`,fill:'none',stroke:col,'stroke-width':3.4,'stroke-linecap':'round'},g)}return g}
+function chev(a,b,col,vert,cls,n){n=n||1;const f=frame(),w=vert?f.n:f.u,v=vert?f.u:f.n;const g=el('g',{class:cls||''});
+ for(let k=0;k<n;k++){const d=k*10;const m=vert?pt(a,b+d):pt(a+d,b);el('polyline',{points:`${m[0]-w[0]*8+v[0]*8},${m[1]-w[1]*8+v[1]*8} ${m[0]},${m[1]} ${m[0]-w[0]*8-v[0]*8},${m[1]-w[1]*8-v[1]*8}`,fill:'none',stroke:col,'stroke-width':3.4,'stroke-linecap':'round'},g)}return g}
 function hot(a,b,i){const p=pt(a,b);const g=el('g',{class:'hot',tabindex:0,role:'button','aria-label':'Indice '+(i+1)});
  el('circle',{cx:p[0],cy:p[1],r:16,fill:'#fff3c4',stroke:'#d4b800','stroke-width':2.5},g);el('circle',{cx:p[0],cy:p[1],r:16,fill:'none',stroke:'#d4b800','stroke-width':2.5,class:'p'},g);
  el('text',{x:p[0],y:p[1]+6,'text-anchor':'middle','font-size':19,'font-weight':700,fill:'#8a6d00'},g).textContent='?';
@@ -169,7 +169,7 @@ function draw(){
  if(t==3){
   ln(-L,g.offX,L,g.offX,COL[2],'lX',g.N(g.X),L+22,g.offX);ln(-L,g.offY,L,g.offY,COL[0],'lY',g.N(g.Y),L+22,g.offY);ln(-L,g.offZ,L,g.offZ,COL[1],'lZ',g.N(g.Z),L+22,g.offZ);
   if(g.found[0]){chev(-150,g.offX,KN);chev(-150,g.offY,KN)}
-  if(g.found[1]){chev(130,g.offX,KN);chev(130,g.offZ,KN)}
+  if(g.found[1]){chev(130,g.offX,KN,0,'',2);chev(130,g.offZ,KN,0,'',2)}
   if(done){chev(-30,g.offY,DE,0,'glow');chev(-30,g.offZ,DE,0,'glow')}
  }
  if(g.phase==0){for(let i=0;i<2;i++)if(!g.found[i]){const s=clueSpot(i);hot(s[0],s[1],i)}}
