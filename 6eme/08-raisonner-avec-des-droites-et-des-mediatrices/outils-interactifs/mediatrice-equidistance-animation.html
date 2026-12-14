@@ -19,12 +19,13 @@ svg{width:100%;height:auto;display:block;background:#fff;border-radius:10px;touc
 .ctl button.sec{background:#fff;color:var(--bl);border:2px solid var(--bl)}
 .ctl label{font-size:.9rem;display:flex;align-items:center;gap:6px}
 .read{font-size:1.05rem;font-weight:600;margin:.4em 0;text-align:center}
-.ok{color:var(--vt)}.ko{color:var(--ro)}
+.dq button{display:block;width:100%;text-align:left;margin:6px 0;padding:9px 12px;border:2px solid #d6e0f5;background:#fff;border-radius:10px;font:inherit;cursor:pointer}.dq button:disabled{opacity:.5;cursor:default}.dq button.bad{border-color:#dc2626;background:#fee2e2}.dq .go{background:#dcfce7;border:2px solid #15803d;border-radius:10px;padding:8px 12px;margin-top:8px}.ok{color:var(--vt)}.ko{color:var(--ro)}
 #msg{margin:6px 0 0;font-size:.9rem;color:#475569}
 text{font-family:inherit}[hidden]{display:none!important}
 </style></head><body>
 <header><h1>La médiatrice et l’équidistance</h1><p>6ème · Séquence 8 · Médiatrice — les deux sens de la propriété.</p></header>
 <main>
+<div class="ctl" style="margin:0 0 10px"><button id="tg" class="sec" style="background:#fff;color:#2563eb;border:2px solid #2563eb;border-radius:10px;padding:8px 14px;font-weight:600;cursor:pointer"></button><span style="font-size:.9rem;color:#475569" id="tgh"></span></div>
 <div class="tabs" id="tabs">
  <button data-m="1" class="on">Sens 1 : M ∈ médiatrice ⇒ MA = MB</button>
  <button data-m="2">Sens 2 : MA = MB ⇒ M ∈ médiatrice</button>
@@ -34,9 +35,9 @@ text{font-family:inherit}[hidden]{display:none!important}
   <div class="ctl" id="ctl1"><button id="play1">▶ Faire glisser M</button><span style="font-size:.9rem">ou déplace le point <b style="color:#dc2626">M</b> à la souris, le long de la médiatrice.</span></div>
   <div class="ctl" id="ctl2" hidden><label>Rayon du compas <input type="range" id="rad" min="3" max="6.5" step="0.05" value="3.2"></label><button id="play2">▶ Lecture</button><button id="clear" class="sec">Effacer les traces</button></div>
   <p id="msg"></p></div>
- <div class="card redac"><h3 style="margin:.2em 0 .4em;color:var(--bl)" id="ttl"></h3>
+ <div id="col"><div class="card" id="disc"></div><div class="card redac" id="red"><h3 style="margin:.2em 0 .4em;color:var(--bl)" id="ttl"></h3>
   <p><b>On sait que :</b> <span id="s1"></span></p><p><b>Or :</b> <span id="s2"></span></p><p class="donc"><b>Donc :</b> <span id="s3"></span></p>
-  <p style="background:#eef1f7;font-size:.88rem"><b>Vocabulaire :</b> équidistant = à la même distance.</p></div>
+  <p style="background:#eef1f7;font-size:.88rem"><b>Vocabulaire :</b> équidistant = à la même distance.</p></div></div>
 </div>
 </main>
 <script>
@@ -46,6 +47,7 @@ const X=p=>O.x+p[0]*S,Y=p=>O.y-p[1]*S,d=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1]);
 const fmt=v=>v.toFixed(2).replace('.',',');
 function el(n,a,p){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e}
 function txt(x,y,t,o){const e=el('text',Object.assign({x,y,'font-size':18,'font-weight':700},o||{}));e.textContent=t;return e}
+let disc=true,solved={1:false,2:false},visited=new Set();
 let mode=1,M=[0,2.6],trail=[],rad=3.2,timer=null,dragging=false;
 function base(showMed){
  svg.innerHTML='';
@@ -68,9 +70,10 @@ function draw1(){
  seg(M,A,'#2563eb');seg(M,B,'#ea580c');
  el('circle',{cx:X(M),cy:Y(M),r:8,fill:'#dc2626',stroke:'#fff','stroke-width':2,cursor:'grab',id:'mpt'});
  txt(X(M)+12,Y(M)-8,'M',{fill:'#dc2626'});
- document.getElementById('read').innerHTML=`<span style="color:#2563eb">MA = ${fmt(a)} cm</span> &nbsp; <span style="color:#ea580c">MB = ${fmt(b)} cm</span> &nbsp; <span class="ok">→ MA = MB</span>`;
+ document.getElementById('read').innerHTML=`<span style="color:#2563eb">MA = ${fmt(a)} cm</span> &nbsp; <span style="color:#ea580c">MB = ${fmt(b)} cm</span> &nbsp; ${disc&&!solved[1]?'':'<span class="ok">→ MA = MB</span>'}`;
  setText('M appartient à la médiatrice du segment [AB].','si un point appartient à la médiatrice d’un segment, alors il est à égale distance des extrémités de ce segment.','MA = MB.','Sens 1 : un point de la médiatrice est équidistant de A et de B');
- document.getElementById('msg').textContent='Les deux cercles pointillés ont le même rayon : M est sur les deux. Déplace M : MA et MB changent, mais restent égales.';
+ document.getElementById('msg').textContent=disc&&!solved[1]?'Déplace M le long de la droite rouge et regarde les longueurs MA et MB.':'Les deux cercles pointillés ont le même rayon : M est sur les deux. Déplace M : MA et MB changent, mais restent égales.';
+ visited.add(Math.round(M[1]*2));progress();
 }
 function draw2(){
  base(false);
@@ -80,10 +83,11 @@ function draw2(){
  for(const t of trail){el('circle',{cx:X(t),cy:Y(t),r:3.2,fill:'#dc2626'})}
  if(ok){for(const sg of[1,-1]){const P=[0,sg*h];el('circle',{cx:X(P),cy:Y(P),r:7,fill:'#dc2626',stroke:'#fff','stroke-width':2});seg(P,A,'#2563eb','5 4');seg(P,B,'#ea580c','5 4')}
   txt(O.x+12,Y([0,h])-8,'M',{fill:'#dc2626'});txt(O.x+12,Y([0,-h])+22,'N',{fill:'#dc2626'});
-  document.getElementById('read').innerHTML=`<span style="color:#2563eb">MA = ${fmt(rad)} cm</span> &nbsp; <span style="color:#ea580c">MB = ${fmt(rad)} cm</span> &nbsp; <span class="ok">→ M, N équidistants de A et de B</span>`}
+  document.getElementById('read').innerHTML=`<span style="color:#2563eb">MA = ${fmt(rad)} cm</span> &nbsp; <span style="color:#ea580c">MB = ${fmt(rad)} cm</span> &nbsp; ${disc&&!solved[2]?'':'<span class="ok">→ M, N équidistants de A et de B</span>'}`}
  else document.getElementById('read').innerHTML='<span class="ko">Rayon trop petit : les cercles ne se coupent pas (il faut plus de 3 cm, la moitié de AB).</span>';
  setText('MA = MB (le point M est à la même distance de A et de B : c’est le rayon du compas).','si un point est à égale distance des extrémités d’un segment, alors il appartient à la médiatrice de ce segment.','M appartient à la médiatrice de [AB].','Sens 2 : des points équidistants de A et de B sont sur la médiatrice');
- document.getElementById('msg').textContent='Fais varier le rayon : à chaque fois, les points d’intersection sont équidistants de A et de B. Les traces rouges s’alignent : c’est la médiatrice !';
+ document.getElementById('msg').textContent=disc&&!solved[2]?'Fais varier le rayon du compas et observe les points rouges laissés par M et N.':'Fais varier le rayon : à chaque fois, les points d’intersection sont équidistants de A et de B. Les traces rouges s’alignent : c’est la médiatrice !';
+ progress();
 }
 function pushTrail(){if(rad>3){const h=Math.sqrt(rad*rad-9);const k=Math.round(rad*20);if(!trail.some(t=>t.k===k)){const a=[0,h];a.k=k;const b=[0,-h];b.k=k;trail.push(a,b)}}}
 function redraw(){mode==1?draw1():(pushTrail(),draw2())}
@@ -97,6 +101,21 @@ document.getElementById('play1').onclick=()=>{if(timer){stop();return}let t=0;do
 document.getElementById('play2').onclick=()=>{if(timer){stop();return}document.getElementById('play2').textContent='❚❚ Pause';let dir=1;timer=setInterval(()=>{rad+=dir*0.04;if(rad>6.4)dir=-1;if(rad<3.1)dir=1;document.getElementById('rad').value=rad;redraw()},40)};
 document.getElementById('rad').oninput=e=>{rad=+e.target.value;redraw()};
 document.getElementById('clear').onclick=()=>{trail=[];redraw()};
-document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{stop();document.querySelectorAll('#tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');mode=+b.dataset.m;document.getElementById('ctl1').hidden=mode!=1;document.getElementById('ctl2').hidden=mode!=2;redraw()});
-redraw();
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{stop();document.querySelectorAll('#tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');mode=+b.dataset.m;document.getElementById('ctl1').hidden=mode!=1;document.getElementById('ctl2').hidden=mode!=2;sync();redraw()});
+
+// ---- mode découverte ----
+const $=id=>document.getElementById(id),shuf=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+const QZ={1:{q:'Quand M se déplace sur la droite rouge (la médiatrice de [AB]), que remarques-tu pour les longueurs MA et MB ?',ok:'MA et MB restent toujours égales.',bad:['MA est toujours plus grande que MB.','MA et MB sont égales seulement au milieu de [AB].','On ne peut rien dire.'],need:'Déplace M au moins 4 fois (à la souris ou avec le bouton) avant de répondre.',win:'Bien vu ! Tu as découvert la propriété : un point de la médiatrice est à égale distance de A et de B.'},
+ 2:{q:'Les points M et N sont tels que MA = MB (même rayon). Que remarques-tu sur leur position par rapport à [AB] ?',ok:'Ils sont tous sur la médiatrice de [AB] (la droite perpendiculaire en son milieu).',bad:['Ils sont sur le segment [AB].','Ils sont n’importe où dans le plan.','Ils sont tous sur une parallèle à (AB).'],need:'Fais varier le rayon pour obtenir plusieurs points (au moins 4 paires) avant de répondre.',win:'Bien vu ! Tu as découvert la réciproque : un point équidistant de A et de B est sur la médiatrice de [AB].'}};
+function ready(){return mode==1?visited.size>=4:trail.length>=8}
+function renderQuiz(){const c=$('disc');if(!disc||solved[mode]){c.hidden=true;return}c.hidden=false;const z=QZ[mode];
+ c.innerHTML='<h3 style="margin:.2em 0 .4em;color:var(--bl)">🔍 À toi de découvrir</h3><p style="margin:.3em 0"><b>'+z.q+'</b></p><div class="dq" id="dq"></div><p id="dh" style="font-size:.88rem;color:#475569;margin:.3em 0"></p>';
+ shuf([z.ok].concat(z.bad)).forEach(t=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>{if(!ready()){$('dh').textContent=z.need;return}
+  if(t==z.ok){solved[mode]=true;$('dq').insertAdjacentHTML('beforeend','<div class="go">'+z.win+' La propriété est écrite ci-contre.</div>');[...$('dq').querySelectorAll('button')].forEach(x=>x.disabled=true);setTimeout(()=>{sync();redraw()},900)}
+  else{b.classList.add('bad');b.disabled=true;$('dh').textContent='Pas tout à fait : regarde encore les longueurs affichées et réessaie.'}};$('dq').appendChild(b)});progress()}
+function progress(){const h=$('dh');if(h&&!solved[mode]&&disc&&!h.textContent.startsWith('Pas'))h.textContent=ready()?'Tu peux répondre.':z0()}
+function z0(){return QZ[mode].need}
+function sync(){$('red').hidden=disc&&!solved[mode];renderQuiz();$('tg').textContent=disc?'🔍 Mode découverte : activé (cliquer pour afficher la rédaction)':'📖 Rédaction affichée (cliquer pour passer en mode découverte)';$('tgh').textContent=disc?'La propriété est cachée : trouve-la !':''}
+$('tg').onclick=()=>{disc=!disc;visited.clear();solved={1:false,2:false};sync();redraw()};
+sync();redraw();
 </script></body></html>
