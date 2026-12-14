@@ -2,4 +2,4 @@
 
 [← Retour à la séquence](../README.md)
 
-_Bientôt disponible._
+- [Cours complet – Nombres entiers](cours-nombres-entiers-prof.pdf) (PDF)

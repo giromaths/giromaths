@@ -1,0 +1,577 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nombres entiers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--acc:#2563eb;--acc2:#1e40af;--soft:#e6eeff;--bg:#f7f9ff;--card:#fff;--ink:#15203a;--muted:#5b6782;--line:#d6e0f5;
+  --ok:#15803d;--oksoft:#dcfce7;--bad:#b91c1c;--badsoft:#fee2e2;--hint:#7c3aed;--pad:#94a3b8;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--acc:#7aa5ff;--acc2:#a9c4ff;--soft:#1b2a47;--bg:#0f1522;--card:#172033;--ink:#e8eefb;--muted:#a3b0c8;--line:#2c3a55;
+  --ok:#4ade80;--oksoft:#0f2e1b;--bad:#f87171;--badsoft:#3a1414;--hint:#c4b5fd;--pad:#64748b;color-scheme:dark}}
+:root[data-theme="dark"]{--acc:#7aa5ff;--acc2:#a9c4ff;--soft:#1b2a47;--bg:#0f1522;--card:#172033;--ink:#e8eefb;--muted:#a3b0c8;--line:#2c3a55;
+  --ok:#4ade80;--oksoft:#0f2e1b;--bad:#f87171;--badsoft:#3a1414;--hint:#c4b5fd;--pad:#64748b;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:20px 16px 60px}
+header.hero{background:linear-gradient(135deg,#2563eb,#1e3a8a);color:#fff;border-radius:18px;padding:20px 22px;position:relative;overflow:hidden}
+header.hero::after{content:"7 253 419";position:absolute;right:14px;bottom:-12px;font:700 54px/1 "Space Grotesk",sans-serif;opacity:.15;white-space:nowrap}
+.eyebrow{font:600 .8rem "Space Grotesk",sans-serif;letter-spacing:.08em;text-transform:uppercase;opacity:.9}
+h1{font:700 clamp(1.6rem,4.5vw,2.3rem)/1.1 "Space Grotesk",sans-serif;margin:4px 0 6px}
+header.hero p{margin:0;max-width:60ch;opacity:.95;position:relative;z-index:1}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 10px}
+.tab{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 14px;font:600 .9rem Inter,sans-serif;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+.tab .n{font-variant-numeric:tabular-nums;opacity:.8;font-weight:500;margin-left:4px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;border-bottom:1px solid var(--line);margin-bottom:12px}
+.score{font:700 1rem "Space Grotesk",sans-serif;font-variant-numeric:tabular-nums}
+.progress{flex:1 1 160px;height:8px;background:var(--line);border-radius:4px;overflow:hidden;min-width:120px}
+.progress span{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+.btn{border:1.5px solid var(--acc);background:var(--card);color:var(--acc);border-radius:8px;padding:5px 12px;font:600 .88rem Inter,sans-serif;cursor:pointer}
+.btn:hover{background:var(--soft)}
+.btn.primary{background:var(--acc);color:var(--bg)}
+.btn:focus-visible,input:focus-visible,.tab:focus-visible,.choice:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.rappel{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--acc);border-radius:10px;padding:10px 14px;margin-bottom:14px;font-size:.95rem}
+.rappel b{color:var(--acc2)}
+.q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:12px}
+.q.ok{border-color:var(--ok);box-shadow:inset 4px 0 0 var(--ok)}
+.q.bad{border-color:var(--bad);box-shadow:inset 4px 0 0 var(--bad)}
+.qhead{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.num{font:700 .85rem "Space Grotesk",sans-serif;background:var(--soft);color:var(--acc2);border-radius:6px;padding:1px 8px}
+.consigne{color:var(--muted);font-size:.9rem}
+.expr{font-size:1.15rem;margin:6px 0 8px}
+.expr.txt{font-size:1rem}
+.m{font-family:"Cambria Math","STIX Two Math","Times New Roman",serif;white-space:nowrap}
+.ans{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ans input{font:1.1rem "Cambria Math","Times New Roman",serif;padding:6px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:8.5em;max-width:100%;text-align:center}
+.ans .lbl{font-size:1.15rem}
+.ans input.sm{width:5.2em}
+.choices{display:flex;gap:8px;flex-wrap:wrap}
+.choice{border:1.5px solid var(--line);background:var(--bg);border-radius:8px;padding:5px 14px;cursor:pointer;font:600 1rem Inter,sans-serif;color:var(--ink);min-width:44px}
+.choice.big{font:700 1.25rem "Cambria Math","Times New Roman",serif;min-width:52px}
+.choice.sel{border-color:var(--acc);background:var(--soft)}
+.choice .rk{display:inline-block;min-width:1.4em;margin-right:4px;border-radius:50%;background:var(--acc);color:var(--bg);font:700 .8rem/1.4em Inter,sans-serif;text-align:center}
+.seq{font-size:1.15rem;min-height:1.6em;margin:2px 0}
+.fb{margin-top:6px;font-size:.92rem}
+.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}.fb.hint{color:var(--hint)}
+.corr{margin-top:8px;background:var(--soft);border-radius:8px;padding:8px 12px;font-size:1rem}
+.corr .line{display:block;margin:2px 0}
+.corr .why{display:block;font:italic .88rem Inter,sans-serif;color:var(--muted);margin-top:4px}
+table.posee{border-collapse:collapse;margin:6px 0 6px 6px;font:1.2rem/1.35 "Cambria Math","Times New Roman",serif;font-variant-numeric:tabular-nums}
+table.posee td{width:.8em;text-align:center;padding:0 1px}
+table.posee td.v{width:.35em}
+table.posee td.pad{color:var(--pad);font-style:italic}
+table.posee tr.res td{border-top:2px solid var(--ink);font-weight:700}
+table.posee tr.res td:first-child{border-top:0}
+.ai{display:contents}
+.ans input.ok{border-color:var(--ok);background:var(--oksoft)}
+.ans input.bad{border-color:var(--bad);background:var(--badsoft)}
+.rg{flex:1 1 100%;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.pool{display:flex;flex-wrap:wrap;gap:8px;min-height:48px;width:100%;padding:8px;border:1.5px dashed var(--line);border-radius:10px;align-items:center}
+.pool .hint{color:var(--muted);font-size:.85rem}
+.slots{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.slot{display:inline-flex;align-items:center;justify-content:center;min-width:5.6em;min-height:46px;padding:3px;border:2px dashed var(--acc);border-radius:10px;background:var(--bg)}
+.slot.full{border-style:solid;border-color:var(--line)}
+.slot:hover{background:var(--soft)}
+.sym{font:700 1.5rem "Cambria Math","Times New Roman",serif;color:var(--acc2)}
+.tile{display:inline-block;padding:6px 12px;border:1.5px solid var(--acc);border-radius:8px;background:var(--card);color:var(--ink);font:1.15rem "Cambria Math","Times New Roman",serif;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;white-space:nowrap}
+.tile.pick{outline:3px solid var(--acc);outline-offset:2px;background:var(--soft)}
+.tile.dragging{opacity:.35}
+.tile.ghost{position:fixed;z-index:50;pointer-events:none;box-shadow:0 8px 20px rgba(0,0,0,.25);cursor:grabbing}
+.ast{flex:1 1 100%;display:flex;flex-direction:column;gap:10px}
+.terms{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.terms .choice{font:1.15rem "Cambria Math","Times New Roman",serif}
+.terms .choice.sel{outline:3px dashed var(--acc);outline-offset:2px;background:var(--card)}
+.cl{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:1.15rem}
+.cl .eq{font:700 1.25rem "Cambria Math","Times New Roman",serif;width:1em}
+.grp{display:inline-flex;align-items:center;border-radius:8px;padding:2px 6px;border:1.5px solid}
+.grp.ca{border-color:#2563eb;background:#dbe7ff;color:#1e3a8a}.grp.cb{border-color:#ea580c;background:#ffedd5;color:#9a3412}
+.grp input.sm{width:4.6em}
+.plus{font:1.2rem "Cambria Math","Times New Roman",serif}
+.choice.ca,.line2.ca{border-color:#2563eb;background:#dbe7ff;color:#1e3a8a}
+.choice.cb,.line2.cb{border-color:#ea580c;background:#ffedd5;color:#9a3412}
+.line2{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;width:fit-content;max-width:100%}
+.line2 .m{font-size:1.15rem}
+.ast .hint{color:var(--hint);font-size:.9rem}
+.split{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0}
+.split .sl{padding-right:14px;display:flex;flex-direction:column;gap:4px}
+.split .sr{border-left:2px solid var(--ink);padding-left:14px;display:flex;flex-direction:column;gap:18px}
+.split .sr table.posee{margin:0}
+.split .m{white-space:normal}
+.etoiles{color:#f59e0b;letter-spacing:2px;font-size:1rem;margin-left:4px}
+.aide{font-size:.85rem;color:var(--muted);margin:0 0 10px}
+footer{margin-top:28px;color:var(--muted);font-size:.82rem;text-align:center}
+.vg{position:absolute;right:-.2em;bottom:-.1em;color:var(--bad);font-weight:700}
+table.mult td{position:relative}
+table.mult tr.top td{border-top:2px solid var(--ink)}
+table.mult tr.top td:first-child{border-top:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div class="eyebrow">6ème · S1 · Nombres et calculs</div>
+  <h1>Nombres entiers</h1>
+  <p>Des séries d'exercices qui changent à chaque fois. Réponds, vérifie, puis regarde la correction détaillée si besoin.</p>
+</header>
+<nav class="tabs" role="tablist" id="tabs"></nav>
+<div class="bar">
+  <span class="score" id="score">0 / 0</span>
+  <div class="progress"><span id="prog"></span></div>
+  <button class="btn" id="newSerie">Nouvelle série</button>
+  <button class="btn primary" id="checkAll">Tout vérifier</button>
+</div>
+<div class="rappel" id="rappel"></div>
+<p class="aide">Écris les nombres entiers, par exemple <b>25302017</b> (les espaces sont acceptés). Pas besoin d'écrire l'unité (€).</p>
+<div id="list"></div>
+<footer>GiroMaths · 6ème S1 · Nombres entiers · © 2026</footer>
+</div>
+<script>
+(function(){
+"use strict";
+/* ---------- outils ---------- */
+// Tous les nombres sont stockés en entiers de millionièmes : calculs exacts, sans erreur d'arrondi.
+const U=1000000;
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const MINUS="−",NB=" ";
+const RANGS=["unités","dixièmes","centièmes","millièmes","dix-millièmes","cent-millièmes","millionièmes"];
+const RANG1=["à l'unité","au dixième","au centième","au millième"];
+const STEP=[U,U/10,U/100,U/1000];
+// nombre à partir de sa partie entière et de ses chiffres décimaux (chaîne)
+function N(ip,dec){dec=(dec||"").padEnd(6,"0");return ip*U+parseInt(dec,10);}
+// nombre aléatoire avec exactement d décimales (dernier chiffre non nul)
+function rdec(a,b,d){const ip=R(a,b);if(!d)return ip*U;const p=10**d;let f;do f=R(1,p-1);while(f%10===0);return ip*U+f*(U/p);}
+function ndec(n){let d=0;n=Math.abs(n);while(d<6&&n%(U/10**d)!==0)d++;return d;}
+function ent(n){return Math.floor(n/U);}
+function chiffre(n,k){return Math.floor(n/(U/10**k))%10;} // k=0 : unités, 1 : dixièmes...
+function fmt(n,minDec){const neg=n<0;n=Math.abs(n);const ip=Math.floor(n/U);let dp=String(n%U).padStart(6,"0").replace(/0+$/,"");
+  while(dp.length<(minDec||0))dp+="0";
+  return (neg?MINUS:"")+String(ip).replace(/\B(?=(\d{3})+(?!\d))/g,NB)+(dp?","+dp:"");}
+const M=s=>'<span class="m">'+s+'</span>';
+const F=(n,d)=>M(fmt(n,d));
+const eur=n=>fmt(n,2)+" €";
+const LT=" &lt; ",GT=" &gt; ";
+// lecture d'une réponse : renvoie un entier de millionièmes, ou null si illisible
+function lire(s){s=s.replace(/[\s  ]/g,"").replace(/[^\d,.]+$/,"");
+  if(!/^\d+([.,]\d+)?$/.test(s))return null;const [i,d=""]=s.split(/[.,]/);
+  if(d.length>6&&/[^0]/.test(d.slice(6)))return -1;return N(+i,d.slice(0,6));}
+function posee(nums,op,res){
+  const D=Math.max(...nums.map(ndec),ndec(res));const I=Math.max(...nums.concat([res]).map(v=>String(ent(v)).length));
+  const row=(v,sign,cls)=>{const ip=String(ent(v)).padStart(I," ");const own=ndec(v);const dp=String(v%U).padStart(6,"0").slice(0,D);
+    let h=`<tr${cls?' class="'+cls+'"':""}><td>${sign}</td>`;
+    for(const c of ip)h+=`<td>${c===" "?"":c}</td>`;
+    if(D){h+=`<td class="v">,</td>`;for(let i=0;i<D;i++)h+=`<td${i>=own?' class="pad"':""}>${dp[i]}</td>`;}
+    return h+"</tr>";};
+  let h='<table class="posee">';nums.forEach((v,i)=>{h+=row(v,i===0?"":op);});h+=row(res,"","res")+"</table>";
+  return h;
+}
+function digs(n){const d=ndec(n);return {s:String(Math.round(n/(U/10**d))),d};}
+function multab(a,b,res){
+  if(digs(a).s.length<digs(b).s.length)[a,b]=[b,a]; // le facteur le plus long en haut
+  const A=digs(a),B=digs(b),Rr=digs(res);let Rs=String(Math.round(res/(U/10**A.d/10**B.d)));
+  const d=A.d+B.d;Rs=Rs.padStart(d+1,"0");
+  const Bsig=B.s.replace(/^0+(?=\d)/,"");
+  const parts=[...Bsig].reverse().map((c,i)=>({p:String(+A.s*+c),s:i}));
+  const W=Math.max(Rs.length,A.s.length,B.s.length,...parts.map(x=>x.p.length+x.s))+1;
+  const cell=(s,k,nd,cls)=>{ // chiffre k de s (aligné à droite)
+    const j=k-(W-s.length);if(j<0)return `<td></td>`;return `<td${cls?` class="${cls}"`:""}>${s[j]}${nd&&j===s.length-nd-1?'<span class="vg">,</span>':""}</td>`;};
+  const row=(s,nd,cls,sign)=>{let h=`<tr${cls?` class="${cls}"`:""}><td>${sign||""}</td>`;for(let k=0;k<W;k++)h+=cell(s,k,nd);return h+"</tr>";};
+  let h='<table class="posee mult">'+row(A.s,A.d,"","")+row(B.s,B.d,"","×");
+  if(parts.length>1){parts.forEach((x,i)=>{const full=x.p+"0".repeat(x.s);h+=`<tr${i===0?' class="top"':""}><td></td>`;for(let k=0;k<W;k++){const j=k-(W-full.length);h+=j<0?"<td></td>":`<td${j>=x.p.length?' class="pad"':""}>${full[j]}</td>`;}h+="</tr>";});}
+  h+=row(Rs,d,"res","");
+  return h+"</table>";
+}
+/* ---------- 6e S1 : nombres entiers (valeurs stockées en entiers × U ; on reste < 9 milliards) ---------- */
+const E=v=>v*U;
+const NF=n=>fmt(E(n));                       // entier formaté avec espaces
+const UN=["zéro","un","deux","trois","quatre","cinq","six","sept","huit","neuf","dix","onze","douze","treize","quatorze","quinze","seize"];
+const DIZ=["","","vingt","trente","quarante","cinquante","soixante"];
+function l100(n,fin){ // 0 < n < 100
+  if(n<17)return UN[n];
+  if(n<20)return "dix-"+UN[n-10];
+  if(n<70){const d=Math.floor(n/10),u=n%10;return DIZ[d]+(u===0?"":u===1?"-et-un":"-"+UN[u]);}
+  if(n<80){const u=n-60;return u===11?"soixante-et-onze":"soixante-"+l100(u,false);}
+  if(n===80)return fin?"quatre-vingts":"quatre-vingt";
+  return "quatre-vingt-"+l100(n-80,false);}
+function l1000(n,fin){ // 0 < n < 1000
+  const h=Math.floor(n/100),r=n%100;const p=[];
+  if(h>0)p.push((h===1?"cent":UN[h]+"-cent")+(r===0&&h>1&&fin?"s":""));
+  if(r>0)p.push(l100(r,fin));return p.join("-");}
+function lettres(n){
+  if(n===0)return "zéro";
+  const cl=[Math.floor(n/1e9),Math.floor(n/1e6)%1000,Math.floor(n/1e3)%1000,n%1000];const p=[];
+  if(cl[0])p.push(l1000(cl[0],false)+(cl[0]>1?"-milliards":"-milliard").replace(/^/,""));
+  if(cl[1])p.push((cl[1]===1?"un":l1000(cl[1],false))+(cl[1]>1?"-millions":"-million"));
+  if(cl[2])p.push((cl[2]===1?"":l1000(cl[2],false)+"-")+"mille");
+  if(cl[3])p.push(l1000(cl[3],true));
+  return p.join("-");}
+// on évite les nombres où « cent » ou « vingt » devant « million(s) / milliard(s) » poserait une question d'accord
+function sansAmbigu(n){const a=Math.floor(n/1e9),b=Math.floor(n/1e6)%1000;return [a,b].every(k=>k===0||(k%100!==0&&k%100!==80));}
+function rnb(lo,hi){let n;do n=R(lo,hi);while(!sansAmbigu(n));return n;}
+// nombre « réaliste » avec quelques zéros
+function nombre(nc){ // nc = nombre de classes (1 à 4)
+  const cls=[];for(let i=0;i<nc;i++){const t=Math.random();cls.push(t<.12?0:t<.3?R(1,99):R(100,999));}
+  cls[0]=R(1,nc===4?8:999);
+  return cls.reduce((a,c)=>a*1000+c,0);}
+const RGS=["unités","dizaines","centaines","unités de mille","dizaines de mille","centaines de mille","unités de million","dizaines de million","centaines de million","unités de milliard"];
+const RGSN=["des unités","des dizaines","des centaines","des unités de mille","des dizaines de mille","des centaines de mille","des unités de million","des dizaines de million","des centaines de million","des unités de milliard"];
+const POW=[1,10,100,1e3,1e4,1e5,1e6,1e7,1e8,1e9];
+function cond(n){return n;}
+/* ---------- 1. Écrire en chiffres ---------- */
+function gChiffres(){
+  const nc=R(2,4);let n=nombre(nc);if(n<1000||n>=9e9||!sansAmbigu(n))return gChiffres();
+  const s=lettres(n);
+  return {txt:`<b>${s}</b>`,txtp:true,kind:"num",sol:E(n),cons:"Écrire ce nombre en chiffres",
+    steps:[`On repère les mots qui désignent les classes : ${s.replace(/(milliards?|millions?|mille)/g,"<b>$1</b>")}.`,`On écrit trois chiffres pour chaque classe (sauf pour la plus grande), sans oublier les zéros : ${M("<b>"+NF(n)+"</b>")}.`]};
+}
+/* ---------- 2. Écrire en lettres ---------- */
+function faute(s){ // introduit une faute d'orthographe plausible (ou null)
+  const c=[];
+  if(/cents$/.test(s))c.push(s.replace(/cents$/,"cent"));
+  if(/vingts$/.test(s))c.push(s.replace(/vingts$/,"vingt"));
+  if(/cent$/.test(s)&&!/^cent$/.test(s)&&/-cent$/.test(s))c.push(s+"s");
+  if(/mille/.test(s))c.push(s.replace("mille","milles"));
+  if(/-quatre-vingt-mille/.test(s))c.push(s.replace("-quatre-vingt-mille","-quatre-vingts-mille"));
+  if(/millions/.test(s))c.push(s.replace("millions","million"));
+  if(/-million-/.test(s)||/^un-million/.test(s))c.push(s.replace("million","millions"));
+  if(/milliards/.test(s))c.push(s.replace("milliards","milliard"));
+  if(/-(?=[a-z])/.test(s)){const k=s.indexOf("-");c.push(s.slice(0,k)+" "+s.slice(k+1));}
+  return c.length?pick(c):null;}
+function gLettres(){
+  const nc=R(2,3);let n=nombre(nc);if(n<1000||n>=9e9||!sansAmbigu(n))return gLettres();
+  const s=lettres(n);const opts=new Set([s]);const f=faute(s);if(f&&f!==s)opts.add(f);
+  let g=0;while(opts.size<3&&g++<50){const d=n+pick([-1,1])*pick([1,10,100,1000,10000])*R(1,3);if(d>0&&sansAmbigu(d)&&String(d).length===String(n).length)opts.add(lettres(d));}
+  const o=shuffle([...opts]).map(x=>[x,x]);
+  return {txt:M(NF(n)),kind:"qcm",big:true,opts:o,sol:s,cons:"Choisir l'écriture correcte en lettres",
+    steps:[`On lit les classes : ${M(NF(n))} se lit « <b>${s.replace(/-/g," ")}</b> ».`,`On met un trait d'union entre chaque mot : <b>${s}</b>.`],
+    why:"« vingt » et « cent » prennent un s s'ils sont multipliés et s'ils ne sont pas suivis d'un autre mot ; « mille » est invariable ; « million » et « milliard » s'accordent au pluriel."};
+}
+/* ---------- 3. Chiffre ou nombre de ---------- */
+function gChiffreDes(){
+  const L=R(5,10);let n;do n=R(Math.pow(10,L-1),Math.pow(10,L)-1);while(n>=9e9);
+  const len=String(n).length;
+  const k=R(1,len-1);          // rang (0 = unités) : on évite le rang des unités pour varier
+  const t=R(1,2);
+  if(t===1){const d=Math.floor(n/POW[k])%10;
+    return {txt:M(NF(n)),kind:"num",sol:E(d),cons:`Quel est le chiffre ${RGSN[k]} ?`,
+      steps:[`On repère le rang : ${RGS[k]}.`,`Dans ${F(E(n))}, le chiffre ${RGSN[k]} est <b>${d}</b>.`],why:"Le chiffre est un seul symbole entre 0 et 9."};}
+  const nb=Math.floor(n/POW[k]);
+  return {txt:M(NF(n)),kind:"num",sol:E(nb),cons:`Quel est le nombre ${["d'unités","de dizaines","de centaines","de milliers","de dizaines de mille","de centaines de mille","de millions","de dizaines de millions","de centaines de millions","de milliards"][k]} ?`,
+    steps:[`On décompose : ${M(NF(n)+" = ("+NF(nb)+" × "+NF(POW[k])+") + "+NF(n-nb*POW[k]))}.`,`Le nombre ${["d'unités","de dizaines","de centaines","de milliers","de dizaines de mille","de centaines de mille","de millions","de dizaines de millions","de centaines de millions","de milliards"][k]} est <b>${NF(nb)}</b>.`],
+    why:"Le nombre de dizaines, c'est le nombre écrit tout à gauche du chiffre des unités : on supprime les chiffres à droite."};
+}
+/* ---------- 4. Rang d'un chiffre ---------- */
+function gRang(){
+  const len=R(4,9);let n,k,d;
+  do{n=R(Math.pow(10,len-1),Math.pow(10,len)-1);k=R(0,len-1);d=Math.floor(n/POW[k])%10;}
+  while(n>=9e9||[...String(n)].filter(c=>+c===d).length!==1);
+  const bonne=RGS[k];const autres=shuffle(RGS.slice(0,len).filter(x=>x!==bonne)).slice(0,3);
+  const opts=shuffle([bonne].concat(autres)).map(x=>[x,x]);
+  return {txt:M(NF(n).replace(String(d),"<u>"+d+"</u>")),txtp:true,kind:"qcm",big:true,opts,sol:bonne,cons:`Dans ce nombre, le chiffre ${d} est le chiffre des…`,
+    steps:[`En partant de la droite : unités, dizaines, centaines, unités de mille, dizaines de mille…`,`Dans ${F(E(n))}, le chiffre ${d} est à la place des <b>${bonne}</b>.`]};
+}
+/* ---------- 5. Décomposer ---------- */
+function gDecomp(){
+  const t=R(1,3);
+  if(t===1){const n=R(1,9)*1e4+R(1,9)*1e3+R(0,9)*100+R(1,9)*10+R(1,9);const s=String(n);
+    const pos=pick([1,2,3]),val=+s[pos]*Math.pow(10,s.length-1-pos);
+    const parts=[...s].map((c,i)=>+c*Math.pow(10,s.length-1-i)).filter(v=>v>0);
+    const txt=[...s].map((c,i)=>+c*Math.pow(10,s.length-1-i)).map((v,i)=>v===0?null:(i===pos?"…":NF(v))).filter(x=>x!==null).join(" + ");
+    if(val===0)return gDecomp();
+    return {txt:M(NF(n)+" = "+txt),kind:"num",sol:E(val),cons:"Compléter la décomposition additive",steps:[`${F(E(n))} = ${M(parts.map(NF).join(" + "))}.`,`Le terme manquant est <b>${NF(val)}</b>.`]};}
+  if(t===2){const a=R(1,9),b=R(0,9),c=R(0,9),d=R(1,9),e=R(1,9);const n=a*1e4+b*1e3+c*100+d*10+e;
+    const txt=`(${a} × 10 000) + (${b} × 1 000) + (${c} × 100) + (${d} × 10) + (${e} × 1)`;
+    return {txt:M(txt),kind:"num",sol:E(n),cons:"Écrire ce nombre",steps:[`${M(a+" × 10 000 = "+NF(a*1e4)+" ; "+b+" × 1 000 = "+NF(b*1e3)+" ; "+c+" × 100 = "+NF(c*100)+" ; "+d+" × 10 = "+NF(d*10)+" ; "+e+" × 1 = "+e)}`,`On additionne : <b>${NF(n)}</b>.`]};}
+  const m=R(2,9),c=R(1,9),u=R(1,9);const n=m*1000+c*10+u; // trous : centaines absentes → 0
+  return {txt:M(`(${m} × 1 000) + (${c} × 10) + ${u}`),kind:"num",sol:E(n),cons:"Écrire ce nombre (attention au chiffre des centaines)",
+    steps:[`${m} × 1 000 = ${NF(m*1000)} ; ${c} × 10 = ${c*10}.`,`Il n'y a pas de centaines : le chiffre des centaines est 0. Le nombre est <b>${NF(n)}</b>.`]};
+}
+/* ---------- 6. Ranger ---------- */
+function gRanger(){
+  let vals;
+  do{const base=R(1000,9999);const ch=[...String(base)];
+    const c=new Set([base]);while(c.size<5){const a=[...ch];const i=R(0,3),j=R(0,3);if(i!==j)[a[i],a[j]]=[a[j],a[i]];const v=+a.join("");if(v>=1000)c.add(v);if(c.size<5&&Math.random()<.2)c.add(base+R(1,9)*pick([1,10,100]));}
+    vals=shuffle([...c]).slice(0,R(4,5));}while(new Set(vals).size!==vals.length);
+  const cr=Math.random()<.6;const sorted=vals.slice().sort((p,q)=>cr?p-q:q-p);const it=vals.map(E);
+  return {txt:M(vals.map(NF).join(" &nbsp;;&nbsp; ")),kind:"order",items:it,sol:sorted.map(E),cr,
+    cons:`Ranger dans l'ordre <b>${cr?"croissant":"décroissant"}</b> (${cr?"du plus petit au plus grand":"du plus grand au plus petit"}) : glisse chaque nombre dans une case`,
+    steps:["On compare d'abord les chiffres des milliers, puis des centaines, puis des dizaines, puis des unités.",M(sorted.map(NF).join(cr?LT:GT))]};
+}
+/* ---------- 7. Ordre de grandeur d'un nombre ---------- */
+const PREC=[[10,"à la dizaine"],[100,"à la centaine"],[1000,"au millier"],[1e4,"à la dizaine de mille"],[1e5,"à la centaine de mille"],[1e6,"au million"],[1e7,"à la dizaine de million"]];
+function gOGnombre(){
+  const k=R(0,PREC.length-1),[p,lab]=PREC[k];
+  const mx=Math.min(999,Math.floor(8.9e9/p)-1);let n;
+  do n=R(2,mx)*p+R(1,p-1);while(n%p===p/2||n>=9e9);
+  const r=Math.round(n/p)*p,fl=Math.floor(n/p)*p,ce=fl+p;
+  const o=new Set([r]);[r*10,r/10,r===fl?ce:fl,r+2*p,r-2*p].forEach(a=>{if(a>0&&Number.isInteger(a)&&a<9e9&&a!==r&&o.size<4)o.add(a);});
+  const opts=shuffle([...o]).map(x=>[String(x),fmt(E(x))]);
+  return {txt:M(NF(n)),kind:"qcm",opts,sol:String(r),cons:`Quel est l'ordre de grandeur de ce nombre ${lab} ?`,
+    steps:[`On cherche le multiple de ${NF(p)} le plus proche de ${F(E(n))}.`,`Il est compris entre ${F(E(fl))} et ${F(E(ce))} ; il est plus proche de <b>${NF(r)}</b>.`],
+    why:"Un ordre de grandeur est un nombre proche, plus simple à lire et à utiliser en calcul mental."};
+}
+/* ---------- 8. Ordre de grandeur d'un calcul ---------- */
+function arr1(n){const p=Math.pow(10,String(n).length-1);return Math.round(n/p)*p;}
+function gOGcalcul(){
+  const t=R(1,3);let txt,r,E0,steps;
+  if(t===1){const a=R(120,9900),b=R(120,9900),c=R(120,9900);const A=arr1(a),B=arr1(b),C=arr1(c);r=A+B+C;E0=a+b+c;
+    if(r===E0)return gOGcalcul();txt=`${NF(a)} + ${NF(b)} + ${NF(c)}`;steps=[M(`${NF(a)} ≈ ${NF(A)} ; ${NF(b)} ≈ ${NF(B)} ; ${NF(c)} ≈ ${NF(C)}`),M(`${NF(A)} + ${NF(B)} + ${NF(C)} = <b>${NF(r)}</b>`)];}
+  else if(t===2){const a=R(120,990),b=R(11,99);const A=arr1(a),B=arr1(b);r=A*B;E0=a*b;
+    if(a%100===0||b%10===0)return gOGcalcul();txt=`${NF(a)} × ${NF(b)}`;steps=[M(`${NF(a)} ≈ ${NF(A)} ; ${NF(b)} ≈ ${NF(B)}`),M(`${NF(A)} × ${NF(B)} = <b>${NF(r)}</b>`)];}
+  else{const a=R(2000,9900),b=R(150,990);const A=arr1(a),B=arr1(b);r=A-B;E0=a-b;if(r<=0)return gOGcalcul();txt=`${NF(a)} − ${NF(b)}`;steps=[M(`${NF(a)} ≈ ${NF(A)} ; ${NF(b)} ≈ ${NF(B)}`),M(`${NF(A)} − ${NF(B)} = <b>${NF(r)}</b>`)];}
+  if(Math.abs(r-E0)/E0>.3)return gOGcalcul();
+  const o=shuffle([r,r*10,r/10].filter(Number.isInteger)).map(x=>[String(x),fmt(E(x))]);
+  if(o.length<3)return gOGcalcul();
+  return {txt:M(txt),kind:"qcm",opts:o,sol:String(r),cons:"Choisir un ordre de grandeur du résultat (sans poser le calcul)",steps:steps.concat([`Résultat exact : ${F(E(E0))} : cet ordre de grandeur est bien proche.`]),why:"On remplace chaque nombre par un nombre proche qui permet de calculer mentalement."};
+}
+/* ---------- 9. Par 10, 100, 1 000 ---------- */
+function gX10e(){
+  const k=R(1,3),f=Math.pow(10,k);const n=pick([R(2,999),R(1000,99999),R(100,9999)]);
+  if(Math.random()<.35){const m=n*f;return {txt:M(`${NF(n)} × … = ${NF(m)}`),kind:"qcm",big:true,opts:[["10","10"],["100","100"],["1000","1 000"]],sol:String(f),cons:"Quel est le facteur manquant ?",
+    steps:[`Dans ${F(E(m))}, chaque chiffre de ${F(E(n))} s'est décalé de ${k} rang${k>1?"s":""} vers la gauche.`,M(`${NF(n)} × ${NF(f)} = ${NF(m)}`)]};}
+  return {txt:M(`${NF(n)} × ${NF(f)}`),kind:"num",sol:E(n*f),cons:"Calculer",
+    steps:[`Chaque chiffre de ${F(E(n))} se décale de ${k} rang${k>1?"s":""} vers la gauche : le chiffre des unités devient le chiffre des ${["","dizaines","centaines","milliers"][k]}.`,M(`${NF(n)} × ${NF(f)} = <b>${NF(n*f)}</b>`)]};
+}
+/* ---------- 10. Calcul astucieux ---------- */
+function gAstuceE(){
+  const t=R(1,6);
+  if(t===1){const p=R(2,8)*5,q=100-p,m=R(11,99);
+    return {txt:M(`${p} + ${m} + ${q}`),kind:"num",sol:E(p+m+q),cons:"Calculer astucieusement",steps:[M(`${p} + ${m} + ${q} = ${p} + ${q} + ${m}`),M(`= 100 + ${m} = <b>${NF(100+m)}</b>`)],why:"On regroupe les termes dont la somme est simple (compléments à 10, à 100…)."};}
+  if(t===2){const n=R(15,99)*100+R(1,99),k=pick([9,19,99,199,299]),r=n-k,ar=k+1;
+    return {txt:M(`${NF(n)} − ${NF(k)}`),kind:"num",sol:E(r),cons:"Calculer astucieusement",steps:[M(`${NF(n)} − ${NF(k)} = ${NF(n)} − ${NF(ar)} + 1`),M(`= ${NF(n-ar)} + 1 = <b>${NF(r)}</b>`)],why:"Pour soustraire 99, 199, 9…, on soustrait le nombre rond suivant puis on rajoute la différence."};}
+  if(t===3){const a=pick([4,8,2,5]),b={4:25,8:125,2:5,5:2}[a],m=R(3,19),prod=a*b;
+    return {txt:M(`${a} × ${m} × ${b}`),kind:"num",sol:E(a*m*b),cons:"Calculer astucieusement",steps:[M(`${a} × ${m} × ${b} = ${a} × ${b} × ${m}`),M(`= ${NF(prod)} × ${m} = <b>${NF(a*m*b)}</b>`)],why:`On regroupe les facteurs dont le produit est simple : ${a} × ${b} = ${NF(prod)}.`};}
+  if(t===4){const n=R(12,99)*10,k=pick([11,12,21,101]),big=k<20?10:k===21?20:100;
+    return {txt:M(`${NF(n)} × ${k}`),kind:"num",sol:E(n*k),cons:"Calculer en décomposant un facteur",steps:[M(`${NF(n)} × ${k} = (${NF(n)} × ${big}) + (${NF(n)} × ${k-big})`),M(`= ${NF(n*big)} + ${NF(n*(k-big))} = <b>${NF(n*k)}</b>`)],why:"On décompose l'un des facteurs en une somme."};}
+  if(t===5){const n=R(12,45),k=pick([19,29,49,99]),up=k+1;
+    return {txt:M(`${n} × ${k}`),kind:"num",sol:E(n*k),cons:"Calculer en décomposant un facteur",steps:[M(`${n} × ${k} = (${n} × ${up}) − (${n} × 1)`),M(`= ${NF(n*up)} − ${n} = <b>${NF(n*k)}</b>`)],why:"On décompose l'un des facteurs en une différence."};}
+  const x=R(1,4)*10+R(1,9),y=100-x,z=R(10,90),w=R(1,9)*10;
+  return {txt:M(`${x} + ${z} + ${y} + ${w}`),kind:"num",sol:E(x+z+y+w),cons:"Calculer astucieusement",steps:[M(`${x} + ${y} = 100`),M(`${x} + ${z} + ${y} + ${w} = 100 + ${z} + ${w} = <b>${NF(x+z+y+w)}</b>`)]};
+}
+/* ---------- 11. Poser une opération ---------- */
+function gPoserE(){
+  const t=R(1,3);
+  if(t===1){const n=R(2,3),terms=[];for(let i=0;i<n;i++)terms.push(R(1000,99999));const s=terms.reduce((a,b)=>a+b,0);
+    return {txt:M(terms.map(NF).join(" + ")),kind:"num",sol:E(s),cons:"Poser l'addition sur ton cahier, puis écrire le résultat",
+      steps:[`Ordre de grandeur : ${M(terms.map(x=>NF(arr1(x))).join(" + ")+" = "+NF(terms.reduce((a,b)=>a+arr1(b),0)))}.`,"On aligne les chiffres de même rang et on additionne de droite à gauche, avec les retenues.",posee(terms.map(E),"+",E(s)),`Résultat : <b>${NF(s)}</b>.`]};}
+  if(t===2){const a=R(2000,99999),b=R(1000,a-500);const r=a-b;
+    return {txt:M(`${NF(a)} − ${NF(b)}`),kind:"num",sol:E(r),cons:"Poser la soustraction sur ton cahier, puis écrire le résultat",
+      steps:[`Ordre de grandeur : ${M(NF(arr1(a))+" − "+NF(arr1(b))+" = "+NF(arr1(a)-arr1(b)))}.`,"On aligne les chiffres et on soustrait de droite à gauche, en utilisant les retenues.",posee([E(a),E(b)],MINUS,E(r)),`Résultat : <b>${NF(r)}</b>.`]};}
+  const a=R(112,999),b=R(11,99);if(a%10===0||b%10===0)return gPoserE();const r=a*b;
+  return {txt:M(`${NF(a)} × ${NF(b)}`),kind:"num",sol:E(r),cons:"Poser la multiplication sur ton cahier, puis écrire le résultat",
+    steps:[`Ordre de grandeur : ${M(NF(arr1(a))+" × "+NF(arr1(b))+" = "+NF(arr1(a)*arr1(b)))}.`,"On multiplie par le chiffre des unités, puis par le chiffre des dizaines (en décalant d'un rang), puis on additionne.",multab(E(a),E(b),E(r)),`Résultat : <b>${NF(r)}</b>.`]};
+}
+/* ---------- 12. Vocabulaire ---------- */
+function gVocab(){
+  const a=R(12,99),b=R(3,9),t=R(1,3);
+  const opN={1:["+",a+b,"somme","termes"],2:["−",a-b,"différence","termes"],3:["×",a*b,"produit","facteurs"]}[t];
+  const eq=M(`${a} ${opN[0]} ${b} = ${opN[1]}`);
+  const noms=[["somme","la somme"],["différence","la différence"],["produit","le produit"]];
+  const q=R(1,3);
+  if(q===1)return {txt:eq,txtp:true,kind:"qcm",big:true,opts:noms,sol:opN[2],cons:`Comment s'appelle le nombre ${NF(opN[1])} ?`,steps:[`C'est le résultat ${t===1?"d'une addition":t===2?"d'une soustraction":"d'une multiplication"} : c'est <b>${noms.find(x=>x[0]===opN[2])[1]}</b>.`]};
+  if(q===2)return {txt:eq,txtp:true,kind:"qcm",big:true,opts:[["termes","des termes"],["facteurs","des facteurs"],["resultats","des résultats"]],sol:opN[3],cons:`Comment s'appellent ${a} et ${b} dans cette égalité ?`,steps:[`Dans ${t===3?"une multiplication, on multiplie des <b>facteurs</b>":"une "+(t===1?"addition":"soustraction")+", on "+(t===1?"ajoute":"soustrait")+" des <b>termes</b>"}.`]};
+  return {txt:`${[`La somme de ${a} et de ${b}`,`La différence de ${a} et de ${b}`,`Le produit de ${a} par ${b}`][t-1]}`,txtp:true,kind:"num",sol:E(opN[1]),cons:"Calculer",steps:[`${["La somme est le résultat d'une addition","La différence est le résultat d'une soustraction","Le produit est le résultat d'une multiplication"][t-1]} : ${M(`${a} ${opN[0]} ${b} = <b>${opN[1]}</b>`)}.`]};
+}
+/* ---------- 13. Assez d'argent ? ---------- */
+const OBJ=[["jeux vidéo",[29,39,49,59]],["livres",[11,19,21,31]],["sacs à dos",[19,29,39,49]],["gourdes",[8,12,18,28]],["cahiers",[3,4,6,7]],["casquettes",[9,11,14,19]],["tee-shirts",[9,12,15,19]],["posters",[6,8,11,14]]];
+const NOM=["Hugo","Emma","Paul","Léa","Inès","Tom","Maé","Lina","Noah"];
+function achats(k){const pool=shuffle(OBJ).slice(0,k);return pool.map(([nom,prix])=>({nom,pu:pick(prix),q:R(2,4)}));}
+const ap=v=>{const r=Math.round(v/10)*10;return r===0?v:r;};
+function gAssez(){
+  const k=R(2,3),it=achats(k),exact=it.reduce((s,x)=>s+x.pu*x.q,0);
+  const og=it.reduce((s,x)=>s+ap(x.pu)*x.q,0);
+  const budget=Math.round((exact+pick([-1,1])*R(15,40))/10)*10;
+  if(budget<30||Math.abs(og-budget)<8||(og<budget)!==(exact<budget))return gAssez();
+  const who=pick(NOM);const ok=og<budget;
+  const txt=`${who} achète ${it.map(x=>`${x.q} ${x.nom} à ${x.pu} € pièce`).join(", ").replace(/, ([^,]*)$/," et $1")}. ${who} a ${budget} € dans son porte-monnaie.`;
+  const calc=it.map(x=>`${x.q} × ${ap(x.pu)}`).join(" + ");
+  return {txt:txt,txtp:true,kind:"qcm",big:true,opts:[["oui",`Oui, ${who} a suffisamment d'argent`],["non",`Non, ${who} n'a pas suffisamment d'argent`]],sol:ok?"oui":"non",cons:"En utilisant uniquement des ordres de grandeur, répondre",
+    steps:[`Ordre de grandeur de la dépense : ${M(calc+" = "+it.map(x=>NF(x.q*ap(x.pu))).join(" + ")+" = <b>"+NF(og)+" €</b>")}.`,`<b>On sait que</b> ${who} a ${budget} €. <b>Or</b> un ordre de grandeur de la dépense est ${og} € et ${og} ${og<budget?"&lt;":"&gt;"} ${budget}. <b>Donc</b> ${who} ${ok?"a":"n'a pas"} suffisamment d'argent.`]};
+}
+/* ---------- 14. Problèmes ---------- */
+function gProbE(){
+  const k=R(2,3),it=achats(k),who=pick(NOM);
+  const lignes=it.map(x=>[x.nom,x.pu,x.q]);const tot=it.reduce((s,x)=>s+x.pu*x.q,0);
+  const pay=Math.ceil((tot+R(5,40))/50)*50;const t=R(1,2);
+  const left=[],right=[];let somme=[];
+  it.forEach(x=>{left.push(`${x.nom} : ${M(`${x.q} × ${x.pu} = ${x.q*x.pu} €`)}`);right.push(multab(E(x.pu),E(x.q),E(x.q*x.pu)));somme.push(E(x.q*x.pu));});
+  left.push(`Total : ${M(it.map(x=>x.q*x.pu).join(" + ")+" = "+tot+" €")}`);right.push(posee(somme,"+",E(tot)));
+  const enonce=`${who} achète ${it.map(x=>`${x.q} ${x.nom} à ${x.pu} € pièce`).join(", ").replace(/, ([^,]*)$/," et $1")}.`;
+  if(t===1){left.push(`<b>${who} dépense ${tot} €.</b>`);
+    return {txt:enonce+" Quelle est sa dépense totale (en euros) ?",txtp:true,kind:"num",sol:E(tot),cons:"Problème : poser les opérations",left,right};}
+  const monn=pay-tot;left.push(`Monnaie : ${M(pay+" − "+tot+" = "+monn+" €")}`);left.push(`<b>Le vendeur rend ${monn} € à ${who}.</b>`);right.push(posee([E(pay),E(tot)],MINUS,E(monn)));
+  return {txt:enonce+` ${who} donne ${pay} € au vendeur. Quelle somme (en euros) le vendeur doit-il lui rendre ?`,txtp:true,kind:"num",sol:E(monn),cons:"Problème : poser les opérations",left,right};
+}
+const TABS=[
+ {name:"Écrire en chiffres",gen:gChiffres,n:6,rappel:"On repère les mots qui désignent les classes (<b>milliards, millions, mille</b>), puis on écrit <b>trois chiffres</b> pour chaque classe (sauf pour la plus grande) en n'oubliant pas les zéros. Ex. : vingt-cinq-millions-trois-cent-deux-mille-dix-sept s'écrit 25 302 017."},
+ {name:"Écrire en lettres",gen:gLettres,n:6,rappel:"On met un <b>trait d'union</b> entre chaque mot. « vingt » et « cent » prennent un s s'ils sont multipliés et ne sont pas suivis d'un autre mot ; « mille » est invariable ; « million » et « milliard » prennent un s au pluriel."},
+ {name:"Chiffre ou nombre de",gen:gChiffreDes,n:8,rappel:"Ne pas confondre : le <b>chiffre</b> des centaines de 4 649 est 6, mais le <b>nombre</b> de centaines est 46 (car 4 649 = 46 × 100 + 49)."},
+ {name:"Rang d'un chiffre",gen:gRang,n:6,rappel:"En partant de la droite : unités, dizaines, centaines, puis unités de mille, dizaines de mille, centaines de mille, puis unités de million…"},
+ {name:"Décomposer",gen:gDecomp,n:6,rappel:"57 649 = 50 000 + 7 000 + 600 + 40 + 9 = (5 × 10 000) + (7 × 1 000) + (6 × 100) + (4 × 10) + (9 × 1). Un rang absent se note par un 0."},
+ {name:"Ranger",gen:gRanger,n:6,rappel:"On compare d'abord les chiffres de plus grand rang (à gauche) ; s'ils sont égaux, on passe au rang suivant."},
+ {name:"Ordre de grandeur d'un nombre",gen:gOGnombre,n:6,rappel:"Un ordre de grandeur est un nombre <b>proche</b>, plus simple. Il dépend de la précision voulue : 68 373 433 donne 70 millions à la dizaine de millions, 68 millions au million."},
+ {name:"Ordre de grandeur d'un calcul",gen:gOGcalcul,n:6,rappel:"On remplace chaque nombre par un nombre proche qui permet de calculer mentalement : 1 243 + 519 + 198 ≈ 1 200 + 500 + 200 = 1 900."},
+ {name:"Par 10, 100, 1 000",gen:gX10e,n:8,rappel:"Quand on multiplie un nombre par 10 (100, 1 000), le chiffre des unités devient le chiffre des dizaines (centaines, milliers) : 25 871 × 100 = 2 587 100."},
+ {name:"Calcul astucieux",gen:gAstuceE,n:8,rappel:"On change l'<b>ordre</b> des termes ou des facteurs et on les <b>regroupe</b> (compléments à 10 ou 100 ; 2 × 5 = 10 ; 4 × 25 = 100 ; 8 × 125 = 1 000). On peut aussi décomposer un facteur : 45 × 21 = 45 × 20 + 45 × 1."},
+ {name:"Poser",gen:gPoserE,n:6,rappel:"On calcule d'abord un ordre de grandeur, puis on pose l'opération en alignant les chiffres de même rang (à droite) et on calcule de droite à gauche en notant les retenues."},
+ {name:"Vocabulaire",gen:gVocab,n:8,rappel:"Une <b>addition</b> a des termes et donne une <b>somme</b> ; une <b>soustraction</b> a des termes et donne une <b>différence</b> ; une <b>multiplication</b> a des <b>facteurs</b> et donne un <b>produit</b>."},
+ {name:"Assez d'argent ?",gen:gAssez,n:6,rappel:"On remplace chaque prix par un nombre proche et simple, on calcule l'ordre de grandeur de la dépense, puis on compare avec l'argent disponible. Rédaction : « On sait que… Or… Donc… »."},
+ {name:"Problèmes",gen:gProbE,n:6,rappel:"Un calcul par étape : le prix de chaque article (prix à l'unité × quantité), puis la dépense totale, puis la monnaie rendue (somme donnée − dépense). Pose chaque opération."}
+];
+
+/* ---------- interface ---------- */
+let cur=0;const state=TABS.map(()=>null);
+const list=document.getElementById("list"),tabs=document.getElementById("tabs");
+const esc=s=>String(s).replace(/"/g,"&quot;");
+function serie(i){const t=TABS[i];const qs=[];const seen=new Set();let guard=0;
+  while(qs.length<t.n&&guard++<300){const q=t.gen(qs.length);if(seen.has(q.txt))continue;seen.add(q.txt);q.st=null;q.val=q.kind==="order"?q.items.map(()=>null):q.kind==="pair"?["",""]:q.kind==="astuce"?{sel:null,couples:[],sums:[],fin:""}:"";q.pick=null;qs.push(q);}return qs;}
+function renderTabs(){tabs.innerHTML=TABS.map((t,i)=>{const s=state[i];const ok=s?s.filter(q=>q.st==="ok").length:0;
+  return `<button class="tab" role="tab" aria-selected="${i===cur}" data-tab="${i}">${t.name}<span class="n">${s?ok+"/"+s.length:""}</span></button>`;}).join("");}
+function ansHTML(q,j){
+  if(q.kind==="qcm")return `<div class="choices">${q.opts.map(([v,l])=>`<button class="choice${q.big?" big":""}${q.val===v?" sel":""}" data-ch="${j}" data-o="${esc(v)}">${q.big?l:M(l)}</button>`).join("")}</div>`;
+  if(q.kind==="order"){const sym=`<span class="sym">${q.cr?"&lt;":"&gt;"}</span>`;
+    const tile=i=>`<span class="tile${q.pick===i?" pick":""}" data-tile="${i}" data-q="${j}">${fmt(q.items[i])}</span>`;
+    const pool=q.items.map((v,i)=>i).filter(i=>!q.val.includes(i)).map(tile).join("");
+    const slots=q.val.map((i,k)=>`<span class="slot${i==null?"":" full"}" data-slot="${k}" data-q="${j}">${i==null?"":tile(i)}</span>`).join(sym);
+    return `<div class="rg"><div class="pool" data-pool="${j}">${pool||'<span class="hint">Tous les nombres sont placés. Tu peux encore les déplacer.</span>'}</div>
+      <div class="slots">${slots}</div><button class="btn" data-clear="${j}">Effacer</button></div>`;}
+  if(q.kind==="astuce"){const v=q.val,cls=["ca","cb"];const cof=i=>v.couples.findIndex(c=>c.includes(i));
+    const inp=(f,val,lab)=>`<input class="sm" id="in${j}f${f}" data-j="${j}" data-f="${f}" autocomplete="off" inputmode="decimal" value="${esc(val)}" aria-label="${lab}">`;
+    let h=`<div class="ast"><div class="terms">${q.terms.map((t,i)=>{const c=cof(i);
+      return `<button class="choice${c>=0?" "+cls[c]:""}${v.sel===i?" sel":""}" data-term="${i}" data-q="${j}">${fmt(t)}</button>`;}).join('<span class="plus">×</span>')}</div>`;
+    const done=v.couples.length===q.nc;const used=new Set(v.couples.flat());
+    const rest=q.terms.map((t,i)=>i).filter(i=>!used.has(i));
+    const grp=v.couples.map((c,k)=>`<span class="grp ${cls[k]}">(${fmt(q.terms[c[0]])} × ${fmt(q.terms[c[1]])})</span>`);
+    if(v.couples.length){
+      const l2=grp.concat(done?rest.map(i=>fmt(q.terms[i])):["…"]).join(" × ");
+      h+=`<div class="cl"><span class="eq">=</span><span class="m">${l2}</span></div>`;}
+    if(done){
+      const l3=v.couples.map((c,k)=>`<span class="grp ${cls[k]}">${inp(k,v.sums[k]||"","Produit du couple "+(k+1))}</span>`).concat(rest.map(i=>`<span class="m">${fmt(q.terms[i])}</span>`)).join('<span class="m"> × </span>');
+      h+=`<div class="cl"><span class="eq">=</span>${l3}</div>`;
+      h+=`<div class="cl"><span class="eq">=</span>${inp("fin",v.fin,"Résultat final")}</div>`;}
+    else h+=`<div class="hint">${v.sel!==null?"Clique sur le nombre qui va avec "+fmt(q.terms[v.sel])+".":v.couples.length?"Trouve l'autre couple.":"Clique sur deux facteurs dont le produit est 1, 10 ou 100."}</div>`;
+    return h+"</div>";}
+  if(q.kind==="pair")return `<input class="sm" id="in${j}a" data-j="${j}" data-p="0" autocomplete="off" inputmode="decimal" value="${esc(q.val[0])}" aria-label="Nombre inférieur"><span class="lbl m">&lt; ${fmt(q.n)} &lt;</span><input class="sm" id="in${j}b" data-j="${j}" data-p="1" autocomplete="off" inputmode="decimal" value="${esc(q.val[1])}" aria-label="Nombre supérieur">`;
+  if(q.kind==="between")return `<span class="lbl m">${fmt(q.lo)} &lt;</span><input class="sm" id="in${j}" data-j="${j}" autocomplete="off" inputmode="decimal" value="${esc(q.val)}" aria-label="Réponse ${j+1}"><span class="lbl m">&lt; ${fmt(q.hi)}</span>`;
+  return `<input id="in${j}" data-j="${j}" autocomplete="off" inputmode="decimal" value="${esc(q.val)}" aria-label="Réponse ${j+1}">`;
+}
+function render(){
+  if(!state[cur])state[cur]=serie(cur);
+  document.getElementById("rappel").innerHTML=TABS[cur].rappel;
+  const qs=state[cur];
+  list.innerHTML=qs.map((q,j)=>{
+    const auto=q.kind==="qcm";
+    return `<div class="q ${q.st==="ok"?"ok":q.st==="bad"?"bad":""}" id="q${j}">
+      <div class="qhead"><span class="num">${j+1}</span><span class="consigne">${q.cons}</span></div>
+      ${q.kind==="astuce"?"":`<div class="expr${q.txtp?" txt":""}">${q.txt}</div>`}
+      <div class="ans"><div class="ai" id="ai${j}">${ansHTML(q,j)}</div>${auto?"":`<button class="btn" data-check="${j}">Vérifier</button>`}<button class="btn" data-corr="${j}">Correction</button></div>
+      <div class="fb" id="fb${j}"></div><div class="corr" id="co${j}" hidden></div></div>`;}).join("");
+  qs.forEach((q,j)=>{if(q.fb)setFb(j,q.fb[0],q.fb[1]);});
+  renderTabs();tally();
+}
+function setFb(j,cls,msg){const f=document.getElementById("fb"+j);f.className="fb "+cls;f.innerHTML=msg;}
+const ILLISIBLE=["hint","Écris seulement un nombre, avec une virgule si besoin (exemple : 12,75)."];
+function check(j,silent){
+  const q=state[cur][j];let st="bad",fb;
+  if(q.kind==="qcm"){if(!q.val){if(!silent)setFb(j,"hint","Choisis une réponse.");return;}
+    st=q.val===q.sol?"ok":"bad";fb=st==="ok"?["ok","Bravo !"]:["bad","Ce n'est pas la bonne réponse (regarde la correction)."];}
+  else if(q.kind==="order"){if(q.val.includes(null)){if(!silent)setFb(j,"hint","Place tous les nombres dans les cases.");return;}
+    const ok=q.val.every((i,k)=>q.items[i]===q.sol[k]);st=ok?"ok":"bad";
+    fb=ok?["ok","Bravo !"]:["bad","Ce n'est pas le bon ordre : déplace les nombres pour corriger."];}
+  else if(q.kind==="astuce"){const v=q.val;
+    if(v.couples.length<q.nc){if(!silent)setFb(j,"hint","Commence par former les couples : clique sur deux nombres qui vont bien ensemble.");return;}
+    const cases=v.couples.map((c,k)=>[k,v.sums[k]||"",mulN(q.terms[c[0]],q.terms[c[1]])]).concat([["fin",v.fin,q.sol]]);
+    if(cases.every(c=>!c[1].trim())){if(!silent)setFb(j,"hint","Calcule le produit de chaque couple, puis le résultat final.");return;}
+    let empty=false,unread=false,allOk=true;
+    cases.forEach(([f,raw,good])=>{const el=document.getElementById(`in${j}f${f}`);el.classList.remove("ok","bad");
+      if(!raw.trim()){empty=true;return;}const n=lire(raw);if(n===null){unread=true;return;}
+      const g=n===good;el.classList.add(g?"ok":"bad");if(!g)allOk=false;});
+    if(unread){fb=ILLISIBLE;st=null;}
+    else if(!allOk)fb=["bad","Une réponse est fausse (case en rouge)."];
+    else if(empty){fb=["hint","C'est juste pour l'instant : complète les cases vides."];st=null;}
+    else{st="ok";fb=["ok","Bravo !"];}}
+  else if(q.kind==="pair"){
+    if(!q.val[0].trim()||!q.val[1].trim()){if(!silent)setFb(j,"hint","Complète les deux cases.");return;}
+    const a=lire(q.val[0]),b=lire(q.val[1]);
+    if(a===null||b===null){fb=ILLISIBLE;st=null;}
+    else if(a===q.lo&&b===q.hi){st="ok";fb=["ok","Bravo !"];}
+    else if(a<q.n&&b>q.n){fb=["bad",`C'est un encadrement juste, mais pas ${q.k===0?"par deux entiers consécutifs":"au "+["","dixième","centième"][q.k]}.`];}
+    else fb=["bad","Ce n'est pas le bon encadrement."];}
+  else{
+    const raw=q.val.trim();if(!raw){if(!silent)setFb(j,"hint","Écris ta réponse.");return;}
+    const n=lire(raw);
+    if(n===null){fb=ILLISIBLE;st=null;}
+    else if(q.kind==="between"){
+      if(n>q.lo&&n<q.hi){st="ok";fb=["ok","Bravo ! Ce nombre est bien compris entre les deux."];}
+      else fb=["bad",n===q.lo||n===q.hi?"Le nombre doit être strictement entre les deux (pas égal à l'un d'eux).":"Ce nombre n'est pas compris entre les deux."];}
+    else if(n===q.sol){st="ok";fb=["ok","Bravo !"];}
+    else fb=["bad","Ce n'est pas le bon résultat."];
+  }
+  q.st=st;q.fb=fb;const box=document.getElementById("q"+j);box.classList.toggle("ok",st==="ok");box.classList.toggle("bad",st==="bad");setFb(j,fb[0],fb[1]);renderTabs();tally();
+}
+function corr(j){const q=state[cur][j];const c=document.getElementById("co"+j);
+  if(!c.hidden){c.hidden=true;return;}
+  if(q.left)c.innerHTML=`<div class="split"><div class="sl">${q.left.map(s=>`<span class="line">${s}</span>`).join("")}</div><div class="sr">${q.right.join("")}</div></div>`;
+  else c.innerHTML=q.steps.map(s=>s.startsWith("<table")?s:`<span class="line">${s}</span>`).join("")+(q.why?`<span class="why">${q.why}</span>`:"");c.hidden=false;}
+function tally(){let tot=0,ok=0;state.forEach(s=>{if(s)s.forEach(q=>{tot++;if(q.st==="ok")ok++;});});
+  document.getElementById("score").textContent=`${ok} / ${tot} réussies`;document.getElementById("prog").style.width=(tot?100*ok/tot:0)+"%";}
+function reset(j){const q=state[cur][j];q.st=null;q.fb=null;const box=document.getElementById("q"+j);box.classList.remove("ok","bad");setFb(j,"","");}
+tabs.addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(!b)return;cur=+b.dataset.tab;render();});
+list.addEventListener("click",e=>{
+  const c=e.target.closest("[data-check]");if(c){check(+c.dataset.check);return;}
+  const r=e.target.closest("[data-corr]");if(r){corr(+r.dataset.corr);return;}
+  const ch=e.target.closest("[data-ch]");if(ch){const j=+ch.dataset.ch;state[cur][j].val=ch.dataset.o;
+    ch.parentNode.querySelectorAll(".choice").forEach(x=>x.classList.toggle("sel",x===ch));check(j);return;}
+  const tm=e.target.closest("[data-term]");if(tm){const j=+tm.dataset.q,i=+tm.dataset.term,q=state[cur][j],v=q.val;
+    const c=v.couples.findIndex(c=>c.includes(i));
+    if(c>=0){v.couples.splice(c,1);v.sums.splice(c,1);v.sel=null;}
+    else if(v.sel===null)v.sel=i;
+    else if(v.sel===i)v.sel=null;
+    else{const a=v.sel;v.sel=null;
+      if(rond(q.terms[a],q.terms[i])){const z=v.couples.map((c,k)=>[c,v.sums[k]]).concat([[[Math.min(a,i),Math.max(a,i)],""]]).sort((x,y)=>x[0][0]-y[0][0]);v.couples=z.map(x=>x[0]);v.sums=z.map(x=>x[1]);}
+      else{reset(j);rerenderAns(j);setFb(j,"hint",`${fmt(q.terms[a])} × ${fmt(q.terms[i])} ne donne pas 1, 10 ou 100 : ce couple n'aide pas. Cherche un autre partenaire.`);return;}}
+    reset(j);rerenderAns(j);renderTabs();tally();return;}
+  if(e.target.closest(".tile"))return;
+  const sl=e.target.closest("[data-slot]");if(sl){const j=+sl.dataset.q,q=state[cur][j];if(q.pick!=null){place(q,q.pick,+sl.dataset.slot);q.pick=null;reset(j);rerenderAns(j);renderTabs();tally();}return;}
+  const pl=e.target.closest("[data-pool]");if(pl){const j=+pl.dataset.pool,q=state[cur][j];if(q.pick!=null){unplace(q,q.pick);q.pick=null;reset(j);rerenderAns(j);renderTabs();tally();}return;}
+  const cl=e.target.closest("[data-clear]");if(cl){const j=+cl.dataset.clear,q=state[cur][j];q.val=q.items.map(()=>null);q.pick=null;reset(j);rerenderAns(j);renderTabs();tally();}
+});
+function rerenderAns(j){document.getElementById("ai"+j).innerHTML=ansHTML(state[cur][j],j);}
+function place(q,i,k){const from=q.val.indexOf(i);const occ=q.val[k];q.val[k]=i;if(from>=0&&from!==k)q.val[from]=occ;}
+function unplace(q,i){const f=q.val.indexOf(i);if(f>=0)q.val[f]=null;}
+/* glisser-déposer (souris et tactile) ; un simple appui sélectionne le nombre, un appui sur une case l'y place */
+let drag=null;
+list.addEventListener("pointerdown",e=>{const t=e.target.closest(".tile");if(!t||e.button>0)return;e.preventDefault();
+  drag={j:+t.dataset.q,i:+t.dataset.tile,x:e.clientX,y:e.clientY,el:t,ghost:null};});
+window.addEventListener("pointermove",e=>{if(!drag)return;
+  if(!drag.ghost){if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<6)return;
+    const r=drag.el.getBoundingClientRect();drag.dx=drag.x-r.left;drag.dy=drag.y-r.top;
+    const g=drag.el.cloneNode(true);g.classList.remove("pick");g.classList.add("ghost");document.body.appendChild(g);drag.ghost=g;drag.el.classList.add("dragging");}
+  drag.ghost.style.left=(e.clientX-drag.dx)+"px";drag.ghost.style.top=(e.clientY-drag.dy)+"px";});
+window.addEventListener("pointerup",e=>{if(!drag)return;const d=drag;drag=null;const q=state[cur][d.j];
+  if(d.ghost){d.ghost.remove();const under=document.elementFromPoint(e.clientX,e.clientY);
+    const sl=under&&under.closest(`[data-slot][data-q="${d.j}"]`),pl=under&&under.closest(`[data-pool="${d.j}"]`);
+    if(sl)place(q,d.i,+sl.dataset.slot);else if(pl)unplace(q,d.i);q.pick=null;}
+  else{const k=q.val.indexOf(d.i);
+    if(q.pick!=null&&q.pick!==d.i&&k>=0){place(q,q.pick,k);q.pick=null;}else q.pick=q.pick===d.i?null:d.i;}
+  reset(d.j);rerenderAns(d.j);renderTabs();tally();});
+window.addEventListener("pointercancel",()=>{if(!drag)return;if(drag.ghost)drag.ghost.remove();drag.el.classList.remove("dragging");drag=null;});
+list.addEventListener("input",e=>{const j=e.target.dataset.j;if(j==null)return;const q=state[cur][+j];
+  if(q.kind==="pair")q.val[+e.target.dataset.p]=e.target.value;
+  else if(q.kind==="astuce"){const f=e.target.dataset.f;if(f==="fin")q.val.fin=e.target.value;else q.val.sums[+f]=e.target.value;e.target.classList.remove("ok","bad");}
+  else q.val=e.target.value;reset(+j);renderTabs();tally();});
+list.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.dataset.j!=null)check(+e.target.dataset.j);});
+document.getElementById("newSerie").addEventListener("click",()=>{state[cur]=serie(cur);render();});
+document.getElementById("checkAll").addEventListener("click",()=>{state[cur].forEach((q,j)=>check(j,true));});
+render();
+// accès pour les tests automatiques
+window.__dec={TABS,fmt,lire,U,N,chiffre,lettres};
+})();
+</script>
+</body>
+</html>
