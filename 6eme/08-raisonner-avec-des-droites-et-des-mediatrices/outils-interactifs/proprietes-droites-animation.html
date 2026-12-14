@@ -113,7 +113,7 @@ function el(n,a,p){const e=document.createElementNS(NS,n);for(const k in a)e.set
 // ---------- génération d'un cas ----------
 function newCase(){
  const t=mode?mode:pick([1,2,3]);const nm=shuffle(NAMES)[0].slice();const N=i=>'('+nm[i]+')';
- const g={type:t,names:nm,N,base:rnd(-30,30),tries:{1:0,2:0,3:0},phase:0,found:[false,false],ok:[false,false,false]};
+ const g={type:t,names:nm,N,base:rnd(-30,30),tries:{0:0,1:0,2:0,3:0},phase:0,found:[false,false],ok:[false,false,false]};
  if(t==1){ // X=3e droite commune, Y,Z perpendiculaires
   g.X=2;g.Y=0;g.Z=1;g.offY=-rnd(70,110);g.offZ=rnd(70,110);
   g.clues=[`${N(0)} ⊥ ${N(2)}`,`${N(1)} ⊥ ${N(2)}`];g.prop='A';g.concl=`${N(0)} // ${N(1)}`;g.opts=[g.concl,`${N(0)} ⊥ ${N(1)}`,'On ne peut rien dire'];
@@ -181,7 +181,7 @@ function frames(){
  const f1=g.found.map((v,i)=>v?`<div class="pop">${g.clues[i]}${i==0&&!g.found[1]?' <span class="ph">et …</span>':''}${i==0&&g.found[1]?' et':''}</div>`:'').join('');
  // texte final propre
  let t1=g.found[0]?g.clues[0]:'';if(g.found[0]&&g.found[1])t1=`${g.clues[0]} et ${g.clues[1]}.`;else if(g.found[1])t1=g.clues[1];
- setFrame(1,t1?`<span class="pop">${t1}</span>`:'<span class="ph">Que connaît-on ? Clique sur les ? de la figure.</span>',g.phase==0?'act':'done');
+ setFrame(1,g.known?`<span class="pop">${t1}</span>`:'<span class="ph">Qu’est-ce qu’on sait sur la figure codée ?</span>',g.phase==0?'act':'done');
  setFrame(2,g.ok[1]?`<span class="pop">${PROP[g.prop]}</span>`:'<span class="ph">Quelle propriété du cours va-t-on utiliser ?</span>',g.phase==1?'act':(g.ok[1]?'done':''));
  setFrame(3,g.ok[2]?`<span class="pop"><b>${g.concl}</b>.</span>`:'<span class="ph">Quelle est la conclusion ?</span>',g.phase==2?'act':(g.ok[2]?'done':''));
 }
@@ -197,7 +197,17 @@ function choose(btns,txt,good,phase,onGood){
  return b=>{if(b.disabled)return;
   if(good){b.classList.add('good');[...btns].forEach(x=>x.disabled=true);award(phase);onGood()}
   else{b.classList.add('bad');b.disabled=true;G.tries[phase]++;perfect=false;b.classList.add('shake');
-   msg(phase==1?'Pas celle-là. Relis ce que tu sais : quelles relations (parallèles ? perpendiculaires ?) apparaissent dans le cadre « On sait que » ?':'Pas tout à fait. Applique la propriété du cadre « Or » aux données du cadre « On sait que ».','ko')}}}
+   msg(phase==0?'Pas tout à fait. Regarde bien les codages bleus de la figure : angles droits (⊥) ou flèches identiques (//) ?':phase==1?'Pas celle-là. Relis ce que tu sais : quelles relations (parallèles ? perpendiculaires ?) apparaissent dans le cadre « On sait que » ?':'Pas tout à fait. Applique la propriété du cadre « Or » aux données du cadre « On sait que ».','ko')}}}
+function quizKnown(){
+ const g=G,q=$('quiz');q.innerHTML='<div class="q">Qu’est-ce qu’on sait sur la figure ? Choisis ce que disent les codages (« On sait que ») :</div>';
+ const sw=t=>t.replace(' ⊥ ','§').replace(' // ',' ⊥ ').replace('§',' // ');
+ const good=g.clues[0]+' et '+g.clues[1];
+ let ds=[sw(g.clues[0])+' et '+g.clues[1],g.clues[0]+' et '+sw(g.clues[1]),sw(g.clues[0])+' et '+sw(g.clues[1]),g.concl+' et '+g.clues[0]];
+ ds=ds.filter((d,i)=>d!=good&&ds.indexOf(d)==i);
+ const opts=shuffle([good,...shuffle(ds).slice(0,3)]),btns=[];
+ opts.forEach(o=>{const b=document.createElement('button');b.className='opt';b.textContent=o+'.';q.appendChild(b);btns.push(b);
+  b.onclick=()=>choose(btns,o,o==good,0,()=>{g.known=true;g.phase=1;frames();msg('Bien lu ! Voilà ce que l’on sait. Quelle propriété du cours peut-on utiliser ?','ok');quizProp()})(b)});
+}
 function quizProp(){
  const g=G,q=$('quiz');q.innerHTML='<div class="q">Choisis la propriété à utiliser (« Or ») :</div>';
  const other={A:'B',B:'C',C:'A'}[g.prop],fake={A:'F1',B:'F2',C:'F3'}[g.prop];
@@ -216,7 +226,7 @@ function finish(){
  msg(perfect?pick(c)+' Sans faute : +1 point bonus.':'Bien vu ! La rédaction est complète. Retente sans erreur pour la série !','ok');
  const q=$('quiz');q.innerHTML='';const b=document.createElement('button');b.className='btn';b.textContent='Nouveau cas ▶';b.onclick=start;q.appendChild(b);
 }
-function start(){G=newCase();perfect=true;G.found=[true,true];G.phase=1;draw();frames();msg('Voici ce que l’on sait (en bleu sur la figure). Quelle propriété du cours peut-on utiliser ?','info');quizProp()}
+function start(){G=newCase();perfect=true;G.found=[true,true];G.known=false;G.phase=0;draw();frames();msg('La figure est codée : observe-la bien, puis dis ce que l’on sait.','info');quizKnown()}
 $('rot').oninput=()=>{if(G){draw()}};
 document.querySelectorAll('#modes .chip').forEach(b=>b.onclick=()=>{document.querySelectorAll('#modes .chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');mode=+b.dataset.m;start()});
 start();
