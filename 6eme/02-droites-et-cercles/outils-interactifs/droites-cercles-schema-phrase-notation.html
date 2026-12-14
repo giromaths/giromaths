@@ -156,6 +156,7 @@ svg.fg text{paint-order:stroke;stroke:var(--card);stroke-width:3px;stroke-linejo
 .choice.fig svg.fg text{stroke:var(--bg)}
 .given.gfig svg.fg text.ct,.choice.fig svg.fg text.ct,table.t3 svg.fg text.ct{font-size:13px}
 </style>
+<script src="../../../ressources/outils/scores.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -166,13 +167,14 @@ svg.fg text{paint-order:stroke;stroke:var(--card);stroke-width:3px;stroke-linejo
 </header>
 <nav class="tabs" role="tablist" id="tabs"></nav>
 <div class="bar">
-  <span class="score" id="score">0 / 0</span>
+  <span class="score" id="score" aria-live="polite"></span>
   <div class="progress"><span id="prog"></span></div>
   <button class="btn" id="newSerie">Nouvelle série</button>
   <button class="btn primary" id="checkAll">Tout vérifier</button>
 </div>
 <div class="rappel" id="rappel"></div>
 <p class="aide">Pour écrire une notation, utilise le clavier et les touches sous la case : <b>[ ] ( ) ∈ ∉ // ⊥</b>. Les points se notent avec des lettres <b>majuscules</b>.</p>
+<p style="font-size:.85rem;color:var(--muted);margin:0 0 10px">Une erreur reste comptée dans « ratés », même si tu corriges ensuite. L'onglet devient vert à partir de 75 % de réussite, rouge sinon. « Nouvelle série » remet le compteur à zéro.</p>
 <div id="list"></div>
 <footer>GiroMaths · 6ème S2 · Droites et cercles · © 2026</footer>
 </div>
@@ -617,8 +619,7 @@ function serie(i){const t=TABS[i];const qs=[];const seen=new Set();let g=0;
   while(qs.length<t.n+nT&&g++<400){const k=qs.length;const q=k<nT?t.tab():t.gen(k-nT+(g>t.n*3?g:0));
     const key=q.cons+q.txt+(q.items?q.items.map(x=>x.t).join():"")+(q.rows?JSON.stringify(q.rows.map(r=>r.cells.map(c=>c.given||c.sol||c.acc))):"");if(seen.has(key))continue;seen.add(key);
     q.st=null;q.val=q.kind==="vf"?q.items.map(()=>null):q.kind==="tab"?q.rows.map(r=>r.cells.map(c=>c.given!=null?null:"")):"";qs.push(q);}return qs;}
-function renderTabs(){tabs.innerHTML=TABS.map((t,i)=>{const s=state[i];const ok=s?s.filter(q=>q.st==="ok").length:0;
-  return `<button class="tab" role="tab" aria-selected="${i===cur}" data-tab="${i}">${t.name}<span class="n">${s?ok+"/"+s.length:""}</span></button>`;}).join("");}
+function renderTabs(){tabs.innerHTML=GMScores.tabsHTML(TABS,state,cur);}
 const KEYS=["[","]","(",")","∈","∉","//","⊥","=","cm","𝒞"];
 const keypad=(id)=>`<div class="keys">${KEYS.map(k=>`<button class="key" data-key="${esc(k)}" data-t="${id}" tabindex="-1">${k}</button>`).join("")}</div>`;
 function cellHTML(q,j,r,c){const cl=q.rows[r].cells[c],v=q.val[r][c];
@@ -642,7 +643,7 @@ function render(){
     return `<div class="q ${q.st==="ok"?"ok":q.st==="bad"?"bad":""}" id="q${j}">
       <div class="qhead"><span class="num">${j+1}</span><span class="consigne">${q.cons}</span></div>
       ${q.txt?`<div class="expr">${q.txt}</div>`:""}
-      <div class="ans"><div class="ai" id="ai${j}">${ansHTML(q,j)}</div>${auto?"":`<button class="btn" data-check="${j}">Vérifier</button>`}<button class="btn" data-corr="${j}">Correction</button></div>
+      <div class="ans"><div class="ai" id="ai${j}">${ansHTML(q,j)}</div>${auto?"":`<button class="btn" data-check="${j}">Vérifier</button>`}<button class="btn" data-corr="${j}"${GMScores.corrAttrs(q)}>Correction</button></div>
       <div class="fb" id="fb${j}"></div><div class="corr" id="co${j}" hidden></div></div>`;}).join("");
   qs.forEach((q,j)=>{if(q.fb)setFb(j,q.fb[0],q.fb[1]);if(q.kind==="vf"&&q.marks)markVF(q,j);if(q.kind==="tab"&&q.marks)markTab(q,j);});
   renderTabs();tally();
@@ -681,7 +682,7 @@ function check(j,silent){const q=state[cur][j];let st="bad",fb;
     const n=lireNombre(s);if(n===null){st=null;fb=["hint","Écris seulement un nombre (avec une virgule si besoin)."];}else{st=n===q.sol?"ok":"bad";fb=st==="ok"?["ok","Bravo !"]:["bad","Ce n'est pas le bon résultat."];}}
   else{const r=verifEcrit(q,q.val);if(r[0]==="empty"){if(!silent)setFb(j,"hint","Écris ta réponse (tu peux utiliser les touches sous la case).");return;}
     st=r[0];fb=st==="ok"?["ok","Bravo !"]:["bad",r[1]||"Ce n'est pas la bonne écriture."];}
-  q.st=st;q.fb=fb;const box=document.getElementById("q"+j);box.classList.toggle("ok",st==="ok");box.classList.toggle("bad",st==="bad");setFb(j,fb[0],fb[1]);renderTabs();tally();}
+  if(st==="bad")q.failed=true;q.st=st;q.fb=fb;GMScores.syncCorr(q,j);const box=document.getElementById("q"+j);box.classList.toggle("ok",st==="ok");box.classList.toggle("bad",st==="bad");setFb(j,fb[0],fb[1]);renderTabs();tally();}
 function corr(j){const q=state[cur][j];const c=document.getElementById("co"+j);if(!c.hidden){c.hidden=true;return;}
   let h="";if(q.kind==="qcm"&&!q.figs){const o=q.opts.find(x=>x[0]===q.sol);h=`<span class="line"><b>Réponse :</b> ${o[1]}</span>`;}
   if(q.kind==="vf")h=`<span class="line"><b>Réponses :</b> ${q.items.map((it,k)=>`${k+1}) ${it.sol?"Vrai":"Faux"}`).join(" ; ")}</span>`;
@@ -689,9 +690,12 @@ function corr(j){const q=state[cur][j];const c=document.getElementById("co"+j);i
   if(q.kind==="tab")h=`<table class="t3 sol"><thead><tr>${COLS.map(c=>`<th>${c}</th>`).join("")}</tr></thead><tbody>${q.rows.map(row=>{const it=row.it;
       return `<tr><td data-label="${COLS[0]}"><div class="given gfig">${it.F.opts.find(o=>o[0]===it.F.sol)[1]}</div></td><td data-label="${COLS[1]}">${it.P.opts.find(o=>o[0]===it.P.sol)[1]}</td><td data-label="${COLS[2]}">${M(it.N.show)}${it.N.acc&&it.N.acc.length>1?`<div class="alt">Accepté aussi : ${it.N.acc.filter(a=>canon(a)!==canon(it.N.show)).slice(0,3).map(a=>M(esc(a))).join(", ")}${it.N.acc.length>4?"…":""}</div>`:""}</td></tr>`;}).join("")}</tbody></table>`;
   c.innerHTML=h+q.steps.map(s=>`<span class="line">${s}</span>`).join("")+(q.why?`<span class="why">${q.why}</span>`:"");c.hidden=false;}
-function tally(){let tot=0,ok=0;state.forEach(s=>{if(s)s.forEach(q=>{tot++;if(q.st==="ok")ok++;});});
-  document.getElementById("score").textContent=`${ok} / ${tot} réussies`;document.getElementById("prog").style.width=(tot?100*ok/tot:0)+"%";}
-function reset(j){const q=state[cur][j];q.st=null;q.fb=null;const box=document.getElementById("q"+j);box.classList.remove("ok","bad");setFb(j,"","");}
+function tally(){GMScores.paint(state[cur]);save();}
+/* mémoire du navigateur : le rafraîchissement garde les séries ; seule « Nouvelle série » remet à zéro (aucune donnée personnelle) */
+const store=GMScores.makeStore("giromaths-6e-s2-schema-phrase-v1");
+function save(){store.save({cur,state});}
+function restore(){const d=store.load();if(d){cur=GMScores.applySaved(d,TABS,state);}}
+function reset(j){const q=state[cur][j];q.st=null;q.fb=null;GMScores.syncCorr(q,j);const box=document.getElementById("q"+j);box.classList.remove("ok","bad");setFb(j,"","");}
 tabs.addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(!b)return;cur=+b.dataset.tab;render();});
 list.addEventListener("click",e=>{
   const c=e.target.closest("[data-check]");if(c){check(+c.dataset.check);return;}
@@ -711,7 +715,7 @@ list.addEventListener("input",e=>{const d=e.target.dataset;if(d.j==null||e.targe
 list.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.tagName==="INPUT")check(+e.target.dataset.j);});
 document.getElementById("newSerie").addEventListener("click",()=>{state[cur]=serie(cur);render();});
 document.getElementById("checkAll").addEventListener("click",()=>{state[cur].forEach((q,j)=>check(j,true));});
-render();
+restore();render();
 window.__s2={TABS,state,serie,check,canon,verifEcrit,lireNombre,setCur:i=>{cur=i;render();},cur:()=>cur};
 })();
 </script>

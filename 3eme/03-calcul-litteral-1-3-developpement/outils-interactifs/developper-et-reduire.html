@@ -61,6 +61,7 @@ header.hero p{margin:0;max-width:60ch;opacity:.95}
 .aide{font-size:.85rem;color:var(--muted);margin:0 0 10px}
 footer{margin-top:28px;color:var(--muted);font-size:.82rem;text-align:center}
 </style>
+<script src="../../../ressources/outils/scores.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -71,7 +72,7 @@ footer{margin-top:28px;color:var(--muted);font-size:.82rem;text-align:center}
 </header>
 <nav class="tabs" role="tablist" id="tabs"></nav>
 <div class="bar">
-  <span class="score" id="score">0 / 0</span>
+  <span class="score" id="score" aria-live="polite"></span>
   <div class="progress"><span id="prog"></span></div>
   <button class="btn" id="newSerie">Nouvelle série</button>
   <button class="btn primary" id="checkAll">Tout vérifier</button>
@@ -79,6 +80,7 @@ footer{margin-top:28px;color:var(--muted);font-size:.82rem;text-align:center}
 <div class="rappel" id="rappel"></div>
 <p class="aide">Pour écrire un carré, tape <b>x²</b> (bouton ci-dessous) ou <b>x^2</b>. Le signe × peut s'écrire * ou être omis : <b>3x</b>, <b>-2x²+5x-1</b>.</p>
 <div class="keys" id="keys"></div>
+<p style="font-size:.85rem;color:var(--muted);margin:0 0 10px">Une erreur reste comptée dans « ratés », même si tu corriges ensuite. L'onglet devient vert à partir de 75 % de réussite, rouge sinon. « Nouvelle série » remet le compteur à zéro.</p>
 <div id="list"></div>
 <footer>GiroMaths · Calcul littéral 1/3 : développement · © 2026</footer>
 </div>
@@ -267,8 +269,7 @@ let cur=0;const state=TABS.map(()=>null);
 const list=document.getElementById("list"),tabs=document.getElementById("tabs");
 function serie(i){const t=TABS[i];const qs=[];const seen=new Set();let guard=0;
   while(qs.length<t.n&&guard++<200){const q=t.gen();if(seen.has(q.txt))continue;seen.add(q.txt);q.st=null;q.val="";qs.push(q);}return qs;}
-function renderTabs(){tabs.innerHTML=TABS.map((t,i)=>{const s=state[i];const ok=s?s.filter(q=>q.st==="ok").length:0;
-  return `<button class="tab" role="tab" aria-selected="${i===cur}" data-tab="${i}">${t.name}<span class="n">${s?ok+"/"+s.length:""}</span></button>`;}).join("");}
+function renderTabs(){tabs.innerHTML=GMScores.tabsHTML(TABS,state,cur);}
 function render(){
   if(!state[cur])state[cur]=serie(cur);
   document.getElementById("rappel").innerHTML=TABS[cur].rappel;
@@ -280,7 +281,7 @@ function render(){
     return `<div class="q ${q.st==="ok"?"ok":q.st==="bad"?"bad":""}" id="q${j}">
       <div class="qhead"><span class="num">${j+1}</span><span class="consigne">${q.cons}</span></div>
       <div class="expr">${q.txt}</div>
-      <div class="ans">${ans}<button class="btn" data-check="${j}">Vérifier</button><button class="btn" data-corr="${j}">Correction</button></div>
+      <div class="ans">${ans}<button class="btn" data-check="${j}">Vérifier</button><button class="btn" data-corr="${j}"${GMScores.corrAttrs(q)}>Correction</button></div>
       <div class="fb" id="fb${j}"></div><div class="corr" id="co${j}" hidden></div></div>`;}).join("");
   qs.forEach((q,j)=>{if(q.fb)setFb(j,q.fb[0],q.fb[1]);});
   renderTabs();tally();
@@ -303,13 +304,16 @@ function check(j,silent){
         else{st="bad";fb=["hint",f==="par"?"C'est égal, mais il reste des parenthèses : développe complètement.":f==="simp"?"C'est égal, mais simplifie chaque terme (exemple : 6x² au lieu de 2x × 3x).":"C'est égal, mais pas encore réduit : regroupe les termes de même nature."];}}
     }
   }
-  q.st=st;q.fb=fb;box.classList.toggle("ok",st==="ok");box.classList.toggle("bad",st==="bad");setFb(j,fb[0],fb[1]);renderTabs();tally();
+  if(st==="bad")q.failed=true;q.st=st;q.fb=fb;GMScores.syncCorr(q,j);box.classList.toggle("ok",st==="ok");box.classList.toggle("bad",st==="bad");setFb(j,fb[0],fb[1]);renderTabs();tally();
 }
 function corr(j){const q=state[cur][j];const c=document.getElementById("co"+j);
   if(!c.hidden){c.hidden=true;return;}
   c.innerHTML=q.steps.map(s=>`<span class="line">${s}</span>`).join("")+(q.why?`<span class="why">${q.why}</span>`:"");c.hidden=false;}
-function tally(){let tot=0,ok=0;state.forEach(s=>{if(s)s.forEach(q=>{tot++;if(q.st==="ok")ok++;});});
-  document.getElementById("score").textContent=`${ok} / ${tot} réussies`;document.getElementById("prog").style.width=(tot?100*ok/tot:0)+"%";}
+function tally(){GMScores.paint(state[cur]);save();}
+/* mémoire du navigateur : le rafraîchissement garde les séries ; seule « Nouvelle série » remet à zéro (aucune donnée personnelle) */
+const store=GMScores.makeStore("giromaths-3e-s3-developper-v1");
+function save(){store.save({cur,state});}
+function restore(){const d=store.load();if(d){cur=GMScores.applySaved(d,TABS,state);}}
 tabs.addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(!b)return;cur=+b.dataset.tab;render();});
 list.addEventListener("click",e=>{
   const c=e.target.closest("[data-check]");if(c){check(+c.dataset.check);return;}
@@ -317,7 +321,7 @@ list.addEventListener("click",e=>{
   const ch=e.target.closest("[data-ch]");if(ch){const j=+ch.dataset.ch;state[cur][j].val=ch.dataset.o;
     ch.parentNode.querySelectorAll(".choice").forEach(x=>x.classList.toggle("sel",x===ch));check(j);}
 });
-list.addEventListener("input",e=>{const j=e.target.dataset.j;if(j==null)return;const q=state[cur][+j];q.val=e.target.value;q.st=null;q.fb=null;
+list.addEventListener("input",e=>{const j=e.target.dataset.j;if(j==null)return;const q=state[cur][+j];q.val=e.target.value;q.st=null;q.fb=null;GMScores.syncCorr(q,+j);
   const box=document.getElementById("q"+j);box.classList.remove("ok","bad");setFb(+j,"","");renderTabs();tally();});
 list.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.dataset.j!=null)check(+e.target.dataset.j);});
 let lastInput=null;list.addEventListener("focusin",e=>{if(e.target.tagName==="INPUT")lastInput=e.target;});
@@ -329,7 +333,7 @@ document.getElementById("keys").addEventListener("click",e=>{const b=e.target.cl
   lastInput.dispatchEvent(new Event("input",{bubbles:true}));});
 document.getElementById("newSerie").addEventListener("click",()=>{state[cur]=serie(cur);render();});
 document.getElementById("checkAll").addEventListener("click",()=>{state[cur].forEach((q,j)=>check(j,true));});
-render();
+restore();render();
 })();
 </script>
 </body>
