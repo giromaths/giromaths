@@ -2,5 +2,5 @@
 
 [← Retour à la séquence](../README.md)
 
-- [Nombres entiers : exercices interactifs (22 séries par méthode, 4 niveaux, toujours renouvelées)](nombres-entiers-exercices.html) (Interactif)
+- [Nombres entiers : exercices interactifs (23 séries par méthode, 4 niveaux, toujours renouvelées)](nombres-entiers-exercices.html) (Interactif)
 - [Yvan Monka – maths-et-tiques.fr : cours et vidéos de 6e](https://www.maths-et-tiques.fr/index.php/cours-maths/cours-de-maths-niveau-sixieme) (Lien)

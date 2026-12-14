@@ -359,8 +359,7 @@ function gOGnombre(){
   do n=R(2,mx)*p+R(1,p-1);while(n%p===p/2||n>=9e9);
   const r=Math.round(n/p)*p,fl=Math.floor(n/p)*p,ce=fl+p;
   const o=new Set([r]);[r*10,r/10,r===fl?ce:fl,r+2*p,r-2*p].forEach(a=>{if(a>0&&Number.isInteger(a)&&a<9e9&&a!==r&&o.size<4)o.add(a);});
-  const opts=shuffle([...o]).map(x=>[String(x),fmt(E(x))]);
-  return {txt:M(NF(n)),kind:"qcm",opts,sol:String(r),cons:`Quel est l'ordre de grandeur de ce nombre ${lab} ?`,
+  return {txt:M(NF(n)),kind:"num",sol:E(r),cons:`Écrire l'ordre de grandeur de ce nombre ${lab}`,
     steps:[`On cherche le multiple de ${NF(p)} le plus proche de ${F(E(n))}.`,`Il est compris entre ${F(E(fl))} et ${F(E(ce))} ; il est plus proche de <b>${NF(r)}</b>.`],
     why:"Un ordre de grandeur est un nombre proche, plus simple à lire et à utiliser en calcul mental."};
 }
@@ -373,9 +372,7 @@ function gOGcalcul(){
     if(a%100===0||b%10===0)return gOGcalcul();txt=`${NF(a)} × ${NF(b)}`;steps=[M(`${NF(a)} ≈ ${NF(A)} ; ${NF(b)} ≈ ${NF(B)}`),M(`${NF(A)} × ${NF(B)} = <b>${NF(r)}</b>`)];}
   else{const a=R(2000,99000),b=R(150,9900);const A=arr1(a),B=arr1(b);r=A-B;E0=a-b;if(r<=0)return gOGcalcul();txt=`${NF(a)} − ${NF(b)}`;steps=[M(`${NF(a)} ≈ ${NF(A)} ; ${NF(b)} ≈ ${NF(B)}`),M(`${NF(A)} − ${NF(B)} = <b>${NF(r)}</b>`)];}
   if(Math.abs(r-E0)/E0>.3)return gOGcalcul();
-  const o=shuffle([r,r*10,r/10].filter(Number.isInteger)).map(x=>[String(x),fmt(E(x))]);
-  if(o.length<3)return gOGcalcul();
-  return {txt:M(txt),kind:"qcm",opts:o,sol:String(r),cons:"Choisir un ordre de grandeur du résultat (sans poser le calcul)",steps:steps.concat([`Résultat exact : ${F(E(E0))} : cet ordre de grandeur est bien proche.`]),why:"On remplace chaque nombre par un nombre proche qui permet de calculer mentalement."};
+  return {txt:M(txt),kind:"num",sol:E(r),acc:[E(Math.round(E0*.8)),E(Math.round(E0*1.2))],cons:"Écrire un ordre de grandeur du résultat (sans poser le calcul)",steps:steps.concat([`Résultat exact : ${F(E(E0))} : cet ordre de grandeur est bien proche.`]),why:"On remplace chaque nombre par un nombre proche qui permet de calculer mentalement."};
 }
 const OBJ=[["jeux vidéo",[29,39,49,59]],["livres",[11,19,21,31]],["sacs à dos",[19,29,39,49]],["gourdes",[8,12,18,28]],["cahiers",[3,4,6,7]],["casquettes",[9,11,14,19]],["tee-shirts",[9,12,15,19]],["posters",[6,8,11,14]],["calculatrices",[19,22,29,39]],["classeurs",[4,6,7,9]]];
 const NOM=["Hugo","Emma","Paul","Léa","Inès","Tom","Maé","Lina","Noah"];
@@ -391,6 +388,15 @@ function gAssez(){
   const calc=it.map(x=>`${x.q} × ${ap(x.pu)}`).join(" + ");
   return {txt:txt,txtp:true,kind:"qcm",big:true,opts:[["oui",`Oui, ${who} a suffisamment d'argent`],["non",`Non, ${who} n'a pas suffisamment d'argent`]],sol:ok?"oui":"non",cons:"En utilisant uniquement des ordres de grandeur, répondre",
     steps:[`Ordre de grandeur de la dépense : ${M(calc+" = "+it.map(x=>NF(x.q*ap(x.pu))).join(" + ")+" = <b>"+NF(og)+" €</b>")}.`,`${who} a ${budget} € et un ordre de grandeur de la dépense est ${og} € : ${og} ${og<budget?"&lt;":"&gt;"} ${budget}. <b>${who} ${ok?"a":"n'a pas"} suffisamment d'argent.</b>`]};
+}
+function gOGdepense(){
+  const L=lv();const k=L<=2?2:3,it=achats(k,L>=3),exact=it.reduce((s,x)=>s+x.pu*x.q,0);
+  const og=it.reduce((s,x)=>s+ap(x.pu)*x.q,0);if(og===exact)return gOGdepense();
+  const who=pick(NOM);
+  const txt=`${who} achète ${it.map(x=>`${x.q} ${x.nom} à ${x.pu} € pièce`).join(", ").replace(/, ([^,]*)$/," et $1")}.`;
+  const calc=it.map(x=>`${x.q} × ${ap(x.pu)}`).join(" + ");
+  return {txt:txt,txtp:true,kind:"num",sol:E(og),acc:[E(Math.round(exact*.9)),E(Math.round(exact*1.1))],cons:"Écrire un ordre de grandeur de la dépense, en euros (sans poser les calculs)",
+    steps:[`On remplace chaque prix par un nombre proche et simple : ${M(it.map(x=>`${x.pu} ≈ ${ap(x.pu)}`).join(" ; "))}.`,`${M(calc+" = "+it.map(x=>NF(x.q*ap(x.pu))).join(" + ")+" = <b>"+NF(og)+"</b>")} : un ordre de grandeur de la dépense est <b>${NF(og)} €</b>.`,`La dépense exacte est ${NF(exact)} € : l'ordre de grandeur en est proche.`],why:"On arrondit chaque prix à la dizaine : le calcul devient possible de tête."};
 }
 /* ===== M6. Calcul mental ===== */
 function gX10e(){
@@ -488,6 +494,7 @@ const TABS=[
  {name:"4. Suites",gen:gSuite,n:6,rappel:"<b>Méthode : continuer une suite.</b> On cherche de combien on avance (ou recule) d'un nombre au suivant, puis on applique ce pas encore une fois."},
  {name:"5. Ordre de grandeur d'un nombre",gen:gOGnombre,n:6,rappel:"<b>Méthode : donner un ordre de grandeur.</b> On cherche un nombre <b>proche</b> et plus simple. Il dépend de la précision voulue : 68 373 433 donne 70 millions à la dizaine de millions, 68 millions au million."},
  {name:"5. Ordre de grandeur d'un calcul",gen:gOGcalcul,n:6,rappel:"<b>Méthode : estimer un calcul.</b> On remplace chaque nombre par un nombre proche qui permet de calculer mentalement : 1 243 + 519 + 198 ≈ 1 200 + 500 + 200 = 1 900."},
+ {name:"5. Ordre de grandeur d'une dépense",gen:gOGdepense,n:6,rappel:"<b>Méthode : estimer une dépense.</b> On remplace chaque prix par un nombre proche et simple (à la dizaine), puis on calcule de tête : 3 × 29 + 4 × 21 ≈ 3 × 30 + 4 × 20 = 170. Plusieurs réponses proches sont acceptées."},
  {name:"5. Assez d'argent ?",gen:gAssez,n:6,rappel:"<b>Méthode : conclure avec un ordre de grandeur.</b> On remplace chaque prix par un nombre proche et simple, on calcule l'ordre de grandeur de la dépense, puis on compare avec l'argent disponible."},
  {name:"6. Par 10, 100, 1 000",gen:gX10e,n:8,rappel:"<b>Méthode : multiplier par 10, 100, 1 000.</b> Le chiffre des unités devient le chiffre des dizaines (centaines, milliers) : 25 871 × 100 = 2 587 100."},
  {name:"6. Calcul astucieux",gen:gAstuceE,n:8,rappel:"<b>Méthode : calculer astucieusement.</b> On change l'<b>ordre</b> des termes ou des facteurs et on les <b>regroupe</b> (compléments à 10 ou 100 ; 2 × 5 = 10 ; 4 × 25 = 100 ; 8 × 125 = 1 000). On peut aussi décomposer un facteur : 45 × 21 = 45 × 20 + 45 × 1."},
@@ -586,6 +593,7 @@ function check(j,silent){
       if(n>q.lo&&n<q.hi){st="ok";fb=["ok","Bravo ! Ce nombre est bien compris entre les deux."];}
       else fb=["bad",n===q.lo||n===q.hi?"Le nombre doit être strictement entre les deux (pas égal à l'un d'eux).":"Ce nombre n'est pas compris entre les deux."];}
     else if(n===q.sol){st="ok";fb=["ok","Bravo !"];}
+    else if(q.acc&&n>=q.acc[0]&&n<=q.acc[1]&&/^[1-9]\d?0*$/.test(String(Math.round(n/U)))){st="ok";fb=["ok","Bravo ! Ta valeur est un autre ordre de grandeur correct (la réponse attendue est donnée dans la correction)."];}
     else fb=["bad","Ce n'est pas le bon résultat."];
   }
   q.st=st;q.fb=fb;const box=document.getElementById("q"+j);box.classList.toggle("ok",st==="ok");box.classList.toggle("bad",st==="bad");setFb(j,fb[0],fb[1]);renderTabs();tally();
