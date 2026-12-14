@@ -272,7 +272,7 @@ TABS.push({title:'5 · Longueurs et équidistance',gen(ctx,ex){
 
 // ---------------- 6. placer des points ----------------
 TABS.push({title:'6 · Placer des points',gen(ctx,ex){
- const s=mkSvg(600,400),box=ctx.box;const A=[160,260],B=[440,260];const cm=SC;const dAB=(B[0]-A[0])/cm;
+ const s=mkSvg(600,540),box=ctx.box;const A=[160,270],B=[440,270];const cm=SC;const dAB=(B[0]-A[0])/cm;
  let task;const C3=[300,100];
  const d=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1])/cm;
  const tasks=ex?['circ']:['eq','mid','eqr'];const kind=pick(tasks);let rr=0;
@@ -289,7 +289,7 @@ TABS.push({title:'6 · Placer des points',gen(ctx,ex){
  // ---- compas (même manipulation que l'atelier de construction de S6) ----
  s.style.touchAction='none';let mode='compas',traces=[],cst=null,mouse=null,sel=0;const CC=['#2563eb','#ea580c','#7c3aed'];
  const trg=svgEl('g',{'pointer-events':'none'},s);
- const angIn=(a,a0,a1)=>{let d=(a-a0)%(2*Math.PI);if(d<0)d+=2*Math.PI;return d<=(a1-a0)+.04};
+ const angIn=(a,a0,a1)=>{let d=(a-a0)%(2*Math.PI);if(d<0)d+=2*Math.PI;return d<=(a1-a0)+.35||d>=2*Math.PI-.35};
  const onTrace=(t,q)=>t.full||angIn(Math.atan2(q[1]-t.c[1],q[0]-t.c[0]),t.a0,t.a1);
  const ptsI=()=>{const out=[];for(let a=0;a<traces.length;a++)for(let b=a+1;b<traces.length;b++){const A_=traces[a],B_=traces[b];
    const dx=B_.c[0]-A_.c[0],dy=B_.c[1]-A_.c[1],D=Math.hypot(dx,dy);if(D<1||D>A_.r+B_.r||D<Math.abs(A_.r-B_.r))continue;
@@ -317,11 +317,11 @@ TABS.push({title:'6 · Placer des points',gen(ctx,ex){
    if(cst)svgEl('path',{d:`M${cst.c[0]-6},${cst.c[1]-6}L${cst.c[0]+6},${cst.c[1]+6}M${cst.c[0]-6},${cst.c[1]+6}L${cst.c[0]+6},${cst.c[1]-6}`,stroke:'#2563eb','stroke-width':2.2},trg)}
   else h='Clique pour placer ton point (il s’accroche à l’intersection de deux arcs).';
   hintEl.textContent=h};
- const sp=e=>{const r=s.getBoundingClientRect();return[(e.clientX-r.left)*600/r.width,(e.clientY-r.top)*400/r.height]};
+ const sp=e=>{const r=s.getBoundingClientRect();return[(e.clientX-r.left)*600/r.width,(e.clientY-r.top)*540/r.height]};
  s.addEventListener('pointermove',e=>{mouse=sp(e);if(mode=='compas'&&cst&&cst.step==2){const a=Math.atan2(mouse[1]-cst.c[1],mouse[0]-cst.c[0]);let d=a-cst.prev;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;cst.acc=Math.max(-2*Math.PI,Math.min(2*Math.PI,cst.acc+d));cst.prev=a}upd()});
  s.addEventListener('pointerdown',e=>{if(mode!='compas'||ctx.done)return;e.preventDefault();mouse=sp(e);const m=mouse;
-  if(!cst){const sn=nearest(m,P.concat(snaps()),18);const c=sn||m;const ci=P.findIndex(z=>Math.hypot(z[0]-c[0],z[1]-c[1])<1);cst={c,i:ci<0?0:ci,step:1};if(e.pointerType=='touch')mouse=null}
-  else if(cst.step==1){const sn=nearest(m,P.concat(snaps()),12);const q=sn||m;let r=Math.hypot(q[0]-cst.c[0],q[1]-cst.c[1]);r=Math.max(.3*cm,Math.round(r/(.05*cm))*.05*cm);cst.r=r;cst.a0=Math.atan2(q[1]-cst.c[1],q[0]-cst.c[0]);cst.acc=0;cst.prev=cst.a0;cst.step=2}
+  if(!cst){const sn=nearest(m,P.concat(snaps()),30);const c=sn||m;const ci=P.findIndex(z=>Math.hypot(z[0]-c[0],z[1]-c[1])<1);cst={c,i:ci<0?0:ci,step:1};if(e.pointerType=='touch')mouse=null}
+  else if(cst.step==1){const sn=nearest(m,P.concat(snaps()),24);const q=sn||m;let r=Math.hypot(q[0]-cst.c[0],q[1]-cst.c[1]);r=Math.max(.3*cm,Math.round(r/(.05*cm))*.05*cm);cst.r=r;cst.a0=Math.atan2(q[1]-cst.c[1],q[0]-cst.c[0]);cst.acc=0;cst.prev=cst.a0;cst.step=2}
   else{const a1=cst.a0+cst.acc;if(Math.abs(cst.acc)>.02)traces.push({c:cst.c,r:cst.r,i:cst.i,a0:Math.min(cst.a0,a1),a1:Math.max(cst.a0,a1)});cst=null}
   upd()});
  s.addEventListener('pointerleave',()=>{mouse=null;upd()});
@@ -334,17 +334,17 @@ TABS.push({title:'6 · Placer des points',gen(ctx,ex){
  let mk=null;const tol=kind=='circ'?.22:.15;
  const okf=p=>{if(kind=='eq')return Math.abs(d(p,A)-d(p,B))<=tol;if(kind=='mid')return d(p,[(A[0]+B[0])/2,A[1]])<=tol;if(kind=='eqr')return Math.abs(d(p,A)-rr)<=tol&&Math.abs(d(p,B)-rr)<=tol;
   return Math.abs(d(p,A)-d(p,B))<=tol&&Math.abs(d(p,A)-d(p,C3))<=tol};
- const goodPt=()=>{if(kind=='eq')return[300,150];if(kind=='mid')return[300,260];if(kind=='eqr'){const h=Math.sqrt(rr*rr-(dAB/2)**2);return[300,260-h*cm]}
+ const goodPt=()=>{if(kind=='eq')return[300,150];if(kind=='mid')return[300,270];if(kind=='eqr'){const h=Math.sqrt(rr*rr-(dAB/2)**2);return[300,270-h*cm]}
   const a2=B[0]-A[0],b2=B[1]-A[1],c1=A[0]*A[0]+A[1]*A[1],c2=B[0]*B[0]+B[1]*B[1],c3=C3[0]*C3[0]+C3[1]*C3[1];
   // circumcentre de A,B,C3
   const D=2*(A[0]*(B[1]-C3[1])+B[0]*(C3[1]-A[1])+C3[0]*(A[1]-B[1]));const ux=((c1)*(B[1]-C3[1])+c2*(C3[1]-A[1])+c3*(A[1]-B[1]))/D,uy=((c1)*(C3[0]-B[0])+c2*(A[0]-C3[0])+c3*(B[0]-A[0]))/D;return[ux,uy]};
  let locked=false;
- s.addEventListener('click',e=>{if(locked||ctx.done||mode=='compas')return;const r=s.getBoundingClientRect();let p=[(e.clientX-r.left)*600/r.width,(e.clientY-r.top)*400/r.height];const sn=snaps().filter(q=>Math.hypot(q[0]-p[0],q[1]-p[1])<14).sort((a,b)=>Math.hypot(a[0]-p[0],a[1]-p[1])-Math.hypot(b[0]-p[0],b[1]-p[1]))[0];if(sn)p=sn;place(p)});
+ s.addEventListener('click',e=>{if(locked||ctx.done||mode=='compas')return;const r=s.getBoundingClientRect();let p=[(e.clientX-r.left)*600/r.width,(e.clientY-r.top)*540/r.height];const sn=snaps().filter(q=>Math.hypot(q[0]-p[0],q[1]-p[1])<26).sort((a,b)=>Math.hypot(a[0]-p[0],a[1]-p[1])-Math.hypot(b[0]-p[0],b[1]-p[1]))[0];if(sn)p=sn;place(p)});
  const place=p=>{if(mk)mk.forEach(m=>m.remove());mk=[svgEl('circle',{cx:p[0],cy:p[1],r:6,fill:'#dc2626'},s)];
   const meas=kind=='circ'?`OA = ${fmt(d(p,A))} cm, OB = ${fmt(d(p,B))} cm, OC = ${fmt(d(p,C3))} cm`:`${kind=='eqr'?'NA':'MA'} = ${fmt(d(p,A))} cm, ${kind=='eqr'?'NB':'MB'} = ${fmt(d(p,B))} cm`;
   msgp.textContent='Mesures de ton point : '+meas;ctx.submit(okf(p),'Regarde les mesures indiquées sous la figure.')};
  ctx.lock=()=>{locked=true;const g=goodPt();const m=[svgEl('circle',{cx:g[0],cy:g[1],r:6,fill:'#15803d'},s)];
-  if(kind!='circ'&&kind!='mid')svgEl('line',{x1:300,y1:60,x2:300,y2:380,stroke:'#15803d','stroke-width':2,'stroke-dasharray':'6 5'},s);
+  if(kind!='circ'&&kind!='mid')svgEl('line',{x1:300,y1:20,x2:300,y2:520,stroke:'#15803d','stroke-width':2,'stroke-dasharray':'6 5'},s);
   if(kind=='circ'){svgEl('circle',{cx:g[0],cy:g[1],r:Math.hypot(g[0]-A[0],g[1]-A[1]),fill:'none',stroke:'#15803d','stroke-width':2,'stroke-dasharray':'6 5'},s)}};
  return{sol:()=>kind=='eq'?`Les points à égale distance de A et de B sont sur la médiatrice de [AB] (droite pointillée verte, perpendiculaire à [AB] en son milieu).`:kind=='mid'?'Le milieu est à 3,5 cm de chaque extrémité (AB = '+fmt(dAB)+' cm).':kind=='eqr'?`N est sur la médiatrice de [AB], à ${fmt(rr)} cm de A : on trace un arc de cercle de centre A et de rayon ${fmt(rr)} cm, qui coupe la médiatrice (il y a deux positions possibles, de part et d’autre de [AB]).`:'Le point O est à l’intersection des médiatrices de [AB] et de [AC] : c’est le centre du cercle passant par A, B et C.',
   solve(){place(goodPt())},wrong(){place([60,60])},compass:{inters:ptsI,snaps,get traces(){return traces}}}}});
