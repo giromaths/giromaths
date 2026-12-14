@@ -183,9 +183,9 @@ TABS.push({title:'2 · Choisir la propriété',gen(ctx,ex){
  const c=lineCase(pick(ex?expertKinds:['A','B','C']));const st=pick(c.steps),box=ctx.box;
  box.appendChild(H('p','q',`${c.steps.length>1?'Expert (une des étapes) : ':''}On veut justifier cette conclusion. Quelle propriété du cours faut-il utiliser ?`));
  box.appendChild(H('div','fr',`<div class="t">On sait que :</div>${st.data.map(d=>c.txt(d)).join(' et ')}.`));
- box.appendChild(H('div','fr',`<div class="t">Donc :</div>${c.txt(st.concl)}.`));
+ const orF=H('div','fr','<div class="t">Or :</div>');box.appendChild(orF);box.appendChild(H('div','fr',`<div class="t">Donc :</div>${c.txt(st.concl)}.`));
  const other=pick(LINEPROP.filter(k=>k!=st.prop)),fake=pick(['F1','F2','F3'].filter(k=>(st.prop=='A'&&k=='F1')||(st.prop=='B'&&k=='F2')||(st.prop=='C'&&k=='F3')));
- const opts=shuffle([st.prop,other,fake]);ctx.mcq(box,opts.map(k=>'Or : '+PROP[k]),opts.indexOf(st.prop));
+ const opts=shuffle([st.prop,other,fake]);ctx.mcq(orF,opts.map(k=>PROP[k][0].toUpperCase()+PROP[k].slice(1)),opts.indexOf(st.prop));
  return{sol:()=>redactionHTML(c,[st]),solve(){ctx.clickOpt(opts.indexOf(st.prop))},wrong(){ctx.clickOpt((opts.indexOf(st.prop)+1)%3)}}}});
 
 // ---------------- 3. compléter la rédaction ----------------

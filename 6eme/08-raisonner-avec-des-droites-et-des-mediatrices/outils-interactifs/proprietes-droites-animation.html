@@ -177,7 +177,7 @@ function draw(){
 // ---------- cadres ----------
 function setFrame(i,html,cls){const f=$('f'+i);f.className='fr '+(cls||'');f.querySelector('.body').innerHTML=html}
 function frames(){
- const g=G;
+ const g=G;{const f=$('f'+Math.min(3,g.phase+1)),qz=$('quiz');if(f&&qz){f.after(qz);qz.after($('msg'))}}
  const f1=g.found.map((v,i)=>v?`<div class="pop">${g.clues[i]}${i==0&&!g.found[1]?' <span class="ph">et …</span>':''}${i==0&&g.found[1]?' et':''}</div>`:'').join('');
  // texte final propre
  let t1=g.found[0]?g.clues[0]:'';if(g.found[0]&&g.found[1])t1=`${g.clues[0]} et ${g.clues[1]}.`;else if(g.found[1])t1=g.clues[1];
