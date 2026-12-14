@@ -81,6 +81,7 @@ footer{margin-top:30px;font-size:.8rem;color:var(--muted);text-align:center}
 .frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px}
 .frac>span:first-child{border-bottom:1px solid currentColor;padding:0 3px}
 </style>
+<script src="../../../ressources/outils/scores.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -91,13 +92,14 @@ footer{margin-top:30px;font-size:.8rem;color:var(--muted);text-align:center}
 </header>
 <nav class="tabs" role="tablist" id="tabs"></nav>
 <div class="bar">
-  <span class="score" id="score">0 / 0</span>
+  <span class="score" id="score" aria-live="polite"></span>
   <div class="progress"><span id="prog"></span></div>
   <button class="btn" id="newSerie">Nouvelle série</button>
   <button class="btn primary" id="checkAll">Tout vérifier</button>
 </div>
 <div class="rappel" id="rappel"></div>
 <p class="aide">Écris les nombres décimaux avec une virgule (ex. : 12,5). Les pourcentages s'écrivent sans le signe %.</p>
+<p style="font-size:.85rem;color:var(--muted);margin:0 0 10px">Une erreur reste comptée dans « ratés », même si tu corriges ensuite. L'onglet devient vert à partir de 75 % de réussite, rouge sinon. « Nouvelle série » remet le compteur de l'onglet à zéro.</p>
 <div id="list"></div>
 <footer>GiroMaths · 3ème S6 · Statistiques · © 2026</footer>
 </div>
@@ -382,8 +384,9 @@ const TABS=[
 ];
 const NQ=4;let cur=0,QS=[];
 const $=id=>document.getElementById(id);
+const SC=GMScores.counters("giromaths-3e-s6-statistiques-v1",TABS.map(t=>t.id),id=>$("tabs").children[TABS.findIndex(t=>t.id===id)]);
 function buildTabs(){$("tabs").innerHTML=TABS.map((t,i)=>`<button class="tab" role="tab" aria-selected="${i===cur}" data-i="${i}">${t.t}</button>`).join("");
-  $("tabs").querySelectorAll(".tab").forEach(b=>b.onclick=()=>{cur=+b.dataset.i;try{history.replaceState(null,"","#"+TABS[cur].id);}catch(e){}buildTabs();serie();});
+  $("tabs").querySelectorAll(".tab").forEach(b=>b.onclick=()=>{cur=+b.dataset.i;SC.cur=TABS[cur].id;SC.save();try{history.replaceState(null,"","#"+TABS[cur].id);}catch(e){}buildTabs();serie();});
 }
 function serie(){
   const T=TABS[cur];$("rappel").innerHTML=T.r;QS=[];
@@ -403,7 +406,7 @@ function render(q,i){
   else{
     body+=`<div class="ans">${q.fields.map((f,j)=>f[0]==="__pos"?posHTML(i):`<label>${f[0]} : <input inputmode="decimal" class="fld" data-j="${j}"></label>`).join("")}</div>`;}
   return `<div class="q" id="q${i}"><div class="qhead"><span class="num">${i+1}</span><span class="consigne">${q.cons}</span></div>${body}
-  <div class="qfoot"><button class="btn primary chk">Vérifier</button><button class="btn sol">Correction</button></div><div class="fb" aria-live="polite"></div><div class="corrbox"></div></div>`;}
+  <div class="qfoot"><button class="btn primary chk">Vérifier</button><button class="btn sol" disabled title="Vérifie ta réponse d'abord">Correction</button></div><div class="fb" aria-live="polite"></div><div class="corrbox"></div></div>`;}
 function posHTML(i){return `<div class="pos" role="radiogroup" aria-label="Position de la médiane"><span class="pos-t">Position de la médiane :</span>
   <label><input type="radio" name="pos${i}" value="1"> La médiane est la <input inputmode="numeric" class="p1 sm" aria-label="rang"><sup>e</sup> donnée de la série ordonnée</label>
   <label><input type="radio" name="pos${i}" value="2"> La médiane est comprise entre la <input inputmode="numeric" class="p2a sm" aria-label="premier rang"><sup>e</sup> et la <input inputmode="numeric" class="p2b sm" aria-label="second rang"><sup>e</sup> donnée de la série ordonnée</label></div>`;}
@@ -426,10 +429,11 @@ function check(q){
   el.classList.toggle("ok",ok);el.classList.toggle("bad",!ok);
   const fb=el.querySelector(".fb");fb.className="fb "+(ok?"ok":"bad");
   fb.textContent=ok?"Bravo, c'est juste !":(empty?"Complète toutes les réponses.":"Ce n'est pas tout à fait ça : corrige les cases en rouge ou regarde la correction.");
+  if(!empty){el.querySelector(".sol").disabled=false;if(!q.counted){q.counted=true;SC.mark(TABS[cur].id,ok);}}
   if(ok)showCorr(q);q.done=ok;}
-function upd(){const n=QS.filter(q=>q.done).length;$("score").textContent=n+" / "+QS.length;$("prog").style.width=(100*n/QS.length)+"%";}
-$("newSerie").onclick=serie;$("checkAll").onclick=()=>{QS.forEach(check);upd();};
-const h=location.hash.slice(1);const ti=TABS.findIndex(t=>t.id===h);if(ti>=0)cur=ti;
+function upd(){const n=QS.filter(q=>q.done).length;SC.paint(TABS[cur].id);$("prog").style.width=(100*n/QS.length)+"%";}
+$("newSerie").onclick=()=>{SC.reset(TABS[cur].id);serie();};$("checkAll").onclick=()=>{QS.forEach(check);upd();};
+const h=location.hash.slice(1);const ti=TABS.findIndex(t=>t.id===(TABS.some(t=>t.id===h)?h:SC.cur));if(ti>=0)cur=ti;
 buildTabs();serie();
 window.__setNiv=n=>{FIX=n;buildTabs();serie();};window.__setTab=i=>{cur=i;buildTabs();serie();};
 })();

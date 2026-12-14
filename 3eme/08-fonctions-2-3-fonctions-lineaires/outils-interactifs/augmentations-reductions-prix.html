@@ -63,6 +63,7 @@ svg.fig text.pl{font-size:13px;font-weight:700;fill:var(--cherche)}
 html:fullscreen{overflow:auto}html:fullscreen .wrap{max-width:1300px}
 table.tp{border-collapse:collapse;margin:6px 8px;font-variant-numeric:tabular-nums}table.tp td{border:1.5px solid var(--acc);padding:3px 12px;text-align:center;font-weight:600}
 </style>
+<script src="../../../ressources/outils/scores.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -81,7 +82,8 @@ table.tp{border-collapse:collapse;margin:6px 8px;font-variant-numeric:tabular-nu
   <div id="zone"></div>
   <div id="retour"></div>
   <div id="correction"></div>
-  <div class="saisie"><button class="btn" id="voir" type="button">Voir la correction</button><button class="btn primary" id="suivante" type="button">Question suivante ▶</button></div>
+  <div class="saisie"><button class="btn" id="voir" type="button" disabled title="Vérifie ta réponse d'abord">Voir la correction</button><button class="btn primary" id="suivante" type="button">Question suivante ▶</button><button class="btn" id="nouvSerie" type="button">Nouvelle série</button></div>
+  <p style="font-size:.85rem;color:var(--muted,#64748b);margin:8px 0 0">Une erreur reste comptée dans « ratés », même si tu corriges ensuite. L'onglet devient vert à partir de 75 % de réussite, rouge sinon. « Nouvelle série » remet le compteur de l'onglet à zéro.</p>
   <div class="rappel"><b>Rappel :</b> <b>augmenter</b> de <i>t</i> %, c'est multiplier par <b>1 + <i>t</i>/100</b> ; <b>diminuer</b> de <i>t</i> %, c'est multiplier par <b>1 − <i>t</i>/100</b>. C'est une fonction linéaire : x ↦ cx, où <i>c</i> est le coefficient multiplicateur. <br>Réponses : nombre décimal (1,15) ou fraction ; tu peux écrire le signe % ou l'unité, ce n'est pas obligatoire.</div>
 </section>
 </div>
@@ -124,9 +126,9 @@ const stars=n=>"★".repeat(n);
 const DEMOS=null;
 
 
-let mode=null,q=null,compte=false,score={};
-function majScore(){const s=score[mode.id];$("score").textContent=s[1]?`${s[0]} / ${s[1]}`:"";}
-function marque(ok){if(compte)return;compte=true;const s=score[mode.id];s[1]++;if(ok)s[0]++;majScore();}
+let mode=null,q=null,compte=false,SC=null;
+function majScore(){if(SC)SC.paint(mode.id);}
+function marque(ok){if(compte)return;compte=true;SC.mark(mode.id,ok);$("voir").disabled=false;majScore();}
 function msg(cl,t){$("retour").innerHTML=`<div class="msg ${cl}">${t}</div>`;}
 function showCorr(){$("correction").innerHTML=`<div class="corr"><h3>Correction</h3><ol>${q.corr.map(l=>`<li>${l}</li>`).join("")}</ol></div>`;if(q.afterCorr)q.afterCorr();}
 function bravo(t){marque(true);msg("ok",t||"Bravo, c'est exact !");showCorr();}
@@ -134,16 +136,16 @@ function rate(t){marque(false);msg("ko",t||"Ce n'est pas la bonne réponse. Rée
 const champ=(id,label,suffixe="")=>`<div class="saisie"><label for="${id}">${label}</label><input id="${id}" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false">${suffixe}</div>`;
 const BTN=`<div class="saisie"><button class="btn primary" id="ver" type="button">Vérifier</button></div>`;
 function entree(ids,fn){const go=()=>fn();$("ver").onclick=go;ids.forEach(i=>$(i).addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();go();}}));$(ids[0]).focus();}
-function nouvelle(){q=mode.gen();compte=false;
+function nouvelle(){q=mode.gen();compte=false;$("voir").disabled=true;
   $("titre").textContent=mode.titre;$("niv").textContent=q.niv?stars(q.niv):"";
   $("consigne").innerHTML=q.consigne||"";$("enonce").innerHTML=q.enonce||"";$("fig").innerHTML=q.fig||"";
   $("zone").innerHTML=q.zone||"";$("retour").innerHTML="";$("correction").innerHTML="";majScore();if(q.init)q.init();}
 function choisir(id){mode=MODES.find(m=>m.id===id);document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected",t.dataset.t===id?"true":"false"));
-  try{history.replaceState(null,"","#"+id);}catch(e){}nouvelle();}
-function demarre(){const T=$("tabs");MODES.forEach((m,i)=>{score[m.id]=[0,0];const b=document.createElement("button");b.className="tab";b.setAttribute("role","tab");b.dataset.t=m.id;
+  try{history.replaceState(null,"","#"+id);}catch(e){}SC.cur=id;SC.save();nouvelle();}
+function demarre(){const T=$("tabs");SC=GMScores.counters("giromaths-3e-s8-pourcentages-v1",MODES.map(m=>m.id));MODES.forEach((m,i)=>{const b=document.createElement("button");b.className="tab";b.setAttribute("role","tab");b.dataset.t=m.id;
   b.innerHTML=`${i+1}. ${m.titre}<span class="st">${m.st}</span>`;b.onclick=()=>choisir(m.id);T.appendChild(b);});
-  $("suivante").onclick=nouvelle;$("voir").onclick=()=>{if(!q)return;marque(false);showCorr();};
-  const h=(location.hash||"").slice(1);choisir(MODES.some(m=>m.id===h)?h:MODES[0].id);}
+  $("suivante").onclick=nouvelle;$("nouvSerie").onclick=()=>{SC.reset(mode.id);nouvelle();};$("voir").onclick=()=>{if(!q)return;marque(false);showCorr();};
+  const h=(location.hash||"").slice(1);choisir(MODES.some(m=>m.id===h)?h:(SC.cur||MODES[0].id));}
 
 const NOMS=[{n:"le prix d'un article",u:"€",d:true,v:[20,24,25,30,32,40,45,48,50,60,64,75,80,90,100,120,150,160,200]},
  {n:"le prix d'un manteau",u:"€",d:true,v:[60,80,90,100,120,150,160,200,240,250,300]},

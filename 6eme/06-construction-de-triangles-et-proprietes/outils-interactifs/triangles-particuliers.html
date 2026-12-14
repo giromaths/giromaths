@@ -83,6 +83,7 @@ input.ans{width:6em;font:inherit;font-size:1.1rem;padding:6px 8px;border:1.5px s
 .mono{font-variant-numeric:tabular-nums}
 footer{font-size:.85rem;color:var(--muted)}
 </style>
+<script src="../../../ressources/outils/scores.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -131,11 +132,12 @@ footer{font-size:.85rem;color:var(--muted)}
   <section class="panel" id="p2" role="tabpanel" aria-labelledby="t2">
     <div class="grid">
       <div class="card">
-        <div class="row" style="justify-content:space-between"><div class="tag">Quelle est la nature la plus précise ?</div><div class="score" id="sc2">0 / 0</div></div>
+        <div class="row" style="justify-content:space-between"><div class="tag">Quelle est la nature la plus précise ?</div><div class="score" id="sc2" aria-live="polite"></div></div>
         <div class="question" id="q2"></div>
         <div class="choices" id="ch2"></div>
         <div class="fb" id="fb2"></div>
-        <div class="row" style="margin-top:10px"><button class="btn main" id="next2">Question suivante</button></div>
+        <div class="row" style="margin-top:10px"><button class="btn main" id="next2">Question suivante</button><button class="btn" id="nouv2" type="button">Nouvelle série</button></div>
+        <p class="hint" style="margin:8px 0 0">Une erreur reste comptée dans « ratés », même si tu corriges ensuite. L'onglet devient vert à partir de 75 % de réussite, rouge sinon. « Nouvelle série » remet le compteur de l'onglet à zéro.</p>
       </div>
       <div class="card">
         <svg id="fig2" viewBox="0 0 360 260" aria-label="Figure de la correction"></svg>
@@ -148,10 +150,11 @@ footer{font-size:.85rem;color:var(--muted)}
   <section class="panel" id="p3" role="tabpanel" aria-labelledby="t3">
     <div class="grid">
       <div class="card">
-        <div class="row" style="justify-content:space-between"><div class="tag">Calcule l'angle marqué « ? »</div><div class="score" id="sc3">0 / 0</div></div>
+        <div class="row" style="justify-content:space-between"><div class="tag">Calcule l'angle marqué « ? »</div><div class="score" id="sc3" aria-live="polite"></div></div>
         <div class="question" id="q3"></div>
         <div class="row"><label for="ans3" id="lab3"></label><input class="ans" id="ans3" type="text" inputmode="numeric" autocomplete="off"> <span>°</span>
-          <button class="btn main" id="ok3">Vérifier</button><button class="btn" id="sol3">Voir la correction</button><button class="btn" id="next3">Suivant</button></div>
+          <button class="btn main" id="ok3">Vérifier</button><button class="btn" id="sol3" disabled title="Vérifie ta réponse d'abord">Voir la correction</button><button class="btn" id="next3">Suivant</button><button class="btn" id="nouv3" type="button">Nouvelle série</button></div>
+        <p class="hint" style="margin:8px 0 0">Une erreur reste comptée dans « ratés », même si tu corriges ensuite. L'onglet devient vert à partir de 75 % de réussite, rouge sinon. « Nouvelle série » remet le compteur de l'onglet à zéro.</p>
         <div class="fb" id="fb3"></div>
         <details class="rappel" style="margin-top:12px"><summary><b>Rappels</b></summary>
           <ul>
@@ -320,7 +323,8 @@ function checkDefis(k){let ch=false;DEFIS.forEach((d,i)=>{if(!doneDefis.has(i)&&
 /* ========================= 2. RECONNAÎTRE ========================= */
 const LETTERS=["ABC","DEF","RST","IJK","MNP","EFG","KLM","XYZ","UVW","GHI"];
 const NAT=["quelconque","isocèle","équilatéral","rectangle","rectangle isocèle"];
-let sc2={ok:0,n:0},cur2=null;
+let cur2=null;
+const GS=GMScores.counters("giromaths-6e-s6-triangles-particuliers-v1",["t2","t3"],id=>$(id),id=>$("sc"+id[1]));
 function gen2(){
   const L=pick(LETTERS).split(""),A=L[0],B=L[1],C=L[2];
   const t=pick(["equiA","equiS","rectiA","rectiS","rectA","rectH","isoA","isoH","isoS","quel","quel","isoObt"]);
@@ -361,7 +365,7 @@ $("ch2").addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(!b
   const fb=$("fb2");const right=k===c.ans;
   const partial=(c.ans===2&&k===1)||(c.ans===4&&(k===1||k===3));
   if(partial){fb.className="fb mid";fb.innerHTML=`<p><b>C'est vrai, mais il y a plus précis !</b> Cherche encore.</p>`;b.classList.add("badc");b.disabled=true;return}
-  c.done=true;sc2.n++;if(right)sc2.ok++;$("sc2").textContent=`${sc2.ok} / ${sc2.n}`;
+  c.done=true;GS.mark("t2",right);GS.paint("t2");
   [...$("ch2").children].forEach((x,i)=>{x.disabled=true;if(i===c.ans)x.classList.add("good");else if(i===k)x.classList.add("badc")});
   fb.className="fb "+(right?"ok":"ko");
   fb.innerHTML=`<p><b>${right?"Bravo !":"Pas tout à fait."}</b> Le triangle est <b>${NAT[c.ans]}</b>.</p>`+c.why.map(t=>`<p class="corr">${t}</p>`).join("");
@@ -376,7 +380,7 @@ function drawFig2(c){const svg=$("fig2");svg.innerHTML="";const P=fromAngles(...
 $("next2").addEventListener("click",gen2);
 
 /* ========================= 3. CALCULER ========================= */
-let sc3={ok:0,n:0},cur3=null;
+let cur3=null;
 function gen3(){
   const L=pick(LETTERS).split(""),A=L[0],B=L[1],C=L[2];
   const t=pick(["deux","deux","isoHaut","isoBase","rect","rect","equi","rectiso","isoBaseT"]);
@@ -419,22 +423,24 @@ function gen3(){
 }
 function check3(){if(!cur3||cur3.done)return;const v=$("ans3").value.trim().replace(",",".").replace("°","");const fb=$("fb3");
   if(v===""||isNaN(+v)){fb.className="fb mid";fb.innerHTML="<p>Écris un nombre (la mesure en degrés).</p>";return}
-  cur3.tries++;
-  if(Math.abs(+v-cur3.ans)<1e-9){cur3.done=true;sc3.n++;sc3.ok++;$("sc3").textContent=`${sc3.ok} / ${sc3.n}`;
+  cur3.tries++;$("sol3").disabled=false;
+  if(Math.abs(+v-cur3.ans)<1e-9){cur3.done=true;if(!cur3.counted){cur3.counted=true;GS.mark("t3",true);GS.paint("t3");}
     fb.className="fb ok";fb.innerHTML=`<p><b>Bravo, c'est ${cur3.ans}° !</b></p>`+cur3.steps.map(s=>`<p class="corr">${s}</p>`).join("");$("ok3").disabled=true}
-  else{fb.className="fb ko";fb.innerHTML=`<p><b>Ce n'est pas ${v}°.</b> ${cur3.tries<2?"Relis les rappels et essaie encore.":"Regarde la correction."}</p>`}}
+  else{if(!cur3.counted){cur3.counted=true;GS.mark("t3",false);GS.paint("t3");}fb.className="fb ko";fb.innerHTML=`<p><b>Ce n'est pas ${v}°.</b> ${cur3.tries<2?"Relis les rappels et essaie encore.":"Regarde la correction."}</p>`}}
 $("ok3").addEventListener("click",check3);
 $("ans3").addEventListener("keydown",e=>{if(e.key==="Enter")check3()});
-$("sol3").addEventListener("click",()=>{if(!cur3)return;if(!cur3.done){cur3.done=true;sc3.n++;$("sc3").textContent=`${sc3.ok} / ${sc3.n}`}
+$("sol3").addEventListener("click",()=>{if(!cur3)return;cur3.done=true;
   $("ok3").disabled=true;$("fb3").className="fb mid";$("fb3").innerHTML=`<p><b>Réponse : ${cur3.ans}°</b></p>`+cur3.steps.map(s=>`<p class="corr">${s}</p>`).join("")});
-$("next3").addEventListener("click",()=>{gen3();$("ans3").focus()});
+$("next3").addEventListener("click",()=>{gen3();$("sol3").disabled=true;$("ans3").focus()});
+$("nouv2").addEventListener("click",()=>{GS.reset("t2");GS.paint("t2");gen2()});
+$("nouv3").addEventListener("click",()=>{GS.reset("t3");GS.paint("t3");gen3();$("sol3").disabled=true});
 
 /* ---------- onglets ---------- */
 const tabs=[...document.querySelectorAll(".tab")];
 tabs.forEach(t=>t.addEventListener("click",()=>{tabs.forEach(x=>{x.setAttribute("aria-selected",x===t);$(x.getAttribute("aria-controls")).classList.toggle("on",x===t)});
   if(t.id==="t1")drawBoard()}));
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{drawBoard();if(cur2&&cur2.done)drawFig2(cur2)});
-drawBoard();gen2();gen3();
+drawBoard();gen2();gen3();GS.paint("t2");GS.paint("t3");
 </script>
 </body>
 </html>
