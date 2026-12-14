@@ -22,9 +22,6 @@ header.hero p{margin:0;opacity:.95;font-size:.95rem}
 .tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
 .chip{border:2px solid var(--acc);background:#fff;color:var(--acc);border-radius:999px;padding:5px 12px;font:600 .86rem Inter,sans-serif;cursor:pointer}
 .chip.on{background:var(--acc);color:#fff}
-.lvl{display:inline-flex;border:2px solid var(--acc);border-radius:999px;overflow:hidden}
-.lvl button{border:0;background:#fff;color:var(--acc);padding:5px 13px;font:600 .86rem Inter,sans-serif;cursor:pointer}
-.lvl button.on{background:var(--acc);color:#fff}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
 .q{font-weight:600;margin:0 0 8px}
 svg.fig{width:100%;max-width:560px;height:auto;display:block;margin:6px auto;background:#fff;border:1px solid var(--line);border-radius:10px}
@@ -67,7 +64,6 @@ input.num{font:inherit;width:6em;border:2px solid var(--line);border-radius:8px;
 <h1>Droites et médiatrice : exercices interactifs</h1>
 <p>Des exercices toujours renouvelés, corrigés automatiquement, avec la rédaction On sait que / Or / Donc.</p></header>
 <div class="top">
- <div class="lvl" id="lvl"><button data-e="0" class="on">Normal</button><button data-e="1">Expert ★★★</button></div>
  <div class="score"><span id="score" aria-live="polite"></span><span>Série : <b id="strk">0</b> 🔥</span></div>
  <button class="btn sec" id="nouvSerie" type="button">Nouvelle série</button>
 </div>
@@ -178,7 +174,6 @@ function score(){GS.paint(cid());$('strk').textContent=strk}
 function run(){const box=$('box');box.innerHTML='';const ctx=ctxFor(box);cur=TABS[tabIdx].gen(ctx,expert);window.__cur=cur;cur.ctx=ctx;GS.cur=cid();GS.save();score();
  const row=document.createElement('div');row.className='row';box.appendChild(ctx.fb);row.appendChild(ctx.nextBtn);box.appendChild(row)}
 function buildTabs(){const t=$('tabs');t.innerHTML='';TABS.forEach((x,i)=>{const b=document.createElement('button');b.className='chip'+(i==tabIdx?' on':'');b.textContent=x.title;b.onclick=()=>{tabIdx=i;buildTabs();run()};t.appendChild(b)})}
-$('lvl').querySelectorAll('button').forEach(b=>b.onclick=()=>{expert=+b.dataset.e;$('lvl').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));run()});
 const H=(tag,cls,html)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e};
 
 // ---------------- 1. parallèles / perpendiculaires ----------------
@@ -414,8 +409,8 @@ TABS.push({title:'8 · Lire une figure',gen(ctx,ex){
  return{sol:()=>`<div class="red"><b class="kn">On sait que :</b><span>(d${SUB[asked.nm]}) est perpendiculaire à ${seg} et passe par son milieu.</span><b>Or :</b><span>${PROP.DEF||'la médiatrice d’un segment est la droite perpendiculaire à ce segment qui passe par son milieu.'}</span><b class="dc">Donc :</b><span>(d${SUB[asked.nm]}) est la médiatrice de ${seg}.</span></div>`+[0,1,2,3].filter(i=>i!=asked.nm).map(why).join('<br>'),
   solve(){ctx.clickOpt(asked.nm)},wrong(){ctx.clickOpt((asked.nm+1)%4)}}}});
 
-GS=GMScores.counters("giromaths-6e-s8-exercices-v1",TABS.flatMap((t,i)=>["n"+i,"e"+i]),id=>(id[0]==="e")===!!expert?$("tabs").children[+id.slice(1)]:null);
-if(GS.cur){expert=GS.cur[0]==="e"?1:0;tabIdx=+GS.cur.slice(1);$("lvl").querySelectorAll("button").forEach(x=>x.classList.toggle("on",+x.dataset.e===expert));}
+GS=GMScores.counters("giromaths-6e-s8-exercices-v1",TABS.map((t,i)=>"n"+i),id=>$("tabs").children[+id.slice(1)]);
+if(GS.cur&&GS.cur[0]==="n"&&+GS.cur.slice(1)<TABS.length)tabIdx=+GS.cur.slice(1);
 $("nouvSerie").onclick=()=>{GS.reset(cid());run();};
 buildTabs();run();
 </script>
