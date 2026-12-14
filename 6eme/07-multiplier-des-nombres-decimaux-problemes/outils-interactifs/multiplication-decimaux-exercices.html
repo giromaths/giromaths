@@ -558,7 +558,12 @@ function corr(j){const q=state[cur][j];const c=document.getElementById("co"+j);
   else c.innerHTML=q.steps.map(s=>s.startsWith("<table")?s:`<span class="line">${s}</span>`).join("")+(q.why?`<span class="why">${q.why}</span>`:"");c.hidden=false;}
 function tally(){const {n,re,ra}=stats(state[cur]||[]);const pl=(k,a,b)=>k+" "+(k>1?b:a);
   document.getElementById("score").innerHTML=`${pl(n,"exercice","exercices")} · <span class="sok">${pl(re,"réussi","réussis")}</span> · <span class="sko">${pl(ra,"raté","ratés")}</span>`;
-  document.getElementById("prog").style.width=(n?100*re/n:0)+"%";}
+  document.getElementById("prog").style.width=(n?100*re/n:0)+"%";save();}
+/* mémoire du navigateur : le rafraîchissement garde les séries ; seule « Nouvelle série » remet à zéro (aucune donnée personnelle) */
+const KEY="giromaths-6e-s7-multiplication-v1";
+function save(){try{localStorage.setItem(KEY,JSON.stringify({cur,state}));}catch(e){}}
+function restore(){try{const d=JSON.parse(localStorage.getItem(KEY)||"null");
+  if(d&&Array.isArray(d.state)&&d.state.length===TABS.length&&d.state.every((s,i)=>s===null||(Array.isArray(s)&&s.length===TABS[i].n))){d.state.forEach((s,i)=>state[i]=s);cur=d.cur|0;if(cur<0||cur>=TABS.length)cur=0;}}catch(e){}}
 function reset(j){const q=state[cur][j];q.st=null;q.fb=null;const box=document.getElementById("q"+j);box.classList.remove("ok","bad");setFb(j,"","");}
 tabs.addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(!b)return;cur=+b.dataset.tab;render();});
 list.addEventListener("click",e=>{
@@ -607,7 +612,7 @@ list.addEventListener("input",e=>{const j=e.target.dataset.j;if(j==null)return;c
 list.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.dataset.j!=null)check(+e.target.dataset.j);});
 document.getElementById("newSerie").addEventListener("click",()=>{state[cur]=serie(cur);render();});
 document.getElementById("checkAll").addEventListener("click",()=>{state[cur].forEach((q,j)=>check(j,true));});
-render();
+restore();render();
 // accès pour les tests automatiques
 window.__dec={TABS,fmt,lire,U,N,chiffre};
 })();
