@@ -29,7 +29,7 @@ _Bientôt disponible._
 
 ## Outils interactifs
 
-- [Nombres entiers : exercices interactifs (14 séries toujours renouvelées)](outils-interactifs/nombres-entiers-exercices.html) (Interactif)
+- [Nombres entiers : exercices interactifs (22 séries par méthode, 4 niveaux, toujours renouvelées)](outils-interactifs/nombres-entiers-exercices.html) (Interactif)
 - [Yvan Monka – maths-et-tiques.fr : cours et vidéos de 6e](https://www.maths-et-tiques.fr/index.php/cours-maths/cours-de-maths-niveau-sixieme) (Lien)
 
 [← Toutes les séquences de 6ème](../README.md)
