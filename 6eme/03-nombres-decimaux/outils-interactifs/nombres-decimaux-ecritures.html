@@ -100,6 +100,7 @@ svg.band rect{stroke:var(--ink);stroke-width:1.2}
 svg.band .on{fill:#facc15}svg.band .off{fill:var(--card)}
 .placehint{font-size:.88rem;color:var(--muted)}
 </style>
+<script src="../../../ressources/outils/scores.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -110,13 +111,14 @@ svg.band .on{fill:#facc15}svg.band .off{fill:var(--card)}
 </header>
 <nav class="tabs" role="tablist" id="tabs"></nav>
 <div class="bar">
-  <span class="score" id="score">0 / 0</span>
+  <span class="score" id="score" aria-live="polite"></span>
   <div class="progress"><span id="prog"></span></div>
   <button class="btn" id="newSerie">Nouvelle série</button>
   <button class="btn primary" id="checkAll">Tout vérifier</button>
 </div>
 <div class="rappel" id="rappel"></div>
 <p class="aide">Écris les nombres avec une virgule, par exemple <b>3,75</b>. Pour une fraction, écris le numérateur en haut et le dénominateur en bas.</p>
+<p style="font-size:.85rem;color:var(--muted);margin:0 0 10px">Une erreur reste comptée dans « ratés », même si tu corriges ensuite. L'onglet devient vert à partir de 75 % de réussite, rouge sinon. « Nouvelle série » remet le compteur à zéro.</p>
 <div id="list"></div>
 <footer>GiroMaths · 6ème S3 · Nombres décimaux · © 2026</footer>
 </div>
@@ -323,14 +325,14 @@ function gLire(){
 }
 /* ---------- 6. Placer un point ---------- */
 function gPlacer(){
-  const t=R(1,6);let g,i,txt;
-  if(t<=3){const a=t===1?0:R(1,30);g=grilleDixiemes(a,3);do i=R(1,29);while(i%10===0);txt=F(g.start+i*g.step);}
-  else if(t<=5){const s=N(R(0,20),""+R(0,8));g=grilleCentiemes(s);do i=R(1,19);while(i%10===0);txt=F(g.start+i*g.step);}
-  else{const b=R(2,8),u=b>5?2:3;g=grilleFraction(b,u);do i=R(1,b*u-1);while(i%b===0);txt=fr(i,b);}
+  const t=R(1,6);let g,gk,i,txt;
+  if(t<=3){const a=t===1?0:R(1,30);g=grilleDixiemes(a,3);gk=["d",a,3];do i=R(1,29);while(i%10===0);txt=F(g.start+i*g.step);}
+  else if(t<=5){const s=N(R(0,20),""+R(0,8));g=grilleCentiemes(s);gk=["c",s];do i=R(1,19);while(i%10===0);txt=F(g.start+i*g.step);}
+  else{const b=R(2,8),u=b>5?2:3;g=grilleFraction(b,u);gk=["f",b,u];do i=R(1,b*u-1);while(i%b===0);txt=fr(i,b);}
   const unit=g.frac?`L'unité est partagée en <b>${g.frac}</b> : on compte <b>${i}</b> parts à partir de 0.`:
     g.step===U/10?`Chaque petite graduation vaut 0,1 : ${F(g.start+i*g.step)} = ${F(g.start+Math.floor(i/10)*U)} + ${M((i%10)+" × 0,1")}.`:
     `Chaque petite graduation vaut 0,01 : ${F(g.start+i*g.step)} = ${F(g.start+Math.floor(i/10)*10*g.step)} + ${M((i%10)+" × 0,01")}.`;
-  return {cons:`Clique sur la graduation où se trouve le point A d'abscisse ${txt}.`,txt:"",kind:"place",g,sol:i,lab:txt,
+  return {cons:`Clique sur la graduation où se trouve le point A d'abscisse ${txt}.`,txt:"",kind:"place",g,gk,sol:i,lab:txt,
     steps:[unit],val:null};
 }
 /* ---------- 7. Différentes écritures ---------- */
@@ -410,8 +412,7 @@ const esc=s=>String(s).replace(/"/g,"&quot;");
 function serie(i){const t=TABS[i];const qs=[];const seen=new Set();let guard=0;
   while(qs.length<t.n&&guard++<400){const q=t.gen(qs.length);const key=q.cons+q.txt+(q.tpl||"")+(q.lab||"");if(seen.has(key))continue;seen.add(key);
     q.st=null;q.val=q.kind==="tpl"?q.fields.map(f=>f.t==="f"?{n:"",d:""}:""):q.kind==="place"?null:"";qs.push(q);}return qs;}
-function renderTabs(){tabs.innerHTML=TABS.map((t,i)=>{const s=state[i];const ok=s?s.filter(q=>q.st==="ok").length:0;
-  return `<button class="tab" role="tab" aria-selected="${i===cur}" data-tab="${i}">${t.name}<span class="n">${s?ok+"/"+s.length:""}</span></button>`;}).join("");}
+function renderTabs(){tabs.innerHTML=GMScores.tabsHTML(TABS,state,cur);}
 function fieldHTML(q,j,k){const f=q.fields[k],v=q.val[k];
   if(f.t==="w")return `<input class="wd" id="in${j}_${k}" data-j="${j}" data-k="${k}" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(v)}" aria-label="Mot manquant">`;
   if(f.t==="f")return `<span class="fr"><span><input class="xs" id="in${j}_${k}n" data-j="${j}" data-k="${k}" data-p="n" autocomplete="off" inputmode="numeric" value="${esc(v.n)}" aria-label="numérateur"></span><span><input class="xs" id="in${j}_${k}d" data-j="${j}" data-k="${k}" data-p="d" autocomplete="off" inputmode="numeric" value="${esc(v.d)}" aria-label="dénominateur"></span></span>`;
@@ -431,7 +432,7 @@ function render(){
     return `<div class="q ${q.st==="ok"?"ok":q.st==="bad"?"bad":""}" id="q${j}">
       <div class="qhead"><span class="num">${j+1}</span><span class="consigne">${q.cons}</span></div>
       ${q.txt?`<div class="expr">${q.txt}</div>`:""}
-      <div class="ans"><div class="ai" id="ai${j}">${ansHTML(q,j)}</div>${auto?"":`<button class="btn" data-check="${j}">Vérifier</button>`}<button class="btn" data-corr="${j}">Correction</button></div>
+      <div class="ans"><div class="ai" id="ai${j}">${ansHTML(q,j)}</div>${auto?"":`<button class="btn" data-check="${j}">Vérifier</button>`}<button class="btn" data-corr="${j}"${GMScores.corrAttrs(q)}>Correction</button></div>
       <div class="fb" id="fb${j}"></div><div class="corr" id="co${j}" hidden></div></div>`;}).join("");
   qs.forEach((q,j)=>{if(q.fb)setFb(j,q.fb[0],q.fb[1]);if(q.marks)applyMarks(q,j);});
   renderTabs();tally();
@@ -476,15 +477,20 @@ function check(j,silent){
     else if(res.some(r=>r[0]==="bad"))fb=["bad",msg?msg[1]:(q.fields.length>1?"Une réponse est fausse (case en rouge).":"Ce n'est pas la bonne réponse.")];
     else if(res.some(r=>r[0]==="empty")){fb=["hint","C'est juste pour l'instant : complète les cases vides."];st=null;}
     else{st="ok";fb=["ok","Bravo !"];}}
-  q.st=st;q.fb=fb;const box=document.getElementById("q"+j);box.classList.toggle("ok",st==="ok");box.classList.toggle("bad",st==="bad");setFb(j,fb[0],fb[1]);renderTabs();tally();
+  if(st==="bad")q.failed=true;q.st=st;q.fb=fb;GMScores.syncCorr(q,j);const box=document.getElementById("q"+j);box.classList.toggle("ok",st==="ok");box.classList.toggle("bad",st==="bad");setFb(j,fb[0],fb[1]);renderTabs();tally();
 }
 function corr(j){const q=state[cur][j];const c=document.getElementById("co"+j);
   if(!c.hidden){c.hidden=true;return;}
   let h=q.kind==="place"?droite(Object.assign({},q.g,{sol:q.sol}),j):"";
   c.innerHTML=h+q.steps.map(s=>s.startsWith("<div")?s:`<span class="line">${s}</span>`).join("")+(q.why?`<span class="why">${q.why}</span>`:"");c.hidden=false;}
-function tally(){let tot=0,ok=0;state.forEach(s=>{if(s)s.forEach(q=>{tot++;if(q.st==="ok")ok++;});});
-  document.getElementById("score").textContent=`${ok} / ${tot} réussies`;document.getElementById("prog").style.width=(tot?100*ok/tot:0)+"%";}
-function reset(j){const q=state[cur][j];q.st=null;q.fb=null;const box=document.getElementById("q"+j);box.classList.remove("ok","bad");setFb(j,"","");}
+function tally(){GMScores.paint(state[cur]);save();}
+/* mémoire du navigateur : le rafraîchissement garde les séries ; seule « Nouvelle série » remet à zéro (aucune donnée personnelle) */
+const store=GMScores.makeStore("giromaths-6e-s3-ecritures-v1");
+function save(){store.save({cur,state});}
+/* les fonctions de la droite graduée ne survivent pas au JSON : on la reconstruit depuis gk */
+function restore(){const d=store.load();if(d){cur=GMScores.applySaved(d,TABS,state);
+  state.forEach(s=>s&&s.forEach(q=>{if(q.kind==="place"&&q.gk){const k=q.gk;q.g=k[0]==="d"?grilleDixiemes(k[1],k[2]):k[0]==="c"?grilleCentiemes(k[1]):grilleFraction(k[1],k[2]);}}));}}
+function reset(j){const q=state[cur][j];q.st=null;q.fb=null;GMScores.syncCorr(q,j);const box=document.getElementById("q"+j);box.classList.remove("ok","bad");setFb(j,"","");}
 tabs.addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(!b)return;cur=+b.dataset.tab;render();});
 list.addEventListener("click",e=>{
   const c=e.target.closest("[data-check]");if(c){check(+c.dataset.check);return;}
@@ -500,7 +506,7 @@ list.addEventListener("input",e=>{const d=e.target.dataset;if(d.j==null)return;c
 list.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.dataset.j!=null)check(+e.target.dataset.j);});
 document.getElementById("newSerie").addEventListener("click",()=>{state[cur]=serie(cur);render();});
 document.getElementById("checkAll").addEventListener("click",()=>{state[cur].forEach((q,j)=>check(j,true));});
-render();
+restore();render();
 // accès pour les tests automatiques
 window.__d3={TABS,state,fmt,lire,U,serie,check,render,setCur:i=>{cur=i;render();},cur:()=>cur};
 })();

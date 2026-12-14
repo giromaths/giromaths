@@ -28,10 +28,6 @@ header.hero p{margin:0;max-width:60ch;opacity:.95;position:relative;z-index:1}
 .tab .n{font-variant-numeric:tabular-nums;opacity:.8;font-weight:500;margin-left:4px}
 .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;border-bottom:1px solid var(--line);margin-bottom:12px}
 .score{font:700 1rem "Space Grotesk",sans-serif;font-variant-numeric:tabular-nums}
-.tab.good{background:var(--oksoft);border-color:var(--ok);color:var(--ok)}.tab.low{background:var(--badsoft);border-color:var(--bad);color:var(--bad)}
-.tab.good[aria-selected="true"]{background:var(--ok);color:var(--bg)}.tab.low[aria-selected="true"]{background:var(--bad);color:var(--bg)}
-.btn:disabled{opacity:.45;cursor:not-allowed}
-.sok{color:var(--ok)}.sko{color:#c0392b}
 .progress{flex:1 1 160px;height:8px;background:var(--line);border-radius:4px;overflow:hidden;min-width:120px}
 .progress span{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
 .btn{border:1.5px solid var(--acc);background:var(--card);color:var(--acc);border-radius:8px;padding:5px 12px;font:600 .88rem Inter,sans-serif;cursor:pointer}
@@ -113,6 +109,7 @@ table.mult td{position:relative}
 table.mult tr.top td{border-top:2px solid var(--ink)}
 table.mult tr.top td:first-child{border-top:0}
 </style>
+<script src="../../../ressources/outils/scores.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -466,11 +463,7 @@ const list=document.getElementById("list"),tabs=document.getElementById("tabs");
 const esc=s=>String(s).replace(/"/g,"&quot;");
 function serie(i){const t=TABS[i];const qs=[];const seen=new Set();let guard=0;
   while(qs.length<t.n&&guard++<300){const q=t.gen(qs.length);if(seen.has(q.txt))continue;seen.add(q.txt);q.st=null;q.val=q.kind==="order"?q.items.map(()=>null):q.kind==="pair"?["",""]:q.kind==="astuce"?{sel:null,couples:[],sums:[],fin:""}:"";q.pick=null;qs.push(q);}return qs;}
-/* réussi = bonne réponse sans erreur avant ; raté = au moins une erreur, même corrigée ensuite */
-function stats(s){const n=s.length,ra=s.filter(q=>q.failed).length,re=s.filter(q=>q.st==="ok"&&!q.failed).length;
-  const t=re+ra,cl=t?(re/t>=0.75?"good":"low"):"";return {n,re,ra,cl};}
-function renderTabs(){tabs.innerHTML=TABS.map((t,i)=>{const s=state[i];let txt="",cls="";if(s){const {n,re,ra}=stats(s);cls=" "+stats(s).cl;txt=re+"/"+n+(ra?` · ${ra} ✗`:"");}
-  return `<button class="tab${cls}" role="tab" aria-selected="${i===cur}" data-tab="${i}">${t.name}<span class="n">${txt}</span></button>`;}).join("");}
+function renderTabs(){tabs.innerHTML=GMScores.tabsHTML(TABS,state,cur);}
 function ansHTML(q,j){
   if(q.kind==="qcm")return `<div class="choices">${q.opts.map(([v,l])=>`<button class="choice${q.big?" big":""}${q.val===v?" sel":""}" data-ch="${j}" data-o="${esc(v)}">${q.big?l:M(l)}</button>`).join("")}</div>`;
   if(q.kind==="order"){const sym=`<span class="sym">${q.cr?"&lt;":"&gt;"}</span>`;
@@ -508,7 +501,7 @@ function render(){
     return `<div class="q ${q.st==="ok"?"ok":q.st==="bad"?"bad":""}" id="q${j}">
       <div class="qhead"><span class="num">${j+1}</span><span class="consigne">${q.cons}</span></div>
       ${q.kind==="astuce"?"":`<div class="expr${q.txtp?" txt":""}">${q.txt}</div>`}
-      <div class="ans"><div class="ai" id="ai${j}">${ansHTML(q,j)}</div>${auto?"":`<button class="btn" data-check="${j}">Vérifier</button>`}<button class="btn" data-corr="${j}"${q.st?"":" disabled"} title="Vérifie ta réponse d'abord">Correction</button></div>
+      <div class="ans"><div class="ai" id="ai${j}">${ansHTML(q,j)}</div>${auto?"":`<button class="btn" data-check="${j}">Vérifier</button>`}<button class="btn" data-corr="${j}"${GMScores.corrAttrs(q)}>Correction</button></div>
       <div class="fb" id="fb${j}"></div><div class="corr" id="co${j}" hidden></div></div>`;}).join("");
   qs.forEach((q,j)=>{if(q.fb)setFb(j,q.fb[0],q.fb[1]);});
   renderTabs();tally();
@@ -551,26 +544,18 @@ function check(j,silent){
     else if(n===q.sol){st="ok";fb=["ok","Bravo !"];}
     else fb=["bad","Ce n'est pas le bon résultat."];
   }
-  if(st==="bad")q.failed=true;q.st=st;q.fb=fb;syncCorr(j);const box=document.getElementById("q"+j);box.classList.toggle("ok",st==="ok");box.classList.toggle("bad",st==="bad");setFb(j,fb[0],fb[1]);renderTabs();tally();
+  if(st==="bad")q.failed=true;q.st=st;q.fb=fb;GMScores.syncCorr(q,j);const box=document.getElementById("q"+j);box.classList.toggle("ok",st==="ok");box.classList.toggle("bad",st==="bad");setFb(j,fb[0],fb[1]);renderTabs();tally();
 }
 function corr(j){const q=state[cur][j];const c=document.getElementById("co"+j);
   if(!c.hidden){c.hidden=true;return;}
   if(q.left)c.innerHTML=`<div class="split"><div class="sl">${q.left.map(s=>`<span class="line">${s}</span>`).join("")}</div><div class="sr">${q.right.join("")}</div></div>`;
   else c.innerHTML=q.steps.map(s=>s.startsWith("<table")?s:`<span class="line">${s}</span>`).join("")+(q.why?`<span class="why">${q.why}</span>`:"");c.hidden=false;}
-function tally(){const {n,re,ra}=stats(state[cur]||[]);const pl=(k,a,b)=>k+" "+(k>1?b:a);
-  document.getElementById("score").innerHTML=`${pl(n,"exercice","exercices")} · <span class="sok">${pl(re,"réussi","réussis")}</span> · <span class="sko">${pl(ra,"raté","ratés")}</span>`;
-  document.getElementById("prog").style.width=(n?100*re/n:0)+"%";save();}
+function tally(){GMScores.paint(state[cur]);save();}
 /* mémoire du navigateur : le rafraîchissement garde les séries ; seule « Nouvelle série » remet à zéro (aucune donnée personnelle) */
-const KEY="giromaths-6e-s7-multiplication-v1";
-/* si le navigateur refuse localStorage (page dans un cadre protégé, navigation privée), window.name survit au rafraîchissement du même onglet */
-function save(){const j=JSON.stringify({cur,state});try{localStorage.setItem(KEY,j);}catch(e){}
-  try{if(!window.name||window.name.startsWith(KEY))window.name=KEY+j;}catch(e){}}
-function load(){try{const j=localStorage.getItem(KEY);if(j)return JSON.parse(j);}catch(e){}
-  try{if(window.name.startsWith(KEY))return JSON.parse(window.name.slice(KEY.length));}catch(e){}return null;}
-function restore(){try{const d=load();
-  if(d&&Array.isArray(d.state)){TABS.forEach((t,i)=>{const s=d.state[i];state[i]=Array.isArray(s)&&s.length?s:null;});cur=d.cur|0;if(cur<0||cur>=TABS.length)cur=0;}}catch(e){}}
-function syncCorr(j){const b=document.querySelector(`[data-corr="${j}"]`),q=state[cur][j];if(b){b.disabled=!q.st;if(!q.st){const c=document.getElementById("co"+j);if(c)c.hidden=true;}}}
-function reset(j){const q=state[cur][j];q.st=null;q.fb=null;syncCorr(j);const box=document.getElementById("q"+j);box.classList.remove("ok","bad");setFb(j,"","");}
+const store=GMScores.makeStore("giromaths-6e-s7-multiplication-v1");
+function save(){store.save({cur,state});}
+function restore(){const d=store.load();if(d)cur=GMScores.applySaved(d,TABS,state);}
+function reset(j){const q=state[cur][j];q.st=null;q.fb=null;GMScores.syncCorr(q,j);const box=document.getElementById("q"+j);box.classList.remove("ok","bad");setFb(j,"","");}
 tabs.addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(!b)return;cur=+b.dataset.tab;render();});
 list.addEventListener("click",e=>{
   const c=e.target.closest("[data-check]");if(c){check(+c.dataset.check);return;}

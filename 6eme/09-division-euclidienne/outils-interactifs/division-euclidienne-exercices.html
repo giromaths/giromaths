@@ -80,6 +80,7 @@ header.hero p{margin:0;max-width:60ch;opacity:.95;position:relative;z-index:1}
 .potence .qq{padding:0 4px 0 10px;font-weight:700;color:var(--acc2)}
 .potence .rr{padding:0 10px 0 4px;border-right:2px solid var(--ink);text-align:right;color:var(--ok);font-weight:700}
 </style>
+<script src="../../../ressources/outils/scores.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -90,7 +91,7 @@ header.hero p{margin:0;max-width:60ch;opacity:.95;position:relative;z-index:1}
 </header>
 <nav class="tabs" role="tablist" id="tabs"></nav>
 <div class="bar">
-  <span class="score" id="score">0 / 0</span>
+  <span class="score" id="score" aria-live="polite"></span>
   <div class="progress"><span id="prog"></span></div>
   <label class="expert" id="expLab"><input type="checkbox" id="expert"> Niveau expert <span class="etoiles">★★★★</span></label>
   <button class="btn" id="newSerie">Nouvelle série</button>
@@ -98,6 +99,7 @@ header.hero p{margin:0;max-width:60ch;opacity:.95;position:relative;z-index:1}
 </div>
 <div class="rappel" id="rappel"></div>
 <p class="aide" id="aide"></p>
+<p style="font-size:.85rem;color:var(--muted);margin:0 0 10px">Une erreur reste comptée dans « ratés », même si tu corriges ensuite. L'onglet devient vert à partir de 75 % de réussite, rouge sinon. « Nouvelle série » remet le compteur à zéro.</p>
 <div id="list"></div>
 <footer>GiroMaths · 6ème S9 · Division euclidienne, multiples et diviseurs · © 2026</footer>
 </div>
@@ -259,8 +261,7 @@ const list=document.getElementById("list"),tabs=document.getElementById("tabs");
 const esc=s=>String(s).replace(/"/g,"&quot;");
 function serie(i){const t=TABS[i];const qs=[];const seen=new Set();let guard=0;
   while(qs.length<t.n&&guard++<300){const q=t.gen(qs.length);if(seen.has(q.txt))continue;seen.add(q.txt);q.st=null;q.val=q.kind==="qr"||q.kind==="pair"?["",""]:q.kind==="multi"?[]:"";qs.push(q);}return qs;}
-function renderTabs(){tabs.innerHTML=TABS.map((t,i)=>{const s=state[i];const ok=s?s.filter(q=>q.st==="ok").length:0;
-  return `<button class="tab" role="tab" aria-selected="${i===cur}" data-tab="${i}">${t.name}<span class="n">${s?ok+"/"+s.length:""}</span></button>`;}).join("");}
+function renderTabs(){tabs.innerHTML=GMScores.tabsHTML(TABS,state,cur);}
 function ansHTML(q,j){
   if(q.kind==="qcm")return `<div class="choices">${q.opts.map(([v,l])=>`<button class="choice${q.val===v?" sel":""}" data-ch="${j}" data-o="${esc(v)}">${l}</button>`).join("")}</div>`;
   if(q.kind==="multi")return `<div class="choices">${q.opts.map(d=>`<button class="tog${q.val.includes(d)?" sel":""}" data-tg="${j}" data-o="${d}" aria-pressed="${q.val.includes(d)}">${d}</button>`).join("")}</div>`;
@@ -279,7 +280,7 @@ function render(){
     return `<div class="q ${q.st==="ok"?"ok":q.st==="bad"?"bad":""}" id="q${j}">
       <div class="qhead"><span class="num">${j+1}</span><span class="consigne">${q.cons}</span></div>
       <div class="expr${q.txtp?" txt":""}">${q.txt}</div>
-      <div class="ans"><div class="ai" id="ai${j}">${ansHTML(q,j)}</div>${auto?"":`<button class="btn" data-check="${j}">Vérifier</button>`}<button class="btn" data-corr="${j}">Correction</button></div>
+      <div class="ans"><div class="ai" id="ai${j}">${ansHTML(q,j)}</div>${auto?"":`<button class="btn" data-check="${j}">Vérifier</button>`}<button class="btn" data-corr="${j}"${GMScores.corrAttrs(q)}>Correction</button></div>
       <div class="fb" id="fb${j}"></div><div class="corr" id="co${j}" hidden></div></div>`;}).join("");
   qs.forEach((q,j)=>{if(q.fb)setFb(j,q.fb[0],q.fb[1]);});
   renderTabs();tally();
@@ -309,14 +310,18 @@ function check(j,silent){
     fb=ok?["ok","Bravo !"]:["bad",trop.length?`${trop.map(F).join(" ; ")} ne convien${trop.length>1?"nent":"t"} pas.`+(manque.length?` Et il en manque ${manque.length}.`:""):`Il en manque ${manque.length}.`];}
   else{const raw=q.val.trim();if(!raw){if(!silent)setFb(j,"hint","Écris ta réponse.");return;}
     const n=lire(raw);if(n===null){fb=ILLISIBLE;st=null;}else if(n===q.sol){st="ok";fb=["ok","Bravo !"];}else fb=["bad","Ce n'est pas la bonne réponse."];}
-  q.st=st;q.fb=fb;const box=document.getElementById("q"+j);box.classList.toggle("ok",st==="ok");box.classList.toggle("bad",st==="bad");setFb(j,fb[0],fb[1]);renderTabs();tally();
+  if(st==="bad")q.failed=true;q.st=st;q.fb=fb;GMScores.syncCorr(q,j);const box=document.getElementById("q"+j);box.classList.toggle("ok",st==="ok");box.classList.toggle("bad",st==="bad");setFb(j,fb[0],fb[1]);renderTabs();tally();
 }
 function corr(j){const q=state[cur][j];const c=document.getElementById("co"+j);
   if(!c.hidden){c.hidden=true;return;}
   c.innerHTML=q.steps.map(s=>s.startsWith("<div")?s:`<span class="line">${s}</span>`).join("")+(q.why?`<span class="why">${q.why}</span>`:"");c.hidden=false;}
-function tally(){let tot=0,ok=0;state.forEach(s=>{if(s)s.forEach(q=>{tot++;if(q.st==="ok")ok++;});});
-  document.getElementById("score").textContent=`${ok} / ${tot} réussies`;document.getElementById("prog").style.width=(tot?100*ok/tot:0)+"%";}
-function reset(j){const q=state[cur][j];q.st=null;q.fb=null;const box=document.getElementById("q"+j);box.classList.remove("ok","bad");setFb(j,"","");}
+function tally(){GMScores.paint(state[cur]);save();}
+/* mémoire du navigateur : le rafraîchissement garde les séries ; seule « Nouvelle série » remet à zéro (aucune donnée personnelle) */
+const KEY="giromaths-6e-s9-division-v1";
+let store=GMScores.makeStore(KEY+"-std");
+function save(){store.save({cur,state});}
+function restore(){const d=store.load();if(d){cur=GMScores.applySaved(d,TABS,state);}}
+function reset(j){const q=state[cur][j];q.st=null;q.fb=null;GMScores.syncCorr(q,j);const box=document.getElementById("q"+j);box.classList.remove("ok","bad");setFb(j,"","");}
 tabs.addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(!b)return;cur=+b.dataset.tab;render();});
 list.addEventListener("click",e=>{
   const c=e.target.closest("[data-check]");if(c){check(+c.dataset.check);return;}
@@ -332,7 +337,7 @@ list.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.dataset.j!=null
 document.getElementById("newSerie").addEventListener("click",()=>{state[cur]=null;render();});
 document.getElementById("checkAll").addEventListener("click",()=>{state[cur].forEach((q,j)=>{if(q.kind!=="qcm"||q.val)check(j,true);});});
 const exp=document.getElementById("expert"),expLab=document.getElementById("expLab");
-function setExpert(on){EXPERT=on;exp.checked=on;expLab.classList.toggle("on",on);document.getElementById("eyeExpert").textContent=on?" · Niveau expert ★★★★":"";state=TABS.map(()=>null);render();
+function setExpert(on){EXPERT=on;exp.checked=on;expLab.classList.toggle("on",on);document.getElementById("eyeExpert").textContent=on?" · Niveau expert ★★★★":"";store=GMScores.makeStore(KEY+(on?"-exp":"-std"));state=TABS.map(()=>null);cur=0;restore();render();
   try{const u=new URL(location.href);if(on)u.searchParams.set("expert","");else u.searchParams.delete("expert");history.replaceState(null,"",u.toString().replace("expert=","expert"));}catch(e){}}
 exp.addEventListener("change",()=>setExpert(exp.checked));
 setExpert(/[?&]expert/.test(location.search));
