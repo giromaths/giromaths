@@ -390,7 +390,7 @@ function gAssez(){
   const txt=`${who} achète ${it.map(x=>`${x.q} ${x.nom} à ${x.pu} € pièce`).join(", ").replace(/, ([^,]*)$/," et $1")}. ${who} a ${budget} € dans son porte-monnaie.`;
   const calc=it.map(x=>`${x.q} × ${ap(x.pu)}`).join(" + ");
   return {txt:txt,txtp:true,kind:"qcm",big:true,opts:[["oui",`Oui, ${who} a suffisamment d'argent`],["non",`Non, ${who} n'a pas suffisamment d'argent`]],sol:ok?"oui":"non",cons:"En utilisant uniquement des ordres de grandeur, répondre",
-    steps:[`Ordre de grandeur de la dépense : ${M(calc+" = "+it.map(x=>NF(x.q*ap(x.pu))).join(" + ")+" = <b>"+NF(og)+" €</b>")}.`,`<b>On sait que</b> ${who} a ${budget} €. <b>Or</b> un ordre de grandeur de la dépense est ${og} € et ${og} ${og<budget?"&lt;":"&gt;"} ${budget}. <b>Donc</b> ${who} ${ok?"a":"n'a pas"} suffisamment d'argent.`]};
+    steps:[`Ordre de grandeur de la dépense : ${M(calc+" = "+it.map(x=>NF(x.q*ap(x.pu))).join(" + ")+" = <b>"+NF(og)+" €</b>")}.`,`${who} a ${budget} € et un ordre de grandeur de la dépense est ${og} € : ${og} ${og<budget?"&lt;":"&gt;"} ${budget}. <b>${who} ${ok?"a":"n'a pas"} suffisamment d'argent.</b>`]};
 }
 /* ===== M6. Calcul mental ===== */
 function gX10e(){
@@ -488,7 +488,7 @@ const TABS=[
  {name:"4. Suites",gen:gSuite,n:6,rappel:"<b>Méthode : continuer une suite.</b> On cherche de combien on avance (ou recule) d'un nombre au suivant, puis on applique ce pas encore une fois."},
  {name:"5. Ordre de grandeur d'un nombre",gen:gOGnombre,n:6,rappel:"<b>Méthode : donner un ordre de grandeur.</b> On cherche un nombre <b>proche</b> et plus simple. Il dépend de la précision voulue : 68 373 433 donne 70 millions à la dizaine de millions, 68 millions au million."},
  {name:"5. Ordre de grandeur d'un calcul",gen:gOGcalcul,n:6,rappel:"<b>Méthode : estimer un calcul.</b> On remplace chaque nombre par un nombre proche qui permet de calculer mentalement : 1 243 + 519 + 198 ≈ 1 200 + 500 + 200 = 1 900."},
- {name:"5. Assez d'argent ?",gen:gAssez,n:6,rappel:"<b>Méthode : conclure avec un ordre de grandeur.</b> On remplace chaque prix par un nombre proche et simple, on calcule l'ordre de grandeur de la dépense, puis on compare avec l'argent disponible. Rédaction : « On sait que… Or… Donc… »."},
+ {name:"5. Assez d'argent ?",gen:gAssez,n:6,rappel:"<b>Méthode : conclure avec un ordre de grandeur.</b> On remplace chaque prix par un nombre proche et simple, on calcule l'ordre de grandeur de la dépense, puis on compare avec l'argent disponible."},
  {name:"6. Par 10, 100, 1 000",gen:gX10e,n:8,rappel:"<b>Méthode : multiplier par 10, 100, 1 000.</b> Le chiffre des unités devient le chiffre des dizaines (centaines, milliers) : 25 871 × 100 = 2 587 100."},
  {name:"6. Calcul astucieux",gen:gAstuceE,n:8,rappel:"<b>Méthode : calculer astucieusement.</b> On change l'<b>ordre</b> des termes ou des facteurs et on les <b>regroupe</b> (compléments à 10 ou 100 ; 2 × 5 = 10 ; 4 × 25 = 100 ; 8 × 125 = 1 000). On peut aussi décomposer un facteur : 45 × 21 = 45 × 20 + 45 × 1."},
  {name:"6. Nombre manquant",gen:gTrou,n:8,rappel:"<b>Méthode : trouver un nombre manquant.</b> Terme manquant d'une addition : on soustrait. Nombre dont on a retiré quelque chose : on additionne. Facteur manquant : on cherche par quoi multiplier (on divise)."},
