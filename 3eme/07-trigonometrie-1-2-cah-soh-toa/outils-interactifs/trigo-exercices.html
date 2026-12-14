@@ -88,6 +88,7 @@ html:fullscreen{overflow:auto}html:fullscreen .wrap{max-width:1500px}
 .grid:has(>.sansfig)>div:last-child{max-width:640px}
 .sansfig-msg{margin-top:8px;padding:8px 10px;border-radius:10px;background:var(--soft,#fdf4ff);border:1px dashed currentColor;font-size:.95em}
 </style>
+<script src="../../../ressources/outils/scores.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -115,7 +116,8 @@ html:fullscreen{overflow:auto}html:fullscreen .wrap{max-width:1500px}
       <div id="zone"></div>
       <div id="retour"></div>
       <div id="correction"></div>
-      <div class="saisie"><button class="btn primary" id="suivante">Question suivante ▶</button></div>
+      <div class="saisie"><button class="btn primary" id="suivante">Question suivante ▶</button><button class="btn" id="nouvSerie" type="button">Nouvelle série</button></div>
+<p style="font-size:.85rem;color:var(--muted,#64748b);margin:8px 0 0">Une erreur reste comptée dans « ratés », même si tu corriges ensuite. L'onglet devient vert à partir de 75 % de réussite, rouge sinon. « Nouvelle série » remet le compteur de l'onglet à zéro.</p>
     </div>
   </div>
   <div class="rappel"><b>Rappel :</b> dans un triangle rectangle, pour un angle aigu : <b>CAH</b> cos = adjacent ÷ hypoténuse · <b>SOH</b> sin = opposé ÷ hypoténuse · <b>TOA</b> tan = opposé ÷ adjacent. <br>⚠ « Opposé » et « adjacent » tout seuls ne veulent rien dire : on dit toujours <b>opposé à l'angle …</b> ou <b>adjacent à l'angle …</b>. Calculatrice réglée en <b>degrés</b>.</div>
@@ -139,7 +141,8 @@ const NOMC0={hyp:"l'hypoténuse",adj:"le côté adjacent",opp:"le côté opposé
 const nomc=(k,a)=>k==="hyp"?NOMC0.hyp:`${NOMC0[k]} à l'angle ${ang(a)}`;
 const LETTRES="ABCDEFGHIJKLMNPRSTUVWXYZ".split("");
 const $=id=>document.getElementById(id);
-let onglet="voc",q=null,score={voc:[0,0],form:[0,0],long:[0,0],pb:[0,0]},repondu=false;
+let onglet="voc",q=null,repondu=false;
+const SC=GMScores.counters("giromaths-3e-s7-trigo-v1",["voc","form","long","pb"]);if(SC.cur)onglet=SC.cur;
 
 // ---------- triangle aléatoire ----------
 function triangle(a){
@@ -342,13 +345,13 @@ const ONG={voc:{t:"Nommer les côtés",c:"Clique sur le bon côté. L'angle étu
   form:{t:"Choisir la bonne formule",c:"En bleu ce que l'on connaît, en rouge ce que l'on cherche. Choisis l'égalité qui relie les deux (CAH SOH TOA).",f:qForm},
   long:{t:"Calculer une longueur",c:"Choisis d'abord le bon calcul, puis donne le résultat arrondi comme demandé. La correction rédigée s'affiche ensuite.",f:qLong},
   pb:{t:"Problèmes",c:"Repère le triangle rectangle, ce que l'on connaît et ce que l'on cherche. Rédige sur ton cahier, puis vérifie ton résultat.",f:qPb}};
-function note(ok){score[onglet][1]++;if(ok)score[onglet][0]++;majScore();}
-function majScore(){const [a,b]=score[onglet];$("score").textContent=b?`Score : ${a} / ${b}`:"";}
+function note(ok){SC.mark(onglet,ok);majScore();}
+function majScore(){SC.paint(onglet);}
 function nouvelle(){repondu=false;$("retour").innerHTML="";$("correction").innerHTML="";const o=ONG[onglet];$("titre").textContent=o.t;$("consigne").textContent=o.c;
   const z=$("zone").cloneNode(false);$("zone").replaceWith(z);o.f();majScore();}
-document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.setAttribute("aria-selected",x===b));onglet=b.dataset.t;history.replaceState(null,"","#"+onglet);nouvelle();});
-$("suivante").onclick=nouvelle;
-const h=location.hash.slice(1);if(ONG[h]){onglet=h;document.querySelectorAll(".tab").forEach(x=>x.setAttribute("aria-selected",x.dataset.t===h));}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.setAttribute("aria-selected",x===b));onglet=b.dataset.t;SC.cur=onglet;SC.save();history.replaceState(null,"","#"+onglet);nouvelle();});
+$("suivante").onclick=nouvelle;$("nouvSerie").onclick=()=>{SC.reset(onglet);nouvelle();};
+const h=ONG[location.hash.slice(1)]?location.hash.slice(1):onglet;onglet=h;document.querySelectorAll(".tab").forEach(x=>x.setAttribute("aria-selected",x.dataset.t===h));
 nouvelle();
 </script>
 <script>

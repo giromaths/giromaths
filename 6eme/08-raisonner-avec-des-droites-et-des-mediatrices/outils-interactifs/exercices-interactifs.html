@@ -58,6 +58,8 @@ input.num{font:inherit;width:6em;border:2px solid var(--line);border-radius:8px;
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 .shake{animation:shake .3s}
 </style>
+<style>.score span span{background:none;border:0;padding:0}</style>
+<script src="../../../ressources/outils/scores.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -66,8 +68,10 @@ input.num{font:inherit;width:6em;border:2px solid var(--line);border-radius:8px;
 <p>Des exercices toujours renouvelés, corrigés automatiquement, avec la rédaction On sait que / Or / Donc.</p></header>
 <div class="top">
  <div class="lvl" id="lvl"><button data-e="0" class="on">Normal</button><button data-e="1">Expert ★★★</button></div>
- <div class="score"><span>Réussis : <b id="okc">0</b> / <b id="tot">0</b></span><span>Série : <b id="strk">0</b> 🔥</span></div>
+ <div class="score"><span id="score" aria-live="polite"></span><span>Série : <b id="strk">0</b> 🔥</span></div>
+ <button class="btn sec" id="nouvSerie" type="button">Nouvelle série</button>
 </div>
+<p style="font-size:.85rem;color:var(--muted,#64748b);margin:0 0 8px">Une erreur reste comptée dans « ratés », même si tu corriges ensuite. L'onglet devient vert à partir de 75 % de réussite, rouge sinon (un compteur par onglet et par niveau). « Nouvelle série » remet le compteur de l'onglet à zéro.</p>
 <div class="tabs" id="tabs"></div>
 <div class="card" id="box"></div>
 </div>
@@ -154,23 +158,24 @@ const normalKinds=['A','B','C','N'],expertKinds=['E1','E3'];
 function redactionHTML(c,steps){return steps.map((s,i)=>`${steps.length>1?`<div><b>Étape ${i+1}</b></div>`:''}<div class="red"><b class="kn">On sait que :</b><span>${s.data.map(d=>c.txt(d)).join(' et ')}.</span><b>Or :</b><span>${PROP[s.prop]}</span><b class="dc">Donc :</b><span>${c.txt(s.concl)}.</span></div>`).join('')}
 const REL={par:'parallèles',perp:'perpendiculaires',none:'on ne peut rien dire'};
 // ---------------- moteur ----------------
-let expert=0,cur=null,tabIdx=0,okc=0,tot=0,strk=0;
+let expert=0,cur=null,tabIdx=0,strk=0,GS=null;
+const cid=()=>(expert?"e":"n")+tabIdx;
 const TABS=[];
-function ctxFor(box){let att=0,done=false;const fb=document.createElement('div');
+function ctxFor(box){let att=0,done=false;const id=cid();const fb=document.createElement('div');
  const ctx={box,get done(){return done},
   mcq(host,options,correct){const wrap=document.createElement('div');wrap.className='opts';const bs=options.map((o,i)=>{const b=document.createElement('button');b.className='opt';b.innerHTML=o;b.onclick=()=>pick_(i);wrap.appendChild(b);return b});host.appendChild(wrap);
    const pick_=i=>{if(done||bs[i].disabled)return;const ok=i==correct;if(ok){bs[i].classList.add('good')}else{bs[i].classList.add('bad','shake');bs[i].disabled=true}
     ctx.submit(ok);if(done)bs.forEach((b,j)=>{b.disabled=true;if(j==correct)b.classList.add('good')})};
    ctx.clickOpt=i=>bs[i].click();return bs},
-  submit(ok,hint){if(done)return;if(ok){done=true;okc+=att==0?1:0;tot+=att==0?1:0;if(att==0)strk++;else strk=0;fin(true,att==0)}
-   else{att++;if(att>=2){done=true;tot++;strk=0;fin(false)}else{fb.className='fb ko';fb.innerHTML='Pas tout à fait. '+(hint||'Réessaie !')+' <span class="hint">(1 essai de plus)</span>'}}
+  submit(ok,hint){if(done)return;if(ok){done=true;if(att==0){GS.mark(id,true);strk++;}else strk=0;fin(true,att==0)}
+   else{att++;if(att==1)GS.mark(id,false);if(att>=2){done=true;strk=0;fin(false)}else{fb.className='fb ko';fb.innerHTML='Pas tout à fait. '+(hint||'Réessaie !')+' <span class="hint">(1 essai de plus)</span>'}}
    score()},
   lock:null,fb};
  function fin(ok,first){fb.className='fb '+(ok?'ok':'sol');fb.innerHTML=(ok?(first?'<b>Bravo !</b> ':'<b>Réussi</b> (au 2e essai). '):'<b>Voici la correction.</b> ')+(cur.sol?cur.sol():'');ctx.lock&&ctx.lock();
   nextBtn.className='btn';nextBtn.disabled=false;ctx.onDone&&ctx.onDone()}
  const nextBtn=document.createElement('button');nextBtn.textContent='Exercice suivant ▶';nextBtn.className='btn sec';nextBtn.onclick=()=>run();ctx.nextBtn=nextBtn;return ctx}
-function score(){$('okc').textContent=okc;$('tot').textContent=tot;$('strk').textContent=strk}
-function run(){const box=$('box');box.innerHTML='';const ctx=ctxFor(box);cur=TABS[tabIdx].gen(ctx,expert);window.__cur=cur;cur.ctx=ctx;
+function score(){GS.paint(cid());$('strk').textContent=strk}
+function run(){const box=$('box');box.innerHTML='';const ctx=ctxFor(box);cur=TABS[tabIdx].gen(ctx,expert);window.__cur=cur;cur.ctx=ctx;GS.cur=cid();GS.save();score();
  const row=document.createElement('div');row.className='row';box.appendChild(ctx.fb);row.appendChild(ctx.nextBtn);box.appendChild(row)}
 function buildTabs(){const t=$('tabs');t.innerHTML='';TABS.forEach((x,i)=>{const b=document.createElement('button');b.className='chip'+(i==tabIdx?' on':'');b.textContent=x.title;b.onclick=()=>{tabIdx=i;buildTabs();run()};t.appendChild(b)})}
 $('lvl').querySelectorAll('button').forEach(b=>b.onclick=()=>{expert=+b.dataset.e;$('lvl').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));run()});
@@ -426,6 +431,9 @@ TABS.push({title:'9 · Lire une figure',gen(ctx,ex){
  return{sol:()=>`<div class="red"><b class="kn">On sait que :</b><span>(d${SUB[asked.nm]}) est perpendiculaire à ${seg} et passe par son milieu.</span><b>Or :</b><span>${PROP.DEF||'la médiatrice d’un segment est la droite perpendiculaire à ce segment qui passe par son milieu.'}</span><b class="dc">Donc :</b><span>(d${SUB[asked.nm]}) est la médiatrice de ${seg}.</span></div>`+[0,1,2,3].filter(i=>i!=asked.nm).map(why).join('<br>'),
   solve(){ctx.clickOpt(asked.nm)},wrong(){ctx.clickOpt((asked.nm+1)%4)}}}});
 
+GS=GMScores.counters("giromaths-6e-s8-exercices-v1",TABS.flatMap((t,i)=>["n"+i,"e"+i]),id=>(id[0]==="e")===!!expert?$("tabs").children[+id.slice(1)]:null);
+if(GS.cur){expert=GS.cur[0]==="e"?1:0;tabIdx=+GS.cur.slice(1);$("lvl").querySelectorAll("button").forEach(x=>x.classList.toggle("on",+x.dataset.e===expert));}
+$("nouvSerie").onclick=()=>{GS.reset(cid());run();};
 buildTabs();run();
 </script>
 </body></html>
