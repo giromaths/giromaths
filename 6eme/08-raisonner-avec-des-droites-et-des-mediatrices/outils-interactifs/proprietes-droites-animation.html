@@ -110,6 +110,12 @@ const rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.floor(Math.random()*a.leng
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function el(n,a,p){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e}
 
+function fixLabels(ts,x0,x1,y0,y1){const B=ts.map(e=>{const w=e.textContent.length*9.5+10,h=22;return{e,w,h,x:+e.getAttribute('x'),y:+e.getAttribute('y')-6}});
+ const cl=b=>{b.x=Math.max(x0+b.w/2,Math.min(x1-b.w/2,b.x));b.y=Math.max(y0+b.h/2,Math.min(y1-b.h/2,b.y))};B.forEach(cl);
+ for(let it=0;it<30;it++){let mv=false;for(let i=0;i<B.length;i++)for(let j=i+1;j<B.length;j++){const a=B[i],b=B[j],ox=(a.w+b.w)/2-Math.abs(a.x-b.x),oy=(a.h+b.h)/2-Math.abs(a.y-b.y);
+   if(ox>0&&oy>0){mv=true;if(oy<=ox){const s=a.y<=b.y?-1:1;a.y+=s*(oy/2+1);b.y-=s*(oy/2+1)}else{const s=a.x<=b.x?-1:1;a.x+=s*(ox/2+1);b.x-=s*(ox/2+1)}}}
+  B.forEach(cl);if(!mv)break}
+ B.forEach(b=>{b.e.setAttribute('x',b.x);b.e.setAttribute('y',b.y+6);b.e.setAttribute('stroke','#fff');b.e.setAttribute('stroke-width',5);b.e.setAttribute('paint-order','stroke');b.e.setAttribute('stroke-linejoin','round')})}
 // ---------- génération d'un cas ----------
 function newCase(){
  const t=mode?mode:pick([1,2,3]);const nm=shuffle(NAMES)[0].slice();const N=i=>'('+nm[i]+')';
@@ -135,7 +141,7 @@ function pt(a,b){const f=frame();return[C.x+f.u[0]*a+f.n[0]*b,C.y+f.u[1]*a+f.n[1
 const COL=['#334155','#334155','#334155'],KN='#2563eb',DE='#dc2626';
 function ln(a1,b1,a2,b2,col,id,lab,la,lb,extra){const p=pt(a1,b1),q=pt(a2,b2);
  const l=el('line',{x1:p[0],y1:p[1],x2:q[0],y2:q[1],stroke:col,'stroke-width':4,'stroke-linecap':'round',id:id||''});
- if(lab){const r=pt(la,lb);el('text',{x:r[0],y:r[1],'font-size':18,'font-weight':700,fill:col,'text-anchor':'middle'}).textContent=lab}return l}
+ if(lab){const r=pt(la,lb);el('text',{x:r[0],y:r[1],'font-size':18,'font-weight':700,fill:col,'text-anchor':'middle',class:'nm'}).textContent=lab}return l}
 function rtang(a,b,sa,sb,col,cls){const k=17,P0=pt(a+sa*k,b),P1=pt(a+sa*k,b+sb*k),P2=pt(a,b+sb*k);return el('polyline',{points:[P0,P1,P2].map(p=>p.join(',')).join(' '),fill:'none',stroke:col,'stroke-width':3,class:cls||''})}
 function chev(a,b,col,vert,cls,n){n=n||1;const f=frame(),w=vert?f.n:f.u,v=vert?f.u:f.n;const g=el('g',{class:cls||''});
  for(let k=0;k<n;k++){const d=k*10;const m=vert?pt(a,b+d):pt(a+d,b);el('polyline',{points:`${m[0]-w[0]*8+v[0]*8},${m[1]-w[1]*8+v[1]*8} ${m[0]},${m[1]} ${m[0]-w[0]*8-v[0]*8},${m[1]-w[1]*8-v[1]*8}`,fill:'none',stroke:col,'stroke-width':3.4,'stroke-linecap':'round'},g)}return g}
@@ -148,7 +154,8 @@ function clueSpot(i){const t=G.type;
  if(t==1)return i==0?[G.offY,0]:[G.offZ,0];
  if(t==2)return i==0?[-170,(G.offY+G.offZ)/2]:[G.xa,G.offY];
  return i==0?[-150,(G.offX+G.offY)/2]:[130,(G.offX+G.offZ)/2];}
-function draw(){
+function draw(){draw0();fixLabels([...svg.querySelectorAll('text.nm')],-24,624,4,416)}
+function draw0(){
  svg.innerHTML='';const g=G,L=250,t=g.type,done=g.phase>=3;
  const lab=(i,la,lb)=>[g.N(i),la,lb];
  if(t==1){
