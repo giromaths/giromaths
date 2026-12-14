@@ -85,8 +85,8 @@ const PROP={
  A:"si deux droites sont perpendiculaires à une même droite, alors elles sont parallèles entre elles.",
  B:"si deux droites sont parallèles et si une troisième droite est perpendiculaire à l’une, alors elle est perpendiculaire à l’autre.",
  C:"si deux droites sont parallèles à une même droite, alors elles sont parallèles entre elles.",
- D:"si un point M appartient à la médiatrice de [AB], alors il est à égale distance de A et de B : MA = MB.",
- E:"si un point M est tel que MA = MB, alors il appartient à la médiatrice de [AB].",
+ D:"si un point appartient à la médiatrice d’un segment, alors il est à égale distance des extrémités de ce segment.",
+ E:"si un point est à égale distance des extrémités d’un segment, alors il appartient à la médiatrice de ce segment.",
  F1:"si deux droites sont perpendiculaires à une même droite, alors elles sont perpendiculaires entre elles.",
  F2:"si deux droites sont parallèles et si une troisième droite est perpendiculaire à l’une, alors elle est parallèle à l’autre.",
  F3:"si deux droites sont parallèles à une même droite, alors elles sont perpendiculaires entre elles.",
@@ -360,24 +360,7 @@ TABS.push({title:'6 · Placer des points',gen(ctx,ex){
  return{sol:()=>kind=='eq'?`Les points à égale distance de A et de B sont sur la médiatrice de [AB] (droite pointillée verte, perpendiculaire à [AB] en son milieu).`:kind=='mid'?'Le milieu est à 3,5 cm de chaque extrémité (AB = '+fmt(dAB)+' cm).':kind=='eqr'?`N est sur la médiatrice de [AB], à ${fmt(rr)} cm de A : on trace un arc de cercle de centre A et de rayon ${fmt(rr)} cm, qui coupe la médiatrice (il y a deux positions possibles, de part et d’autre de [AB]).`:'Le point O est à l’intersection des médiatrices de [AB] et de [AC] : c’est le centre du cercle passant par A, B et C.',
   solve(){place(goodPt())},wrong(){place([60,60])},compass:{inters:ptsI,snaps,get traces(){return traces}}}}});
 
-// ---------------- 7. remettre dans l'ordre ----------------
-const SEQS=[
- {t:'Construire la médiatrice de [AB] à la règle non graduée et au compas',s:['Tracer le segment [AB].','Avec le compas, tracer un arc de cercle de centre A (rayon plus grand que la moitié de AB).','Avec le même écartement, tracer un arc de cercle de centre B : il coupe le premier arc en M et en N.','Tracer la droite (MN) : c’est la médiatrice de [AB].']},
- {t:'Construire la médiatrice de [AB] à la règle graduée et à l’équerre',s:['Tracer le segment [AB] et mesurer sa longueur.','Calculer la moitié de la longueur et placer le milieu I de [AB].','Placer l’équerre pour tracer la perpendiculaire à (AB) passant par I.','Coder la figure : l’angle droit en I et les deux longueurs égales IA et IB.']},
- {t:'Placer le milieu d’un segment [WE] au compas',s:['Tracer le segment [WE].','Tracer deux arcs de même rayon, centrés en W puis en E, qui se coupent en M et N.','Tracer la droite (MN).','Placer I à l’intersection de (MN) et de [WE] : c’est le milieu.']},
-];
-TABS.push({title:'7 · Remettre dans l’ordre',gen(ctx,ex){
- const box=ctx.box;let items,title;
- if(ex){const c=lineCase(pick(['A','B','C']));const st=c.steps[0];title='Expert : remets dans l’ordre les trois lignes de la rédaction.';
-  items=[`<b class="kn">On sait que :</b> ${st.data.map(d=>c.txt(d)).join(' et ')}.`,`<b>Or :</b> ${PROP[st.prop]}`,`<b class="dc">Donc :</b> ${c.txt(st.concl)}.`];}
- else{const q=pick(SEQS);title=q.t+' : clique sur les étapes dans le bon ordre.';items=q.s}
- box.appendChild(H('p','q',title));
- const order=shuffle(items.map((_,i)=>i));let next=0;const wrap=H('div','steps');box.appendChild(wrap);
- const bs=order.map(i=>{const b=H('button','stp',items[i]);b.onclick=()=>{if(b.classList.contains('used')||ctx.done)return;if(i==next){b.classList.add('used');b.insertAdjacentHTML('afterbegin',`<span class="n">${next+1}.</span> `);next++;if(next==items.length)ctx.submit(true)}else{b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),350);ctx.submit(false,'Ce n’est pas la prochaine étape.')}};wrap.appendChild(b);return b});
- ctx.lock=()=>{bs.forEach((b,k)=>{b.disabled=true;if(!b.classList.contains('used')){}})};
- return{sol:()=>'<ol>'+items.map(t=>`<li>${t}</li>`).join('')+'</ol>',solve(){for(let k=0;k<items.length;k++){bs[order.indexOf(k)].click()}},wrong(){const w=order.indexOf(1);bs[w].click()}}}});
-
-// ---------------- 8. vrai ou faux ----------------
+// ---------------- 7. vrai ou faux ----------------
 const VF=[
  ['Si (d₁) // (d₂) et (d₂) // (d₃), alors (d₁) // (d₃).',true,'Deux droites parallèles à une même troisième sont parallèles entre elles (propriété 3).'],
  ['Si (d₁) ⊥ (d₂) et (d₂) ⊥ (d₃), alors (d₁) ⊥ (d₃).',false,'Deux droites perpendiculaires à une même droite sont parallèles : (d₁) // (d₃).'],
@@ -396,12 +379,12 @@ const VF=[
  ['Si deux droites sont parallèles à une même droite, alors elles sont perpendiculaires entre elles.',false,'Elles sont parallèles entre elles.'],
  ['Si (d) est la médiatrice de [AB] et M ∈ (d) avec MA = 4 cm, alors MB = 4 cm.',true,'MB = MA car M est sur la médiatrice.']
 ];
-TABS.push({title:'8 · Vrai ou faux ?',gen(ctx,ex){
+TABS.push({title:'7 · Vrai ou faux ?',gen(ctx,ex){
  const it=pick(VF);ctx.box.appendChild(H('p','q','Vrai ou faux ?'));ctx.box.appendChild(H('div','fr',it[0]));ctx.mcq(ctx.box,['Vrai','Faux'],it[1]?0:1);
  return{sol:()=>`<b>${it[1]?'Vrai':'Faux'}.</b> ${it[2]}`,solve(){ctx.clickOpt(it[1]?0:1)},wrong(){ctx.clickOpt(it[1]?1:0)}}}});
 
 // ---------------- 9. lire une figure ----------------
-TABS.push({title:'9 · Lire une figure',gen(ctx,ex){
+TABS.push({title:'8 · Lire une figure',gen(ctx,ex){
  const box=ctx.box,svg=mkSvg(600,400),SUB=['₁','₂','₃','₄'];
  const L=shuffle(['AB','CD','EF','GH']).map(x=>x),cells=[[150,100],[450,100],[150,300],[450,300]];
  // 4 segments : 0 et 1 = médiatrice vraie ; 2 = passe par le milieu mais oblique ; 3 = perpendiculaire mais pas au milieu
