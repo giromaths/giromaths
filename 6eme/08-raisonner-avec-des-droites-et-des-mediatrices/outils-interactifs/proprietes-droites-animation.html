@@ -81,7 +81,7 @@ svg{width:100%;height:auto;display:block;background:#fff;border-radius:10px}
 </div>
 
 <div class="grid">
- <div class="card"><svg id="fig" viewBox="0 0 600 420" role="img" aria-label="Figure"></svg>
+ <div class="card"><svg id="fig" viewBox="-30 0 660 420" role="img" aria-label="Figure"></svg>
   <div class="leg"><i style="background:#2563eb"></i><span style="color:#2563eb">bleu = ce que l’on sait</span> &nbsp; <i style="background:#dc2626"></i><span style="color:#dc2626">rouge = ce que l’on en déduit</span></div>
   <div class="ctl"><label>Faire tourner la figure <input type="range" id="rot" min="-40" max="40" value="0"></label></div></div>
  <div>
@@ -104,7 +104,7 @@ const PROP={
  F2:"si deux droites sont parallèles et qu’une troisième droite est perpendiculaire à l’une, alors elle est parallèle à l’autre.",
  F3:"si deux droites sont parallèles à une même troisième droite, alors elles sont perpendiculaires entre elles."
 };
-const NAMES=[["d₁","d₂","d₃"],["AB","CD","EF"],["a","b","c"],["xy","uv","st"]];
+const NAMES=[["d₁","d₂","d₃"]];
 let G=null,mode=0,pts=0,streak=0,perfect=true;
 const rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.floor(Math.random()*a.length)];
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
@@ -216,7 +216,7 @@ function finish(){
  msg(perfect?pick(c)+' Sans faute : +1 point bonus.':'Bien vu ! La rédaction est complète. Retente sans erreur pour la série !','ok');
  const q=$('quiz');q.innerHTML='';const b=document.createElement('button');b.className='btn';b.textContent='Nouveau cas ▶';b.onclick=start;q.appendChild(b);
 }
-function start(){G=newCase();perfect=true;draw();frames();msg('Observe la figure : clique sur les ? pour découvrir ce que l’on sait.','info');quizClues()}
+function start(){G=newCase();perfect=true;G.found=[true,true];G.phase=1;draw();frames();msg('Voici ce que l’on sait (en bleu sur la figure). Quelle propriété du cours peut-on utiliser ?','info');quizProp()}
 $('rot').oninput=()=>{if(G){draw()}};
 document.querySelectorAll('#modes .chip').forEach(b=>b.onclick=()=>{document.querySelectorAll('#modes .chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');mode=+b.dataset.m;start()});
 start();
