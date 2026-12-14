@@ -108,7 +108,7 @@ footer{margin-top:28px;color:var(--muted);font-size:.82rem;text-align:center}
 table.mult td{position:relative}
 table.mult tr.top td{border-top:2px solid var(--ink)}
 table.mult tr.top td:first-child{border-top:0}
-</style>
+.lvls{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 8px;align-items:center}.lvls:before{content:'Niveau :';font:600 .85rem Inter,sans-serif;color:var(--muted);margin-right:4px}.lvl{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:3px 12px;font:700 .9rem Inter,sans-serif;cursor:pointer}.lvl[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--bg)}.tabs{gap:6px}.tab{padding:5px 11px;font-size:.85rem}</style>
 </head>
 <body>
 <div class="wrap">
@@ -118,6 +118,7 @@ table.mult tr.top td:first-child{border-top:0}
   <p>Des séries d'exercices qui changent à chaque fois. Réponds, vérifie, puis regarde la correction détaillée si besoin.</p>
 </header>
 <nav class="tabs" role="tablist" id="tabs"></nav>
+<div class="lvls" id="lvls" role="group" aria-label="Niveau"></div>
 <div class="bar">
   <span class="score" id="score">0 / 0</span>
   <div class="progress"><span id="prog"></span></div>
@@ -222,13 +223,7 @@ const RGS=["unités","dizaines","centaines","unités de mille","dizaines de mill
 const RGSN=["des unités","des dizaines","des centaines","des unités de mille","des dizaines de mille","des centaines de mille","des unités de million","des dizaines de million","des centaines de million","des unités de milliard"];
 const POW=[1,10,100,1e3,1e4,1e5,1e6,1e7,1e8,1e9];
 function cond(n){return n;}
-/* ---------- 1. Écrire en chiffres ---------- */
-function gChiffres(){
-  const nc=R(2,4);let n=nombre(nc);if(n<1000||n>=9e9||!sansAmbigu(n))return gChiffres();
-  const s=lettres(n);
-  return {txt:`<b>${s}</b>`,txtp:true,kind:"num",sol:E(n),cons:"Écrire ce nombre en chiffres",
-    steps:[`On repère les mots qui désignent les classes : ${s.replace(/(milliards?|millions?|mille)/g,"<b>$1</b>")}.`,`On écrit trois chiffres pour chaque classe (sauf pour la plus grande), sans oublier les zéros : ${M("<b>"+NF(n)+"</b>")}.`]};
-}
+const PREC=[[10,"à la dizaine"],[100,"à la centaine"],[1000,"au millier"],[1e4,"à la dizaine de mille"],[1e5,"à la centaine de mille"],[1e6,"au million"],[1e7,"à la dizaine de million"]];
 /* ---------- 2. Écrire en lettres ---------- */
 function faute(s){ // introduit une faute d'orthographe plausible (ou null)
   const c=[];
@@ -242,70 +237,124 @@ function faute(s){ // introduit une faute d'orthographe plausible (ou null)
   if(/milliards/.test(s))c.push(s.replace("milliards","milliard"));
   if(/-(?=[a-z])/.test(s)){const k=s.indexOf("-");c.push(s.slice(0,k)+" "+s.slice(k+1));}
   return c.length?pick(c):null;}
+let LVL=0;                                   // 0 = tous les niveaux, 1 à 4 = ★, ★★, ★★★, expert
+const lv=()=>LVL===0?R(1,4):LVL;
+const ri=(a,b)=>R(a,b);
+const digitsN=d=>R(Math.pow(10,d-1),Math.pow(10,d)-1);
+const CLS_NAMES=["des unités","des dizaines","des centaines","des unités de mille","des dizaines de mille","des centaines de mille","des unités de million","des dizaines de million","des centaines de million","des unités de milliard"];
+const NOMBRE_DE=["d'unités","de dizaines","de centaines","de milliers","de dizaines de mille","de centaines de mille","de millions","de dizaines de millions","de centaines de millions","de milliards"];
+/* ===== M1. Lire et écrire ===== */
+function gChiffres(){
+  const L=lv();const nc=L===1?2:L===2?2:L===3?3:4;
+  let n=nombre(nc);
+  if(L===1){n=R(1,9)*1000+R(0,9)*100+R(0,9)*10+R(1,9);if(Math.random()<.5)n=n*10+R(1,9);}
+  if(n<1000||n>=9e9||!sansAmbigu(n))return gChiffres();
+  if(L>=3&&!/\d00|\d0\d\d|\b0/.test(NF(n)+" "))return gChiffres();
+  const s=lettres(n);
+  return {txt:`<b>${s}</b>`,txtp:true,kind:"num",sol:E(n),cons:"Écrire ce nombre en chiffres",
+    steps:[`On repère les mots qui désignent les classes : ${s.replace(/(milliards?|millions?|mille)/g,"<b>$1</b>")}.`,`On écrit trois chiffres pour chaque classe (sauf pour la plus grande), sans oublier les zéros : ${M("<b>"+NF(n)+"</b>")}.`]};
+}
 function gLettres(){
-  const nc=R(2,3);let n=nombre(nc);if(n<1000||n>=9e9||!sansAmbigu(n))return gLettres();
-  const s=lettres(n);const opts=new Set([s]);const f=faute(s);if(f&&f!==s)opts.add(f);
+  const L=lv();const nc=L<=2?2:L===3?3:4;let n=nombre(nc);if(L===1)n=R(1,9)*1000+R(1,9)*100+R(1,9)*10+R(1,9);
+  if(n<1000||n>=9e9||!sansAmbigu(n))return gLettres();
+  const s=lettres(n);
+  if(L>=3&&!/(cents|vingts|quatre-vingt)/.test(s)&&Math.random()<.7)return gLettres();
+  const opts=new Set([s]);const f=faute(s);if(f&&f!==s)opts.add(f);
   let g=0;while(opts.size<3&&g++<50){const d=n+pick([-1,1])*pick([1,10,100,1000,10000])*R(1,3);if(d>0&&sansAmbigu(d)&&String(d).length===String(n).length)opts.add(lettres(d));}
   const o=shuffle([...opts]).map(x=>[x,x]);
   return {txt:M(NF(n)),kind:"qcm",big:true,opts:o,sol:s,cons:"Choisir l'écriture correcte en lettres",
     steps:[`On lit les classes : ${M(NF(n))} se lit « <b>${s.replace(/-/g," ")}</b> ».`,`On met un trait d'union entre chaque mot : <b>${s}</b>.`],
     why:"« vingt » et « cent » prennent un s s'ils sont multipliés et s'ils ne sont pas suivis d'un autre mot ; « mille » est invariable ; « million » et « milliard » s'accordent au pluriel."};
 }
-/* ---------- 3. Chiffre ou nombre de ---------- */
+function gFaute(){ // trouver l'orthographe correcte parmi des variantes : une seule est juste (qcm sur l'orthographe)
+  const L=lv();const nc=L<=2?2:3;let n,s;let g=0;
+  do{n=nombre(nc);s=lettres(n);g++;}while((n<1000||n>=9e9||!sansAmbigu(n)||!/(cents|vingts|quatre-vingt|mille|millions)/.test(s))&&g<200);
+  const f=faute(s);if(!f)return gFaute();
+  const f2=faute(f)||f;
+  const arr=[...new Set([s,f,f2])];if(arr.length<2)return gFaute();
+  return {txt:M(NF(n)),kind:"qcm",big:true,opts:shuffle(arr).map(x=>[x,x]),sol:s,cons:"Quelle écriture en lettres est correcte ?",
+    steps:[`${M(NF(n))} s'écrit « <b>${s}</b> ».`],why:"Trait d'union entre chaque mot ; « mille » invariable ; « vingt » et « cent » prennent un s s'ils sont multipliés et non suivis d'un autre nombre ; « million(s) » et « milliard(s) » s'accordent."};
+}
+/* ===== M2. Chiffre, nombre, rang ===== */
 function gChiffreDes(){
-  const L=R(5,10);let n;do n=R(Math.pow(10,L-1),Math.pow(10,L)-1);while(n>=9e9);
-  const len=String(n).length;
-  const k=R(1,len-1);          // rang (0 = unités) : on évite le rang des unités pour varier
-  const t=R(1,2);
+  const L=lv();const len=L===1?R(4,5):L===2?R(6,7):L===3?R(8,9):R(9,10);let n;do n=digitsN(len);while(n>=9e9);
+  const k=R(1,len-1);const t=R(1,2);
   if(t===1){const d=Math.floor(n/POW[k])%10;
-    return {txt:M(NF(n)),kind:"num",sol:E(d),cons:`Quel est le chiffre ${RGSN[k]} ?`,
-      steps:[`On repère le rang : ${RGS[k]}.`,`Dans ${F(E(n))}, le chiffre ${RGSN[k]} est <b>${d}</b>.`],why:"Le chiffre est un seul symbole entre 0 et 9."};}
+    return {txt:M(NF(n)),kind:"num",sol:E(d),cons:`Quel est le chiffre ${CLS_NAMES[k]} ?`,
+      steps:[`On repère le rang : ${RGS[k]}.`,`Dans ${F(E(n))}, le chiffre ${CLS_NAMES[k]} est <b>${d}</b>.`],why:"Le chiffre est un seul symbole entre 0 et 9."};}
   const nb=Math.floor(n/POW[k]);
-  return {txt:M(NF(n)),kind:"num",sol:E(nb),cons:`Quel est le nombre ${["d'unités","de dizaines","de centaines","de milliers","de dizaines de mille","de centaines de mille","de millions","de dizaines de millions","de centaines de millions","de milliards"][k]} ?`,
-    steps:[`On décompose : ${M(NF(n)+" = ("+NF(nb)+" × "+NF(POW[k])+") + "+NF(n-nb*POW[k]))}.`,`Le nombre ${["d'unités","de dizaines","de centaines","de milliers","de dizaines de mille","de centaines de mille","de millions","de dizaines de millions","de centaines de millions","de milliards"][k]} est <b>${NF(nb)}</b>.`],
+  return {txt:M(NF(n)),kind:"num",sol:E(nb),cons:`Quel est le nombre ${NOMBRE_DE[k]} ?`,
+    steps:[`On décompose : ${M(NF(n)+" = ("+NF(nb)+" × "+NF(POW[k])+") + "+NF(n-nb*POW[k]))}.`,`Le nombre ${NOMBRE_DE[k]} est <b>${NF(nb)}</b>.`],
     why:"Le nombre de dizaines, c'est le nombre écrit tout à gauche du chiffre des unités : on supprime les chiffres à droite."};
 }
-/* ---------- 4. Rang d'un chiffre ---------- */
 function gRang(){
-  const len=R(4,9);let n,k,d;
-  do{n=R(Math.pow(10,len-1),Math.pow(10,len)-1);k=R(0,len-1);d=Math.floor(n/POW[k])%10;}
-  while(n>=9e9||[...String(n)].filter(c=>+c===d).length!==1);
+  const L=lv();const len=L===1?R(4,5):L===2?R(6,7):L===3?R(8,9):9;let n,k,d;
+  do{n=digitsN(len);k=R(0,len-1);d=Math.floor(n/POW[k])%10;}while(n>=9e9||[...String(n)].filter(c=>+c===d).length!==1);
   const bonne=RGS[k];const autres=shuffle(RGS.slice(0,len).filter(x=>x!==bonne)).slice(0,3);
   const opts=shuffle([bonne].concat(autres)).map(x=>[x,x]);
-  return {txt:M(NF(n).replace(String(d),"<u>"+d+"</u>")),txtp:true,kind:"qcm",big:true,opts,sol:bonne,cons:`Dans ce nombre, le chiffre ${d} est le chiffre des…`,
+  return {txt:M(NF(n).replace(String(d),"<u>"+d+"</u>")),kind:"qcm",big:true,opts,sol:bonne,cons:`Dans ce nombre, le chiffre ${d} est le chiffre des…`,
     steps:[`En partant de la droite : unités, dizaines, centaines, unités de mille, dizaines de mille…`,`Dans ${F(E(n))}, le chiffre ${d} est à la place des <b>${bonne}</b>.`]};
 }
-/* ---------- 5. Décomposer ---------- */
+function gClasses(){
+  const L=lv();const nc=L<=2?2:3;let n;do n=nombre(nc);while(n<1000||n>=9e9);
+  const cl=[Math.floor(n/1e9),Math.floor(n/1e6)%1000,Math.floor(n/1e3)%1000,n%1000];const nm=["milliards","millions","milliers","unités"];
+  const idx=[0,1,2,3].filter(i=>cl.slice(0,i).every(x=>x===0)&&(i===3||true)&&n>=[1e9,1e6,1e3,1][i]);
+  const first=idx[0];const parts=idx.map(i=>({v:cl[i],nm:nm[i]}));
+  const ask=pick(parts.filter(p=>p.nm!=="unités"||parts.length>1));
+  const txt=parts.map(p=>p===ask?`… ${p.nm}`:`${p.v} ${p.nm}`).join(", ").replace(/, ([^,]*)$/," et $1");
+  return {txt:M(NF(n))+` est égal à ${txt}.`,txtp:true,kind:"num",sol:E(ask.v),cons:"Compléter avec le nombre qui convient",
+    steps:[`On lit ${F(E(n))} par classes : ${parts.map(p=>`<b>${p.v}</b> ${p.nm}`).join(", ")}.`,`Le nombre cherché est <b>${ask.v}</b>.`]};
+}
+/* ===== M3. Décomposer ===== */
 function gDecomp(){
-  const t=R(1,3);
-  if(t===1){const n=R(1,9)*1e4+R(1,9)*1e3+R(0,9)*100+R(1,9)*10+R(1,9);const s=String(n);
-    const pos=pick([1,2,3]),val=+s[pos]*Math.pow(10,s.length-1-pos);
-    const parts=[...s].map((c,i)=>+c*Math.pow(10,s.length-1-i)).filter(v=>v>0);
-    const txt=[...s].map((c,i)=>+c*Math.pow(10,s.length-1-i)).map((v,i)=>v===0?null:(i===pos?"…":NF(v))).filter(x=>x!==null).join(" + ");
-    if(val===0)return gDecomp();
-    return {txt:M(NF(n)+" = "+txt),kind:"num",sol:E(val),cons:"Compléter la décomposition additive",steps:[`${F(E(n))} = ${M(parts.map(NF).join(" + "))}.`,`Le terme manquant est <b>${NF(val)}</b>.`]};}
-  if(t===2){const a=R(1,9),b=R(0,9),c=R(0,9),d=R(1,9),e=R(1,9);const n=a*1e4+b*1e3+c*100+d*10+e;
-    const txt=`(${a} × 10 000) + (${b} × 1 000) + (${c} × 100) + (${d} × 10) + (${e} × 1)`;
-    return {txt:M(txt),kind:"num",sol:E(n),cons:"Écrire ce nombre",steps:[`${M(a+" × 10 000 = "+NF(a*1e4)+" ; "+b+" × 1 000 = "+NF(b*1e3)+" ; "+c+" × 100 = "+NF(c*100)+" ; "+d+" × 10 = "+NF(d*10)+" ; "+e+" × 1 = "+e)}`,`On additionne : <b>${NF(n)}</b>.`]};}
-  const m=R(2,9),c=R(1,9),u=R(1,9);const n=m*1000+c*10+u; // trous : centaines absentes → 0
+  const L=lv();const D=L+3;const t=R(1,3);
+  if(t===1){let n;do n=digitsN(D);while([...String(n)].filter(c=>c==="0").length>D-3);const s=String(n);
+    const comps=[...s].map((c,i)=>+c*Math.pow(10,s.length-1-i));const nz=comps.map((v,i)=>v>0?i:-1).filter(i=>i>=0);const pos=pick(nz);
+    const txt=comps.map((v,i)=>v===0?null:(i===pos?"…":NF(v))).filter(x=>x!==null).join(" + ");
+    return {txt:M(NF(n)+" = "+txt),kind:"num",sol:E(comps[pos]),cons:"Compléter la décomposition additive",steps:[`${F(E(n))} = ${M(comps.filter(v=>v>0).map(NF).join(" + "))}.`,`Le terme manquant est <b>${NF(comps[pos])}</b>.`]};}
+  if(t===2){const ds=[];for(let i=0;i<D;i++)ds.push(i===0?R(1,9):R(0,9));const n=ds.reduce((a,c)=>a*10+c,0);
+    const txt=ds.map((c,i)=>`(${c} × ${NF(Math.pow(10,D-1-i))})`).join(" + ");
+    return {txt:M(txt),kind:"num",sol:E(n),cons:"Écrire ce nombre",steps:[M(ds.map((c,i)=>`${c} × ${NF(Math.pow(10,D-1-i))} = ${NF(c*Math.pow(10,D-1-i))}`).join(" ; ")),`On additionne : <b>${NF(n)}</b>.`]};}
+  const m=R(2,9),c=R(1,9),u=R(1,9);const n=m*1000+c*10+u;
   return {txt:M(`(${m} × 1 000) + (${c} × 10) + ${u}`),kind:"num",sol:E(n),cons:"Écrire ce nombre (attention au chiffre des centaines)",
     steps:[`${m} × 1 000 = ${NF(m*1000)} ; ${c} × 10 = ${c*10}.`,`Il n'y a pas de centaines : le chiffre des centaines est 0. Le nombre est <b>${NF(n)}</b>.`]};
 }
-/* ---------- 6. Ranger ---------- */
-function gRanger(){
-  let vals;
-  do{const base=R(1000,9999);const ch=[...String(base)];
-    const c=new Set([base]);while(c.size<5){const a=[...ch];const i=R(0,3),j=R(0,3);if(i!==j)[a[i],a[j]]=[a[j],a[i]];const v=+a.join("");if(v>=1000)c.add(v);if(c.size<5&&Math.random()<.2)c.add(base+R(1,9)*pick([1,10,100]));}
-    vals=shuffle([...c]).slice(0,R(4,5));}while(new Set(vals).size!==vals.length);
-  const cr=Math.random()<.6;const sorted=vals.slice().sort((p,q)=>cr?p-q:q-p);const it=vals.map(E);
-  return {txt:M(vals.map(NF).join(" &nbsp;;&nbsp; ")),kind:"order",items:it,sol:sorted.map(E),cr,
-    cons:`Ranger dans l'ordre <b>${cr?"croissant":"décroissant"}</b> (${cr?"du plus petit au plus grand":"du plus grand au plus petit"}) : glisse chaque nombre dans une case`,
-    steps:["On compare d'abord les chiffres des milliers, puis des centaines, puis des dizaines, puis des unités.",M(sorted.map(NF).join(cr?LT:GT))]};
+function gPlusGrand(){
+  const L=lv();const D=L+3;const ds=shuffle([0,1,2,3,4,5,6,7,8,9]).slice(0,D);const grand=Math.random()<.5;
+  const sorted=ds.slice().sort((a,b)=>grand?b-a:a-b);
+  let res;if(grand)res=+sorted.join("");else{const nz=sorted.filter(x=>x>0)[0];const rest=sorted.slice();rest.splice(rest.indexOf(nz),1);res=+([nz].concat(rest)).join("");}
+  return {txt:M(ds.join(" ; ")),kind:"num",sol:E(res),cons:`Avec chacun de ces chiffres une seule fois, écrire le plus ${grand?"grand":"petit"} nombre possible (un nombre ne commence pas par 0)`,
+    steps:[grand?"Pour le plus grand nombre, on place les chiffres du plus grand au plus petit.":"Pour le plus petit nombre, on place les chiffres du plus petit au plus grand, mais le premier chiffre ne peut pas être 0 : on prend le plus petit chiffre différent de 0.",`Résultat : <b>${NF(res)}</b>.`]};
 }
-/* ---------- 7. Ordre de grandeur d'un nombre ---------- */
-const PREC=[[10,"à la dizaine"],[100,"à la centaine"],[1000,"au millier"],[1e4,"à la dizaine de mille"],[1e5,"à la centaine de mille"],[1e6,"au million"],[1e7,"à la dizaine de million"]];
+/* ===== M4. Comparer, ranger, suites ===== */
+function gCompare(){
+  const L=lv();const D=L+3;let a=digitsN(D),b;const p=R(1,D-1);
+  const base=String(a);b=+(base.slice(0,p)+String((+base[p]+R(1,3))%10)+base.slice(p+1).split("").map(()=>R(0,9)).join(""));
+  if(b<Math.pow(10,D-1)||b===a)return gCompare();
+  const sol=a<b?"<":">";const [x,y]=[a,b];
+  return {txt:M(`${NF(x)} … ${NF(y)}`),kind:"qcm",big:true,opts:[["<","&lt;"],[">","&gt;"],["=","="]],sol:sol,cons:"Choisir le bon signe de comparaison",
+    steps:[`On compare les chiffres de gauche à droite : le premier rang où ils diffèrent donne la réponse.`,M(`${NF(x)} ${sol==="<"?"&lt;":"&gt;"} ${NF(y)}`)]};
+}
+function gRanger(){
+  const L=lv();const D=L+3,K=L<=2?4:5;let vals;
+  do{const base=digitsN(D);const ch=[...String(base)];const c=new Set([base]);let g=0;
+    while(c.size<K&&g++<200){const a=[...ch];const i=R(0,D-1),j=R(0,D-1);if(i!==j)[a[i],a[j]]=[a[j],a[i]];const v=+a.join("");if(String(v).length===D)c.add(v);}
+    vals=shuffle([...c]);}while(vals.length<K||vals.some(v=>E(v)>=9e15));
+  const cr=Math.random()<.6;const sorted=vals.slice().sort((p,q)=>cr?p-q:q-p);
+  return {txt:M(vals.map(NF).join(" &nbsp;;&nbsp; ")),kind:"order",items:vals.map(E),sol:sorted.map(E),cr,
+    cons:`Ranger dans l'ordre <b>${cr?"croissant":"décroissant"}</b> (${cr?"du plus petit au plus grand":"du plus grand au plus petit"}) : glisse chaque nombre dans une case`,
+    steps:["On compare d'abord les chiffres de plus grand rang (à gauche), puis les suivants.",M(sorted.map(NF).join(cr?LT:GT))]};
+}
+function gSuite(){
+  const L=lv();const steps=[[10,100,5],[100,1000,50],[1000,10000,500],[10000,100000,2500]][L-1];const st=pick(steps);
+  const up=Math.random()<.7;const start=up?R(1,60)*st:R(20,80)*st;const sq=[0,1,2,3].map(i=>start+(up?1:-1)*i*st);const nxt=start+(up?4:-4)*st;
+  if(nxt<=0)return gSuite();
+  return {txt:M(sq.map(NF).join(" ; ")+" ; …"),kind:"num",sol:E(nxt),cons:"Quel est le nombre suivant dans cette suite ?",
+    steps:[`D'un nombre au suivant, on ${up?"ajoute":"enlève"} ${NF(st)}.`,M(`${NF(sq[3])} ${up?"+":"−"} ${NF(st)} = <b>${NF(nxt)}</b>`)]};
+}
+/* ===== M5. Ordres de grandeur ===== */
 function gOGnombre(){
-  const k=R(0,PREC.length-1),[p,lab]=PREC[k];
+  const L=lv();const rg=[[0,2],[1,3],[3,5],[4,6]][L-1];const k=R(rg[0],rg[1]),[p,lab]=PREC[k];
   const mx=Math.min(999,Math.floor(8.9e9/p)-1);let n;
   do n=R(2,mx)*p+R(1,p-1);while(n%p===p/2||n>=9e9);
   const r=Math.round(n/p)*p,fl=Math.floor(n/p)*p,ce=fl+p;
@@ -315,31 +364,45 @@ function gOGnombre(){
     steps:[`On cherche le multiple de ${NF(p)} le plus proche de ${F(E(n))}.`,`Il est compris entre ${F(E(fl))} et ${F(E(ce))} ; il est plus proche de <b>${NF(r)}</b>.`],
     why:"Un ordre de grandeur est un nombre proche, plus simple à lire et à utiliser en calcul mental."};
 }
-/* ---------- 8. Ordre de grandeur d'un calcul ---------- */
 function arr1(n){const p=Math.pow(10,String(n).length-1);return Math.round(n/p)*p;}
 function gOGcalcul(){
-  const t=R(1,3);let txt,r,E0,steps;
-  if(t===1){const a=R(120,9900),b=R(120,9900),c=R(120,9900);const A=arr1(a),B=arr1(b),C=arr1(c);r=A+B+C;E0=a+b+c;
-    if(r===E0)return gOGcalcul();txt=`${NF(a)} + ${NF(b)} + ${NF(c)}`;steps=[M(`${NF(a)} ≈ ${NF(A)} ; ${NF(b)} ≈ ${NF(B)} ; ${NF(c)} ≈ ${NF(C)}`),M(`${NF(A)} + ${NF(B)} + ${NF(C)} = <b>${NF(r)}</b>`)];}
+  const L=lv();const t=L===1?1:L===2?pick([1,3]):pick([2,3]);let txt,r,E0,steps;
+  if(t===1){const a=R(120,9900),b=R(120,9900),c=L===1?0:R(120,9900);const A=arr1(a),B=arr1(b),C=c?arr1(c):0;r=A+B+C;E0=a+b+c;
+    if(r===E0)return gOGcalcul();txt=[a,b,c].filter(x=>x).map(NF).join(" + ");steps=[M([a,b,c].filter(x=>x).map((x,i)=>`${NF(x)} ≈ ${NF([A,B,C][i])}`).join(" ; ")),M(`${[A,B,C].filter(x=>x).map(NF).join(" + ")} = <b>${NF(r)}</b>`)];}
   else if(t===2){const a=R(120,990),b=R(11,99);const A=arr1(a),B=arr1(b);r=A*B;E0=a*b;
     if(a%100===0||b%10===0)return gOGcalcul();txt=`${NF(a)} × ${NF(b)}`;steps=[M(`${NF(a)} ≈ ${NF(A)} ; ${NF(b)} ≈ ${NF(B)}`),M(`${NF(A)} × ${NF(B)} = <b>${NF(r)}</b>`)];}
-  else{const a=R(2000,9900),b=R(150,990);const A=arr1(a),B=arr1(b);r=A-B;E0=a-b;if(r<=0)return gOGcalcul();txt=`${NF(a)} − ${NF(b)}`;steps=[M(`${NF(a)} ≈ ${NF(A)} ; ${NF(b)} ≈ ${NF(B)}`),M(`${NF(A)} − ${NF(B)} = <b>${NF(r)}</b>`)];}
+  else{const a=R(2000,99000),b=R(150,9900);const A=arr1(a),B=arr1(b);r=A-B;E0=a-b;if(r<=0)return gOGcalcul();txt=`${NF(a)} − ${NF(b)}`;steps=[M(`${NF(a)} ≈ ${NF(A)} ; ${NF(b)} ≈ ${NF(B)}`),M(`${NF(A)} − ${NF(B)} = <b>${NF(r)}</b>`)];}
   if(Math.abs(r-E0)/E0>.3)return gOGcalcul();
   const o=shuffle([r,r*10,r/10].filter(Number.isInteger)).map(x=>[String(x),fmt(E(x))]);
   if(o.length<3)return gOGcalcul();
   return {txt:M(txt),kind:"qcm",opts:o,sol:String(r),cons:"Choisir un ordre de grandeur du résultat (sans poser le calcul)",steps:steps.concat([`Résultat exact : ${F(E(E0))} : cet ordre de grandeur est bien proche.`]),why:"On remplace chaque nombre par un nombre proche qui permet de calculer mentalement."};
 }
-/* ---------- 9. Par 10, 100, 1 000 ---------- */
+const OBJ=[["jeux vidéo",[29,39,49,59]],["livres",[11,19,21,31]],["sacs à dos",[19,29,39,49]],["gourdes",[8,12,18,28]],["cahiers",[3,4,6,7]],["casquettes",[9,11,14,19]],["tee-shirts",[9,12,15,19]],["posters",[6,8,11,14]],["calculatrices",[19,22,29,39]],["classeurs",[4,6,7,9]]];
+const NOM=["Hugo","Emma","Paul","Léa","Inès","Tom","Maé","Lina","Noah"];
+function achats(k,big){const pool=shuffle(OBJ).slice(0,k);return pool.map(([nom,prix])=>({nom,pu:pick(prix),q:big?R(3,9):R(2,4)}));}
+const ap=v=>{const r=Math.round(v/10)*10;return r===0?v:r;};
+function gAssez(){
+  const L=lv();const k=L<=2?2:3,it=achats(k,L>=3),exact=it.reduce((s,x)=>s+x.pu*x.q,0);
+  const og=it.reduce((s,x)=>s+ap(x.pu)*x.q,0);
+  const budget=Math.round((exact+pick([-1,1])*R(15,40))/10)*10;
+  if(budget<30||Math.abs(og-budget)<8||(og<budget)!==(exact<budget))return gAssez();
+  const who=pick(NOM);const ok=og<budget;
+  const txt=`${who} achète ${it.map(x=>`${x.q} ${x.nom} à ${x.pu} € pièce`).join(", ").replace(/, ([^,]*)$/," et $1")}. ${who} a ${budget} € dans son porte-monnaie.`;
+  const calc=it.map(x=>`${x.q} × ${ap(x.pu)}`).join(" + ");
+  return {txt:txt,txtp:true,kind:"qcm",big:true,opts:[["oui",`Oui, ${who} a suffisamment d'argent`],["non",`Non, ${who} n'a pas suffisamment d'argent`]],sol:ok?"oui":"non",cons:"En utilisant uniquement des ordres de grandeur, répondre",
+    steps:[`Ordre de grandeur de la dépense : ${M(calc+" = "+it.map(x=>NF(x.q*ap(x.pu))).join(" + ")+" = <b>"+NF(og)+" €</b>")}.`,`${who} a ${budget} € et un ordre de grandeur de la dépense est ${og} € : ${og} ${og<budget?"&lt;":"&gt;"} ${budget}. <b>${who} ${ok?"a":"n'a pas"} suffisamment d'argent.</b>`]};
+}
+/* ===== M6. Calcul mental ===== */
 function gX10e(){
-  const k=R(1,3),f=Math.pow(10,k);const n=pick([R(2,999),R(1000,99999),R(100,9999)]);
-  if(Math.random()<.35){const m=n*f;return {txt:M(`${NF(n)} × … = ${NF(m)}`),kind:"qcm",big:true,opts:[["10","10"],["100","100"],["1000","1 000"]],sol:String(f),cons:"Quel est le facteur manquant ?",
+  const L=lv();const k=L===1?R(1,2):R(1,3),f=Math.pow(10,k);const n=L===1?R(2,99):L===2?R(100,9999):L===3?R(1000,99999):R(10000,999999);
+  if(L>=2&&Math.random()<.4){const m=n*f;return {txt:M(`${NF(n)} × … = ${NF(m)}`),kind:"qcm",big:true,opts:[["10","10"],["100","100"],["1000","1 000"]],sol:String(f),cons:"Quel est le facteur manquant ?",
     steps:[`Dans ${F(E(m))}, chaque chiffre de ${F(E(n))} s'est décalé de ${k} rang${k>1?"s":""} vers la gauche.`,M(`${NF(n)} × ${NF(f)} = ${NF(m)}`)]};}
+  if(L===4&&Math.random()<.5){const a=pick([10,100,1000]),b=pick([10,100,1000]),n=R(100,999);return {txt:M(`${NF(n)} × ${NF(a)} × ${NF(b)}`),kind:"num",sol:E(n*a*b),cons:"Calculer",steps:[M(`${NF(a)} × ${NF(b)} = ${NF(a*b)}`),M(`${NF(n)} × ${NF(a*b)} = <b>${NF(n*a*b)}</b>`)]};}
   return {txt:M(`${NF(n)} × ${NF(f)}`),kind:"num",sol:E(n*f),cons:"Calculer",
     steps:[`Chaque chiffre de ${F(E(n))} se décale de ${k} rang${k>1?"s":""} vers la gauche : le chiffre des unités devient le chiffre des ${["","dizaines","centaines","milliers"][k]}.`,M(`${NF(n)} × ${NF(f)} = <b>${NF(n*f)}</b>`)]};
 }
-/* ---------- 10. Calcul astucieux ---------- */
 function gAstuceE(){
-  const t=R(1,6);
+  const L=lv();const t=pick([[1,2,3],[2,3,4],[4,5,6],[5,6,7]][L-1]);
   if(t===1){const p=R(2,8)*5,q=100-p,m=R(11,99);
     return {txt:M(`${p} + ${m} + ${q}`),kind:"num",sol:E(p+m+q),cons:"Calculer astucieusement",steps:[M(`${p} + ${m} + ${q} = ${p} + ${q} + ${m}`),M(`= 100 + ${m} = <b>${NF(100+m)}</b>`)],why:"On regroupe les termes dont la somme est simple (compléments à 10, à 100…)."};}
   if(t===2){const n=R(15,99)*100+R(1,99),k=pick([9,19,99,199,299]),r=n-k,ar=k+1;
@@ -350,23 +413,17 @@ function gAstuceE(){
     return {txt:M(`${NF(n)} × ${k}`),kind:"num",sol:E(n*k),cons:"Calculer en décomposant un facteur",steps:[M(`${NF(n)} × ${k} = (${NF(n)} × ${big}) + (${NF(n)} × ${k-big})`),M(`= ${NF(n*big)} + ${NF(n*(k-big))} = <b>${NF(n*k)}</b>`)],why:"On décompose l'un des facteurs en une somme."};}
   if(t===5){const n=R(12,45),k=pick([19,29,49,99]),up=k+1;
     return {txt:M(`${n} × ${k}`),kind:"num",sol:E(n*k),cons:"Calculer en décomposant un facteur",steps:[M(`${n} × ${k} = (${n} × ${up}) − (${n} × 1)`),M(`= ${NF(n*up)} − ${n} = <b>${NF(n*k)}</b>`)],why:"On décompose l'un des facteurs en une différence."};}
-  const x=R(1,4)*10+R(1,9),y=100-x,z=R(10,90),w=R(1,9)*10;
-  return {txt:M(`${x} + ${z} + ${y} + ${w}`),kind:"num",sol:E(x+z+y+w),cons:"Calculer astucieusement",steps:[M(`${x} + ${y} = 100`),M(`${x} + ${z} + ${y} + ${w} = 100 + ${z} + ${w} = <b>${NF(x+z+y+w)}</b>`)]};
+  if(t===6){const x=R(1,4)*10+R(1,9),y=100-x,z=R(10,90),w=R(1,9)*10;
+    return {txt:M(`${x} + ${z} + ${y} + ${w}`),kind:"num",sol:E(x+z+y+w),cons:"Calculer astucieusement",steps:[M(`${x} + ${y} = 100`),M(`${x} + ${z} + ${y} + ${w} = 100 + ${z} + ${w} = <b>${NF(x+z+y+w)}</b>`)]};}
+  const [p,q]=pick([[2,5],[4,25],[8,125]]),m1=R(3,9),m2=R(3,9);const ordre=shuffle([p,m1,q,m2]);
+  return {txt:M(ordre.join(" × ")),kind:"num",sol:E(p*q*m1*m2),cons:"Calculer astucieusement (on change l'ordre des facteurs)",steps:[M(`${p} × ${q} = ${NF(p*q)}`),M(`${NF(p*q)} × ${m1} × ${m2} = <b>${NF(p*q*m1*m2)}</b>`)],why:"On regroupe d'abord les facteurs dont le produit vaut 10, 100 ou 1 000."};
 }
-/* ---------- 11. Poser une opération ---------- */
-function gPoserE(){
-  const t=R(1,3);
-  if(t===1){const n=R(2,3),terms=[];for(let i=0;i<n;i++)terms.push(R(1000,99999));const s=terms.reduce((a,b)=>a+b,0);
-    return {txt:M(terms.map(NF).join(" + ")),kind:"num",sol:E(s),cons:"Poser l'addition sur ton cahier, puis écrire le résultat",
-      steps:[`Ordre de grandeur : ${M(terms.map(x=>NF(arr1(x))).join(" + ")+" = "+NF(terms.reduce((a,b)=>a+arr1(b),0)))}.`,"On aligne les chiffres de même rang et on additionne de droite à gauche, avec les retenues.",posee(terms.map(E),"+",E(s)),`Résultat : <b>${NF(s)}</b>.`]};}
-  if(t===2){const a=R(2000,99999),b=R(1000,a-500);const r=a-b;
-    return {txt:M(`${NF(a)} − ${NF(b)}`),kind:"num",sol:E(r),cons:"Poser la soustraction sur ton cahier, puis écrire le résultat",
-      steps:[`Ordre de grandeur : ${M(NF(arr1(a))+" − "+NF(arr1(b))+" = "+NF(arr1(a)-arr1(b)))}.`,"On aligne les chiffres et on soustrait de droite à gauche, en utilisant les retenues.",posee([E(a),E(b)],MINUS,E(r)),`Résultat : <b>${NF(r)}</b>.`]};}
-  const a=R(112,999),b=R(11,99);if(a%10===0||b%10===0)return gPoserE();const r=a*b;
-  return {txt:M(`${NF(a)} × ${NF(b)}`),kind:"num",sol:E(r),cons:"Poser la multiplication sur ton cahier, puis écrire le résultat",
-    steps:[`Ordre de grandeur : ${M(NF(arr1(a))+" × "+NF(arr1(b))+" = "+NF(arr1(a)*arr1(b)))}.`,"On multiplie par le chiffre des unités, puis par le chiffre des dizaines (en décalant d'un rang), puis on additionne.",multab(E(a),E(b),E(r)),`Résultat : <b>${NF(r)}</b>.`]};
+function gTrou(){
+  const L=lv();const D=L+1;const a=digitsN(D),b=digitsN(D);const t=R(1,3);
+  if(t===1)return {txt:M(`${NF(a)} + … = ${NF(a+b)}`),kind:"num",sol:E(b),cons:"Trouver le terme manquant",steps:[`Le terme manquant est la différence : ${M(`${NF(a+b)} − ${NF(a)} = <b>${NF(b)}</b>`)}.`]};
+  if(t===2){const x=a+b;return {txt:M(`… − ${NF(b)} = ${NF(a)}`),kind:"num",sol:E(x),cons:"Trouver le nombre manquant",steps:[`Le nombre cherché est la somme : ${M(`${NF(a)} + ${NF(b)} = <b>${NF(x)}</b>`)}.`]};}
+  const f=R(2,L<=2?9:12),c=digitsN(Math.max(1,D-1));return {txt:M(`${NF(c)} × … = ${NF(c*f)}`),kind:"num",sol:E(f),cons:"Trouver le facteur manquant",steps:[`On cherche le facteur qui multiplie ${F(E(c))} pour obtenir ${F(E(c*f))} : ${M(`${NF(c*f)} ÷ ${NF(c)} = <b>${f}</b>`)}.`],why:"On peut vérifier : le produit doit redonner le nombre de droite."};
 }
-/* ---------- 12. Vocabulaire ---------- */
 function gVocab(){
   const a=R(12,99),b=R(3,9),t=R(1,3);
   const opN={1:["+",a+b,"somme","termes"],2:["−",a-b,"différence","termes"],3:["×",a*b,"produit","facteurs"]}[t];
@@ -377,27 +434,28 @@ function gVocab(){
   if(q===2)return {txt:eq,txtp:true,kind:"qcm",big:true,opts:[["termes","des termes"],["facteurs","des facteurs"],["resultats","des résultats"]],sol:opN[3],cons:`Comment s'appellent ${a} et ${b} dans cette égalité ?`,steps:[`Dans ${t===3?"une multiplication, on multiplie des <b>facteurs</b>":"une "+(t===1?"addition":"soustraction")+", on "+(t===1?"ajoute":"soustrait")+" des <b>termes</b>"}.`]};
   return {txt:`${[`La somme de ${a} et de ${b}`,`La différence de ${a} et de ${b}`,`Le produit de ${a} par ${b}`][t-1]}`,txtp:true,kind:"num",sol:E(opN[1]),cons:"Calculer",steps:[`${["La somme est le résultat d'une addition","La différence est le résultat d'une soustraction","Le produit est le résultat d'une multiplication"][t-1]} : ${M(`${a} ${opN[0]} ${b} = <b>${opN[1]}</b>`)}.`]};
 }
-/* ---------- 13. Assez d'argent ? ---------- */
-const OBJ=[["jeux vidéo",[29,39,49,59]],["livres",[11,19,21,31]],["sacs à dos",[19,29,39,49]],["gourdes",[8,12,18,28]],["cahiers",[3,4,6,7]],["casquettes",[9,11,14,19]],["tee-shirts",[9,12,15,19]],["posters",[6,8,11,14]]];
-const NOM=["Hugo","Emma","Paul","Léa","Inès","Tom","Maé","Lina","Noah"];
-function achats(k){const pool=shuffle(OBJ).slice(0,k);return pool.map(([nom,prix])=>({nom,pu:pick(prix),q:R(2,4)}));}
-const ap=v=>{const r=Math.round(v/10)*10;return r===0?v:r;};
-function gAssez(){
-  const k=R(2,3),it=achats(k),exact=it.reduce((s,x)=>s+x.pu*x.q,0);
-  const og=it.reduce((s,x)=>s+ap(x.pu)*x.q,0);
-  const budget=Math.round((exact+pick([-1,1])*R(15,40))/10)*10;
-  if(budget<30||Math.abs(og-budget)<8||(og<budget)!==(exact<budget))return gAssez();
-  const who=pick(NOM);const ok=og<budget;
-  const txt=`${who} achète ${it.map(x=>`${x.q} ${x.nom} à ${x.pu} € pièce`).join(", ").replace(/, ([^,]*)$/," et $1")}. ${who} a ${budget} € dans son porte-monnaie.`;
-  const calc=it.map(x=>`${x.q} × ${ap(x.pu)}`).join(" + ");
-  return {txt:txt,txtp:true,kind:"qcm",big:true,opts:[["oui",`Oui, ${who} a suffisamment d'argent`],["non",`Non, ${who} n'a pas suffisamment d'argent`]],sol:ok?"oui":"non",cons:"En utilisant uniquement des ordres de grandeur, répondre",
-    steps:[`Ordre de grandeur de la dépense : ${M(calc+" = "+it.map(x=>NF(x.q*ap(x.pu))).join(" + ")+" = <b>"+NF(og)+" €</b>")}.`,`<b>On sait que</b> ${who} a ${budget} €. <b>Or</b> un ordre de grandeur de la dépense est ${og} € et ${og} ${og<budget?"&lt;":"&gt;"} ${budget}. <b>Donc</b> ${who} ${ok?"a":"n'a pas"} suffisamment d'argent.`]};
+/* ===== M7. Poser une opération ===== */
+function gAdd(){
+  const L=lv();const n=L<=2?2:3,D=L+2,terms=[];for(let i=0;i<n;i++)terms.push(digitsN(R(Math.max(3,D-1),D+1)));const s=terms.reduce((a,b)=>a+b,0);
+  return {txt:M(terms.map(NF).join(" + ")),kind:"num",sol:E(s),cons:"Poser l'addition sur ton cahier, puis écrire le résultat",
+    steps:[`Ordre de grandeur : ${M(terms.map(x=>NF(arr1(x))).join(" + ")+" = "+NF(terms.reduce((a,b)=>a+arr1(b),0)))}.`,"On aligne les chiffres de même rang et on additionne de droite à gauche, avec les retenues.",posee(terms.map(E),"+",E(s)),`Résultat : <b>${NF(s)}</b>.`]};
 }
-/* ---------- 14. Problèmes ---------- */
+function gSub(){
+  const L=lv();const D=L+3;const a=digitsN(D);let b=digitsN(R(Math.max(2,D-2),D));if(L===4)b=+(String(R(1,9))+"0".repeat(D-2)+String(R(1,9)));
+  if(b>=a)return gSub();const r=a-b;
+  return {txt:M(`${NF(a)} − ${NF(b)}`),kind:"num",sol:E(r),cons:"Poser la soustraction sur ton cahier, puis écrire le résultat",
+    steps:[`Ordre de grandeur : ${M(NF(arr1(a))+" − "+NF(arr1(b))+" = "+NF(arr1(a)-arr1(b)))}.`,"On aligne les chiffres et on soustrait de droite à gauche, en utilisant les retenues.",posee([E(a),E(b)],MINUS,E(r)),`Résultat : <b>${NF(r)}</b>.`]};
+}
+function gMul(){
+  const L=lv();const [da,db]=[[3,1],[3,2],[4,2],[3,3]][L-1];let a=digitsN(da),b=digitsN(db);if(L===4){a=+(String(R(1,9))+"0"+String(R(1,9))); if(Math.random()<.5)a=a*10+R(1,9);}
+  if(a%10===0||b%10===0)return gMul();const r=a*b;
+  return {txt:M(`${NF(a)} × ${NF(b)}`),kind:"num",sol:E(r),cons:"Poser la multiplication sur ton cahier, puis écrire le résultat",
+    steps:[`Ordre de grandeur : ${M(NF(arr1(a))+" × "+NF(arr1(b))+" = "+NF(arr1(a)*arr1(b)))}.`,"On multiplie par chaque chiffre du deuxième nombre, en décalant d'un rang à chaque fois, puis on additionne.",multab(E(a),E(b),E(r)),`Résultat : <b>${NF(r)}</b>.`]};
+}
+/* ===== M8. Problèmes ===== */
 function gProbE(){
-  const k=R(2,3),it=achats(k),who=pick(NOM);
-  const lignes=it.map(x=>[x.nom,x.pu,x.q]);const tot=it.reduce((s,x)=>s+x.pu*x.q,0);
-  const pay=Math.ceil((tot+R(5,40))/50)*50;const t=R(1,2);
+  const L=lv();const k=L<=2?2:3,it=achats(k,L>=3),who=pick(NOM);
+  const tot=it.reduce((s,x)=>s+x.pu*x.q,0);const pay=Math.ceil((tot+R(5,40))/50)*50;const t=R(1,2);
   const left=[],right=[];let somme=[];
   it.forEach(x=>{left.push(`${x.nom} : ${M(`${x.q} × ${x.pu} = ${x.q*x.pu} €`)}`);right.push(multab(E(x.pu),E(x.q),E(x.q*x.pu)));somme.push(E(x.q*x.pu));});
   left.push(`Total : ${M(it.map(x=>x.q*x.pu).join(" + ")+" = "+tot+" €")}`);right.push(posee(somme,"+",E(tot)));
@@ -407,21 +465,39 @@ function gProbE(){
   const monn=pay-tot;left.push(`Monnaie : ${M(pay+" − "+tot+" = "+monn+" €")}`);left.push(`<b>Le vendeur rend ${monn} € à ${who}.</b>`);right.push(posee([E(pay),E(tot)],MINUS,E(monn)));
   return {txt:enonce+` ${who} donne ${pay} € au vendeur. Quelle somme (en euros) le vendeur doit-il lui rendre ?`,txtp:true,kind:"num",sol:E(monn),cons:"Problème : poser les opérations",left,right};
 }
+function gBilles(){
+  const L=lv();const v=R(12,L<=2?60:200),f=R(2,L<=2?5:9),x=R(3,Math.min(v-1,L<=2?15:40));const r=v*f,b=v-x;let tot=v+r+b;
+  const col=pick([["vertes","rouges","bleues"],["jaunes","blanches","noires"],["bleues","orange","vertes"]]);
+  let extra="",left,tot2=tot,steps;
+  if(L===4){const m=pick([2,3]);extra=` Il y a aussi ${m} fois moins de billes ${"mauves"} que de billes ${col[1]}.`;const mv=r/m;if(!Number.isInteger(mv))return gBilles();tot2=tot+mv;
+    steps=[M(`${col[1]} : ${v} × ${f} = ${r}`),M(`${col[2]} : ${v} − ${x} = ${b}`),M(`mauves : ${r} ÷ ${m} = ${mv}`),M(`Total : ${v} + ${r} + ${b} + ${mv} = <b>${tot2}</b>`)];}
+  else steps=[M(`${col[1]} : ${v} × ${f} = ${r}`),M(`${col[2]} : ${v} − ${x} = ${b}`),M(`Total : ${v} + ${r} + ${b} = <b>${tot}</b>`)];
+  return {txt:`Dans un paquet, il y a ${v} billes ${col[0]}. Il y a ${f} fois plus de billes ${col[1]} que de billes ${col[0]} et il y a ${x} billes ${col[2]} de moins que de billes ${col[0]}.${extra} Combien y a-t-il de billes au total ?`,txtp:true,kind:"num",sol:E(tot2),cons:"Problème : un calcul par étape",steps:steps};
+}
 const TABS=[
- {name:"Écrire en chiffres",gen:gChiffres,n:6,rappel:"On repère les mots qui désignent les classes (<b>milliards, millions, mille</b>), puis on écrit <b>trois chiffres</b> pour chaque classe (sauf pour la plus grande) en n'oubliant pas les zéros. Ex. : vingt-cinq-millions-trois-cent-deux-mille-dix-sept s'écrit 25 302 017."},
- {name:"Écrire en lettres",gen:gLettres,n:6,rappel:"On met un <b>trait d'union</b> entre chaque mot. « vingt » et « cent » prennent un s s'ils sont multipliés et ne sont pas suivis d'un autre mot ; « mille » est invariable ; « million » et « milliard » prennent un s au pluriel."},
- {name:"Chiffre ou nombre de",gen:gChiffreDes,n:8,rappel:"Ne pas confondre : le <b>chiffre</b> des centaines de 4 649 est 6, mais le <b>nombre</b> de centaines est 46 (car 4 649 = 46 × 100 + 49)."},
- {name:"Rang d'un chiffre",gen:gRang,n:6,rappel:"En partant de la droite : unités, dizaines, centaines, puis unités de mille, dizaines de mille, centaines de mille, puis unités de million…"},
- {name:"Décomposer",gen:gDecomp,n:6,rappel:"57 649 = 50 000 + 7 000 + 600 + 40 + 9 = (5 × 10 000) + (7 × 1 000) + (6 × 100) + (4 × 10) + (9 × 1). Un rang absent se note par un 0."},
- {name:"Ranger",gen:gRanger,n:6,rappel:"On compare d'abord les chiffres de plus grand rang (à gauche) ; s'ils sont égaux, on passe au rang suivant."},
- {name:"Ordre de grandeur d'un nombre",gen:gOGnombre,n:6,rappel:"Un ordre de grandeur est un nombre <b>proche</b>, plus simple. Il dépend de la précision voulue : 68 373 433 donne 70 millions à la dizaine de millions, 68 millions au million."},
- {name:"Ordre de grandeur d'un calcul",gen:gOGcalcul,n:6,rappel:"On remplace chaque nombre par un nombre proche qui permet de calculer mentalement : 1 243 + 519 + 198 ≈ 1 200 + 500 + 200 = 1 900."},
- {name:"Par 10, 100, 1 000",gen:gX10e,n:8,rappel:"Quand on multiplie un nombre par 10 (100, 1 000), le chiffre des unités devient le chiffre des dizaines (centaines, milliers) : 25 871 × 100 = 2 587 100."},
- {name:"Calcul astucieux",gen:gAstuceE,n:8,rappel:"On change l'<b>ordre</b> des termes ou des facteurs et on les <b>regroupe</b> (compléments à 10 ou 100 ; 2 × 5 = 10 ; 4 × 25 = 100 ; 8 × 125 = 1 000). On peut aussi décomposer un facteur : 45 × 21 = 45 × 20 + 45 × 1."},
- {name:"Poser",gen:gPoserE,n:6,rappel:"On calcule d'abord un ordre de grandeur, puis on pose l'opération en alignant les chiffres de même rang (à droite) et on calcule de droite à gauche en notant les retenues."},
- {name:"Vocabulaire",gen:gVocab,n:8,rappel:"Une <b>addition</b> a des termes et donne une <b>somme</b> ; une <b>soustraction</b> a des termes et donne une <b>différence</b> ; une <b>multiplication</b> a des <b>facteurs</b> et donne un <b>produit</b>."},
- {name:"Assez d'argent ?",gen:gAssez,n:6,rappel:"On remplace chaque prix par un nombre proche et simple, on calcule l'ordre de grandeur de la dépense, puis on compare avec l'argent disponible. Rédaction : « On sait que… Or… Donc… »."},
- {name:"Problèmes",gen:gProbE,n:6,rappel:"Un calcul par étape : le prix de chaque article (prix à l'unité × quantité), puis la dépense totale, puis la monnaie rendue (somme donnée − dépense). Pose chaque opération."}
+ {name:"1. Écrire en chiffres",gen:gChiffres,n:6,rappel:"<b>Méthode : écrire un nombre en chiffres.</b> On repère les mots qui désignent les classes (milliards, millions, mille), puis on écrit <b>trois chiffres</b> pour chaque classe (sauf pour la plus grande) en n'oubliant pas les zéros. Ex. : vingt-cinq-millions-trois-cent-deux-mille-dix-sept s'écrit 25 302 017."},
+ {name:"1. Écrire en lettres",gen:gLettres,n:6,rappel:"<b>Méthode : écrire un nombre en lettres.</b> On met un <b>trait d'union</b> entre chaque mot. « vingt » et « cent » prennent un s s'ils sont multipliés et ne sont pas suivis d'un autre mot ; « mille » est invariable ; « million » et « milliard » prennent un s au pluriel."},
+ {name:"1. Orthographe",gen:gFaute,n:6,rappel:"<b>Méthode : vérifier l'orthographe.</b> Trait d'union partout ; « mille » ne change jamais ; « cent » et « vingt » prennent un s seulement s'ils sont multipliés ET derniers mots (trois-cents, quatre-vingts, mais trois-cent-un, quatre-vingt-mille) ; « millions » et « milliards » s'accordent."},
+ {name:"2. Rang d'un chiffre",gen:gRang,n:6,rappel:"<b>Méthode : trouver le rang d'un chiffre.</b> En partant de la droite : unités, dizaines, centaines, puis unités de mille, dizaines de mille, centaines de mille, puis unités de million…"},
+ {name:"2. Chiffre ou nombre de",gen:gChiffreDes,n:8,rappel:"<b>Méthode : chiffre des… / nombre de….</b> Le <b>chiffre</b> des centaines de 4 649 est 6 ; le <b>nombre</b> de centaines est 46 (car 4 649 = 46 × 100 + 49). Pour le nombre de…, on supprime les chiffres à droite du rang demandé."},
+ {name:"2. Classes",gen:gClasses,n:6,rappel:"<b>Méthode : lire par classes.</b> 21 315 814 = 21 millions, 315 milliers et 814 unités. On lit chaque groupe de trois chiffres avec le nom de sa classe."},
+ {name:"3. Décomposer",gen:gDecomp,n:6,rappel:"<b>Méthode : décomposer.</b> 57 649 = 50 000 + 7 000 + 600 + 40 + 9 = (5 × 10 000) + (7 × 1 000) + (6 × 100) + (4 × 10) + (9 × 1). Un rang absent se note par un 0."},
+ {name:"3. Plus grand, plus petit",gen:gPlusGrand,n:6,rappel:"<b>Méthode : former un nombre avec des chiffres imposés.</b> Plus grand nombre : chiffres rangés du plus grand au plus petit. Plus petit nombre : du plus petit au plus grand, mais le premier chiffre ne peut pas être 0."},
+ {name:"4. Comparer",gen:gCompare,n:8,rappel:"<b>Méthode : comparer.</b> On compare les chiffres de gauche à droite : le premier rang où ils diffèrent donne la réponse (le plus grand chiffre donne le plus grand nombre)."},
+ {name:"4. Ranger",gen:gRanger,n:6,rappel:"<b>Méthode : ranger.</b> On compare d'abord les chiffres de plus grand rang (à gauche) ; s'ils sont égaux, on passe au rang suivant. Croissant : du plus petit au plus grand."},
+ {name:"4. Suites",gen:gSuite,n:6,rappel:"<b>Méthode : continuer une suite.</b> On cherche de combien on avance (ou recule) d'un nombre au suivant, puis on applique ce pas encore une fois."},
+ {name:"5. Ordre de grandeur d'un nombre",gen:gOGnombre,n:6,rappel:"<b>Méthode : donner un ordre de grandeur.</b> On cherche un nombre <b>proche</b> et plus simple. Il dépend de la précision voulue : 68 373 433 donne 70 millions à la dizaine de millions, 68 millions au million."},
+ {name:"5. Ordre de grandeur d'un calcul",gen:gOGcalcul,n:6,rappel:"<b>Méthode : estimer un calcul.</b> On remplace chaque nombre par un nombre proche qui permet de calculer mentalement : 1 243 + 519 + 198 ≈ 1 200 + 500 + 200 = 1 900."},
+ {name:"5. Assez d'argent ?",gen:gAssez,n:6,rappel:"<b>Méthode : conclure avec un ordre de grandeur.</b> On remplace chaque prix par un nombre proche et simple, on calcule l'ordre de grandeur de la dépense, puis on compare avec l'argent disponible."},
+ {name:"6. Par 10, 100, 1 000",gen:gX10e,n:8,rappel:"<b>Méthode : multiplier par 10, 100, 1 000.</b> Le chiffre des unités devient le chiffre des dizaines (centaines, milliers) : 25 871 × 100 = 2 587 100."},
+ {name:"6. Calcul astucieux",gen:gAstuceE,n:8,rappel:"<b>Méthode : calculer astucieusement.</b> On change l'<b>ordre</b> des termes ou des facteurs et on les <b>regroupe</b> (compléments à 10 ou 100 ; 2 × 5 = 10 ; 4 × 25 = 100 ; 8 × 125 = 1 000). On peut aussi décomposer un facteur : 45 × 21 = 45 × 20 + 45 × 1."},
+ {name:"6. Nombre manquant",gen:gTrou,n:8,rappel:"<b>Méthode : trouver un nombre manquant.</b> Terme manquant d'une addition : on soustrait. Nombre dont on a retiré quelque chose : on additionne. Facteur manquant : on cherche par quoi multiplier (on divise)."},
+ {name:"6. Vocabulaire",gen:gVocab,n:8,rappel:"<b>Vocabulaire.</b> Une <b>addition</b> a des termes et donne une <b>somme</b> ; une <b>soustraction</b> a des termes et donne une <b>différence</b> ; une <b>multiplication</b> a des <b>facteurs</b> et donne un <b>produit</b>."},
+ {name:"7. Additions posées",gen:gAdd,n:6,rappel:"<b>Méthode : poser une addition.</b> On calcule d'abord un ordre de grandeur, on aligne les chiffres de même rang (à droite) et on additionne de droite à gauche en notant les retenues."},
+ {name:"7. Soustractions posées",gen:gSub,n:6,rappel:"<b>Méthode : poser une soustraction.</b> On aligne les chiffres à droite, on soustrait colonne par colonne en partant des unités ; si le chiffre du haut est trop petit, on utilise une retenue."},
+ {name:"7. Multiplications posées",gen:gMul,n:6,rappel:"<b>Méthode : poser une multiplication.</b> On multiplie par le chiffre des unités, puis par le chiffre des dizaines (en décalant d'un rang), etc. ; on additionne les lignes."},
+ {name:"8. Dépenses et monnaie",gen:gProbE,n:6,rappel:"<b>Méthode : résoudre un problème.</b> Un calcul par étape : le prix de chaque article (prix à l'unité × quantité), puis la dépense totale, puis la monnaie rendue (somme donnée − dépense). Pose chaque opération."},
+ {name:"8. Problème à étapes",gen:gBilles,n:6,rappel:"<b>Méthode : problème à plusieurs étapes.</b> « 3 fois plus » : on multiplie par 3. « 12 de moins » : on soustrait 12. On calcule chaque quantité, puis on additionne pour le total."}
 ];
 
 /* ---------- interface ---------- */
@@ -568,9 +644,12 @@ list.addEventListener("input",e=>{const j=e.target.dataset.j;if(j==null)return;c
 list.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.dataset.j!=null)check(+e.target.dataset.j);});
 document.getElementById("newSerie").addEventListener("click",()=>{state[cur]=serie(cur);render();});
 document.getElementById("checkAll").addEventListener("click",()=>{state[cur].forEach((q,j)=>check(j,true));});
+const lv$=document.getElementById("lvls");
+lv$.innerHTML=[[0,"Tous niveaux"],[1,"★"],[2,"★★"],[3,"★★★"],[4,"Expert"]].map(([v,l])=>`<button class="lvl" data-lv="${v}" aria-pressed="${v===LVL}">${l}</button>`).join("");
+lv$.addEventListener("click",e=>{const b=e.target.closest("[data-lv]");if(!b)return;LVL=+b.dataset.lv;lv$.querySelectorAll(".lvl").forEach(x=>x.setAttribute("aria-pressed",String(+x.dataset.lv===LVL)));state.fill(null);render();});
 render();
 // accès pour les tests automatiques
-window.__dec={TABS,fmt,lire,U,N,chiffre,lettres};
+window.__dec={TABS,fmt,lire,U,N,chiffre,lettres,setLvl:v=>{LVL=v;}};
 })();
 </script>
 </body>
