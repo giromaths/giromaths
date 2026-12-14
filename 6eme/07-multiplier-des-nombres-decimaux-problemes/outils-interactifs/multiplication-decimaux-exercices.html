@@ -30,6 +30,7 @@ header.hero p{margin:0;max-width:60ch;opacity:.95;position:relative;z-index:1}
 .score{font:700 1rem "Space Grotesk",sans-serif;font-variant-numeric:tabular-nums}
 .tab.good{background:var(--oksoft);border-color:var(--ok);color:var(--ok)}.tab.low{background:var(--badsoft);border-color:var(--bad);color:var(--bad)}
 .tab.good[aria-selected="true"]{background:var(--ok);color:var(--bg)}.tab.low[aria-selected="true"]{background:var(--bad);color:var(--bg)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
 .sok{color:var(--ok)}.sko{color:#c0392b}
 .progress{flex:1 1 160px;height:8px;background:var(--line);border-radius:4px;overflow:hidden;min-width:120px}
 .progress span{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
@@ -507,7 +508,7 @@ function render(){
     return `<div class="q ${q.st==="ok"?"ok":q.st==="bad"?"bad":""}" id="q${j}">
       <div class="qhead"><span class="num">${j+1}</span><span class="consigne">${q.cons}</span></div>
       ${q.kind==="astuce"?"":`<div class="expr${q.txtp?" txt":""}">${q.txt}</div>`}
-      <div class="ans"><div class="ai" id="ai${j}">${ansHTML(q,j)}</div>${auto?"":`<button class="btn" data-check="${j}">Vérifier</button>`}<button class="btn" data-corr="${j}">Correction</button></div>
+      <div class="ans"><div class="ai" id="ai${j}">${ansHTML(q,j)}</div>${auto?"":`<button class="btn" data-check="${j}">Vérifier</button>`}<button class="btn" data-corr="${j}"${q.st?"":" disabled"} title="Vérifie ta réponse d'abord">Correction</button></div>
       <div class="fb" id="fb${j}"></div><div class="corr" id="co${j}" hidden></div></div>`;}).join("");
   qs.forEach((q,j)=>{if(q.fb)setFb(j,q.fb[0],q.fb[1]);});
   renderTabs();tally();
@@ -550,7 +551,7 @@ function check(j,silent){
     else if(n===q.sol){st="ok";fb=["ok","Bravo !"];}
     else fb=["bad","Ce n'est pas le bon résultat."];
   }
-  if(st==="bad")q.failed=true;q.st=st;q.fb=fb;const box=document.getElementById("q"+j);box.classList.toggle("ok",st==="ok");box.classList.toggle("bad",st==="bad");setFb(j,fb[0],fb[1]);renderTabs();tally();
+  if(st==="bad")q.failed=true;q.st=st;q.fb=fb;syncCorr(j);const box=document.getElementById("q"+j);box.classList.toggle("ok",st==="ok");box.classList.toggle("bad",st==="bad");setFb(j,fb[0],fb[1]);renderTabs();tally();
 }
 function corr(j){const q=state[cur][j];const c=document.getElementById("co"+j);
   if(!c.hidden){c.hidden=true;return;}
@@ -568,7 +569,8 @@ function load(){try{const j=localStorage.getItem(KEY);if(j)return JSON.parse(j);
   try{if(window.name.startsWith(KEY))return JSON.parse(window.name.slice(KEY.length));}catch(e){}return null;}
 function restore(){try{const d=load();
   if(d&&Array.isArray(d.state)){TABS.forEach((t,i)=>{const s=d.state[i];state[i]=Array.isArray(s)&&s.length?s:null;});cur=d.cur|0;if(cur<0||cur>=TABS.length)cur=0;}}catch(e){}}
-function reset(j){const q=state[cur][j];q.st=null;q.fb=null;const box=document.getElementById("q"+j);box.classList.remove("ok","bad");setFb(j,"","");}
+function syncCorr(j){const b=document.querySelector(`[data-corr="${j}"]`),q=state[cur][j];if(b){b.disabled=!q.st;if(!q.st){const c=document.getElementById("co"+j);if(c)c.hidden=true;}}}
+function reset(j){const q=state[cur][j];q.st=null;q.fb=null;syncCorr(j);const box=document.getElementById("q"+j);box.classList.remove("ok","bad");setFb(j,"","");}
 tabs.addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(!b)return;cur=+b.dataset.tab;render();});
 list.addEventListener("click",e=>{
   const c=e.target.closest("[data-check]");if(c){check(+c.dataset.check);return;}
