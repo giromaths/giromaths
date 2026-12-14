@@ -129,6 +129,11 @@ function draw(){sv.innerHTML='';const s=st,g=el('g',{},sv);
   if(s.done||s.showSol){const M=s.done?s.marks[0]:null;const I=P(AB/2),h=Math.sqrt(Math.max(0,(.75*AB)**2-(AB/2)**2));const m=s.done?s.marks:[[I[0]+n[0]*h*cm,I[1]+n[1]*h*cm],[I[0]-n[0]*h*cm,I[1]-n[1]*h*cm]];
    const d=[m[1][0]-m[0][0],m[1][1]-m[0][1]],L=Math.hypot(...d);el('line',{x1:m[0][0]-d[0]/L*60,y1:m[0][1]-d[1]/L*60,x2:m[1][0]+d[0]/L*60,y2:m[1][1]+d[1]/L*60,stroke:s.done?'#dc2626':'#15803d','stroke-width':2.5,'stroke-dasharray':s.done?'':'7 5'},sv)}
  }
+ // codage final : angle droit en I et milieu (2 traits égaux)
+ if(s.done){const I=P(mode=='rule'&&s.I?s.I:AB/2),q=(c,t)=>el('line',{x1:c[0]-n[0]*t,y1:c[1]-n[1]*t,x2:c[0]+n[0]*t,y2:c[1]+n[1]*t,stroke:'#2563eb','stroke-width':2.4},sv);
+  el('path',{d:`M${I[0]+u[0]*14},${I[1]+u[1]*14}l${n[0]*14},${n[1]*14}l${-u[0]*14},${-u[1]*14}`,fill:'none',stroke:'#2563eb','stroke-width':2},sv);
+  [A,B].forEach(E=>{const c=[(E[0]+I[0])/2,(E[1]+I[1])/2];q(c,7)});
+  el('text',{x:I[0]-n[0]*20+u[0]*14,y:I[1]-n[1]*20+u[1]*14+5,'font-size':17,'font-weight':700,fill:'#dc2626','text-anchor':'middle'},sv).textContent=mode=='rule'?'':'I'}
  // étapes
  const S=STEPS[mode];let cur=stt.findIndex(x=>!x);if(cur<0)cur=99;
  $('ck').innerHTML=S.map((t,i)=>`<li class="${stt[i]?'done':i==cur?'cur':''}">${t}</li>`).join('');
