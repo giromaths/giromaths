@@ -143,7 +143,7 @@ function draw(){sv.innerHTML='';const s=st,g=el('g',{},sv);
  $('hint').textContent=h;
  // rédaction
  if(s.done){const mdl=mode=='rule'?`<b class="kn">On sait que :</b> (d) ⊥ (AB) et I est le milieu de [AB].<br>`+PD+`<br><b class="dc">Donc :</b> (d) est la médiatrice de [AB].`
-  :`<b class="kn">On sait que :</b> MA = MB et NA = NB (même rayon).<br><b>Or :</b> <span class="yel">Si un point M est tel que MA = MB, alors il appartient à la médiatrice de [AB].</span><br><b class="dc">Donc :</b> M et N appartiennent à la médiatrice de [AB] : (MN) est la médiatrice de [AB].`;
+  :`<b class="kn">On sait que :</b> MA = MB et NA = NB (même rayon).<br><b>Or :</b> <span class="yel">Si un point est à égale distance des extrémités d’un segment, alors il appartient à la médiatrice de ce segment.</span><br><b class="dc">Donc :</b> M et N appartiennent à la médiatrice de [AB] : (MN) est la médiatrice de [AB].`;
   $('red').innerHTML=`<div class="fr know" style="margin-top:10px"><div class="t">Rédaction</div><p style="margin:4px 0 0;line-height:1.7">${mdl}</p></div>`}else $('red').innerHTML='';
  tools()}
 function tools(){const t=$('tools');if(mode=='rule'){t.innerHTML='<button class="btn" id="bTr">Tracer la perpendiculaire</button>';$('bTr').disabled=!st.I||st.done;$('bTr').onclick=()=>{
