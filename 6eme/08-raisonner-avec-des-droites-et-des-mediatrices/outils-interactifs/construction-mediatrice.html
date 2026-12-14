@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Construire la médiatrice : outil interactif · 6ème · GiroMaths</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--acc:#2563eb;--acc2:#1e40af;--soft:#e6eeff;--bg:#f7f9ff;--card:#fff;--ink:#15203a;--muted:#5b6782;--line:#d6e0f5;--ok:#15803d;--oksoft:#dcfce7;--bad:#b91c1c;--badsoft:#fee2e2;--yel:#fff23d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:16px 14px 50px}
+header.hero{background:linear-gradient(135deg,#2563eb,#1e3a8a);color:#fff;border-radius:18px;padding:16px 20px}
+.eyebrow{font:600 .78rem "Space Grotesk",sans-serif;letter-spacing:.08em;text-transform:uppercase;opacity:.9}
+h1{font:700 clamp(1.3rem,4vw,1.9rem)/1.1 "Space Grotesk",sans-serif;margin:3px 0 4px}
+header.hero p{margin:0;opacity:.95;font-size:.95rem}
+.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0 6px}
+.score{margin-left:auto;display:flex;gap:10px;font:600 .92rem "Space Grotesk",sans-serif}
+.score span{background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:4px 11px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.chip{border:2px solid var(--acc);background:#fff;color:var(--acc);border-radius:999px;padding:5px 12px;font:600 .86rem Inter,sans-serif;cursor:pointer}
+.chip.on{background:var(--acc);color:#fff}
+.lvl{display:inline-flex;border:2px solid var(--acc);border-radius:999px;overflow:hidden}
+.lvl button{border:0;background:#fff;color:var(--acc);padding:5px 13px;font:600 .86rem Inter,sans-serif;cursor:pointer}
+.lvl button.on{background:var(--acc);color:#fff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.q{font-weight:600;margin:0 0 8px}
+svg.fig{width:100%;max-width:560px;height:auto;display:block;margin:6px auto;background:#fff;border:1px solid var(--line);border-radius:10px}
+.opts{display:flex;flex-direction:column;gap:7px;margin-top:8px}
+.opt{text-align:left;border:2px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;font:500 .95rem Inter,sans-serif;color:var(--ink);cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--acc);background:var(--soft)}
+.opt.bad{border-color:var(--bad);background:var(--badsoft)}
+.opt.good{border-color:var(--ok);background:var(--oksoft)}
+.btn{border:0;background:var(--acc);color:#fff;border-radius:10px;padding:8px 16px;font:600 .93rem Inter,sans-serif;cursor:pointer}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.sec{background:#fff;color:var(--acc);border:2px solid var(--acc)}
+.fb{margin-top:10px;padding:9px 12px;border-radius:10px;font-size:.94rem}
+.fb.ok{background:var(--oksoft);border:1.5px solid var(--ok)}
+.fb.ko{background:var(--badsoft);border:1.5px solid var(--bad)}
+.fb.sol{background:#fffbd1;border:1.5px solid #d4b800}
+.red{display:grid;grid-template-columns:7.5em 1fr;gap:3px 6px;margin-top:6px}
+.red b{color:var(--acc2)}
+.fr{border:2px solid var(--line);border-radius:12px;padding:7px 11px;margin:7px 0;background:#fff}
+.fr.know{background:#eaf1ff;border-color:#2563eb}.fr.know .t{color:#2563eb}.fr.conc{background:#fff0f0;border-color:#dc2626}.fr.conc .t{color:#dc2626}
+.red b.kn{color:#2563eb}.red b.dc{color:#dc2626}
+.fr .t{font:700 .92rem "Space Grotesk",sans-serif;color:var(--acc2)}
+select{font:inherit;border:2px solid var(--line);border-radius:8px;padding:3px 6px;background:#fff;max-width:100%}
+select.bad{border-color:var(--bad);background:var(--badsoft)}select.good{border-color:var(--ok);background:var(--oksoft)}
+input.num{font:inherit;width:6em;border:2px solid var(--line);border-radius:8px;padding:4px 8px;text-align:center}
+.steps{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.stp{border:2px solid var(--line);background:#fff;border-radius:10px;padding:7px 11px;text-align:left;font:500 .93rem Inter,sans-serif;cursor:pointer}
+.stp.used{border-color:var(--ok);background:var(--oksoft);cursor:default}
+.stp .n{display:inline-block;min-width:1.5em;font-weight:700;color:var(--ok)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.hint{color:var(--muted);font-size:.88rem}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.shake{animation:shake .3s}
+.ck{list-style:none;padding:0;margin:8px 0}.ck li{padding:4px 8px;border-radius:8px;font-size:.93rem}.ck li:before{content:"○ ";color:var(--muted)}.ck li.done{background:var(--oksoft)}.ck li.done:before{content:"✓ ";color:var(--ok);font-weight:700}.ck li.cur{background:#fffbd1;font-weight:600}
+</style>
+</head>
+<body><div class="wrap">
+<header class="hero"><div class="eyebrow">6ème · S8 · Médiatrice</div><h1>Construire la médiatrice d’un segment</h1><p>Deux méthodes : à la règle et à l’équerre, ou au compas. Suis les étapes ou construis librement.</p></header>
+<div class="top"><div class="tabs"><button class="chip on" id="tR">📏 Règle graduée + équerre</button><button class="chip" id="tC">⌒ Compas</button></div>
+<div class="row" style="margin:0 0 0 auto"><button class="btn sec" id="bNew">Nouveau segment</button><button class="btn sec" id="bSol">Voir la solution</button><button class="btn sec" id="bClr">Effacer</button></div></div>
+<div class="card"><ul class="ck" id="ck"></ul><p class="hint" id="hint"></p>
+<div class="row" id="tools"></div>
+<svg class="fig" id="sv" viewBox="0 0 700 460" style="max-width:760px;touch-action:none"></svg>
+<div id="msg"></div><div id="red"></div></div>
+</div>
+<script>
+const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg',cm=40;
+const el=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const fmt=x=>(Math.round(x*100)/100).toString().replace('.',',');
+const sv=$('sv');let mode='rule',A,B,AB,u,n,th,st;
+const STEPS={rule:['Calcule AB ÷ 2 et place le milieu I de [AB] (clique sur le segment).','Fais glisser l’équerre le long de [AB] : son angle droit doit être en I.','Trace la perpendiculaire à (AB) passant par I.'],
+ comp:['Trace un arc de centre A, avec un rayon plus grand que la moitié de AB.','Trace un arc de centre B, avec le même rayon.','Marque les deux points M et N où les arcs se coupent.','Trace la droite (MN).']};
+const PD='<b>Or :</b> <span class="yel">La médiatrice d’un segment est la droite perpendiculaire à ce segment qui passe par son milieu.</span>';
+function newSeg(){const L=(6+Math.floor(Math.random()*9)/4)*cm,a=(Math.random()*70-35)*Math.PI/180;AB=L/cm;
+ A=[350-L/2*Math.cos(a),230-L/2*Math.sin(a)];B=[350+L/2*Math.cos(a),230+L/2*Math.sin(a)];th=a;u=[Math.cos(a),Math.sin(a)];n=[Math.sin(a),-Math.cos(a)];reset()}
+function reset(){st={I:null,t:null,drag:false,done:false,traces:[],cst:null,mouse:null,marks:[],showSol:false};msg('');draw()}
+function msg(h,c){$('msg').innerHTML=h?`<div class="fb ${c||'sol'}">${h}</div>`:''}
+const P=(t)=>[A[0]+u[0]*t*cm,A[1]+u[1]*t*cm];
+const proj=m=>Math.max(0,Math.min(AB,Math.round(((m[0]-A[0])*u[0]+(m[1]-A[1])*u[1])/cm/.05)*.05));
+const sp=e=>{const r=sv.getBoundingClientRect();return[(e.clientX-r.left)*700/r.width,(e.clientY-r.top)*460/r.height]};
+// ---- compas (même manipulation que l'atelier de S6) ----
+const CC=['#2563eb','#ea580c','#7c3aed'];
+const angIn=(a,a0,a1)=>{let d=(a-a0)%(2*Math.PI);if(d<0)d+=2*Math.PI;return d<=(a1-a0)+.04};
+const onTr=(t,q)=>angIn(Math.atan2(q[1]-t.c[1],q[0]-t.c[0]),t.a0,t.a1);
+function ptsI(){const out=[],T=st.traces;for(let a=0;a<T.length;a++)for(let b=a+1;b<T.length;b++){const A_=T[a],B_=T[b];
+ const dx=B_.c[0]-A_.c[0],dy=B_.c[1]-A_.c[1],D=Math.hypot(dx,dy);if(D<1||D>A_.r+B_.r||D<Math.abs(A_.r-B_.r))continue;
+ const x=(A_.r*A_.r-B_.r*B_.r+D*D)/(2*D),h=Math.sqrt(Math.max(0,A_.r*A_.r-x*x)),mx=A_.c[0]+dx*x/D,my=A_.c[1]+dy*x/D;
+ for(const sg of(h>1e-6?[1,-1]:[1])){const q=[mx+sg*h*dy/D,my-sg*h*dx/D];if(onTr(A_,q)&&onTr(B_,q))out.push(q)}}return out}
+const near=(p,l,t)=>{let b=null,bd=t;l.forEach(q=>{const d=Math.hypot(q[0]-p[0],q[1]-p[1]);if(d<bd){bd=d;b=q}});return b};
+const arcD=(c,r,a0,a1)=>{if(a1-a0>=2*Math.PI-1e-3)return`M${c[0]+r},${c[1]}A${r},${r} 0 1 1 ${c[0]-r},${c[1]}A${r},${r} 0 1 1 ${c[0]+r},${c[1]}`;
+ const p0=[c[0]+r*Math.cos(a0),c[1]+r*Math.sin(a0)],p1=[c[0]+r*Math.cos(a1),c[1]+r*Math.sin(a1)];return`M${p0[0]},${p0[1]}A${r},${r} 0 ${a1-a0>Math.PI?1:0} 1 ${p1[0]},${p1[1]}`};
+function compass(g,c,m){const d=Math.hypot(m[0]-c[0],m[1]-c[1])||1,mx=(c[0]+m[0])/2,my=(c[1]+m[1])/2,h=Math.max(60,d*.8);let nx=-(m[1]-c[1])/d,ny=(m[0]-c[0])/d;if(ny>0){nx=-nx;ny=-ny}const hx=mx+nx*h,hy=my+ny*h;
+ const q=el('g',{opacity:.85},g);el('line',{x1:hx,y1:hy,x2:c[0],y2:c[1],stroke:'#64748b','stroke-width':5,'stroke-linecap':'round'},q);el('line',{x1:hx,y1:hy,x2:m[0],y2:m[1],stroke:'#64748b','stroke-width':5,'stroke-linecap':'round'},q);
+ el('circle',{cx:hx,cy:hy,r:7,fill:'#fbbf24',stroke:'#92400e','stroke-width':2},q);el('circle',{cx:m[0],cy:m[1],r:3,fill:'#0f172a'},q)}
+// ---- état des étapes ----
+function status(){const s=st;
+ if(mode=='rule'){const a=!!s.I,b=a&&s.t!=null&&Math.abs(s.t-AB/2)<=.1,c=s.done;return[a,b,c]}
+ const tA=s.traces.find(t=>Math.hypot(t.c[0]-A[0],t.c[1]-A[1])<1&&t.r/cm>AB/2+.05),tB=tA&&s.traces.find(t=>Math.hypot(t.c[0]-B[0],t.c[1]-B[1])<1&&Math.abs(t.r-tA.r)<=.1*cm);
+ return[!!tA,!!tB,s.marks.length>=2,s.done]}
+function draw(){sv.innerHTML='';const s=st,g=el('g',{},sv);
+ // règle graduée (mode règle) : repère local x le long de AB, y vers le bas
+ if(mode=='rule'){
+  if(mode=='rule'&&s.t!=null||s.drag||st.I){const t=s.t!=null?s.t:(s.I||0);
+   const e=el('g',{transform:`translate(${A[0]+u[0]*t*cm},${A[1]+u[1]*t*cm}) rotate(${th*180/Math.PI})`,style:'cursor:grab'},sv);
+   if(s.I){el('polygon',{points:`0,0 ${5*cm},0 0,${-4*cm}`,fill:'rgba(37,99,235,.18)',stroke:'#1e40af','stroke-width':2},e);el('path',{d:'M0,-14L14,-14L14,0',fill:'none',stroke:'#1e40af','stroke-width':1.6},e)}}}
+ const nmv=(p,t,dx,dy)=>{el('circle',{cx:p[0],cy:p[1],r:5,fill:'#1e293b'},sv);el('text',{x:p[0]+dx,y:p[1]+dy,'font-size':18,'font-weight':700,'text-anchor':'middle'},sv).textContent=t};
+ el('line',{x1:A[0],y1:A[1],x2:B[0],y2:B[1],stroke:'#1e293b','stroke-width':3},sv);
+ if(mode=='rule')el('text',{x:(A[0]+B[0])/2-n[0]*45,y:(A[1]+B[1])/2-n[1]*45+5,'font-size':15,'font-weight':600,fill:'#334155','text-anchor':'middle'},sv).textContent='AB = '+fmt(AB)+' cm';
+ nmv(A,'A',-18*u[0]+n[0]*14,-18*u[1]+n[1]*14);nmv(B,'B',18*u[0]+n[0]*14,18*u[1]+n[1]*14);
+ const stt=status();
+ if(mode=='rule'){
+  if(s.I){const I=P(s.I);el('circle',{cx:I[0],cy:I[1],r:5,fill:'#dc2626'},sv);el('text',{x:I[0]+n[0]*18,y:I[1]+n[1]*18+5,'font-size':17,'font-weight':700,fill:'#dc2626','text-anchor':'middle'},sv).textContent='I'}
+  if(s.done||s.showSol){const t=s.done&&s.I?s.I:AB/2,I=P(t);el('line',{x1:I[0]-n[0]*200,y1:I[1]-n[1]*200,x2:I[0]+n[0]*200,y2:I[1]+n[1]*200,stroke:s.done?'#dc2626':'#15803d','stroke-width':2.5,'stroke-dasharray':s.done?'':'7 5'},sv);
+   const m=el('path',{d:`M${I[0]+u[0]*12},${I[1]+u[1]*12}l${n[0]*12},${n[1]*12}l${-u[0]*12},${-u[1]*12}`,fill:'none',stroke:'#dc2626','stroke-width':1.6},sv)}
+ }else{
+  const ov=el('g',{'pointer-events':'none'},sv);
+  s.traces.forEach(t=>el('path',{d:arcD(t.c,t.r,t.a0,t.a1),fill:'none',stroke:CC[t.i],'stroke-width':2,opacity:.9},ov));
+  ptsI().forEach(p=>el('circle',{cx:p[0],cy:p[1],r:3.5,fill:'none',stroke:'#0f172a','stroke-width':1.5},ov));
+  s.marks.forEach((p,i)=>{el('circle',{cx:p[0],cy:p[1],r:5,fill:'#dc2626'},ov);el('text',{x:p[0]+12,y:p[1]-8,'font-size':17,'font-weight':700,fill:'#dc2626'},ov).textContent=i?'N':'M'});
+  const c=s.cst;if(c){let h;if(c.step==1&&s.mouse){const r=Math.max(.3*cm,Math.round(Math.hypot(s.mouse[0]-c.c[0],s.mouse[1]-c.c[1])/(.05*cm))*.05*cm);
+    el('circle',{cx:c.c[0],cy:c.c[1],r,fill:'none',stroke:CC[c.i],'stroke-width':1,'stroke-dasharray':'3 5'},ov);const d=Math.hypot(s.mouse[0]-c.c[0],s.mouse[1]-c.c[1])||1;
+    compass(ov,c.c,[c.c[0]+(s.mouse[0]-c.c[0])*r/d,c.c[1]+(s.mouse[1]-c.c[1])*r/d]);el('text',{x:s.mouse[0]+10,y:s.mouse[1]-8,'font-size':13,'font-weight':700,fill:'#334155'},ov).textContent=fmt(r/cm)+' cm'}
+   else if(c.step==2){const a1=c.a0+c.acc;el('path',{d:arcD(c.c,c.r,Math.min(c.a0,a1),Math.max(c.a0,a1)),fill:'none',stroke:CC[c.i],'stroke-width':2},ov);compass(ov,c.c,[c.c[0]+c.r*Math.cos(a1),c.c[1]+c.r*Math.sin(a1)])}
+   el('path',{d:`M${c.c[0]-6},${c.c[1]-6}L${c.c[0]+6},${c.c[1]+6}M${c.c[0]-6},${c.c[1]+6}L${c.c[0]+6},${c.c[1]-6}`,stroke:'#2563eb','stroke-width':2.2},ov)}
+  if(s.done||s.showSol){const M=s.done?s.marks[0]:null;const I=P(AB/2),h=Math.sqrt(Math.max(0,(.75*AB)**2-(AB/2)**2));const m=s.done?s.marks:[[I[0]+n[0]*h*cm,I[1]+n[1]*h*cm],[I[0]-n[0]*h*cm,I[1]-n[1]*h*cm]];
+   const d=[m[1][0]-m[0][0],m[1][1]-m[0][1]],L=Math.hypot(...d);el('line',{x1:m[0][0]-d[0]/L*60,y1:m[0][1]-d[1]/L*60,x2:m[1][0]+d[0]/L*60,y2:m[1][1]+d[1]/L*60,stroke:s.done?'#dc2626':'#15803d','stroke-width':2.5,'stroke-dasharray':s.done?'':'7 5'},sv)}
+ }
+ // étapes
+ const S=STEPS[mode];let cur=stt.findIndex(x=>!x);if(cur<0)cur=99;
+ $('ck').innerHTML=S.map((t,i)=>`<li class="${stt[i]?'done':i==cur?'cur':''}">${t}</li>`).join('');
+ // consigne dynamique
+ let h='';if(mode=='comp'){if(s.cst)h=s.cst.step==1?'Clique pour fixer l’écartement du compas.':'Tourne la souris autour du centre, puis clique pour terminer l’arc.';else h=s.tool=='mark'?'Clique sur un point d’intersection des deux arcs (il s’accroche).':'Clique sur le centre (A ou B) pour poser la pointe du compas.'}
+ else h=!s.I?'Clique sur le segment à la hauteur du milieu.':!s.done?'Clique ou glisse sur la figure : l’angle droit de l’équerre suit ta souris le long de [AB].':'Bravo !';
+ $('hint').textContent=h;
+ // rédaction
+ if(s.done){const mdl=mode=='rule'?`<b class="kn">On sait que :</b> (d) ⊥ (AB) et I est le milieu de [AB].<br>`+PD+`<br><b class="dc">Donc :</b> (d) est la médiatrice de [AB].`
+  :`<b class="kn">On sait que :</b> MA = MB et NA = NB (même rayon).<br><b>Or :</b> <span class="yel">Si un point M est tel que MA = MB, alors il appartient à la médiatrice de [AB].</span><br><b class="dc">Donc :</b> M et N appartiennent à la médiatrice de [AB] : (MN) est la médiatrice de [AB].`;
+  $('red').innerHTML=`<div class="fr know" style="margin-top:10px"><div class="t">Rédaction</div><p style="margin:4px 0 0;line-height:1.7">${mdl}</p></div>`}else $('red').innerHTML='';
+ tools()}
+function tools(){const t=$('tools');if(mode=='rule'){t.innerHTML='<button class="btn" id="bTr">Tracer la perpendiculaire</button>';$('bTr').disabled=!st.I||st.done;$('bTr').onclick=()=>{
+   if(Math.abs(st.t-AB/2)<=.1){st.done=true;msg('Construction réussie : la droite est perpendiculaire à (AB) en son milieu.','ok')}
+   else msg(`L’angle droit de l’équerre est à ${fmt(st.t)} cm de A, mais le milieu est à ${fmt(AB/2)} cm de A. Fais glisser l’équerre.`,'ko');draw()}}
+ else{t.innerHTML=`<button class="chip ${st.tool!='mark'?'on':''}" id="bCp">⌒ Compas</button><button class="chip ${st.tool=='mark'?'on':''}" id="bMk">📍 Marquer M et N</button><button class="btn" id="bTr">Tracer (MN)</button>`;
+  $('bCp').onclick=()=>{st.tool='cp';draw()};$('bMk').onclick=()=>{st.cst=null;st.tool='mark';draw()};
+  $('bTr').disabled=st.marks.length<2||st.done;$('bTr').onclick=()=>{const[a,b,c]=status();if(!a||!b){msg('Il faut d’abord deux arcs de même rayon (plus grand que la moitié de AB), centrés en A et en B.','ko')}else{st.done=true;msg('Construction réussie : (MN) est la médiatrice de [AB].','ok')}draw()}}}
+sv.addEventListener('pointerdown',e=>{if(st.done)return;const m=sp(e);st.mouse=m;
+ if(mode=='rule'){if(!st.I){const t=proj(m);const d=Math.abs(((m[0]-A[0])*n[0]+(m[1]-A[1])*n[1]));
+   if(d>25){msg('Clique sur le segment [AB].','ko');return}
+   st.I=t;st.t=t;const ok=Math.abs(t-AB/2)<=.1;if(!ok){msg(`AI = ${fmt(t)} cm : ce n’est pas le milieu. AB mesure ${fmt(AB)} cm, il faut placer I à la moitié. Clique à nouveau.`,'ko');st.I=null;st.t=null;draw();return}
+   msg(`AI = ${fmt(t)} cm = AB ÷ 2 : I est bien le milieu.`,'ok');st.t=0;st.drag=false;draw();return}
+  st.drag=true;st.t=proj(m);draw();return}
+ if(st.tool=='mark'){const q=near(m,ptsI(),18);if(!q){msg('Clique près d’un point où les deux arcs se coupent.','ko');return}if(st.marks.length<2&&!st.marks.some(z=>Math.hypot(z[0]-q[0],z[1]-q[1])<1))st.marks.push(q);msg('');draw();return}
+ const c=st.cst;
+ if(!c){const sn=near(m,[A,B],20);if(!sn){msg('Pose d’abord la pointe sèche du compas sur A ou sur B.','ko');return}st.cst={c:sn,i:sn==A?0:1,step:1};msg('')}
+ else if(c.step==1){const sn=near(m,[A,B],12);const q=sn||m;let r=Math.hypot(q[0]-c.c[0],q[1]-c.c[1]);r=Math.max(.3*cm,Math.round(r/(.05*cm))*.05*cm);c.r=r;c.a0=Math.atan2(q[1]-c.c[1],q[0]-c.c[0]);c.acc=0;c.prev=c.a0;c.step=2}
+ else{const a1=c.a0+c.acc;if(Math.abs(c.acc)>.02)st.traces.push({c:c.c,r:c.r,i:c.i,a0:Math.min(c.a0,a1),a1:Math.max(c.a0,a1)});st.cst=null}
+ draw()});
+sv.addEventListener('pointermove',e=>{const m=sp(e);st.mouse=m;
+ if(mode=='rule'){if(st.drag&&st.I){st.t=proj(m);draw()}return}
+ const c=st.cst;if(c&&c.step==2){const a=Math.atan2(m[1]-c.c[1],m[0]-c.c[0]);let d=a-c.prev;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;c.acc=Math.max(-2*Math.PI,Math.min(2*Math.PI,c.acc+d));c.prev=a}
+ if(c)draw()});
+addEventListener('pointerup',()=>{st.drag=false});
+// mode règle : après le placement de I, la souris pilote l'équerre sans clic maintenu (clic = poser)
+function setMode(m){mode=m;$('tR').classList.toggle('on',m=='rule');$('tC').classList.toggle('on',m=='comp');reset()}
+$('tR').onclick=()=>setMode('rule');$('tC').onclick=()=>setMode('comp');$('bNew').onclick=newSeg;$('bClr').onclick=reset;
+$('bSol').onclick=()=>{st.showSol=true;msg(mode=='rule'?`Solution : milieu I à ${fmt(AB/2)} cm de A (AB = ${fmt(AB)} cm), l’angle droit de l’équerre en I, puis on trace la perpendiculaire (en vert).`:`Solution : arcs de centres A et B avec un rayon supérieur à ${fmt(AB/2)} cm (par exemple ${fmt(.75*AB)} cm), qui se coupent en M et N ; on trace (MN) (en vert).`);draw()};
+window.__t={get st(){return st},get A(){return A},get B(){return B},get AB(){return AB},P,setMode};
+newSeg();
+</script>
+</body></html>

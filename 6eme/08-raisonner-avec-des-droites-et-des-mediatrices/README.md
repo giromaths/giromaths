@@ -31,6 +31,7 @@ _Bientôt disponible._
 
 - [Animation : les 3 propriétés des droites parallèles et perpendiculaires](outils-interactifs/proprietes-droites-animation.html) (Interactif)
 - [Animation : les deux sens de la propriété de la médiatrice (équidistance)](outils-interactifs/mediatrice-equidistance-animation.html) (Interactif)
-- [Exercices interactifs (8 types, aléatoires, niveau expert)](outils-interactifs/exercices-interactifs.html) (Interactif)
+- [Exercices interactifs (9 types, aléatoires, niveau expert)](outils-interactifs/exercices-interactifs.html) (Interactif)
+- [Construire la médiatrice (règle/équerre ou compas)](outils-interactifs/construction-mediatrice.html) (Interactif)
 
 [← Toutes les séquences de 6ème](../README.md)
