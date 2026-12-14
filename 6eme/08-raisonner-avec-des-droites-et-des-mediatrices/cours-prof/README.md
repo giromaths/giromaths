@@ -2,4 +2,4 @@
 
 [← Retour à la séquence](../README.md)
 
-_Bientôt disponible._
+- [Cours complet – Droites parallèles et perpendiculaires, médiatrice d'un segment](cours-mediatrice-prof.pdf) (PDF)

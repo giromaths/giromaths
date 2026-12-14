@@ -2,4 +2,5 @@
 
 [← Retour à la séquence](../README.md)
 
-_Bientôt disponible._
+- [Animation : les 3 propriétés des droites](proprietes-droites-animation.html) (Interactif)
+- [Animation : les deux sens de la propriété de la médiatrice](mediatrice-equidistance-animation.html) (Interactif)

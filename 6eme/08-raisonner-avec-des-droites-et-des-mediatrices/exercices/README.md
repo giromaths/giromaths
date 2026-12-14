@@ -2,4 +2,4 @@
 
 [← Retour à la séquence](../README.md)
 
-_Bientôt disponible._
+- [Fiche d'exercices (★ à ★★★)](fiche-exercices-mediatrice.pdf) (PDF) · [corrigé](fiche-exercices-mediatrice-corrige.pdf)

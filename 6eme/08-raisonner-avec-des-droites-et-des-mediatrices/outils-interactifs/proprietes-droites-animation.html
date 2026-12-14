@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Animation : les propriétés des droites parallèles et perpendiculaires · 6ème · GiroMaths</title>
+<style>
+:root{--bl:#2563eb;--bll:#e6eeff;--vt:#15803d;--ro:#dc2626;--or:#ea580c}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;background:#f6f8fd;color:#1e293b}
+header{background:var(--bl);color:#fff;padding:14px 20px}header h1{margin:0;font-size:1.25rem}header p{margin:2px 0 0;font-size:.85rem;opacity:.9}
+main{max-width:980px;margin:0 auto;padding:14px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button{border:2px solid var(--bl);background:#fff;color:var(--bl);padding:8px 14px;border-radius:10px;font-weight:600;cursor:pointer;font-size:.95rem}
+.tabs button.on{background:var(--bl);color:#fff}.tabs button.ext{border-color:var(--vt);color:var(--vt)}.tabs button.ext.on{background:var(--vt);color:#fff}
+.grid{display:grid;grid-template-columns:1.2fr 1fr;gap:14px}@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.card{background:#fff;border-radius:14px;box-shadow:0 1px 6px #0002;padding:12px}
+svg{width:100%;height:auto;display:block;background:#fff;border-radius:10px}
+.redac p{margin:.5em 0;padding:8px 10px;border-radius:8px;background:#eef1f7;min-height:2.4em;transition:.3s;opacity:.25}
+.redac p.show{opacity:1;background:var(--bll)}.redac p.donc.show{background:#fff3c4;font-weight:600}
+.redac b{color:var(--bl)}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.ctl button{background:var(--bl);color:#fff;border:0;border-radius:8px;padding:8px 14px;font-weight:600;cursor:pointer}
+.ctl button.sec{background:#fff;color:var(--bl);border:2px solid var(--bl)}
+.ctl label{font-size:.9rem;display:flex;align-items:center;gap:6px}
+#msg{margin:8px 0 0;font-size:.9rem;color:#475569}
+.l1{stroke:var(--bl)}.l2{stroke:var(--or)}.l3{stroke:#475569}
+text{font-family:inherit}
+</style></head><body>
+<header><h1>Les propriétés des droites parallèles et perpendiculaires</h1><p>6ème · Séquence 8 · Médiatrice — clique sur « Étape suivante » puis fais tourner la figure avec le curseur.</p></header>
+<main>
+<div class="tabs" id="tabs">
+ <button data-p="1" class="on">Propriété 1 : ⊥ et ⊥ ⇒ //</button>
+ <button data-p="2">Propriété 2 : // et ⊥ ⇒ ⊥</button>
+ <button data-p="3" class="ext">Extension : // et // ⇒ //</button>
+</div>
+<div class="grid">
+ <div class="card"><svg id="fig" viewBox="0 0 600 420" role="img" aria-label="Figure animée"></svg>
+  <div class="ctl"><button id="next">Étape suivante ▶</button><button id="reset" class="sec">Recommencer</button>
+   <label>Faire tourner la figure <input type="range" id="rot" min="-60" max="60" value="12"></label></div>
+  <p id="msg"></p></div>
+ <div class="card redac"><h3 style="margin:.2em 0 .4em;color:var(--bl)" id="ttl"></h3>
+  <p id="s1"><b>On sait que :</b> <span></span></p><p id="s2"><b>Or :</b> <span></span></p><p id="s3" class="donc"><b>Donc :</b> <span></span></p></div>
+</div>
+</main>
+<script>
+const NS='http://www.w3.org/2000/svg',svg=document.getElementById('fig'),C={x:300,y:210};
+const T={
+1:{ttl:'Propriété 1 : deux perpendiculaires à une même droite',
+ s1:'(d₁) ⊥ (d₃) et (d₂) ⊥ (d₃).',
+ s2:'si deux droites sont perpendiculaires à une même troisième droite, alors elles sont parallèles entre elles.',
+ s3:'(d₁) // (d₂).',
+ m:['Voici la droite (d₃).','(d₁) est perpendiculaire à (d₃) : on code l’angle droit.','(d₂) est aussi perpendiculaire à (d₃) : deuxième angle droit.','Les deux droites ne se rencontrent jamais : elles sont parallèles (flèches orange).']},
+2:{ttl:'Propriété 2 : parallèles, et perpendiculaire à l’une',
+ s1:'(d₁) // (d₂) et (d₃) ⊥ (d₁).',
+ s2:'si deux droites sont parallèles et qu’une troisième droite est perpendiculaire à l’une, alors elle est perpendiculaire à l’autre.',
+ s3:'(d₃) ⊥ (d₂).',
+ m:['Voici deux droites parallèles (d₁) et (d₂).','(d₃) est perpendiculaire à (d₁) : angle droit en bleu.','On applique la propriété…','(d₃) coupe aussi (d₂) à angle droit (en vert) : (d₃) ⊥ (d₂).']},
+3:{ttl:'Extension : deux parallèles à une même droite',
+ s1:'(d₁) // (d₃) et (d₂) // (d₃).',
+ s2:'si deux droites sont parallèles à une même troisième droite, alors elles sont parallèles entre elles.',
+ s3:'(d₁) // (d₂).',
+ m:['Voici la droite (d₃).','(d₁) est parallèle à (d₃).','(d₂) est aussi parallèle à (d₃).','Alors (d₁) et (d₂) sont parallèles entre elles.']}
+};
+let P=1,step=0;
+function el(n,a,p){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e}
+// repère local : u = direction de la droite "de base", n = normale
+function frame(){const t=document.getElementById('rot').value*Math.PI/180;return{u:[Math.cos(t),Math.sin(t)],n:[-Math.sin(t),Math.cos(t)]}}
+function pt(a,b){const f=frame();return[C.x+f.u[0]*a+f.n[0]*b,C.y+f.u[1]*a+f.n[1]*b]}
+function line(a1,b1,a2,b2,cls,lab,col,w){const p=pt(a1,b1),q=pt(a2,b2);el('line',{x1:p[0],y1:p[1],x2:q[0],y2:q[1],class:cls,'stroke-width':w||3,'stroke-linecap':'round',stroke:col||''});
+ if(lab){const r=pt(a2+(a2!==a1?(a2>a1?14:-14):0),b2+(b2!==b1?(b2>b1?16:-8):0));el('text',{x:r[0],y:r[1],'font-size':17,'font-weight':700,fill:col||'#333','text-anchor':'middle'}).textContent=lab}}
+function rt(a,b,sa,sb,col){const k=16;const P0=pt(a+sa*k,b),P1=pt(a+sa*k,b+sb*k),P2=pt(a,b+sb*k);el('polyline',{points:[P0,P1,P2].map(p=>p.join(',')).join(' '),fill:'none',stroke:col,'stroke-width':2.2})}
+function chev(a,b,col,vert){// double flèche de parallélisme (le long de u, ou de n si vert)
+ const f=frame(),w=vert?f.n:f.u,v=vert?f.u:f.n;
+ for(const d of[0,9]){const m=vert?pt(a,b+d):pt(a+d,b);const x1=m[0]-w[0]*7+v[0]*7,y1=m[1]-w[1]*7+v[1]*7,x2=m[0]-w[0]*7-v[0]*7,y2=m[1]-w[1]*7-v[1]*7;
+ el('polyline',{points:`${x1},${y1} ${m[0]},${m[1]} ${x2},${y2}`,fill:'none',stroke:col,'stroke-width':3,'stroke-linecap':'round'})}}
+function draw(){
+ svg.innerHTML='';const s=step,L=230;
+ if(P==1){ // d3 : direction u ; d1,d2 perpendiculaires (direction n)
+  line(-L,0,L,0,'l3','(d₃)','#475569');
+  if(s>=1){line(-90,-170,-90,170,'l1','(d₁)','#2563eb');rt(-90,0,1,1,'#2563eb')}
+  if(s>=2){line(100,-170,100,170,'l2','(d₂)','#ea580c');rt(100,0,-1,1,'#ea580c')}
+  if(s>=3){chev(-90,95,'#ea580c',1);chev(100,95,'#ea580c',1);chev(-90,-95,'#ea580c',1);chev(100,-95,'#ea580c',1)}
+ }
+ if(P==2){ // d1,d2 parallèles (direction u) ; d3 direction n
+  line(-L,-60,L,-60,'l1','(d₁)','#2563eb');line(-L,70,L,70,'l2','(d₂)','#ea580c');
+  chev(-190,-60,'#64748b');chev(-190,70,'#64748b');
+  if(s>=1){line(0,-160,0,160,'l3','(d₃)','#475569');rt(0,-60,1,1,'#2563eb')}
+  if(s>=3){rt(0,70,1,-1,'#15803d')}
+ }
+ if(P==3){
+  line(-L,0,L,0,'l3','(d₃)','#475569');
+  if(s>=1){line(-L,-100,L,-100,'l1','(d₁)','#2563eb');chev(-150,0,'#64748b');chev(-150,-100,'#2563eb')}
+  if(s>=2){line(-L,100,L,100,'l2','(d₂)','#ea580c');chev(-100,100,'#ea580c');chev(-100,0,'#64748b')}
+  if(s>=3){chev(120,-100,'#15803d');chev(120,100,'#15803d')}
+ }
+ const t=T[P];document.getElementById('msg').textContent=t.m[Math.min(s,3)];
+ document.getElementById('ttl').textContent=t.ttl;
+ for(const i of[1,2,3]){const p=document.getElementById('s'+i);p.querySelector('span').textContent=t['s'+i];p.classList.toggle('show',s>=(P==2?[0,1,2,3][i]:[0,2,3,3][i]))}
+ document.getElementById('next').textContent=s>=3?'Terminé ✓':'Étape suivante ▶';document.getElementById('next').disabled=s>=3;
+}
+document.getElementById('next').onclick=()=>{if(step<3){step++;draw()}};
+document.getElementById('reset').onclick=()=>{step=0;draw()};
+document.getElementById('rot').oninput=draw;
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');P=+b.dataset.p;step=0;draw()});
+draw();
+</script></body></html>
