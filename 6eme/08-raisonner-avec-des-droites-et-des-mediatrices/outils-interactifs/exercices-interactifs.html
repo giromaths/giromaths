@@ -43,6 +43,8 @@ svg.fig{width:100%;max-width:560px;height:auto;display:block;margin:6px auto;bac
 .red{display:grid;grid-template-columns:7.5em 1fr;gap:3px 6px;margin-top:6px}
 .red b{color:var(--acc2)}
 .fr{border:2px solid var(--line);border-radius:12px;padding:7px 11px;margin:7px 0;background:#fff}
+.fr.know{background:#eaf1ff;border-color:#2563eb}.fr.know .t{color:#2563eb}.fr.conc{background:#fff0f0;border-color:#dc2626}.fr.conc .t{color:#dc2626}
+.red b.kn{color:#2563eb}.red b.dc{color:#dc2626}
 .fr .t{font:700 .92rem "Space Grotesk",sans-serif;color:var(--acc2)}
 select{font:inherit;border:2px solid var(--line);border-radius:8px;padding:3px 6px;background:#fff;max-width:100%}
 select.bad{border-color:var(--bad);background:var(--badsoft)}select.good{border-color:var(--ok);background:var(--oksoft)}
@@ -143,7 +145,7 @@ function lineCase(kind){
    steps:[{data:[[0,'//',1],[3,'⊥',0]],prop:'B',concl:[3,'⊥',1]},{data:[[1,'//',2],[3,'⊥',1]],prop:'B',concl:[3,'⊥',2]}]}}
  c.N=N;c.kind=kind;c.txt=s=>`${N(s[0])} ${s[1]} ${N(s[2])}`;return c}
 const normalKinds=['A','B','C','N'],expertKinds=['E1','E3'];
-function redactionHTML(c,steps){return steps.map((s,i)=>`${steps.length>1?`<div><b>Étape ${i+1}</b></div>`:''}<div class="red"><b>On sait que :</b><span>${s.data.map(d=>c.txt(d)).join(' et ')}.</span><b>Or :</b><span>${PROP[s.prop]}</span><b>Donc :</b><span>${c.txt(s.concl)}.</span></div>`).join('')}
+function redactionHTML(c,steps){return steps.map((s,i)=>`${steps.length>1?`<div><b>Étape ${i+1}</b></div>`:''}<div class="red"><b class="kn">On sait que :</b><span>${s.data.map(d=>c.txt(d)).join(' et ')}.</span><b>Or :</b><span>${PROP[s.prop]}</span><b class="dc">Donc :</b><span>${c.txt(s.concl)}.</span></div>`).join('')}
 const REL={par:'parallèles',perp:'perpendiculaires',none:'on ne peut rien dire'};
 // ---------------- moteur ----------------
 let expert=0,cur=null,tabIdx=0,okc=0,tot=0,strk=0;
@@ -182,8 +184,8 @@ TABS.push({title:'1 · Parallèles ou perpendiculaires ?',gen(ctx,ex){
 TABS.push({title:'2 · Choisir la propriété',gen(ctx,ex){
  const c=lineCase(pick(ex?expertKinds:['A','B','C']));const st=pick(c.steps),box=ctx.box;
  box.appendChild(H('p','q',`${c.steps.length>1?'Expert (une des étapes) : ':''}On veut justifier cette conclusion. Quelle propriété du cours faut-il utiliser ?`));
- box.appendChild(H('div','fr',`<div class="t">On sait que :</div>${st.data.map(d=>c.txt(d)).join(' et ')}.`));
- const orF=H('div','fr','<div class="t">Or :</div>');box.appendChild(orF);box.appendChild(H('div','fr',`<div class="t">Donc :</div>${c.txt(st.concl)}.`));
+ box.appendChild(H('div','fr know',`<div class="t">On sait que :</div>${st.data.map(d=>c.txt(d)).join(' et ')}.`));
+ const orF=H('div','fr','<div class="t">Or :</div>');box.appendChild(orF);box.appendChild(H('div','fr conc',`<div class="t">Donc :</div>${c.txt(st.concl)}.`));
  const other=pick(LINEPROP.filter(k=>k!=st.prop)),fake=pick(['F1','F2','F3'].filter(k=>(st.prop=='A'&&k=='F1')||(st.prop=='B'&&k=='F2')||(st.prop=='C'&&k=='F3')));
  const opts=shuffle([st.prop,other,fake]);ctx.mcq(orF,opts.map(k=>PROP[k][0].toUpperCase()+PROP[k].slice(1)),opts.indexOf(st.prop));
  return{sol:()=>redactionHTML(c,[st]),solve(){ctx.clickOpt(opts.indexOf(st.prop))},wrong(){ctx.clickOpt((opts.indexOf(st.prop)+1)%3)}}}});
@@ -194,10 +196,10 @@ TABS.push({title:'3 · Compléter la rédaction',gen(ctx,ex){
  box.appendChild(H('p','q','Observe la figure puis complète chaque cadre avec les menus déroulants.'));box.appendChild(drawLines(c));
  const sels=[];const sym=(good)=>{const s=document.createElement('select');s.innerHTML='<option value="">?</option><option value="⊥">⊥ (perpendiculaires)</option><option value="//">// (parallèles)</option>';s.dataset.good=good;sels.push(s);return s};
  c.steps.forEach((st,si)=>{if(c.steps.length>1)box.appendChild(H('div','q',`Étape ${si+1}`));
-  const f1=H('div','fr','<div class="t">On sait que :</div>'),sp=document.createElement('span');
+  const f1=H('div','fr know','<div class="t">On sait que :</div>'),sp=document.createElement('span');
   st.data.forEach((d,i)=>{if(i)sp.append(' et ');sp.append(c.N(d[0])+' ');sp.appendChild(sym(d[1]));sp.append(' '+c.N(d[2]))});sp.append('.');f1.appendChild(sp);box.appendChild(f1);
   const f2=H('div','fr','<div class="t">Or :</div>');const ps=document.createElement('select');const lst=shuffle(['A','B','C','F1','F2']);ps.innerHTML='<option value="">— choisis la propriété —</option>'+lst.map(k=>`<option value="${k}">${PROP[k]}</option>`).join('');ps.dataset.good=st.prop;sels.push(ps);f2.appendChild(ps);box.appendChild(f2);
-  const f3=H('div','fr','<div class="t">Donc :</div>'),s3=document.createElement('span');s3.append(c.N(st.concl[0])+' ');s3.appendChild(sym(st.concl[1]));s3.append(' '+c.N(st.concl[2])+'.');f3.appendChild(s3);box.appendChild(f3)});
+  const f3=H('div','fr conc','<div class="t">Donc :</div>'),s3=document.createElement('span');s3.append(c.N(st.concl[0])+' ');s3.appendChild(sym(st.concl[1]));s3.append(' '+c.N(st.concl[2])+'.');f3.appendChild(s3);box.appendChild(f3)});
  const b=H('button','btn','Vérifier');box.appendChild(b);
  b.onclick=()=>{if(ctx.done)return;let ok=true;sels.forEach(s=>{const g=s.value===s.dataset.good;s.className=g?'good':(s.value?'bad':'bad');if(!g)ok=false});
   ctx.submit(ok,'Les menus en rouge sont à revoir.');if(ctx.done)sels.forEach(s=>{s.disabled=true;s.value=s.dataset.good;s.className='good'})};
@@ -236,7 +238,7 @@ TABS.push({title:'4 · Est-ce la médiatrice ?',gen(ctx,ex){
  const labels=['Oui','Non','On ne peut pas l’affirmer'],keys=['yes','no','cant'];
  // cas "none" : seul un des deux codages est donné
  ctx.mcq(ctx.box,labels,keys.indexOf(ansKey));
- const expl={yes:`<div class="red"><b>On sait que :</b><span>(d) ⊥ [AB] et I est le milieu de [AB] (AI = IB = ${fmt(len/2)} cm).</span><b>Or :</b><span>la médiatrice d’un segment est la droite perpendiculaire à ce segment qui passe par son milieu.</span><b>Donc :</b><span>(d) est la médiatrice de [AB].</span></div>`,
+ const expl={yes:`<div class="red"><b class="kn">On sait que :</b><span>(d) ⊥ [AB] et I est le milieu de [AB] (AI = IB = ${fmt(len/2)} cm).</span><b>Or :</b><span>la médiatrice d’un segment est la droite perpendiculaire à ce segment qui passe par son milieu.</span><b class="dc">Donc :</b><span>(d) est la médiatrice de [AB].</span></div>`,
   no:ang!=90?`L’angle entre (d) et (AB) mesure ${ang}° et non 90° : (d) n’est pas perpendiculaire à [AB], ce n’est donc pas sa médiatrice.`:`AI = ${fmt(split)} cm et IB = ${fmt(len-split)} cm : I n’est pas le milieu de [AB], donc (d) n’est pas sa médiatrice.`,
   cant:`Un seul des deux renseignements est codé (${perpCoded?'(d) ⊥ [AB], mais rien sur le milieu':'les longueurs, mais rien sur la perpendicularité'}). Il faut les deux : perpendiculaire à [AB] et passant par le milieu. On ne peut pas l’affirmer.`};
  return{sol:()=>expl[ansKey],solve(){ctx.clickOpt(keys.indexOf(ansKey))},wrong(){ctx.clickOpt((keys.indexOf(ansKey)+1)%3)}}}});
@@ -251,22 +253,22 @@ TABS.push({title:'5 · Longueurs et équidistance',gen(ctx,ex){
   const inp=H('input','num');inp.type='text';inp.placeholder='?';const bt=H('button','btn','Vérifier');const r=H('div','row');r.append(inp,' cm ',bt);box.appendChild(r);
   const chk=()=>{const v=parseFloat(inp.value.replace(',','.'));ctx.submit(Math.abs(v-a)<1e-9,'Relis la propriété : un point de la médiatrice est équidistant des extrémités.')};bt.onclick=chk;inp.onkeydown=e=>{if(e.key=='Enter')chk()};
   ctx.lock=()=>{inp.disabled=bt.disabled=true};
-  return{sol:()=>`<div class="red"><b>On sait que :</b><span>${M} appartient à la médiatrice de [${A}${B}] et ${M}${A} = ${fmt(a)} cm.</span><b>Or :</b><span>${PROP.D}</span><b>Donc :</b><span>${M}${B} = ${M}${A} = ${fmt(a)} cm.</span></div>`,solve(){inp.value=fmt(a);bt.click()},wrong(){inp.value=fmt(a+1);bt.click()}}}
+  return{sol:()=>`<div class="red"><b class="kn">On sait que :</b><span>${M} appartient à la médiatrice de [${A}${B}] et ${M}${A} = ${fmt(a)} cm.</span><b>Or :</b><span>${PROP.D}</span><b class="dc">Donc :</b><span>${M}${B} = ${M}${A} = ${fmt(a)} cm.</span></div>`,solve(){inp.value=fmt(a);bt.click()},wrong(){inp.value=fmt(a+1);bt.click()}}}
  if(k=='yesno'||k=='no'){const same=k=='yesno';const bb=same?a:(Math.abs(a-b)<.5?a+1:b);const Pn=pick(['P','Q','T','K']);
   box.appendChild(H('p','q',`${Pn}A = ${fmt(a)} cm et ${Pn}B = ${fmt(bb)} cm. Le point ${Pn} appartient-il à la médiatrice de [AB] ?`));
   const keys=['yes','no','cant'];const ans=same?'yes':'no';ctx.mcq(box,['Oui','Non','On ne peut pas savoir'],keys.indexOf(ans));
-  return{sol:()=>same?`<div class="red"><b>On sait que :</b><span>${Pn}A = ${Pn}B = ${fmt(a)} cm.</span><b>Or :</b><span>${PROP.E}</span><b>Donc :</b><span>${Pn} appartient à la médiatrice de [AB].</span></div>`:`<div class="red"><b>On sait que :</b><span>${Pn}A = ${fmt(a)} cm et ${Pn}B = ${fmt(bb)} cm, donc ${Pn}A ≠ ${Pn}B.</span><b>Or :</b><span>${PROP.D}</span><b>Donc :</b><span>${Pn} n’est pas équidistant de A et de B : il n’appartient pas à la médiatrice de [AB].</span></div>`,solve(){ctx.clickOpt(keys.indexOf(ans))},wrong(){ctx.clickOpt((keys.indexOf(ans)+1)%3)}}}
+  return{sol:()=>same?`<div class="red"><b class="kn">On sait que :</b><span>${Pn}A = ${Pn}B = ${fmt(a)} cm.</span><b>Or :</b><span>${PROP.E}</span><b class="dc">Donc :</b><span>${Pn} appartient à la médiatrice de [AB].</span></div>`:`<div class="red"><b class="kn">On sait que :</b><span>${Pn}A = ${fmt(a)} cm et ${Pn}B = ${fmt(bb)} cm, donc ${Pn}A ≠ ${Pn}B.</span><b>Or :</b><span>${PROP.D}</span><b class="dc">Donc :</b><span>${Pn} n’est pas équidistant de A et de B : il n’appartient pas à la médiatrice de [AB].</span></div>`,solve(){ctx.clickOpt(keys.indexOf(ans))},wrong(){ctx.clickOpt((keys.indexOf(ans)+1)%3)}}}
  if(k=='perim'){const m=ri(30,70)/10,ab=ri(40,90)/10;const per=Math.round((2*m+ab)*100)/100;
   box.appendChild(H('p','q',`Expert : M appartient à la médiatrice de [AB], MA = ${fmt(m)} cm et AB = ${fmt(ab)} cm. Quel est le périmètre du triangle MAB ? (en cm)`));
   const inp=H('input','num');inp.type='text';const bt=H('button','btn','Vérifier');const r=H('div','row');r.append(inp,' cm ',bt);box.appendChild(r);
   bt.onclick=()=>{const v=parseFloat(inp.value.replace(',','.'));ctx.submit(Math.abs(v-per)<1e-6,'Commence par trouver MB.')};ctx.lock=()=>{inp.disabled=bt.disabled=true};
-  return{sol:()=>`<div class="red"><b>On sait que :</b><span>M appartient à la médiatrice de [AB] et MA = ${fmt(m)} cm.</span><b>Or :</b><span>${PROP.D}</span><b>Donc :</b><span>MB = MA = ${fmt(m)} cm.</span></div>Périmètre : MA + MB + AB = ${fmt(m)} + ${fmt(m)} + ${fmt(ab)} = <b>${fmt(per)} cm</b>.`,solve(){inp.value=fmt(per);bt.click()},wrong(){inp.value=fmt(per+1);bt.click()}}}
+  return{sol:()=>`<div class="red"><b class="kn">On sait que :</b><span>M appartient à la médiatrice de [AB] et MA = ${fmt(m)} cm.</span><b>Or :</b><span>${PROP.D}</span><b class="dc">Donc :</b><span>MB = MA = ${fmt(m)} cm.</span></div>Périmètre : MA + MB + AB = ${fmt(m)} + ${fmt(m)} + ${fmt(ab)} = <b>${fmt(per)} cm</b>.`,solve(){inp.value=fmt(per);bt.click()},wrong(){inp.value=fmt(per+1);bt.click()}}}
  // chain
  const x=ri(30,80)/10;
  box.appendChild(H('p','q',`Expert : O appartient à la médiatrice de [AB] et à la médiatrice de [BC]. On sait que OA = ${fmt(x)} cm. Que vaut OC ? (en cm)`));
  const inp=H('input','num');inp.type='text';const bt=H('button','btn','Vérifier');const r=H('div','row');r.append(inp,' cm ',bt);box.appendChild(r);
  bt.onclick=()=>{const v=parseFloat(inp.value.replace(',','.'));ctx.submit(Math.abs(v-x)<1e-9,'Utilise la propriété deux fois : OA = OB, puis OB = OC.')};ctx.lock=()=>{inp.disabled=bt.disabled=true};
- return{sol:()=>`<div class="red"><b>On sait que :</b><span>O appartient à la médiatrice de [AB] et OA = ${fmt(x)} cm.</span><b>Or :</b><span>${PROP.D}</span><b>Donc :</b><span>OB = OA = ${fmt(x)} cm.</span><b>On sait que :</b><span>O appartient à la médiatrice de [BC] et OB = ${fmt(x)} cm.</span><b>Or :</b><span>${PROP.D}</span><b>Donc :</b><span>OC = OB = ${fmt(x)} cm.</span></div>`,solve(){inp.value=fmt(x);bt.click()},wrong(){inp.value=fmt(x+1);bt.click()}}}});
+ return{sol:()=>`<div class="red"><b class="kn">On sait que :</b><span>O appartient à la médiatrice de [AB] et OA = ${fmt(x)} cm.</span><b>Or :</b><span>${PROP.D}</span><b class="dc">Donc :</b><span>OB = OA = ${fmt(x)} cm.</span><b class="kn">On sait que :</b><span>O appartient à la médiatrice de [BC] et OB = ${fmt(x)} cm.</span><b>Or :</b><span>${PROP.D}</span><b class="dc">Donc :</b><span>OC = OB = ${fmt(x)} cm.</span></div>`,solve(){inp.value=fmt(x);bt.click()},wrong(){inp.value=fmt(x+1);bt.click()}}}});
 
 // ---------------- 6. placer des points ----------------
 TABS.push({title:'6 · Placer des points',gen(ctx,ex){
@@ -334,7 +336,7 @@ const SEQS=[
 TABS.push({title:'7 · Remettre dans l’ordre',gen(ctx,ex){
  const box=ctx.box;let items,title;
  if(ex){const c=lineCase(pick(['A','B','C']));const st=c.steps[0];title='Expert : remets dans l’ordre les trois lignes de la rédaction.';
-  items=[`<b>On sait que :</b> ${st.data.map(d=>c.txt(d)).join(' et ')}.`,`<b>Or :</b> ${PROP[st.prop]}`,`<b>Donc :</b> ${c.txt(st.concl)}.`];}
+  items=[`<b class="kn">On sait que :</b> ${st.data.map(d=>c.txt(d)).join(' et ')}.`,`<b>Or :</b> ${PROP[st.prop]}`,`<b class="dc">Donc :</b> ${c.txt(st.concl)}.`];}
  else{const q=pick(SEQS);title=q.t+' : clique sur les étapes dans le bon ordre.';items=q.s}
  box.appendChild(H('p','q',title));
  const order=shuffle(items.map((_,i)=>i));let next=0;const wrap=H('div','steps');box.appendChild(wrap);
