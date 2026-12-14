@@ -286,29 +286,51 @@ TABS.push({title:'6 · Placer des points',gen(ctx,ex){
  const names=['A','B','C'];P.forEach((p,i)=>{svgEl('circle',{cx:p[0],cy:p[1],r:5,fill:'#1e293b'},s);const t=svgEl('text',{x:p[0]-(i==0?18:i==1?-16:0),y:p[1]+(i==2?-12:22),'font-size':17,'font-weight':700,'text-anchor':'middle'},s);t.textContent=names[i]});
  if(kind=='circ'){svgEl('line',{x1:A[0],y1:A[1],x2:C3[0],y2:C3[1],stroke:'#1e293b','stroke-width':3},s);svgEl('line',{x1:B[0],y1:B[1],x2:C3[0],y2:C3[1],stroke:'#1e293b','stroke-width':3},s)}
  box.appendChild(s);const msgp=H('div','hint','');box.appendChild(msgp);
- // ---- compas virtuel ----
- const arcs=svgEl('g',{'pointer-events':'none'},s);let circles=[],cen=0,rad=3;const CC=['#2563eb','#ea580c','#7c3aed'];
- const ctrl=H('div','cmp','');ctrl.style.cssText='display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0;font-size:.92rem';
- const lab0=H('b','', '🧭 Compas :');ctrl.appendChild(lab0);
- const cb=P.map((p,i)=>{const b=document.createElement('button');b.className='chip';b.textContent='Pointe en '+names[i];b.onclick=()=>{cen=i;sync()};ctrl.appendChild(b);return b});
- const rl=document.createElement('label');rl.append('Écartement : ');const rg=document.createElement('input');rg.type='range';rg.min=.5;rg.max=8;rg.step=.05;rg.value=rad;const rv=document.createElement('span');rv.style.cssText='display:inline-block;min-width:4.5em;font-weight:600';
- rl.append(rg,' ',rv);ctrl.appendChild(rl);
- const tr=document.createElement('button');tr.className='btn';tr.textContent='✏️ Tracer un arc';const er=document.createElement('button');er.className='btn sec';er.textContent='Effacer les tracés';ctrl.append(tr,er);
- const sync=()=>{cb.forEach((b,i)=>b.classList.toggle('on',i==cen));rv.textContent=fmt(+rg.value)+' cm';rad=+rg.value;
-  ghost.setAttribute('cx',P[cen][0]);ghost.setAttribute('cy',P[cen][1]);ghost.setAttribute('r',rad*cm)};
- const ghost=svgEl('circle',{fill:'none',stroke:'#94a3b8','stroke-width':1.2,'stroke-dasharray':'3 4','pointer-events':'none'},s);
- const redraw=()=>{arcs.innerHTML='';circles.forEach(c=>svgEl('circle',{cx:c.c[0],cy:c.c[1],r:c.r,fill:'none',stroke:CC[c.i],'stroke-width':1.6,opacity:.8},arcs));
-  {const q=inters();if(kind=='mid'&&q.length>=2&&Math.abs(q[0][0]-q[1][0])<1)svgEl('line',{x1:q[0][0],y1:q[0][1],x2:q[1][0],y2:q[1][1],stroke:'#15803d','stroke-width':1.4,'stroke-dasharray':'5 4'},arcs)}
-  inters().forEach(q=>svgEl('circle',{cx:q[0],cy:q[1],r:3.5,fill:'none',stroke:'#0f172a','stroke-width':1.5},arcs))};
- const inters=()=>{const out=[];for(let i=0;i<circles.length;i++)for(let j=i+1;j<circles.length;j++){const a=circles[i],b=circles[j];if(a.i==b.i)continue;
-   const dx=b.c[0]-a.c[0],dy=b.c[1]-a.c[1],D=Math.hypot(dx,dy);if(D>a.r+b.r||D<Math.abs(a.r-b.r)||D==0)continue;
-   const x=(a.r*a.r-b.r*b.r+D*D)/(2*D),h=Math.sqrt(Math.max(0,a.r*a.r-x*x)),mx=a.c[0]+dx*x/D,my=a.c[1]+dy*x/D;
-   out.push([mx+h*dy/D,my-h*dx/D]);if(h>1e-6)out.push([mx-h*dy/D,my+h*dx/D])}return out};
- const snaps=()=>{const q=inters();if(kind=='mid'&&q.length>=2&&Math.abs(q[0][0]-q[1][0])<1)q.push([(q[0][0]+q[1][0])/2,(q[0][1]+q[1][1])/2]);return q};
- rg.oninput=sync;tr.onclick=()=>{if(ctx.done)return;const r=Math.round(rad*20)/20*cm;if(!circles.some(c=>c.i==cen&&Math.abs(c.r-r)<.5))circles.push({i:cen,c:P[cen],r});redraw()};
- er.onclick=()=>{circles=[];redraw()};
- box.insertBefore(ctrl,s);box.insertBefore(H('p','hint','Règle l’écartement, choisis la pointe (A, B…), trace des arcs depuis chaque point, puis clique sur l’intersection des arcs pour placer ton point (il s’accroche à l’intersection). Pour le milieu, trace deux arcs de même rayon : la droite qui joint leurs intersections coupe [AB] en son milieu.'),s);
- sync();
+ // ---- compas (même manipulation que l'atelier de construction de S6) ----
+ s.style.touchAction='none';let mode='compas',traces=[],cst=null,mouse=null,sel=0;const CC=['#2563eb','#ea580c','#7c3aed'];
+ const trg=svgEl('g',{'pointer-events':'none'},s);
+ const angIn=(a,a0,a1)=>{let d=(a-a0)%(2*Math.PI);if(d<0)d+=2*Math.PI;return d<=(a1-a0)+.04};
+ const onTrace=(t,q)=>t.full||angIn(Math.atan2(q[1]-t.c[1],q[0]-t.c[0]),t.a0,t.a1);
+ const ptsI=()=>{const out=[];for(let a=0;a<traces.length;a++)for(let b=a+1;b<traces.length;b++){const A_=traces[a],B_=traces[b];
+   const dx=B_.c[0]-A_.c[0],dy=B_.c[1]-A_.c[1],D=Math.hypot(dx,dy);if(D<1||D>A_.r+B_.r||D<Math.abs(A_.r-B_.r))continue;
+   const x=(A_.r*A_.r-B_.r*B_.r+D*D)/(2*D),h=Math.sqrt(Math.max(0,A_.r*A_.r-x*x)),mx=A_.c[0]+dx*x/D,my=A_.c[1]+dy*x/D;
+   for(const sg of(h>1e-6?[1,-1]:[1])){const q=[mx+sg*h*dy/D,my-sg*h*dx/D];if(onTrace(A_,q)&&onTrace(B_,q))out.push(q)}}return out};
+ const snaps=()=>{const q=ptsI();if(kind=='mid'&&q.length>=2&&Math.abs(q[0][0]-q[1][0])<1)q.push([(q[0][0]+q[1][0])/2,(q[0][1]+q[1][1])/2]);return q};
+ const nearest=(p,list,t)=>{let b=null,bd=t;list.forEach(q=>{const d=Math.hypot(q[0]-p[0],q[1]-p[1]);if(d<bd){bd=d;b=q}});return b};
+ const arcD=(c,r,a0,a1)=>{if(a1-a0>=2*Math.PI-1e-3)return`M${c[0]+r},${c[1]}A${r},${r} 0 1 1 ${c[0]-r},${c[1]}A${r},${r} 0 1 1 ${c[0]+r},${c[1]}`;
+  const p0=[c[0]+r*Math.cos(a0),c[1]+r*Math.sin(a0)],p1=[c[0]+r*Math.cos(a1),c[1]+r*Math.sin(a1)];return`M${p0[0]},${p0[1]}A${r},${r} 0 ${a1-a0>Math.PI?1:0} 1 ${p1[0]},${p1[1]}`};
+ const compass=(c,m)=>{const d=Math.hypot(m[0]-c[0],m[1]-c[1])||1,mx=(c[0]+m[0])/2,my=(c[1]+m[1])/2,h=Math.max(60,d*.8);let nx=-(m[1]-c[1])/d,ny=(m[0]-c[0])/d;if(ny>0){nx=-nx;ny=-ny}const hx=mx+nx*h,hy=my+ny*h;
+  const g=svgEl('g',{opacity:.85},trg);svgEl('line',{x1:hx,y1:hy,x2:c[0],y2:c[1],stroke:'#64748b','stroke-width':5,'stroke-linecap':'round'},g);svgEl('line',{x1:hx,y1:hy,x2:m[0],y2:m[1],stroke:'#64748b','stroke-width':5,'stroke-linecap':'round'},g);
+  svgEl('circle',{cx:hx,cy:hy,r:7,fill:'#fbbf24',stroke:'#92400e','stroke-width':2},g);svgEl('circle',{cx:m[0],cy:m[1],r:3,fill:'#0f172a'},g)};
+ const tag=(p,t)=>{svgEl('text',{x:p[0]+10,y:p[1]-8,'font-size':13,'font-weight':700,fill:'#334155'},trg).textContent=t};
+ const hintEl=H('p','hint','');
+ const upd=()=>{trg.innerHTML='';traces.forEach(t=>svgEl('path',{d:arcD(t.c,t.r,t.a0,t.a1),fill:'none',stroke:CC[t.i],'stroke-width':2,opacity:.9},trg));
+  const I=ptsI();if(kind=='mid'&&I.length>=2&&Math.abs(I[0][0]-I[1][0])<1)svgEl('line',{x1:I[0][0],y1:I[0][1],x2:I[1][0],y2:I[1][1],stroke:'#15803d','stroke-width':1.4,'stroke-dasharray':'5 4'},trg);
+  I.forEach(p=>svgEl('circle',{cx:p[0],cy:p[1],r:3.5,fill:'none',stroke:'#0f172a','stroke-width':1.5},trg));
+  let h='Choisis un outil : « Compas » pour tracer des arcs, « Placer mon point » pour répondre.';
+  if(mode=='compas'){h='Compas : clique sur le centre (pointe sèche : A, B…).';
+   if(cst&&cst.step==1){const r=mouse?Math.max(.3*cm,Math.round(Math.hypot(mouse[0]-cst.c[0],mouse[1]-cst.c[1])/(.05*cm))*.05*cm):0;h='Compas : clique pour fixer l’écartement. Rayon : '+fmt(r/cm)+' cm';
+    svgEl('circle',{cx:cst.c[0],cy:cst.c[1],r,fill:'none',stroke:CC[cst.i],'stroke-width':1,'stroke-dasharray':'3 5'},trg);
+    if(mouse){const d=Math.hypot(mouse[0]-cst.c[0],mouse[1]-cst.c[1])||1;const end=[cst.c[0]+(mouse[0]-cst.c[0])*r/d,cst.c[1]+(mouse[1]-cst.c[1])*r/d];compass(cst.c,end);tag(mouse,fmt(r/cm)+' cm')}}
+   else if(cst){h='Compas : tourne la souris autour du centre puis clique pour terminer l’arc. Rayon : '+fmt(cst.r/cm)+' cm';const a1=cst.a0+cst.acc,lo=Math.min(cst.a0,a1),hi=Math.max(cst.a0,a1);
+    svgEl('path',{d:arcD(cst.c,cst.r,lo,hi),fill:'none',stroke:CC[cst.i],'stroke-width':2},trg);compass(cst.c,[cst.c[0]+cst.r*Math.cos(a1),cst.c[1]+cst.r*Math.sin(a1)])}
+   if(cst)svgEl('path',{d:`M${cst.c[0]-6},${cst.c[1]-6}L${cst.c[0]+6},${cst.c[1]+6}M${cst.c[0]-6},${cst.c[1]+6}L${cst.c[0]+6},${cst.c[1]-6}`,stroke:'#2563eb','stroke-width':2.2},trg)}
+  else h='Clique pour placer ton point (il s’accroche à l’intersection de deux arcs).';
+  hintEl.textContent=h};
+ const sp=e=>{const r=s.getBoundingClientRect();return[(e.clientX-r.left)*600/r.width,(e.clientY-r.top)*400/r.height]};
+ s.addEventListener('pointermove',e=>{mouse=sp(e);if(mode=='compas'&&cst&&cst.step==2){const a=Math.atan2(mouse[1]-cst.c[1],mouse[0]-cst.c[0]);let d=a-cst.prev;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;cst.acc=Math.max(-2*Math.PI,Math.min(2*Math.PI,cst.acc+d));cst.prev=a}upd()});
+ s.addEventListener('pointerdown',e=>{if(mode!='compas'||ctx.done)return;e.preventDefault();mouse=sp(e);const m=mouse;
+  if(!cst){const sn=nearest(m,P.concat(snaps()),18);const c=sn||m;const ci=P.findIndex(z=>Math.hypot(z[0]-c[0],z[1]-c[1])<1);cst={c,i:ci<0?0:ci,step:1};if(e.pointerType=='touch')mouse=null}
+  else if(cst.step==1){const sn=nearest(m,P.concat(snaps()),12);const q=sn||m;let r=Math.hypot(q[0]-cst.c[0],q[1]-cst.c[1]);r=Math.max(.3*cm,Math.round(r/(.05*cm))*.05*cm);cst.r=r;cst.a0=Math.atan2(q[1]-cst.c[1],q[0]-cst.c[0]);cst.acc=0;cst.prev=cst.a0;cst.step=2}
+  else{const a1=cst.a0+cst.acc;if(Math.abs(cst.acc)>.02)traces.push({c:cst.c,r:cst.r,i:cst.i,a0:Math.min(cst.a0,a1),a1:Math.max(cst.a0,a1)});cst=null}
+  upd()});
+ s.addEventListener('pointerleave',()=>{mouse=null;upd()});
+ const mkBtn=(t,f)=>{const b=document.createElement('button');b.className='chip';b.textContent=t;b.onclick=f;return b};
+ const bC=mkBtn('⌒ Compas',()=>{mode='compas';sync()}),bP=mkBtn('📍 Placer mon point',()=>{mode='point';cst=null;sync()});
+ const sync=()=>{bC.classList.toggle('on',mode=='compas');bP.classList.toggle('on',mode=='point');s.style.cursor=mode=='compas'?'crosshair':'pointer';upd()};
+ const er=document.createElement('button');er.className='btn sec';er.textContent='Effacer les tracés';er.onclick=()=>{traces=[];cst=null;upd()};
+ const ctrl=H('div','cmp','');ctrl.style.cssText='display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0';ctrl.append(bC,bP,er);
+ box.insertBefore(ctrl,s);box.insertBefore(hintEl,s);sync();
  let mk=null;const tol=kind=='circ'?.22:.15;
  const okf=p=>{if(kind=='eq')return Math.abs(d(p,A)-d(p,B))<=tol;if(kind=='mid')return d(p,[(A[0]+B[0])/2,A[1]])<=tol;if(kind=='eqr')return Math.abs(d(p,A)-rr)<=tol&&Math.abs(d(p,B)-rr)<=tol;
   return Math.abs(d(p,A)-d(p,B))<=tol&&Math.abs(d(p,A)-d(p,C3))<=tol};
@@ -317,7 +339,7 @@ TABS.push({title:'6 · Placer des points',gen(ctx,ex){
   // circumcentre de A,B,C3
   const D=2*(A[0]*(B[1]-C3[1])+B[0]*(C3[1]-A[1])+C3[0]*(A[1]-B[1]));const ux=((c1)*(B[1]-C3[1])+c2*(C3[1]-A[1])+c3*(A[1]-B[1]))/D,uy=((c1)*(C3[0]-B[0])+c2*(A[0]-C3[0])+c3*(B[0]-A[0]))/D;return[ux,uy]};
  let locked=false;
- s.addEventListener('click',e=>{if(locked||ctx.done)return;const r=s.getBoundingClientRect();let p=[(e.clientX-r.left)*600/r.width,(e.clientY-r.top)*400/r.height];const sn=snaps().filter(q=>Math.hypot(q[0]-p[0],q[1]-p[1])<14).sort((a,b)=>Math.hypot(a[0]-p[0],a[1]-p[1])-Math.hypot(b[0]-p[0],b[1]-p[1]))[0];if(sn)p=sn;place(p)});
+ s.addEventListener('click',e=>{if(locked||ctx.done||mode=='compas')return;const r=s.getBoundingClientRect();let p=[(e.clientX-r.left)*600/r.width,(e.clientY-r.top)*400/r.height];const sn=snaps().filter(q=>Math.hypot(q[0]-p[0],q[1]-p[1])<14).sort((a,b)=>Math.hypot(a[0]-p[0],a[1]-p[1])-Math.hypot(b[0]-p[0],b[1]-p[1]))[0];if(sn)p=sn;place(p)});
  const place=p=>{if(mk)mk.forEach(m=>m.remove());mk=[svgEl('circle',{cx:p[0],cy:p[1],r:6,fill:'#dc2626'},s)];
   const meas=kind=='circ'?`OA = ${fmt(d(p,A))} cm, OB = ${fmt(d(p,B))} cm, OC = ${fmt(d(p,C3))} cm`:`${kind=='eqr'?'NA':'MA'} = ${fmt(d(p,A))} cm, ${kind=='eqr'?'NB':'MB'} = ${fmt(d(p,B))} cm`;
   msgp.textContent='Mesures de ton point : '+meas;ctx.submit(okf(p),'Regarde les mesures indiquées sous la figure.')};
@@ -325,7 +347,7 @@ TABS.push({title:'6 · Placer des points',gen(ctx,ex){
   if(kind!='circ'&&kind!='mid')svgEl('line',{x1:300,y1:60,x2:300,y2:380,stroke:'#15803d','stroke-width':2,'stroke-dasharray':'6 5'},s);
   if(kind=='circ'){svgEl('circle',{cx:g[0],cy:g[1],r:Math.hypot(g[0]-A[0],g[1]-A[1]),fill:'none',stroke:'#15803d','stroke-width':2,'stroke-dasharray':'6 5'},s)}};
  return{sol:()=>kind=='eq'?`Les points à égale distance de A et de B sont sur la médiatrice de [AB] (droite pointillée verte, perpendiculaire à [AB] en son milieu).`:kind=='mid'?'Le milieu est à 3,5 cm de chaque extrémité (AB = '+fmt(dAB)+' cm).':kind=='eqr'?`N est sur la médiatrice de [AB], à ${fmt(rr)} cm de A : on trace un arc de cercle de centre A et de rayon ${fmt(rr)} cm, qui coupe la médiatrice (il y a deux positions possibles, de part et d’autre de [AB]).`:'Le point O est à l’intersection des médiatrices de [AB] et de [AC] : c’est le centre du cercle passant par A, B et C.',
-  solve(){place(goodPt())},wrong(){place([60,60])},compass:{inters,get circles(){return circles}}}}});
+  solve(){place(goodPt())},wrong(){place([60,60])},compass:{inters:ptsI,snaps,get traces(){return traces}}}}});
 
 // ---------------- 7. remettre dans l'ordre ----------------
 const SEQS=[
