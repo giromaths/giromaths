@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiz de cours : Thalès : réciproque et contraposée</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--acc:#c026d3;--acc2:#701a75;--soft:#fbe6fd;--bg:#fdf7fe;--card:#fff;--ink:#2a1530;--muted:#6b5873;--line:#ecd5f0;
+  --ok:#15803d;--oksoft:#dcfce7;--bad:#b91c1c;--badsoft:#fee2e2;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--acc:#e879f9;--acc2:#f5d0fe;--soft:#3a1740;--bg:#170e1a;--card:#221626;--ink:#f6eaf8;--muted:#bfa9c6;--line:#43294a;
+  --ok:#4ade80;--oksoft:#0f2e1b;--bad:#f87171;--badsoft:#3a1414;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+.wrap{max-width:820px;margin:0 auto;padding:20px 16px 60px}
+header.hero{background:linear-gradient(135deg,#c026d3,#701a75);color:#fff;border-radius:18px;padding:20px 22px;position:relative;overflow:hidden}
+.eyebrow{font:600 .8rem "Space Grotesk",sans-serif;letter-spacing:.08em;text-transform:uppercase;opacity:.9}
+h1{font:700 clamp(1.5rem,4.5vw,2.2rem)/1.1 "Space Grotesk",sans-serif;margin:4px 0 6px}
+header.hero p{margin:0;max-width:60ch;opacity:.95}
+.fsbtn{position:absolute;top:14px;right:14px;background:rgba(255,255,255,.18);color:#fff;border:1.5px solid rgba(255,255,255,.6);border-radius:10px;padding:6px 12px;font:600 14px Inter,system-ui,sans-serif;cursor:pointer}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:16px 0 8px}
+.tab{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 14px;font:600 .9rem Inter,sans-serif;cursor:default}
+.tab .n{margin-left:6px;font-variant-numeric:tabular-nums;font-weight:500}
+.tab.good{background:var(--oksoft);border-color:var(--ok);color:var(--ok)}.tab.low{background:var(--badsoft);border-color:var(--bad);color:var(--bad)}
+.score{margin-left:auto;font:700 .95rem "Space Grotesk",sans-serif;color:var(--muted)}.sok{color:var(--ok)}.sko{color:var(--bad)}
+.pb{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-bottom:12px}.pb i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:12px}
+.num{font:700 .85rem "Space Grotesk",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--acc2);margin:0 0 6px}
+.enonce{font-weight:600;font-size:1.1rem;margin:0 0 12px}
+.choix{display:flex;flex-direction:column;gap:8px}
+.ch{display:flex;gap:10px;align-items:center;text-align:left;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:10px 14px;font:500 1rem Inter,sans-serif;cursor:pointer}
+.ch b{flex:none;width:1.6em;height:1.6em;border-radius:50%;background:var(--soft);color:var(--acc2);display:grid;place-items:center;font:700 .85rem "Space Grotesk",sans-serif}
+.ch:hover:not(:disabled){border-color:var(--acc)}.ch.sel{border-color:var(--acc);background:var(--soft)}
+.ch.bon{background:var(--oksoft);border-color:var(--ok);color:var(--ok)}.ch.faux{background:var(--badsoft);border-color:var(--bad);color:var(--bad)}.ch:disabled{cursor:default}
+.btn{border:1.5px solid var(--acc);background:var(--acc);color:#fff;border-radius:8px;padding:8px 18px;font:600 1rem Inter,sans-serif;cursor:pointer;margin-top:12px}.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn:focus-visible,.ch:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.msg{border-radius:10px;padding:8px 12px;margin:12px 0 6px;font-weight:600}.msg.ok{background:var(--oksoft);color:var(--ok)}.msg.ko{background:var(--badsoft);color:var(--bad)}
+.expl{background:var(--soft);border-radius:10px;padding:8px 12px;font-size:.95rem}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.92em;margin:0 3px;line-height:1.25}.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 4px}
+.total{font:700 2.4rem "Space Grotesk",sans-serif}.total.good{color:var(--ok)}.total.low{color:var(--bad)}
+ul.rev{list-style:none;padding:0;margin:0}ul.rev li{display:flex;gap:10px;padding:8px 0;border-top:1px solid var(--line)}ul.rev li:first-child{border-top:0}
+.mk{flex:none;font-weight:700}li.ok .mk{color:var(--ok)}li.ko .mk{color:var(--bad)}.bonne{color:var(--ok);font-weight:600;margin-top:2px}
+[hidden]{display:none!important}
+html:fullscreen{overflow:auto}html:fullscreen .wrap{max-width:1100px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <button class="fsbtn" id="fsbtn" type="button" title="Plein écran (touche F)">⛶ Plein écran</button>
+  <div class="eyebrow">3<sup>e</sup> · quiz de cours</div>
+  <h1>Thalès : réciproque et contraposée</h1>
+  <p>10 questions tirées du cours de la séquence. Une seule bonne réponse par question ; la réponse validée est définitive et le corrigé s’affiche tout de suite. Entrée valide, les touches 1 à 4 choisissent une réponse.</p>
+</header>
+<div class="bar"><span class="tab" id="tab">Quiz<span class="n"></span></span><span class="score" id="score"></span></div>
+<div class="pb"><i id="prog"></i></div>
+<section class="card" id="jeu">
+  <p class="num" id="num"></p>
+  <p class="enonce" id="enonce"></p>
+  <div class="choix" id="choix" role="group" aria-label="Réponses"></div>
+  <div id="retour" aria-live="polite"></div>
+  <button class="btn" id="val" type="button">Valider</button><button class="btn" id="suiv" type="button" hidden>Question suivante ▶</button>
+</section>
+<section id="fin" hidden>
+  <div class="card"><p class="num">Mon score</p><div class="total" id="total"></div><p id="bilan" style="margin:6px 0 0"></p>
+    <button class="btn" id="again" type="button">Nouvelle série</button></div>
+  <div class="card"><p class="num">Mes réponses</p><ul class="rev" id="rev"></ul></div>
+</section>
+</div>
+<script>window.QUIZ={"key":"3eme-05","q":[["A, M, B sont alignés, A, N, C aussi, avec AM = 4, AB = 6, AN = 6 et AC = 8. Les droites (MN) et (BC) sont-elles parallèles ?","Non, car {4/6} ≠ {6/8}",["Oui, car {AM/AB} = {AN/AC}","Oui, car AM + AB = AN + AC","Non, car AM ≠ AN"],"{4/6} = {2/3} et {6/8} = {3/4} ; les produits en croix 2 × 4 = 8 et 3 × 3 = 9 sont différents."],["Quel résultat utilise-t-on pour démontrer que deux droites ne sont pas parallèles ?","la contraposée du théorème de Thalès",["le théorème de Pythagore","la réciproque du théorème de Thalès","le théorème de Thalès direct"],"Si {AM/AB} ≠ {AN/AC}, alors (MN) et (BC) ne sont pas parallèles."],["Que faut-il vérifier pour utiliser la réciproque du théorème de Thalès ?","l’égalité {AM/AB} = {AN/AC} et le même ordre des points sur les deux droites",["que ABC soit rectangle","que AM = AN","que les deux quotients soient inférieurs à 1"],"Il faut l’égalité des quotients ET que A, B, M soient alignés dans le même ordre que A, C, N."],["B ∈ [AM] avec AB = 3 et BM = 5 ; C ∈ [AN] avec AC = 6,75 et CN = 11,25. Que peut-on conclure ?","(BC) ∥ (MN), car {AM/AB} = {8/3} et {AN/AC} = {18/6,75} = {8/3}",["(BC) et (MN) ne sont pas parallèles car AM ≠ AN","(BC) et (MN) ne sont pas parallèles car AB ≠ AC","on ne peut rien conclure sans connaître un angle"],"AM = 3 + 5 = 8 et AN = 6,75 + 11,25 = 18. Les quotients sont égaux et les points sont dans le même ordre : réciproque de Thalès."],["B ∈ [AM], C ∈ [AN], AB = 2,1, BM = 1, AC = 3,5 et CN = 1,5. Les droites (BC) et (MN) sont-elles parallèles ?","Non, car 2,1 × 5 ≠ 3,1 × 3,5",["Oui, car les produits en croix sont proches","Oui, car 2,1 + 1 = 3,1","Non, car 3,5 + 1,5 = 5"],"AM = 3,1 et AN = 5. {2,1/3,1} et {3,5/5} : 2,1 × 5 = 10,5 alors que 3,1 × 3,5 = 10,85. Les quotients ne sont pas égaux."],["(BC) ∥ (MN), A, B, M alignés et A, C, N alignés, AB = 4, AM = 7,2 et AC = 6. Que vaut AN ?","10,8",["3,33…","5,4","8,4"],"{AB/AM} = {AC/AN}, donc AN = {6 × 7,2/4} = 10,8."],["M ∈ [CA], N ∈ [CB] et (MN) ∥ (AB). Quelle égalité est vraie ?","{CM/CA} = {CN/CB} = {MN/AB}",["{CM/CA} = {CN/CB} = {AB/MN}","{CA/CM} = {CN/CB} = {MN/AB}","{CM/CA} = {CB/CN} = {MN/AB}"],"Le point d’intersection C est dans les deux premiers quotients, avec les côtés du petit triangle au numérateur."],["M ∈ [CA], N ∈ [CB], (MN) ∥ (AB), CM = 4,5, MA = 3 et CN = 3. Que vaut BN ?","2",["5","3","1,5"],"CA = 4,5 + 3 = 7,5 ; {CM/CA} = {CN/CB} donne CB = {3 × 7,5/4,5} = 5 ; BN = CB − CN = 5 − 3 = 2."],["Avec CM = 4,5 et CA = 7,5, le triangle CMN est une réduction du triangle CAB. Quel est le coefficient ?","0,6",["1,6","{5/3}","0,45"],"{CM/CA} = {4,5/7,5} = 0,6 = {3/5} : c’est un nombre inférieur à 1, donc une réduction."],["B ∈ [AM], AB = 3 et BM = 5. Que vaut AM ?","8",["2","15","3"],"B est entre A et M : AM = AB + BM = 3 + 5 = 8. C’est la valeur à utiliser dans le quotient {AM/AB}."]]};</script>
+<script src="../../../ressources/outils/scores.js"></script>
+<script src="../../../ressources/outils/quiz-cours.js"></script>
+</body>
+</html>
