@@ -11,15 +11,17 @@ Page du site : [index.html](index.html)
 
 ## Cours professeur
 
-_Bientôt disponible._
+- [Cours complet – Nombres entiers](cours-prof/cours-nombres-entiers-prof.pdf) (PDF)
 
 ## Cours élève
 
-_Bientôt disponible._
+- [Cours élève à compléter – Nombres entiers](cours-eleve/cours-nombres-entiers-eleve.pdf) (PDF)
 
 ## Fiches d'exercices
 
-_Bientôt disponible._
+- [Fiche d'exercices (★ à ★★★)](exercices/fiche-exercices-nombres-entiers.pdf) (PDF) · [corrigé](exercices/fiche-exercices-nombres-entiers-corrige.pdf)
+- [Fiche « Ordres de grandeur et calculs »](exercices/fiche-ordres-de-grandeur.pdf) (PDF) · [corrigé](exercices/fiche-ordres-de-grandeur-corrige.pdf)
+- [Exercice modèle et exercices 1 à 3 en 2 exemplaires sur une page A4](exercices/fiche-ordres-de-grandeur-2-exemplaires-A4.pdf) (PDF)
 
 ## Vidéos
 
@@ -27,6 +29,7 @@ _Bientôt disponible._
 
 ## Outils interactifs
 
-_Bientôt disponible._
+- [Nombres entiers : exercices interactifs (14 séries toujours renouvelées)](outils-interactifs/nombres-entiers-exercices.html) (Interactif)
+- [Yvan Monka – maths-et-tiques.fr : cours et vidéos de 6e](https://www.maths-et-tiques.fr/index.php/cours-maths/cours-de-maths-niveau-sixieme) (Lien)
 
 [← Toutes les séquences de 6ème](../README.md)
