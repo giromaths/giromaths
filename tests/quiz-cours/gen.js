@@ -47,7 +47,8 @@ header.hero p{margin:0;font-size:.78rem;line-height:1.3;opacity:.95}
 .btn:focus-visible,.ch:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .msg{border-radius:10px;padding:8px 12px;margin:12px 0 6px;font-weight:600}.msg.ok{background:var(--oksoft);color:var(--ok)}.msg.ko{background:var(--badsoft);color:var(--bad)}
 .expl{background:var(--soft);border-radius:10px;padding:8px 12px;font-size:.95rem}
-.ang{position:relative;display:inline-block;white-space:nowrap;margin-top:.5em}.ang::before{content:"^";position:absolute;left:0;right:0;top:-.62em;text-align:center;line-height:1}
+.ang{position:relative;display:inline-block;white-space:nowrap;margin-top:.35em}.ang::before{content:"";position:absolute;left:-.05em;right:-.05em;top:-.28em;height:.3em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cpath d='M2 18 L50 3 L98 18' fill='none' stroke='%23888' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center/100% 100% no-repeat;filter:brightness(0);}
+@media (prefers-color-scheme:dark){.ang::before{filter:brightness(0) invert(1)}}
 .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.92em;margin:0 3px;line-height:1.25}.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 4px}
 .total{font:700 2.4rem "Space Grotesk",sans-serif}.total.good{color:var(--ok)}.total.low{color:var(--bad)}
 ul.rev{list-style:none;padding:0;margin:0}ul.rev li{display:flex;gap:10px;padding:8px 0;border-top:1px solid var(--line)}ul.rev li:first-child{border-top:0}
