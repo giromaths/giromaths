@@ -14,13 +14,13 @@
   --ok:#4ade80;--oksoft:#0f2e1b;--bad:#f87171;--badsoft:#3a1414;color-scheme:dark}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
-.wrap{max-width:820px;margin:0 auto;padding:20px 16px 60px}
-header.hero{background:linear-gradient(135deg,#c026d3,#701a75);color:#fff;border-radius:18px;padding:20px 22px;position:relative;overflow:hidden}
-.eyebrow{font:600 .8rem "Space Grotesk",sans-serif;letter-spacing:.08em;text-transform:uppercase;opacity:.9}
-h1{font:700 clamp(1.5rem,4.5vw,2.2rem)/1.1 "Space Grotesk",sans-serif;margin:4px 0 6px}
-header.hero p{margin:0;max-width:60ch;opacity:.95}
-.fsbtn{position:absolute;top:14px;right:14px;background:rgba(255,255,255,.18);color:#fff;border:1.5px solid rgba(255,255,255,.6);border-radius:10px;padding:6px 12px;font:600 14px Inter,system-ui,sans-serif;cursor:pointer}
-.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:16px 0 8px}
+.wrap{max-width:820px;margin:0 auto;padding:10px 16px 40px}
+header.hero{background:linear-gradient(135deg,#c026d3,#701a75);color:#fff;border-radius:18px;padding:10px 16px;position:relative;overflow:hidden}
+.eyebrow{font:600 .68rem "Space Grotesk",sans-serif;letter-spacing:.08em;text-transform:uppercase;opacity:.9}
+h1{font:700 clamp(1.15rem,3.4vw,1.5rem)/1.1 "Space Grotesk",sans-serif;margin:2px 0 2px}
+header.hero p{margin:0;font-size:.78rem;line-height:1.3;opacity:.95}
+.fsbtn{position:absolute;top:8px;right:10px;background:rgba(255,255,255,.18);color:#fff;border:1.5px solid rgba(255,255,255,.6);border-radius:10px;padding:3px 10px;font:600 12px Inter,system-ui,sans-serif;cursor:pointer}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:10px 0 6px}
 .tab{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 14px;font:600 .9rem Inter,sans-serif;cursor:default}
 .tab .n{margin-left:6px;font-variant-numeric:tabular-nums;font-weight:500}
 .tab.good{background:var(--oksoft);border-color:var(--ok);color:var(--ok)}.tab.low{background:var(--badsoft);border-color:var(--bad);color:var(--bad)}
@@ -38,6 +38,9 @@ header.hero p{margin:0;max-width:60ch;opacity:.95}
 .btn:focus-visible,.ch:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .msg{border-radius:10px;padding:8px 12px;margin:12px 0 6px;font-weight:600}.msg.ok{background:var(--oksoft);color:var(--ok)}.msg.ko{background:var(--badsoft);color:var(--bad)}
 .expl{background:var(--soft);border-radius:10px;padding:8px 12px;font-size:.95rem}
+.ang{position:relative;display:inline-block;white-space:nowrap;margin-top:.35em}.ang::before{content:"";position:absolute;left:-.05em;right:-.05em;top:-.28em;height:.3em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cpath d='M2 18 L50 3 L98 18' fill='none' stroke='%23888' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center/100% 100% no-repeat;filter:brightness(0);}
+@media (prefers-color-scheme:dark){.ang::before{filter:brightness(0) invert(1)}}
+.tvw{overflow-x:auto;margin:8px 0}.tv{border-collapse:collapse;font-weight:500;font-variant-numeric:tabular-nums}.tv th,.tv td{border:1.5px solid var(--acc);padding:3px 6px;font-size:.92rem;text-align:center;white-space:nowrap}.tv th{background:var(--soft);color:var(--acc2)}
 .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.92em;margin:0 3px;line-height:1.25}.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 4px}
 .total{font:700 2.4rem "Space Grotesk",sans-serif}.total.good{color:var(--ok)}.total.low{color:var(--bad)}
 ul.rev{list-style:none;padding:0;margin:0}ul.rev li{display:flex;gap:10px;padding:8px 0;border-top:1px solid var(--line)}ul.rev li:first-child{border-top:0}
@@ -52,7 +55,7 @@ html:fullscreen{overflow:auto}html:fullscreen .wrap{max-width:1100px}
   <button class="fsbtn" id="fsbtn" type="button" title="Plein écran (touche F)">⛶ Plein écran</button>
   <div class="eyebrow">3<sup>e</sup> · quiz de cours</div>
   <h1>Statistiques</h1>
-  <p>10 questions tirées du cours de la séquence. Une seule bonne réponse par question ; la réponse validée est définitive et le corrigé s’affiche tout de suite. Entrée valide, les touches 1 à 4 choisissent une réponse.</p>
+  <p>10 questions du cours. Réponse définitive, corrigé tout de suite. Entrée valide ; touches 1 à 4 pour choisir.</p>
 </header>
 <div class="bar"><span class="tab" id="tab">Quiz<span class="n"></span></span><span class="score" id="score"></span></div>
 <div class="pb"><i id="prog"></i></div>
@@ -71,6 +74,6 @@ html:fullscreen{overflow:auto}html:fullscreen .wrap{max-width:1100px}
 </div>
 <script>window.QUIZ={"key":"3eme-06","q":[["Dans la série de notes 7 ; 12 ; 13 ; 6 ; 7 ; 17 ; 11 ; 20 ; 9 ; 9 ; 10 ; 9 ; 11 ; 12 ; 14 ; 10 ; 13 ; 10 ; 11 ; 10, quel est l’effectif de la valeur 10 ?","4",["10","20","3"],"La note 10 apparaît 4 fois dans la série."],["Cette série contient combien de données et combien de valeurs différentes ?","20 données et 10 valeurs différentes",["10 données et 20 valeurs différentes","20 données et 20 valeurs différentes","10 données et 10 valeurs différentes"],"Une donnée est un résultat relevé (une note par élève) ; une valeur est un résultat possible : 6, 7, 9, 10, 11, 12, 13, 14, 17, 20."],["L’effectif de la valeur 10 est 4 et l’effectif total est 20. Quelle est sa fréquence ?","{4/20} = 0,2 = 20 %",["4 %","40 %","2 %"],"fréquence = effectif ÷ effectif total."],["Effectifs : 19, 37, 46, 28 selon la tranche horaire. Quel est l’effectif cumulé croissant de la 3e tranche ?","102",["46","56","130"],"19 + 37 + 46 = 102."],["Que représente le dernier effectif cumulé croissant ?","l’effectif total",["l’effectif de la dernière valeur","la moyenne","la médiane"],"On a cumulé tous les effectifs : 19 + 37 + 46 + 28 = 130 = effectif total."],["Les 7 salaires sont 760 ; 825 ; 915 ; 990 ; 1 065 ; 1 160 ; 1 296 (en €). Quelle est la moyenne, arrondie à l’unité ?","1 002 €",["990 €","1 296 €","7 011 €"],"La somme est 7 011 et il y a 7 salaires : 7 011 ÷ 7 ≈ 1 002. (990 € est la médiane.)"],["Dépenses de 25 € (3 jours), 30 € (1 jour), 35 € (4 jours), 40 € (1 jour), 50 € (2 jours), 70 € (3 jours). Quelle est la moyenne par jour ?","42,5 €",["41,7 €","595 €","14 €"],"Moyenne pondérée : (25×3 + 30×1 + 35×4 + 40×1 + 50×2 + 70×3) ÷ 14 = 595 ÷ 14 = 42,5."],["Quelle est l’étendue d’une série dont la plus petite valeur est 25 et la plus grande 70 ?","45",["95","25","70"],"étendue = plus grande valeur − plus petite valeur = 70 − 25."],["Quelle est la médiane de 13 ; 16 ; 17 ; 5 ; 4 ; 5 ; 7 ; 59 ; 12 ?","12",["7","16","15,3"],"On range : 4 ; 5 ; 5 ; 7 ; 12 ; 13 ; 16 ; 17 ; 59. Il y a 9 données, la médiane est la 5e : 12."],["Quelle est la médiane de 13 ; 6 ; 19 ; 7 ; 15 ; 14 ?","13,5",["13","14","12,3"],"On range : 6 ; 7 ; 13 ; 14 ; 15 ; 19. Il y a 6 données : la médiane est entre la 3e et la 4e, soit (13 + 14) ÷ 2 = 13,5."]]};</script>
 <script src="../../../ressources/outils/scores.js"></script>
-<script src="../../../ressources/outils/quiz-cours.js"></script>
+<script src="../../../ressources/outils/quiz-cours.js?v=b2fb0c7d"></script>
 </body>
 </html>

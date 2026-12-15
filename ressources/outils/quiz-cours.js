@@ -7,7 +7,7 @@
 "use strict";
 var Q=window.QUIZ,S=window.GMScores,$=function(id){return document.getElementById(id);};
 var N=Q.q.length,store=S.makeStore("gm-quizcours-"+Q.key);
-function fr(t){return String(t).replace(/\{([^{}\/]+)\/([^{}\/]+)\}/g,'<span class="fr"><span>$1</span><span>$2</span></span>');}
+function fr(t){return String(t).replace(/\^\{([^{}\/]+)\}/g,'<span class="ang">$1</span>').replace(/\{([^{}\/]+)\/([^{}\/]+)\}/g,'<span class="fr"><span>$1</span><span>$2</span></span>');}
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
 var st;                      /* {ord:[indices], perm:[[ordre des 4 choix]], res:[null|"ok"|"ko"], pos, picked} */
 function fresh(){var ord=shuffle(Q.q.map(function(_,i){return i;}));

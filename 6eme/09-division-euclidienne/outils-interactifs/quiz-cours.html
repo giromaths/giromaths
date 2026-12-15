@@ -14,13 +14,13 @@
   --ok:#4ade80;--oksoft:#0f2e1b;--bad:#f87171;--badsoft:#3a1414;color-scheme:dark}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
-.wrap{max-width:820px;margin:0 auto;padding:20px 16px 60px}
-header.hero{background:linear-gradient(135deg,#2563eb,#1e3a8a);color:#fff;border-radius:18px;padding:20px 22px;position:relative;overflow:hidden}
-.eyebrow{font:600 .8rem "Space Grotesk",sans-serif;letter-spacing:.08em;text-transform:uppercase;opacity:.9}
-h1{font:700 clamp(1.5rem,4.5vw,2.2rem)/1.1 "Space Grotesk",sans-serif;margin:4px 0 6px}
-header.hero p{margin:0;max-width:60ch;opacity:.95}
-.fsbtn{position:absolute;top:14px;right:14px;background:rgba(255,255,255,.18);color:#fff;border:1.5px solid rgba(255,255,255,.6);border-radius:10px;padding:6px 12px;font:600 14px Inter,system-ui,sans-serif;cursor:pointer}
-.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:16px 0 8px}
+.wrap{max-width:820px;margin:0 auto;padding:10px 16px 40px}
+header.hero{background:linear-gradient(135deg,#2563eb,#1e3a8a);color:#fff;border-radius:18px;padding:10px 16px;position:relative;overflow:hidden}
+.eyebrow{font:600 .68rem "Space Grotesk",sans-serif;letter-spacing:.08em;text-transform:uppercase;opacity:.9}
+h1{font:700 clamp(1.15rem,3.4vw,1.5rem)/1.1 "Space Grotesk",sans-serif;margin:2px 0 2px}
+header.hero p{margin:0;font-size:.78rem;line-height:1.3;opacity:.95}
+.fsbtn{position:absolute;top:8px;right:10px;background:rgba(255,255,255,.18);color:#fff;border:1.5px solid rgba(255,255,255,.6);border-radius:10px;padding:3px 10px;font:600 12px Inter,system-ui,sans-serif;cursor:pointer}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:10px 0 6px}
 .tab{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 14px;font:600 .9rem Inter,sans-serif;cursor:default}
 .tab .n{margin-left:6px;font-variant-numeric:tabular-nums;font-weight:500}
 .tab.good{background:var(--oksoft);border-color:var(--ok);color:var(--ok)}.tab.low{background:var(--badsoft);border-color:var(--bad);color:var(--bad)}
@@ -38,6 +38,9 @@ header.hero p{margin:0;max-width:60ch;opacity:.95}
 .btn:focus-visible,.ch:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .msg{border-radius:10px;padding:8px 12px;margin:12px 0 6px;font-weight:600}.msg.ok{background:var(--oksoft);color:var(--ok)}.msg.ko{background:var(--badsoft);color:var(--bad)}
 .expl{background:var(--soft);border-radius:10px;padding:8px 12px;font-size:.95rem}
+.ang{position:relative;display:inline-block;white-space:nowrap;margin-top:.35em}.ang::before{content:"";position:absolute;left:-.05em;right:-.05em;top:-.28em;height:.3em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cpath d='M2 18 L50 3 L98 18' fill='none' stroke='%23888' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center/100% 100% no-repeat;filter:brightness(0);}
+@media (prefers-color-scheme:dark){.ang::before{filter:brightness(0) invert(1)}}
+.tvw{overflow-x:auto;margin:8px 0}.tv{border-collapse:collapse;font-weight:500;font-variant-numeric:tabular-nums}.tv th,.tv td{border:1.5px solid var(--acc);padding:3px 6px;font-size:.92rem;text-align:center;white-space:nowrap}.tv th{background:var(--soft);color:var(--acc2)}
 .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.92em;margin:0 3px;line-height:1.25}.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 4px}
 .total{font:700 2.4rem "Space Grotesk",sans-serif}.total.good{color:var(--ok)}.total.low{color:var(--bad)}
 ul.rev{list-style:none;padding:0;margin:0}ul.rev li{display:flex;gap:10px;padding:8px 0;border-top:1px solid var(--line)}ul.rev li:first-child{border-top:0}
@@ -52,7 +55,7 @@ html:fullscreen{overflow:auto}html:fullscreen .wrap{max-width:1100px}
   <button class="fsbtn" id="fsbtn" type="button" title="Plein écran (touche F)">⛶ Plein écran</button>
   <div class="eyebrow">6<sup>e</sup> · quiz de cours</div>
   <h1>Division euclidienne</h1>
-  <p>10 questions tirées du cours de la séquence. Une seule bonne réponse par question ; la réponse validée est définitive et le corrigé s’affiche tout de suite. Entrée valide, les touches 1 à 4 choisissent une réponse.</p>
+  <p>10 questions du cours. Réponse définitive, corrigé tout de suite. Entrée valide ; touches 1 à 4 pour choisir.</p>
 </header>
 <div class="bar"><span class="tab" id="tab">Quiz<span class="n"></span></span><span class="score" id="score"></span></div>
 <div class="pb"><i id="prog"></i></div>
@@ -71,6 +74,6 @@ html:fullscreen{overflow:auto}html:fullscreen .wrap{max-width:1100px}
 </div>
 <script>window.QUIZ={"key":"6eme-09","q":[["Quel est le résultat de la division euclidienne de 637 par 15 ?","quotient 42 et reste 7",["quotient 41 et reste 22","quotient 7 et reste 42","quotient 40 et reste 37"],"637 = (15 × 42) + 7 avec 7 \u003c 15. Dans les autres égalités, le reste n’est pas inférieur au diviseur."],["75 = (6 × 11) + 9 n’est pas la division euclidienne de 75 par 6. Pourquoi ?","le reste 9 est supérieur au diviseur 6",["le quotient 11 est trop grand","l’égalité est fausse","on ne peut pas diviser 75 par 6"],"L’égalité est vraie (66 + 9 = 75) mais le reste doit être plus petit que le diviseur. Ici, 75 = (6 × 12) + 3."],["Quel est le quotient de la division euclidienne de 1 642 par 8 ?","205",["25","215","250"],"1 642 = (8 × 205) + 2. Attention au zéro dans le quotient : 8 × 25 = 200 est bien trop petit."],["On distribue équitablement 52 cartes entre 6 joueurs. Combien de cartes reçoit chaque joueur ?","8",["9","6","4"],"52 = (6 × 8) + 4 : chaque joueur reçoit 8 cartes, il en reste 4."],["On range 52 œufs dans des boîtes de 6 œufs. Combien de boîtes faut-il pour ranger tous les œufs ?","9",["8","10","6"],"52 = (6 × 8) + 4 : 8 boîtes pleines et 4 œufs restants, qui demandent une 9e boîte."],["230 élèves prennent des cars de 52 places. Combien de cars faut-il réserver ?","5",["4","6","22"],"230 = (52 × 4) + 22 : 4 cars pleins, et les 22 autres élèves ont besoin d’un car de plus."],["Puisque 126 = 9 × 14, que peut-on affirmer ?","126 est un multiple de 9 et 9 est un diviseur de 126",["9 est un multiple de 126","126 est un diviseur de 9","9 est divisible par 126"],"Le reste est nul : 126 est divisible par 9, multiple de 9, et 9 divise 126."],["Quels sont tous les diviseurs de 36 ?","1 ; 2 ; 3 ; 4 ; 6 ; 9 ; 12 ; 18 ; 36",["1 ; 2 ; 3 ; 4 ; 6 ; 12 ; 18 ; 36","1 ; 2 ; 3 ; 4 ; 6 ; 8 ; 9 ; 12 ; 18 ; 36","2 ; 3 ; 4 ; 6 ; 9 ; 12 ; 18"],"36 = 1 × 36 = 2 × 18 = 3 × 12 = 4 × 9 = 6 × 6. Le nombre 1 et 36 lui-même sont toujours des diviseurs."],["Lequel de ces nombres est divisible par 9 ?","5 958",["2 571","7 285","3 418"],"5 + 9 + 5 + 8 = 27, divisible par 9. Les autres sommes de chiffres valent 15, 22 et 16."],["Que peut-on dire du nombre 0 ?","c’est un multiple de tous les nombres entiers",["il n’est multiple d’aucun nombre","il n’est pas divisible par 1","c’est un diviseur de tous les entiers"],"n × 0 = 0 pour tout nombre n : 0 est un multiple de tous les entiers. Par contre, on ne divise jamais par 0."]]};</script>
 <script src="../../../ressources/outils/scores.js"></script>
-<script src="../../../ressources/outils/quiz-cours.js"></script>
+<script src="../../../ressources/outils/quiz-cours.js?v=b2fb0c7d"></script>
 </body>
 </html>
