@@ -2,7 +2,7 @@
    NODE_PATH=/opt/node22/lib/node_modules node tests/quiz-cours/e2e.js  (depuis la racine du dépôt) */
 const {chromium}=require("playwright"),path=require("path");
 const D=[["6eme",require("./data-6eme.js")],["3eme",require("./data-3eme.js")]];
-const fr=t=>t.replace(/\{([^{}\/]+)\/([^{}\/]+)\}/g,"$1$2").replace(/<[^>]+>/g,"").replace(/\s+/g," ").trim();
+const fr=t=>t.replace(/\^\{([^{}\/]+)\}/g,"$1").replace(/\{([^{}\/]+)\/([^{}\/]+)\}/g,"$1$2").replace(/<[^>]+>/g,"").replace(/\s+/g," ").trim();
 (async()=>{const b=await chromium.launch();let n=0;
  for(const [niv,list] of D)for(const s of list){
   const p=await b.newPage(),errs=[];p.on("pageerror",e=>errs.push(e.message));p.on("console",m=>m.type()==="error"&&errs.push(m.text()));
