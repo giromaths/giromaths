@@ -147,7 +147,7 @@ function pt(a,b){const f=frame();return[C.x+f.u[0]*a+f.n[0]*b,C.y+f.u[1]*a+f.n[1
 const COL=['#334155','#334155','#334155'],KN='#2563eb',DE='#dc2626';
 function ln(a1,b1,a2,b2,col,id,lab,la,lb,extra){const p=pt(a1,b1),q=pt(a2,b2);
  const l=el('line',{x1:p[0],y1:p[1],x2:q[0],y2:q[1],stroke:col,'stroke-width':4,'stroke-linecap':'round',id:id||''});
- if(lab){const r=pt(la,lb);el('text',{x:r[0],y:r[1],'font-size':18,'font-weight':700,fill:col,'text-anchor':'middle',class:'nm'}).textContent=lab}return l}
+ if(lab){const r=pt(la,lb);el('text',{x:r[0],y:r[1],'font-size':34,'font-weight':700,fill:col,'text-anchor':'middle',class:'nm'}).textContent=lab}return l}
 function rtang(a,b,sa,sb,col,cls){const k=17,P0=pt(a+sa*k,b),P1=pt(a+sa*k,b+sb*k),P2=pt(a,b+sb*k);return el('polyline',{points:[P0,P1,P2].map(p=>p.join(',')).join(' '),fill:'none',stroke:col,'stroke-width':3,class:cls||''})}
 function chev(a,b,col,vert,cls,n){n=n||1;const f=frame(),w=vert?f.n:f.u,v=vert?f.u:f.n;const g=el('g',{class:cls||''});
  for(let k=0;k<n;k++){const d=k*10;const m=vert?pt(a,b+d):pt(a+d,b);el('polyline',{points:`${m[0]-w[0]*8+v[0]*8},${m[1]-w[1]*8+v[1]*8} ${m[0]},${m[1]} ${m[0]-w[0]*8-v[0]*8},${m[1]-w[1]*8-v[1]*8}`,fill:'none',stroke:col,'stroke-width':3.4,'stroke-linecap':'round'},g)}return g}
