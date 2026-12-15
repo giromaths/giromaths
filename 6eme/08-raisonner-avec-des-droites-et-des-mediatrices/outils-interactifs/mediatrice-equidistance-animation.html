@@ -57,7 +57,7 @@ let disc=true,solved={1:false,2:false},visited=new Set();
 let mode=1,M=[0,2.6],trail=[],rad=3.2,timer=null,dragging=false;
 function base(showMed){
  svg.innerHTML='';
- if(showMed){el('line',{x1:O.x,y1:10,x2:O.x,y2:430,stroke:'#dc2626','stroke-width':3});txt(O.x+8,28,'médiatrice (d)',{fill:'#dc2626','font-size':15})}
+ if(showMed){el('line',{x1:O.x,y1:10,x2:O.x,y2:430,stroke:'#dc2626','stroke-width':3});txt(O.x+8,28,'médiatrice (d)',{fill:'#dc2626','font-size':21})}
  el('line',{x1:X(A),y1:Y(A),x2:X(B),y2:Y(B),stroke:'#1e293b','stroke-width':3});
  for(const p of[A,B])el('circle',{cx:X(p),cy:Y(p),r:4.5,fill:'#1e293b'});
  txt(X(A)-22,Y(A)+22,'A');txt(X(B)+8,Y(B)+22,'B');
