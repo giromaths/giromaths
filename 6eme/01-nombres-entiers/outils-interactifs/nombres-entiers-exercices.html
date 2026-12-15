@@ -110,6 +110,12 @@ table.mult tr.top td{border-top:2px solid var(--ink)}
 table.mult tr.top td:first-child{border-top:0}
 .lvls{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 8px;align-items:center}.lvls:before{content:'Niveau :';font:600 .85rem Inter,sans-serif;color:var(--muted);margin-right:4px}.lvl{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:3px 12px;font:700 .9rem Inter,sans-serif;cursor:pointer}.lvl[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--bg)}.tabs{gap:6px}.tab{padding:5px 11px;font-size:.85rem}</style>
 <script src="../../../ressources/outils/scores.js"></script>
+<style id="entete-compact">/* en-tête réduit : plus de place pour les exercices (demande de sg) */
+h1{font-size:clamp(1.1rem,3vw,1.35rem)!important;line-height:1.15!important;margin:0 0 3px!important}
+header p,header .sub,header .intro,header .tag,header .eyebrow,.eyebrow,.kick{font-size:.74rem!important;line-height:1.3!important;margin:0!important}
+header.hero{padding:8px 14px!important;border-radius:12px!important}
+header.hero::after{display:none!important}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -509,6 +515,12 @@ const TABS=[
  {name:"8. Problème à étapes",gen:gBilles,n:6,rappel:"<b>Méthode : problème à plusieurs étapes.</b> « 3 fois plus » : on multiplie par 3. « 12 de moins » : on soustrait 12. On calcule chaque quantité, puis on additionne pour le total."}
 ];
 
+/* Plusieurs outils dans un seul fichier : ?t=1,2 ne garde que les rubriques 1 et 2 (sans paramètre : tout). */
+const GROUPES={"1,2":"Lire, écrire et situer un nombre","3,4":"Décomposer, comparer et ranger","5":"Ordres de grandeur","6":"Calculer : mental, astuces, vocabulaire","7,8":"Opérations posées et problèmes"};
+const GR=new URLSearchParams(location.search).get("t");
+if(GR&&GROUPES[GR]){const k=GR.split(",");for(let i=TABS.length-1;i>=0;i--)if(!k.includes(TABS[i].name[0]))TABS.splice(i,1);
+  document.querySelector("h1").textContent=GROUPES[GR];document.title=GROUPES[GR]+" · Nombres entiers";}
+
 /* ---------- interface ---------- */
 let cur=0;const state=TABS.map(()=>null);
 const list=document.getElementById("list"),tabs=document.getElementById("tabs");
@@ -605,7 +617,7 @@ function corr(j){const q=state[cur][j];const c=document.getElementById("co"+j);
   else c.innerHTML=q.steps.map(s=>s.startsWith("<table")?s:`<span class="line">${s}</span>`).join("")+(q.why?`<span class="why">${q.why}</span>`:"");c.hidden=false;}
 function tally(){GMScores.paint(state[cur]);save();}
 /* mémoire du navigateur : le rafraîchissement garde les séries ; seule « Nouvelle série » remet à zéro (aucune donnée personnelle) */
-const store=GMScores.makeStore("giromaths-6e-s1-entiers-v1");
+const store=GMScores.makeStore("giromaths-6e-s1-entiers-v1"+(GR&&GROUPES[GR]?"-t"+GR.replace(",","_"):""));
 function save(){store.save({cur,state,lvl:LVL});}
 function restore(){const d=store.load();if(d){cur=GMScores.applySaved(d,TABS,state);if(d.lvl!=null)LVL=d.lvl;}}
 function reset(j){const q=state[cur][j];q.st=null;q.fb=null;GMScores.syncCorr(q,j);const box=document.getElementById("q"+j);box.classList.remove("ok","bad");setFb(j,"","");}

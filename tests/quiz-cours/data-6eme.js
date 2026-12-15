@@ -37,7 +37,7 @@ module.exports=[
 ["Quelle est la partie décimale de 694,81 ?","{81/100} (soit 0,81)",["{694/100}","{8/10}","81"],"694,81 = 694 + {81/100} : partie entière 694, partie décimale {81/100}."]
 ]},
 {dir:"04-angles",titre:"Les angles",q:[
-["Dans la notation AOB de l’angle, quelle lettre désigne le sommet ?","O (la lettre du milieu)",["A","B","aucune des trois"],"Dans la notation à trois lettres, le sommet est toujours la lettre du milieu."],
+["Dans la notation ^{AOB} de l’angle, quelle lettre désigne le sommet ?","O (la lettre du milieu)",["A","B","aucune des trois"],"Dans la notation à trois lettres, le sommet est toujours la lettre du milieu."],
 ["Quelle est l’unité de mesure d’angle utilisée au collège ?","le degré (°)",["le centimètre (cm)","le litre (L)","le gramme (g)"],"Les angles se mesurent en degrés. Un angle droit mesure 90°."],
 ["Un angle de 115° est…","obtus",["aigu","droit","plat"],"Un angle obtus mesure entre 90° et 180°."],
 ["Un angle de 180° est…","plat",["droit","nul","aigu"],"Un angle plat mesure 180°, un angle droit 90°, un angle nul 0°."],
@@ -45,7 +45,7 @@ module.exports=[
 ["Pour mesurer un angle avec un rapporteur, où place-t-on le centre du rapporteur ?","sur le sommet de l’angle",["au milieu d’un des côtés","sur n’importe quel point d’un côté","à l’extrémité d’un côté"],"Le centre du rapporteur va sur le sommet, et un zéro sur un côté de l’angle."],
 ["Un zéro du rapporteur est placé sur un côté de l’angle. Où lit-on la mesure ?","sur la graduation qui part de ce zéro",["toujours sur la graduation extérieure","toujours sur la graduation intérieure","sur la graduation qui donne le plus grand nombre"],"Il y a deux graduations : on lit celle qui commence par le zéro choisi."],
 ["Que dit-on de deux angles qui ont la même ouverture ?","ils sont égaux (même mesure)",["ils sont perpendiculaires","ils sont toujours droits","ils ont le même sommet"],"Deux angles de même ouverture sont égaux ; on les code avec le même symbole."],
-["Dans l’angle AOB, que sont [OA) et [OB) ?","les côtés de l’angle",["les sommets de l’angle","les mesures de l’angle","les diamètres de l’angle"],"Deux demi-droites de même origine forment un angle : l’origine est le sommet, les demi-droites sont les côtés."],
+["Dans l’angle ^{AOB}, que sont [OA) et [OB) ?","les côtés de l’angle",["les sommets de l’angle","les mesures de l’angle","les diamètres de l’angle"],"Deux demi-droites de même origine forment un angle : l’origine est le sommet, les demi-droites sont les côtés."],
 ["Comment code-t-on sur une figure deux angles égaux ?","avec le même symbole sur chacun",["avec des symboles différents","on ne code jamais les angles","avec un petit carré"],"Le petit carré est réservé à l’angle droit. Les angles égaux ont le même codage."]
 ]},
 {dir:"05-comparer-additionner-et-soustraire-des-nombres-decimaux",titre:"Comparer, additionner, soustraire",q:[
@@ -64,12 +64,12 @@ module.exports=[
 ["Avec quelles longueurs peut-on construire un triangle (en cm) ?","4 ; 5 et 6",["2 ; 3 et 5","1 ; 2 et 4","2 ; 3,5 et 6"],"Il faut que le plus grand côté soit plus petit que la somme des deux autres : 6 < 4 + 5. Avec 2 ; 3 et 5, on a 5 = 2 + 3 : triangle aplati, les trois points sont alignés."],
 ["Comment s’appelle le côté opposé à l’angle droit dans un triangle rectangle ?","l’hypoténuse",["la base","le sommet principal","la médiane"],"L’hypoténuse est le plus grand côté d’un triangle rectangle."],
 ["Dans un triangle, que vaut la somme des mesures des trois angles ?","180°",["90°","360°","100°"],"La somme des angles d’un triangle est toujours égale à 180°."],
-["Dans le triangle ABC, A = 50° et B = 70°. Combien mesure l’angle C ?","60°",["120°","70°","50°"],"180° − (50° + 70°) = 180° − 120° = 60°."],
-["Peut-on construire un triangle IJK avec Î = 95° et Ĵ = 90° ?","Non : 95° + 90° = 185° dépasse 180°",["Oui : un angle obtus et un angle droit conviennent","Oui : 95° + 90° = 185°, donc le triangle existe","Non : un triangle ne peut pas avoir d’angle obtus"],"La somme de deux angles d’un triangle doit être inférieure à 180°."],
-["RST est isocèle en R et l’angle R mesure 40°. Combien mesure l’angle S ?","70°",["140°","40°","80°"],"S + T = 180° − 40° = 140° ; les angles à la base sont égaux : 140° ÷ 2 = 70°."],
+["Dans le triangle ABC, ^{A} = 50° et ^{B} = 70°. Combien mesure l’angle ^{C} ?","60°",["120°","70°","50°"],"180° − (50° + 70°) = 180° − 120° = 60°."],
+["Peut-on construire un triangle IJK avec ^{I} = 95° et ^{J} = 90° ?","Non : 95° + 90° = 185° dépasse 180°",["Oui : un angle obtus et un angle droit conviennent","Oui : 95° + 90° = 185°, donc le triangle existe","Non : un triangle ne peut pas avoir d’angle obtus"],"La somme de deux angles d’un triangle doit être inférieure à 180°."],
+["RST est isocèle en R et l’angle ^{R} mesure 40°. Combien mesure l’angle ^{S} ?","70°",["140°","40°","80°"],"S + T = 180° − 40° = 140° ; les angles à la base sont égaux : 140° ÷ 2 = 70°."],
 ["Un triangle isocèle a un angle de 100°. Quelles sont les mesures des deux autres angles ?","40° et 40°",["50° et 30°","80° et 80°","100° et 100°"],"100° ne peut pas être un angle à la base (100° + 100° > 180°). Les angles à la base mesurent (180° − 100°) ÷ 2 = 40°."],
 ["Combien mesure chaque angle d’un triangle équilatéral ?","60°",["90°","45°","180°"],"180° ÷ 3 = 60° : les trois angles sont égaux."],
-["EFG est rectangle en E et l’angle F mesure 32°. Combien mesure l’angle G ?","58°",["148°","32°","68°"],"Les deux angles aigus d’un triangle rectangle ont pour somme 90° : 90° − 32° = 58°."],
+["EFG est rectangle en E et l’angle ^{F} mesure 32°. Combien mesure l’angle ^{G} ?","58°",["148°","32°","68°"],"Les deux angles aigus d’un triangle rectangle ont pour somme 90° : 90° − 32° = 58°."],
 ["Quelles sont les mesures des angles d’un triangle rectangle isocèle ?","90° ; 45° et 45°",["90° ; 60° et 30°","60° ; 60° et 60°","90° ; 40° et 50°"],"L’angle droit mesure 90° et les deux autres sont égaux : 90° ÷ 2 = 45°."]
 ]},
 {dir:"07-multiplier-des-nombres-decimaux-problemes",titre:"Multiplier des décimaux",q:[
