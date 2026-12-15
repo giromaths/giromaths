@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Droites parallèles et perpendiculaires : exercices interactifs · 6ème · GiroMaths</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--acc:#2563eb;--acc2:#1e40af;--soft:#e6eeff;--bg:#f7f9ff;--card:#fff;--ink:#15203a;--muted:#5b6782;--line:#d6e0f5;--ok:#15803d;--oksoft:#dcfce7;--bad:#b91c1c;--badsoft:#fee2e2;--yel:#fff23d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:16px 14px 50px}
+header.hero{background:linear-gradient(135deg,#2563eb,#1e3a8a);color:#fff;border-radius:18px;padding:16px 20px}
+.eyebrow{font:600 .78rem "Space Grotesk",sans-serif;letter-spacing:.08em;text-transform:uppercase;opacity:.9}
+h1{font:700 clamp(1.3rem,4vw,1.9rem)/1.1 "Space Grotesk",sans-serif;margin:3px 0 4px}
+header.hero p{margin:0;opacity:.95;font-size:.95rem}
+.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0 6px}
+.score{margin-left:auto;display:flex;gap:10px;font:600 .92rem "Space Grotesk",sans-serif}
+.score span{background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:4px 11px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.chip{border:2px solid var(--acc);background:#fff;color:var(--acc);border-radius:999px;padding:5px 12px;font:600 .86rem Inter,sans-serif;cursor:pointer}
+.chip.on{background:var(--acc);color:#fff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.q{font-weight:600;margin:0 0 8px}
+svg.fig{width:100%;max-width:560px;height:auto;display:block;margin:6px auto;background:#fff;border:1px solid var(--line);border-radius:10px}
+.opts{display:flex;flex-direction:column;gap:7px;margin-top:8px}
+.opt{text-align:left;border:2px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;font:500 .95rem Inter,sans-serif;color:var(--ink);cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--acc);background:var(--soft)}
+.opt.bad{border-color:var(--bad);background:var(--badsoft)}
+.opt.good{border-color:var(--ok);background:var(--oksoft)}
+.btn{border:0;background:var(--acc);color:#fff;border-radius:10px;padding:8px 16px;font:600 .93rem Inter,sans-serif;cursor:pointer}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.sec{background:#fff;color:var(--acc);border:2px solid var(--acc)}
+.fb{margin-top:10px;padding:9px 12px;border-radius:10px;font-size:.94rem}
+.fb.ok{background:var(--oksoft);border:1.5px solid var(--ok)}
+.fb.ko{background:var(--badsoft);border:1.5px solid var(--bad)}
+.fb.sol{background:#fffbd1;border:1.5px solid #d4b800}
+.red{display:grid;grid-template-columns:7.5em 1fr;gap:3px 6px;margin-top:6px}
+.red b{color:var(--acc2)}
+.fr{border:2px solid var(--line);border-radius:12px;padding:7px 11px;margin:7px 0;background:#fff}
+.fr.know{background:#eaf1ff;border-color:#2563eb}.fr.know .t{color:#2563eb}.fr.conc{background:#fff0f0;border-color:#dc2626}.fr.conc .t{color:#dc2626}
+.red b.kn{color:#2563eb}.red b.dc{color:#dc2626}
+.fr .t{font:700 .92rem "Space Grotesk",sans-serif;color:var(--acc2)}
+select{font:inherit;border:2px solid var(--line);border-radius:8px;padding:3px 6px;background:#fff;max-width:100%}
+select.bad{border-color:var(--bad);background:var(--badsoft)}select.good{border-color:var(--ok);background:var(--oksoft)}
+input.num{font:inherit;width:6em;border:2px solid var(--line);border-radius:8px;padding:4px 8px;text-align:center}
+.steps{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.stp{border:2px solid var(--line);background:#fff;border-radius:10px;padding:7px 11px;text-align:left;font:500 .93rem Inter,sans-serif;cursor:pointer}
+.stp.used{border-color:var(--ok);background:var(--oksoft);cursor:default}
+.stp .n{display:inline-block;min-width:1.5em;font-weight:700;color:var(--ok)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.hint{color:var(--muted);font-size:.88rem}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.shake{animation:shake .3s}
+</style>
+<style>.score span span{background:none;border:0;padding:0}</style>
+<script src="../../../ressources/outils/scores.js"></script>
+<style id="entete-compact">/* en-tête réduit : plus de place pour les exercices (demande de sg) */
+h1{font-size:clamp(1.1rem,3vw,1.35rem)!important;line-height:1.15!important;margin:0 0 3px!important}
+header p,header .sub,header .intro,header .tag,header .eyebrow,.eyebrow,.kick{font-size:.74rem!important;line-height:1.3!important;margin:0!important}
+header.hero{padding:8px 14px!important;border-radius:12px!important}
+header.hero::after{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero"><div class="eyebrow">6ème · Séquence 8 · Médiatrice</div>
+<h1>Droites parallèles et perpendiculaires : exercices interactifs</h1>
+<p>Des exercices toujours renouvelés, corrigés automatiquement, avec la rédaction On sait que / Or / Donc.</p></header>
+<div class="top">
+ <div class="score"><span id="score" aria-live="polite"></span><span>Série : <b id="strk">0</b> 🔥</span></div>
+ <button class="btn sec" id="nouvSerie" type="button">Nouvelle série</button>
+</div>
+<p style="font-size:.85rem;color:var(--muted,#64748b);margin:0 0 8px">Une erreur reste comptée dans « ratés », même si tu corriges ensuite. L'onglet devient vert à partir de 75 % de réussite, rouge sinon (un compteur par onglet et par niveau). « Nouvelle série » remet le compteur de l'onglet à zéro.</p>
+<div class="tabs" id="tabs"></div>
+<div class="card" id="box"></div>
+</div>
+<script>
+const NS='http://www.w3.org/2000/svg';
+const $=id=>document.getElementById(id);
+const rnd=(a,b)=>a+Math.random()*(b-a),ri=(a,b)=>Math.floor(rnd(a,b+1)),pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const fmt=v=>String(Math.round(v*100)/100).replace('.',',');
+const PROP={
+ A:"si deux droites sont perpendiculaires à une même droite, alors elles sont parallèles entre elles.",
+ B:"si deux droites sont parallèles et si une troisième droite est perpendiculaire à l’une, alors elle est perpendiculaire à l’autre.",
+ C:"si deux droites sont parallèles à une même droite, alors elles sont parallèles entre elles.",
+ D:"si un point appartient à la médiatrice d’un segment, alors il est à égale distance des extrémités de ce segment.",
+ E:"si un point est à égale distance des extrémités d’un segment, alors il appartient à la médiatrice de ce segment.",
+ F1:"si deux droites sont perpendiculaires à une même droite, alors elles sont perpendiculaires entre elles.",
+ F2:"si deux droites sont parallèles et si une troisième droite est perpendiculaire à l’une, alors elle est parallèle à l’autre.",
+ F3:"si deux droites sont parallèles à une même droite, alors elles sont perpendiculaires entre elles.",
+ F4:"si une droite passe par le milieu d’un segment, alors c’est la médiatrice de ce segment.",
+ F5:"si une droite est perpendiculaire à un segment, alors c’est la médiatrice de ce segment."
+};
+const LINEPROP=['A','B','C'];
+// ---------------- SVG ----------------
+function svgEl(n,a,p){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+function mkSvg(w,h){const s=svgEl('svg',{viewBox:`-30 -20 ${w+60} ${h+40}`,class:'fig'});s.W=w;s.H=h;return s}
+const rad=d=>d*Math.PI/180;
+function dirv(th){return[Math.cos(rad(th)),Math.sin(rad(th))]}
+function fixLabels(ts,x0,x1,y0,y1){const B=ts.map(e=>{const w=e.textContent.length*9.5+10,h=22;return{e,w,h,x:+e.getAttribute('x'),y:+e.getAttribute('y')-6}});
+ const cl=b=>{b.x=Math.max(x0+b.w/2,Math.min(x1-b.w/2,b.x));b.y=Math.max(y0+b.h/2,Math.min(y1-b.h/2,b.y))};B.forEach(cl);
+ for(let it=0;it<30;it++){let mv=false;for(let i=0;i<B.length;i++)for(let j=i+1;j<B.length;j++){const a=B[i],b=B[j],ox=(a.w+b.w)/2-Math.abs(a.x-b.x),oy=(a.h+b.h)/2-Math.abs(a.y-b.y);
+   if(ox>0&&oy>0){mv=true;if(oy<=ox){const s=a.y<=b.y?-1:1;a.y+=s*(oy/2+1);b.y-=s*(oy/2+1)}else{const s=a.x<=b.x?-1:1;a.x+=s*(ox/2+1);b.x-=s*(ox/2+1)}}}
+  B.forEach(cl);if(!mv)break}
+ B.forEach(b=>{b.e.setAttribute('x',b.x);b.e.setAttribute('y',b.y+6);b.e.setAttribute('stroke','#fff');b.e.setAttribute('stroke-width',5);b.e.setAttribute('paint-order','stroke');b.e.setAttribute('stroke-linejoin','round')})}
+function clip(P,th,W,H,m=16){const d=dirv(th);let ts=[];
+ for(const [x0,x1,idx] of [[m,W-m,0],[m,H-m,1]]){if(Math.abs(d[idx])>1e-9){ts.push((x0-P[idx])/d[idx],(x1-P[idx])/d[idx])}}
+ // garder les t pour lesquels le point est dans le cadre
+ const ok=ts.map(t=>[P[0]+t*d[0],P[1]+t*d[1],t]).filter(p=>p[0]>=m-.01&&p[0]<=W-m+.01&&p[1]>=m-.01&&p[1]<=H-m+.01);
+ ok.sort((a,b)=>a[2]-b[2]);return[ok[0],ok[ok.length-1]]}
+function inter(l1,l2){const d1=dirv(l1.th),d2=dirv(l2.th);const det=d1[0]*(-d2[1])-d1[1]*(-d2[0]);
+ const bx=l2.P[0]-l1.P[0],by=l2.P[1]-l1.P[1];const t=(bx*(-d2[1])-by*(-d2[0]))/det;return[l1.P[0]+t*d1[0],l1.P[1]+t*d1[1]]}
+const COLS=['#2563eb','#ea580c','#475569','#7c3aed'];
+function rtMark(s,pt,th1,th2,col){const a=dirv(th1),b=dirv(th2),k=15;const p0=[pt[0]+a[0]*k,pt[1]+a[1]*k],p1=[pt[0]+(a[0]+b[0])*k,pt[1]+(a[1]+b[1])*k],p2=[pt[0]+b[0]*k,pt[1]+b[1]*k];
+ svgEl('polyline',{points:[p0,p1,p2].map(p=>p.join(',')).join(' '),fill:'none',stroke:col||'#15803d','stroke-width':2.6},s)}
+function chev(s,pt,th,col,n){n=n||1;const u=dirv(th),v=[-u[1],u[0]];for(let k=0;k<n;k++){const d=k*10;const m=[pt[0]+u[0]*d,pt[1]+u[1]*d];
+ svgEl('polyline',{points:`${m[0]-u[0]*8+v[0]*8},${m[1]-u[1]*8+v[1]*8} ${m[0]},${m[1]} ${m[0]-u[0]*8-v[0]*8},${m[1]-u[1]*8-v[1]*8}`,fill:'none',stroke:col,'stroke-width':3.2,'stroke-linecap':'round'},s)}}
+function drawLines(c,opts={}){const s=mkSvg(600,400);
+ c.lines.forEach((l,i)=>{const [p,q]=clip(l.P,l.th,600,400);l.col=COLS[i%4];
+  svgEl('line',{x1:p[0],y1:p[1],x2:q[0],y2:q[1],stroke:l.col,'stroke-width':3.6,'stroke-linecap':'round'},s);
+  const d=dirv(l.th);const e=(d[0]>=0||(d[0]==0&&d[1]>0))?q:p,sg=e===q?1:-1;
+  const t=svgEl('text',{x:e[0]+sg*d[0]*14-(sg*d[0]>0?0:0),y:e[1]+sg*d[1]*14+5,'font-size':17,'font-weight':700,fill:l.col,'text-anchor':'middle'},s);t.textContent='('+l.name+')';t.setAttribute('class','nm')});fixLabels([...s.querySelectorAll('text.nm')],-24,624,-14,414);
+ let ci=0;for(const r of c.rel){const A=c.lines[r.a],B=c.lines[r.b];
+  if(r.t=='perp'){const I=inter(A,B);rtMark(s,I,A.th>B.th?A.th:A.th,B.th,'#15803d')}
+  else{ci++;const f=.2+.22*(ci-1);for(const L of[A,B]){const [p,q]=clip(L.P,L.th,600,400,40);const pt=[p[0]*(1-f)+q[0]*f,p[1]*(1-f)+q[1]*f];chev(s,pt,L.th,'#64748b',ci)}}}
+ return s}
+// ---------------- noms ----------------
+const NSETS=[["d₁","d₂","d₃","d₄"]];
+// ---------------- cas de droites ----------------
+function lineCase(kind){
+ const nm=pick(NSETS).slice(),N=i=>'('+nm[i]+')';const th=rnd(-45,45),u=dirv(th),n=[-u[1],u[0]],C=[300,200];
+ const at=(du,dn)=>[C[0]+u[0]*du+n[0]*dn,C[1]+u[1]*du+n[1]*dn];
+ const rt=t=>({t,});let c;
+ if(kind=='A'){ // 0=Y,1=Z perp à 2=X
+  c={lines:[{name:nm[0],P:at(-rnd(90,130),0),th:th+90},{name:nm[1],P:at(rnd(80,120),0),th:th+90},{name:nm[2],P:at(0,0),th:th}],
+   rel:[{t:'perp',a:0,b:2},{t:'perp',a:1,b:2}],q:[0,1],ans:'par',steps:[{data:[[0,'⊥',2],[1,'⊥',2]],prop:'A',concl:[0,'//',1]}]}}
+ if(kind=='B'){ const sw=Math.random()<.5,Yi=sw?1:0,Zi=sw?0:1;
+  c={lines:[{name:nm[0],P:at(0,-rnd(55,80)),th:th},{name:nm[1],P:at(0,rnd(55,80)),th:th},{name:nm[2],P:at(rnd(-70,70),0),th:th+90}],
+   rel:[{t:'par',a:0,b:1},{t:'perp',a:2,b:Yi}],q:[2,Zi],ans:'perp',steps:[{data:[[0,'//',1],[2,'⊥',Yi]],prop:'B',concl:[2,'⊥',Zi]}]}}
+ if(kind=='C'){const o=shuffle([-105,0,105]);
+  c={lines:[{name:nm[0],P:at(0,o[0]),th:th},{name:nm[1],P:at(0,o[1]),th:th},{name:nm[2],P:at(0,o[2]),th:th}],
+   rel:[{t:'par',a:0,b:2},{t:'par',a:1,b:2}],q:[0,1],ans:'par',steps:[{data:[[0,'//',2],[1,'//',2]],prop:'C',concl:[0,'//',1]}]}}
+ if(kind=='N'){const w=th+pick([-1,1])*rnd(28,50);const wd=dirv(w);const Pw=at(70,85);
+  c={lines:[{name:nm[0],P:at(-rnd(70,100),0),th:th+90},{name:nm[1],P:[Pw[0]+wd[0]*rnd(-40,40),Pw[1]+wd[1]*rnd(-40,40)],th:w+90},{name:nm[2],P:at(0,0),th:th},{name:nm[3],P:Pw,th:w}],
+   rel:[{t:'perp',a:0,b:2},{t:'perp',a:1,b:3}],q:[0,1],ans:'none',steps:[]}}
+ if(kind=='E1'){ // Y//Z ; X⊥Y ; W⊥Z -> X//W
+  c={lines:[{name:nm[0],P:at(0,-60),th:th},{name:nm[1],P:at(0,60),th:th},{name:nm[2],P:at(-rnd(60,100),0),th:th+90},{name:nm[3],P:at(rnd(60,100),0),th:th+90}],
+   rel:[{t:'par',a:0,b:1},{t:'perp',a:2,b:0},{t:'perp',a:3,b:1}],q:[2,3],ans:'par',
+   steps:[{data:[[0,'//',1],[2,'⊥',0]],prop:'B',concl:[2,'⊥',1]},{data:[[2,'⊥',1],[3,'⊥',1]],prop:'A',concl:[2,'//',3]}]}}
+ if(kind=='E3'){ // Y//Z//W en chaîne ; X⊥Y -> X⊥W
+  c={lines:[{name:nm[0],P:at(0,-95),th:th},{name:nm[1],P:at(0,0),th:th},{name:nm[2],P:at(0,95),th:th},{name:nm[3],P:at(rnd(-70,70),0),th:th+90}],
+   rel:[{t:'par',a:0,b:1},{t:'par',a:1,b:2},{t:'perp',a:3,b:0}],q:[3,2],ans:'perp',
+   steps:[{data:[[0,'//',1],[3,'⊥',0]],prop:'B',concl:[3,'⊥',1]},{data:[[1,'//',2],[3,'⊥',1]],prop:'B',concl:[3,'⊥',2]}]}}
+ c.N=N;c.kind=kind;c.txt=s=>`${N(s[0])} ${s[1]} ${N(s[2])}`;return c}
+const normalKinds=['A','B','C','N'],expertKinds=['E1','E3'];
+function redactionHTML(c,steps){return steps.map((s,i)=>`${steps.length>1?`<div><b>Étape ${i+1}</b></div>`:''}<div class="red"><b class="kn">On sait que :</b><span>${s.data.map(d=>c.txt(d)).join(' et ')}.</span><b>Or :</b><span>${PROP[s.prop]}</span><b class="dc">Donc :</b><span>${c.txt(s.concl)}.</span></div>`).join('')}
+const REL={par:'parallèles',perp:'perpendiculaires',none:'on ne peut rien dire'};
+// ---------------- moteur ----------------
+let expert=0,cur=null,tabIdx=0,strk=0,GS=null;
+const cid=()=>(expert?"e":"n")+tabIdx;
+const TABS=[];
+function ctxFor(box){let att=0,done=false;const id=cid();const fb=document.createElement('div');
+ const ctx={box,get done(){return done},
+  mcq(host,options,correct){const wrap=document.createElement('div');wrap.className='opts';const bs=options.map((o,i)=>{const b=document.createElement('button');b.className='opt';b.innerHTML=o;b.onclick=()=>pick_(i);wrap.appendChild(b);return b});host.appendChild(wrap);
+   const pick_=i=>{if(done||bs[i].disabled)return;const ok=i==correct;if(ok){bs[i].classList.add('good')}else{bs[i].classList.add('bad','shake');bs[i].disabled=true}
+    ctx.submit(ok);if(done)bs.forEach((b,j)=>{b.disabled=true;if(j==correct)b.classList.add('good')})};
+   ctx.clickOpt=i=>bs[i].click();return bs},
+  submit(ok,hint){if(done)return;if(ok){done=true;if(att==0){GS.mark(id,true);strk++;}else strk=0;fin(true,att==0)}
+   else{att++;if(att==1)GS.mark(id,false);if(att>=2){done=true;strk=0;fin(false)}else{fb.className='fb ko';fb.innerHTML='Pas tout à fait. '+(hint||'Réessaie !')+' <span class="hint">(1 essai de plus)</span>'}}
+   score()},
+  lock:null,fb};
+ function fin(ok,first){fb.className='fb '+(ok?'ok':'sol');fb.innerHTML=(ok?(first?'<b>Bravo !</b> ':'<b>Réussi</b> (au 2e essai). '):'<b>Voici la correction.</b> ')+(cur.sol?cur.sol():'');ctx.lock&&ctx.lock();
+  nextBtn.className='btn';nextBtn.disabled=false;ctx.onDone&&ctx.onDone()}
+ const nextBtn=document.createElement('button');nextBtn.textContent='Exercice suivant ▶';nextBtn.className='btn sec';nextBtn.onclick=()=>run();ctx.nextBtn=nextBtn;return ctx}
+function score(){GS.paint(cid());$('strk').textContent=strk}
+function run(){const box=$('box');box.innerHTML='';const ctx=ctxFor(box);cur=TABS[tabIdx].gen(ctx,expert);window.__cur=cur;cur.ctx=ctx;GS.cur=cid();GS.save();score();
+ const row=document.createElement('div');row.className='row';box.appendChild(ctx.fb);row.appendChild(ctx.nextBtn);box.appendChild(row)}
+function buildTabs(){const t=$('tabs');t.innerHTML='';TABS.forEach((x,i)=>{const b=document.createElement('button');b.className='chip'+(i==tabIdx?' on':'');b.textContent=x.title;b.onclick=()=>{tabIdx=i;buildTabs();run()};t.appendChild(b)})}
+const H=(tag,cls,html)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e};
+
+// ---------------- 1. parallèles / perpendiculaires ----------------
+TABS.push({title:'1 · Parallèles ou perpendiculaires ?',gen(ctx,ex){
+ const c=lineCase(pick(ex?expertKinds:normalKinds));const box=ctx.box;
+ box.appendChild(H('p','q',`${ex?'Expert : ':''}Sur la figure, les angles droits et les flèches codent ce que l’on sait. Que peut-on dire des droites ${c.N(c.q[0])} et ${c.N(c.q[1])} ?`));
+ box.appendChild(drawLines(c));
+ const labels=['Elles sont parallèles','Elles sont perpendiculaires','On ne peut rien dire'],keys=['par','perp','none'];
+ ctx.mcq(box,labels,keys.indexOf(c.ans));
+ const ex_={sol:()=>c.ans=='none'?`Les droites ${c.N(0)} et ${c.N(1)} sont perpendiculaires à deux droites <em>différentes</em>, dont on ne connaît pas la position : aucune propriété ne s’applique, on ne peut rien dire.`:redactionHTML(c,c.steps),
+  solve(){ctx.clickOpt(keys.indexOf(c.ans))},wrong(){ctx.clickOpt((keys.indexOf(c.ans)+1)%3)}};return ex_}});
+
+// ---------------- 2. choisir la propriété ----------------
+TABS.push({title:'2 · Choisir la propriété',gen(ctx,ex){
+ const c=lineCase(pick(ex?expertKinds:['A','B','C']));const st=pick(c.steps),box=ctx.box;
+ box.appendChild(H('p','q',`${c.steps.length>1?'Expert (une des étapes) : ':''}On veut justifier cette conclusion. Quelle propriété du cours faut-il utiliser ?`));
+ box.appendChild(H('div','fr know',`<div class="t">On sait que :</div>${st.data.map(d=>c.txt(d)).join(' et ')}.`));
+ const orF=H('div','fr','<div class="t">Or :</div>');box.appendChild(orF);box.appendChild(H('div','fr conc',`<div class="t">Donc :</div>${c.txt(st.concl)}.`));
+ const other=pick(LINEPROP.filter(k=>k!=st.prop)),fake=pick(['F1','F2','F3'].filter(k=>(st.prop=='A'&&k=='F1')||(st.prop=='B'&&k=='F2')||(st.prop=='C'&&k=='F3')));
+ const opts=shuffle([st.prop,other,fake]);ctx.mcq(orF,opts.map(k=>PROP[k][0].toUpperCase()+PROP[k].slice(1)),opts.indexOf(st.prop));
+ return{sol:()=>redactionHTML(c,[st]),solve(){ctx.clickOpt(opts.indexOf(st.prop))},wrong(){ctx.clickOpt((opts.indexOf(st.prop)+1)%3)}}}});
+
+// ---------------- 3. compléter la rédaction ----------------
+TABS.push({title:'3 · Compléter la rédaction',gen(ctx,ex){
+ const c=lineCase(pick(ex?expertKinds:['A','B','C']));const box=ctx.box;
+ box.appendChild(H('p','q','Observe la figure puis complète chaque cadre avec les menus déroulants.'));box.appendChild(drawLines(c));
+ const sels=[];const sym=(good)=>{const s=document.createElement('select');s.innerHTML='<option value="">?</option><option value="⊥">⊥ (perpendiculaires)</option><option value="//">// (parallèles)</option>';s.dataset.good=good;sels.push(s);return s};
+ c.steps.forEach((st,si)=>{if(c.steps.length>1)box.appendChild(H('div','q',`Étape ${si+1}`));
+  const f1=H('div','fr know','<div class="t">On sait que :</div>'),sp=document.createElement('span');
+  st.data.forEach((d,i)=>{if(i)sp.append(' et ');sp.append(c.N(d[0])+' ');sp.appendChild(sym(d[1]));sp.append(' '+c.N(d[2]))});sp.append('.');f1.appendChild(sp);box.appendChild(f1);
+  const f2=H('div','fr','<div class="t">Or :</div>');const ps=document.createElement('select');const lst=shuffle(['A','B','C','F1','F2']);ps.innerHTML='<option value="">— choisis la propriété —</option>'+lst.map(k=>`<option value="${k}">${PROP[k]}</option>`).join('');ps.dataset.good=st.prop;sels.push(ps);f2.appendChild(ps);box.appendChild(f2);
+  const f3=H('div','fr conc','<div class="t">Donc :</div>'),s3=document.createElement('span');s3.append(c.N(st.concl[0])+' ');s3.appendChild(sym(st.concl[1]));s3.append(' '+c.N(st.concl[2])+'.');f3.appendChild(s3);box.appendChild(f3)});
+ const b=H('button','btn','Vérifier');box.appendChild(b);
+ b.onclick=()=>{if(ctx.done)return;let ok=true;sels.forEach(s=>{const g=s.value===s.dataset.good;s.className=g?'good':(s.value?'bad':'bad');if(!g)ok=false});
+  ctx.submit(ok,'Les menus en rouge sont à revoir.');if(ctx.done)sels.forEach(s=>{s.disabled=true;s.value=s.dataset.good;s.className='good'})};
+ return{sol:()=>redactionHTML(c,c.steps),solve(){sels.forEach(s=>s.value=s.dataset.good);b.click()},wrong(){sels.forEach(s=>s.value=s.dataset.good);sels[0].value=sels[0].dataset.good=='//'?'⊥':'//';b.click()}}}});
+
+// ---------------- 7. vrai ou faux ----------------
+const VF=[
+ ['Si (d₁) // (d₂) et (d₂) // (d₃), alors (d₁) // (d₃).',true,'Deux droites parallèles à une même troisième sont parallèles entre elles (propriété 3).'],
+ ['Si (d₁) ⊥ (d₂) et (d₂) ⊥ (d₃), alors (d₁) ⊥ (d₃).',false,'Deux droites perpendiculaires à une même droite sont parallèles : (d₁) // (d₃).'],
+ ['Si (d₁) // (d₂) et (d₃) ⊥ (d₁), alors (d₃) ⊥ (d₂).',true,'Propriété 2 : si deux droites sont parallèles, une perpendiculaire à l’une l’est aussi à l’autre.'],
+ ['Si (d₁) // (d₂) et (d₃) ⊥ (d₁), alors (d₃) // (d₂).',false,'(d₃) est perpendiculaire à (d₂), pas parallèle.'],
+ ['Si deux droites sont perpendiculaires à une même droite, alors elles sont parallèles entre elles.',true,'Propriété 1.'],
+ ['Si deux droites sont parallèles à une même droite, alors elles sont perpendiculaires entre elles.',false,'Elles sont parallèles entre elles.'],
+];
+TABS.push({title:'4 · Vrai ou faux ?',gen(ctx,ex){
+ const it=pick(VF);ctx.box.appendChild(H('p','q','Vrai ou faux ?'));ctx.box.appendChild(H('div','fr',it[0]));ctx.mcq(ctx.box,['Vrai','Faux'],it[1]?0:1);
+ return{sol:()=>`<b>${it[1]?'Vrai':'Faux'}.</b> ${it[2]}`,solve(){ctx.clickOpt(it[1]?0:1)},wrong(){ctx.clickOpt(it[1]?1:0)}}}});
+
+
+GS=GMScores.counters("giromaths-6e-s8-droites-v1",TABS.map((t,i)=>"n"+i),id=>$("tabs").children[+id.slice(1)]);
+if(GS.cur&&GS.cur[0]==="n"&&+GS.cur.slice(1)<TABS.length)tabIdx=+GS.cur.slice(1);
+$("nouvSerie").onclick=()=>{GS.reset(cid());run();};
+buildTabs();run();
+</script>
+</body></html>

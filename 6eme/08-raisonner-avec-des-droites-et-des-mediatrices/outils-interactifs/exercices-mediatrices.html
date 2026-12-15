@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Droites et médiatrice : exercices interactifs · 6ème · GiroMaths</title>
+<title>Médiatrice : exercices interactifs · 6ème · GiroMaths</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap">
@@ -67,7 +67,7 @@ header.hero::after{display:none!important}
 <body>
 <div class="wrap">
 <header class="hero"><div class="eyebrow">6ème · Séquence 8 · Médiatrice</div>
-<h1>Droites et médiatrice : exercices interactifs</h1>
+<h1>Médiatrice : exercices interactifs</h1>
 <p>Des exercices toujours renouvelés, corrigés automatiquement, avec la rédaction On sait que / Or / Donc.</p></header>
 <div class="top">
  <div class="score"><span id="score" aria-live="polite"></span><span>Série : <b id="strk">0</b> 🔥</span></div>
@@ -182,44 +182,9 @@ function run(){const box=$('box');box.innerHTML='';const ctx=ctxFor(box);cur=TAB
 function buildTabs(){const t=$('tabs');t.innerHTML='';TABS.forEach((x,i)=>{const b=document.createElement('button');b.className='chip'+(i==tabIdx?' on':'');b.textContent=x.title;b.onclick=()=>{tabIdx=i;buildTabs();run()};t.appendChild(b)})}
 const H=(tag,cls,html)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e};
 
-// ---------------- 1. parallèles / perpendiculaires ----------------
-TABS.push({title:'1 · Parallèles ou perpendiculaires ?',gen(ctx,ex){
- const c=lineCase(pick(ex?expertKinds:normalKinds));const box=ctx.box;
- box.appendChild(H('p','q',`${ex?'Expert : ':''}Sur la figure, les angles droits et les flèches codent ce que l’on sait. Que peut-on dire des droites ${c.N(c.q[0])} et ${c.N(c.q[1])} ?`));
- box.appendChild(drawLines(c));
- const labels=['Elles sont parallèles','Elles sont perpendiculaires','On ne peut rien dire'],keys=['par','perp','none'];
- ctx.mcq(box,labels,keys.indexOf(c.ans));
- const ex_={sol:()=>c.ans=='none'?`Les droites ${c.N(0)} et ${c.N(1)} sont perpendiculaires à deux droites <em>différentes</em>, dont on ne connaît pas la position : aucune propriété ne s’applique, on ne peut rien dire.`:redactionHTML(c,c.steps),
-  solve(){ctx.clickOpt(keys.indexOf(c.ans))},wrong(){ctx.clickOpt((keys.indexOf(c.ans)+1)%3)}};return ex_}});
-
-// ---------------- 2. choisir la propriété ----------------
-TABS.push({title:'2 · Choisir la propriété',gen(ctx,ex){
- const c=lineCase(pick(ex?expertKinds:['A','B','C']));const st=pick(c.steps),box=ctx.box;
- box.appendChild(H('p','q',`${c.steps.length>1?'Expert (une des étapes) : ':''}On veut justifier cette conclusion. Quelle propriété du cours faut-il utiliser ?`));
- box.appendChild(H('div','fr know',`<div class="t">On sait que :</div>${st.data.map(d=>c.txt(d)).join(' et ')}.`));
- const orF=H('div','fr','<div class="t">Or :</div>');box.appendChild(orF);box.appendChild(H('div','fr conc',`<div class="t">Donc :</div>${c.txt(st.concl)}.`));
- const other=pick(LINEPROP.filter(k=>k!=st.prop)),fake=pick(['F1','F2','F3'].filter(k=>(st.prop=='A'&&k=='F1')||(st.prop=='B'&&k=='F2')||(st.prop=='C'&&k=='F3')));
- const opts=shuffle([st.prop,other,fake]);ctx.mcq(orF,opts.map(k=>PROP[k][0].toUpperCase()+PROP[k].slice(1)),opts.indexOf(st.prop));
- return{sol:()=>redactionHTML(c,[st]),solve(){ctx.clickOpt(opts.indexOf(st.prop))},wrong(){ctx.clickOpt((opts.indexOf(st.prop)+1)%3)}}}});
-
-// ---------------- 3. compléter la rédaction ----------------
-TABS.push({title:'3 · Compléter la rédaction',gen(ctx,ex){
- const c=lineCase(pick(ex?expertKinds:['A','B','C']));const box=ctx.box;
- box.appendChild(H('p','q','Observe la figure puis complète chaque cadre avec les menus déroulants.'));box.appendChild(drawLines(c));
- const sels=[];const sym=(good)=>{const s=document.createElement('select');s.innerHTML='<option value="">?</option><option value="⊥">⊥ (perpendiculaires)</option><option value="//">// (parallèles)</option>';s.dataset.good=good;sels.push(s);return s};
- c.steps.forEach((st,si)=>{if(c.steps.length>1)box.appendChild(H('div','q',`Étape ${si+1}`));
-  const f1=H('div','fr know','<div class="t">On sait que :</div>'),sp=document.createElement('span');
-  st.data.forEach((d,i)=>{if(i)sp.append(' et ');sp.append(c.N(d[0])+' ');sp.appendChild(sym(d[1]));sp.append(' '+c.N(d[2]))});sp.append('.');f1.appendChild(sp);box.appendChild(f1);
-  const f2=H('div','fr','<div class="t">Or :</div>');const ps=document.createElement('select');const lst=shuffle(['A','B','C','F1','F2']);ps.innerHTML='<option value="">— choisis la propriété —</option>'+lst.map(k=>`<option value="${k}">${PROP[k]}</option>`).join('');ps.dataset.good=st.prop;sels.push(ps);f2.appendChild(ps);box.appendChild(f2);
-  const f3=H('div','fr conc','<div class="t">Donc :</div>'),s3=document.createElement('span');s3.append(c.N(st.concl[0])+' ');s3.appendChild(sym(st.concl[1]));s3.append(' '+c.N(st.concl[2])+'.');f3.appendChild(s3);box.appendChild(f3)});
- const b=H('button','btn','Vérifier');box.appendChild(b);
- b.onclick=()=>{if(ctx.done)return;let ok=true;sels.forEach(s=>{const g=s.value===s.dataset.good;s.className=g?'good':(s.value?'bad':'bad');if(!g)ok=false});
-  ctx.submit(ok,'Les menus en rouge sont à revoir.');if(ctx.done)sels.forEach(s=>{s.disabled=true;s.value=s.dataset.good;s.className='good'})};
- return{sol:()=>redactionHTML(c,c.steps),solve(){sels.forEach(s=>s.value=s.dataset.good);b.click()},wrong(){sels.forEach(s=>s.value=s.dataset.good);sels[0].value=sels[0].dataset.good=='//'?'⊥':'//';b.click()}}}});
-
 // ---------------- 4. est-ce la médiatrice ? ----------------
 const SC=40;
-TABS.push({title:'4 · Est-ce la médiatrice ?',gen(ctx,ex){
+TABS.push({title:'1 · Est-ce la médiatrice ?',gen(ctx,ex){
  const L=pick([5,6,7,8])/1,len=L,x0=300-len*SC/2,Ay=240;const s=mkSvg(600,400);
  const A=[x0,Ay],B=[x0+len*SC,Ay];
  // type de cas
@@ -257,7 +222,7 @@ TABS.push({title:'4 · Est-ce la médiatrice ?',gen(ctx,ex){
 function box_(ctx,cls,html){ctx.box.appendChild(H('p',cls,html))}
 
 // ---------------- 5. longueurs et équidistance ----------------
-TABS.push({title:'5 · Longueurs et équidistance',gen(ctx,ex){
+TABS.push({title:'2 · Longueurs et équidistance',gen(ctx,ex){
  const kinds=ex?['perim','chain','num']:['num','yesno','no'];const k=pick(kinds);const a=ri(25,89)/10,b=ri(25,89)/10;let q,sol,exobj;
  const box=ctx.box;
  if(k=='num'){const pts=pick([['M','A','B'],['P','E','F'],['N','R','S']]);const [M,A,B]=pts;
@@ -283,7 +248,7 @@ TABS.push({title:'5 · Longueurs et équidistance',gen(ctx,ex){
  return{sol:()=>`<div><b>Étape 1</b></div><div class="red"><b class="kn">On sait que :</b><span>O appartient à la médiatrice de [AB] et OA = ${fmt(x)} cm.</span><b>Or :</b><span>${PROP.D}</span><b class="dc">Donc :</b><span>OB = OA = ${fmt(x)} cm.</span></div><div><b>Étape 2</b></div><div class="red"><b class="kn">On sait que :</b><span>O appartient à la médiatrice de [BC] et OB = ${fmt(x)} cm.</span><b>Or :</b><span>${PROP.D}</span><b class="dc">Donc :</b><span>OC = OB = ${fmt(x)} cm.</span></div>`,solve(){inp.value=fmt(x);bt.click()},wrong(){inp.value=fmt(x+1);bt.click()}}}});
 
 // ---------------- 6. placer des points ----------------
-TABS.push({title:'6 · Placer des points',gen(ctx,ex){
+TABS.push({title:'3 · Placer des points',gen(ctx,ex){
  const s=mkSvg(600,540),box=ctx.box;const A=[160,270],B=[440,270];const cm=SC;const dAB=(B[0]-A[0])/cm;
  let task;const C3=[300,100];
  const d=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1])/cm;
@@ -363,11 +328,6 @@ TABS.push({title:'6 · Placer des points',gen(ctx,ex){
 
 // ---------------- 7. vrai ou faux ----------------
 const VF=[
- ['Si (d₁) // (d₂) et (d₂) // (d₃), alors (d₁) // (d₃).',true,'Deux droites parallèles à une même troisième sont parallèles entre elles (propriété 3).'],
- ['Si (d₁) ⊥ (d₂) et (d₂) ⊥ (d₃), alors (d₁) ⊥ (d₃).',false,'Deux droites perpendiculaires à une même droite sont parallèles : (d₁) // (d₃).'],
- ['Si (d₁) // (d₂) et (d₃) ⊥ (d₁), alors (d₃) ⊥ (d₂).',true,'Propriété 2 : si deux droites sont parallèles, une perpendiculaire à l’une l’est aussi à l’autre.'],
- ['Si (d₁) // (d₂) et (d₃) ⊥ (d₁), alors (d₃) // (d₂).',false,'(d₃) est perpendiculaire à (d₂), pas parallèle.'],
- ['Si deux droites sont perpendiculaires à une même droite, alors elles sont parallèles entre elles.',true,'Propriété 1.'],
  ['Toute droite passant par le milieu d’un segment en est la médiatrice.',false,'Il faut aussi qu’elle soit perpendiculaire au segment.'],
  ['Toute droite perpendiculaire à un segment en est la médiatrice.',false,'Il faut aussi qu’elle passe par le milieu du segment.'],
  ['La médiatrice d’un segment est perpendiculaire à ce segment et passe par son milieu.',true,'C’est la définition.'],
@@ -377,15 +337,14 @@ const VF=[
  ['Si MA = 3 cm et MB = 3 cm, alors M est le milieu de [AB].',false,'M est sur la médiatrice, mais pas forcément au milieu de [AB].'],
  ['Un segment a une seule médiatrice.',true,'C’est l’unique droite perpendiculaire au segment passant par son milieu.'],
  ['Un point peut être équidistant de A et de B sans être sur la droite (AB).',true,'Les points de la médiatrice (hors milieu) ne sont pas sur (AB).'],
- ['Si deux droites sont parallèles à une même droite, alors elles sont perpendiculaires entre elles.',false,'Elles sont parallèles entre elles.'],
  ['Si (d) est la médiatrice de [AB] et M ∈ (d) avec MA = 4 cm, alors MB = 4 cm.',true,'MB = MA car M est sur la médiatrice.']
 ];
-TABS.push({title:'7 · Vrai ou faux ?',gen(ctx,ex){
+TABS.push({title:'4 · Vrai ou faux ?',gen(ctx,ex){
  const it=pick(VF);ctx.box.appendChild(H('p','q','Vrai ou faux ?'));ctx.box.appendChild(H('div','fr',it[0]));ctx.mcq(ctx.box,['Vrai','Faux'],it[1]?0:1);
  return{sol:()=>`<b>${it[1]?'Vrai':'Faux'}.</b> ${it[2]}`,solve(){ctx.clickOpt(it[1]?0:1)},wrong(){ctx.clickOpt(it[1]?1:0)}}}});
 
 // ---------------- 9. lire une figure ----------------
-TABS.push({title:'8 · Lire une figure',gen(ctx,ex){
+TABS.push({title:'5 · Lire une figure',gen(ctx,ex){
  const box=ctx.box,svg=mkSvg(600,400),SUB=['₁','₂','₃','₄'];
  const L=shuffle(['AB','CD','EF','GH']).map(x=>x),cells=[[150,100],[450,100],[150,300],[450,300]];
  // 4 segments : 0 et 1 = médiatrice vraie ; 2 = passe par le milieu mais oblique ; 3 = perpendiculaire mais pas au milieu
@@ -415,7 +374,7 @@ TABS.push({title:'8 · Lire une figure',gen(ctx,ex){
  return{sol:()=>`<div class="red"><b class="kn">On sait que :</b><span>(d${SUB[asked.nm]}) est perpendiculaire à ${seg} et passe par son milieu.</span><b>Or :</b><span>${PROP.DEF||'la médiatrice d’un segment est la droite perpendiculaire à ce segment qui passe par son milieu.'}</span><b class="dc">Donc :</b><span>(d${SUB[asked.nm]}) est la médiatrice de ${seg}.</span></div>`+[0,1,2,3].filter(i=>i!=asked.nm).map(why).join('<br>'),
   solve(){ctx.clickOpt(asked.nm)},wrong(){ctx.clickOpt((asked.nm+1)%4)}}}});
 
-GS=GMScores.counters("giromaths-6e-s8-exercices-v1",TABS.map((t,i)=>"n"+i),id=>$("tabs").children[+id.slice(1)]);
+GS=GMScores.counters("giromaths-6e-s8-mediatrices-v1",TABS.map((t,i)=>"n"+i),id=>$("tabs").children[+id.slice(1)]);
 if(GS.cur&&GS.cur[0]==="n"&&+GS.cur.slice(1)<TABS.length)tabIdx=+GS.cur.slice(1);
 $("nouvSerie").onclick=()=>{GS.reset(cid());run();};
 buildTabs();run();
