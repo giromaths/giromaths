@@ -509,6 +509,12 @@ const TABS=[
  {name:"8. Problème à étapes",gen:gBilles,n:6,rappel:"<b>Méthode : problème à plusieurs étapes.</b> « 3 fois plus » : on multiplie par 3. « 12 de moins » : on soustrait 12. On calcule chaque quantité, puis on additionne pour le total."}
 ];
 
+/* Plusieurs outils dans un seul fichier : ?t=1,2 ne garde que les rubriques 1 et 2 (sans paramètre : tout). */
+const GROUPES={"1,2":"Lire, écrire et situer un nombre","3,4":"Décomposer, comparer et ranger","5":"Ordres de grandeur","6":"Calculer : mental, astuces, vocabulaire","7,8":"Opérations posées et problèmes"};
+const GR=new URLSearchParams(location.search).get("t");
+if(GR&&GROUPES[GR]){const k=GR.split(",");for(let i=TABS.length-1;i>=0;i--)if(!k.includes(TABS[i].name[0]))TABS.splice(i,1);
+  document.querySelector("h1").textContent=GROUPES[GR];document.title=GROUPES[GR]+" · Nombres entiers";}
+
 /* ---------- interface ---------- */
 let cur=0;const state=TABS.map(()=>null);
 const list=document.getElementById("list"),tabs=document.getElementById("tabs");
@@ -605,7 +611,7 @@ function corr(j){const q=state[cur][j];const c=document.getElementById("co"+j);
   else c.innerHTML=q.steps.map(s=>s.startsWith("<table")?s:`<span class="line">${s}</span>`).join("")+(q.why?`<span class="why">${q.why}</span>`:"");c.hidden=false;}
 function tally(){GMScores.paint(state[cur]);save();}
 /* mémoire du navigateur : le rafraîchissement garde les séries ; seule « Nouvelle série » remet à zéro (aucune donnée personnelle) */
-const store=GMScores.makeStore("giromaths-6e-s1-entiers-v1");
+const store=GMScores.makeStore("giromaths-6e-s1-entiers-v1"+(GR&&GROUPES[GR]?"-t"+GR.replace(",","_"):""));
 function save(){store.save({cur,state,lvl:LVL});}
 function restore(){const d=store.load();if(d){cur=GMScores.applySaved(d,TABS,state);if(d.lvl!=null)LVL=d.lvl;}}
 function reset(j){const q=state[cur][j];q.st=null;q.fb=null;GMScores.syncCorr(q,j);const box=document.getElementById("q"+j);box.classList.remove("ok","bad");setFb(j,"","");}
