@@ -3,6 +3,7 @@
 const fs=require("fs"),path=require("path");
 const NIV={"6eme":{n:"6",col:"#2563eb",col2:"#1e3a8a",soft:"#e6eeff",bg:"#f7f9ff",line:"#d6e0f5",ink:"#15203a",muted:"#5b6782",dsoft:"#1b2a47",dbg:"#0f1522",dcard:"#172033",dline:"#2c3a55",dink:"#e8eefb",dmuted:"#a3b0c8",dacc:"#7aa5ff",dacc2:"#a9c4ff"},
            "3eme":{n:"3",col:"#c026d3",col2:"#701a75",soft:"#fbe6fd",bg:"#fdf7fe",line:"#ecd5f0",ink:"#2a1530",muted:"#6b5873",dsoft:"#3a1740",dbg:"#170e1a",dcard:"#221626",dline:"#43294a",dink:"#f6eaf8",dmuted:"#bfa9c6",dacc:"#e879f9",dacc2:"#f5d0fe"}};
+const V=require("crypto").createHash("md5").update(fs.readFileSync("ressources/outils/quiz-cours.js")).digest("hex").slice(0,8); // change à chaque modif du moteur : évite le cache
 const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
 function page(niv,s){const c=NIV[niv];
   const data=JSON.stringify({key:niv+"-"+s.dir.slice(0,2),q:s.q}).replace(/</g,"\\u003c");
@@ -80,7 +81,7 @@ html:fullscreen{overflow:auto}html:fullscreen .wrap{max-width:1100px}
 </div>
 <script>window.QUIZ=${data};</script>
 <script src="../../../ressources/outils/scores.js"></script>
-<script src="../../../ressources/outils/quiz-cours.js"></script>
+<script src="../../../ressources/outils/quiz-cours.js?v=${V}"></script>
 </body>
 </html>
 `;}
