@@ -256,3 +256,7 @@ lie("fTh","th");lie("fAn","an");lie("fLv","lv");maj()}})();</script>'''
 
 # preuves aérées : une phrase par paragraphe (web et PDF)
 for _m in CHAPS: _m.HTML = aere_preuves(_m.HTML)
+
+
+# 2026-12-16 : page CPGE (tuiles + bandeaux Cours/Quiz/Khôlles, Cours = en ligne + PDF + Chapitre) et cartes de chapitre colorées (Cours regroupe en ligne + PDF)
+# appliqués directement sur le HTML généré (voir PR) ; à reporter dans build() si on régénère.
