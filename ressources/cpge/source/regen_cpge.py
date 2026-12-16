@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Régénère prepa-cpge.html (accueil) et prepa-seq-<id>.html (chapitres) depuis le HTML existant.
 Accueil : chapitres + icônes, puis Khôlles, Quiz, Calcul mental. Chapitre : Cours, Exercices, Méthodes.
-Ajoute aussi des ancres (m1.., e1..) dans prepa-cours-<id>.html. Usage : python3 regen_cpge.py (à la racine du dépôt)."""
+Lit prepa-cours/exos/meth-<id>.html (coupés par split_cpge.py) ; ancres me1.., ex1... Usage : python3 regen_cpge.py (à la racine du dépôt)."""
 import re, html
 IDS = "alg cplx arith poly fonc suites lim der int dl ed den ev mat pro".split()
 R = lambda p: open(p, encoding="utf-8").read()
@@ -31,32 +31,24 @@ tx = lambda h: html.unescape(re.sub(r'<[^>]+>', '', h)).strip()
 def chap(i, id_):
     sp, cp = f"prepa-seq-{id_}.html", f"prepa-cours-{id_}.html"
     s, c = R(sp), R(cp)
-    # ancres sur méthodes et exercices
-    n = [0]
-    def mid(m): n[0] += 1; return f'<div class="meth" id="m{n[0]}">'
-    c2 = re.sub(r'<div class="meth"(?: id="m\d+")?>', mid, c)
-    k = [0]
-    def eid(m): k[0] += 1; return f'<div class="pc-ex" id="e{k[0]}">'
-    c2 = re.sub(r'<div class="pc-ex"(?: id="e\d+")?>', eid, c2)
-    if c2 != c: open(cp, "w", encoding="utf-8").write(c2)
-    c = c2
+    ep, mp = f"prepa-exos-{id_}.html", f"prepa-meth-{id_}.html"
+    e, m_ = R(ep), R(mp)
     plan = re.findall(r'<h2 class="pc-th" id="(\w+)">(.*?)</h2>', c)
-    cours = [(a, tx(t)) for a, t in plan if not any(w in t for w in ("Méthodes", "Exercices", "Pièges", "savoir"))]
+    cours = [(a, tx(t)) for a, t in plan if "Pièges" not in t and "savoir" not in t]
     pie = next((a for a, t in plan if "Pièges" in t), None)
-    mA = next(a for a, t in plan if "Méthodes" in t); eA = next(a for a, t in plan if "Exercices" in t)
-    meths = re.findall(r'<div class="meth" id="(m\d+)"><b>(.*?)</b>', c)
-    exs = re.findall(r'<div class="pc-ex" id="(e\d+)"><h3><span>\d+</span>(.*?)</h3>', c)
+    meths = re.findall(r'<div class="meth" id="(me\d+)"><b>(.*?)</b>', m_)
+    exs = re.findall(r'<div class="pc-ex" id="(ex\d+)"><h3><span>\d+</span>(.*?)</h3>', e)
     pdf = re.search(r'/Count (\d+)', open(f"ressources/cpge/pdf/cours-{id_}.pdf", "rb").read().decode("latin1"))
     pdfs = f", {pdf.group(1)} pages" if pdf else ""
     ul = lambda it: "<ul>" + "".join(it) + "</ul>"
-    meth_li = [f'<li><a href="{cp}#{a}">{re.sub(r"^Méthode( \d+)? ?[—:] ?", "", tx(t)).rstrip(".")}</a></li>' for a, t in meths]
+    meth_li = [f'<li><a href="{mp}#{a}">{re.sub(r"^Méthode( \d+)? ?[—:] ?", "", tx(t)).rstrip(".")}</a></li>' for a, t in meths]
     card = lambda ico, t, d, bts, inner: f'<section class="mk-card"><div class="mk-h"><span class="mk-ico" aria-hidden="true">{ico}</span><div><h2>{t}</h2><p>{d}</p></div><span class="mk-bts">{bts}</span></div>{inner}</section>'
     plan_li = [f'<li><a href="{cp}#{a}">{t}</a></li>' for a, t in cours] + ([f'<li><a href="{cp}#{pie}">Pièges classiques</a></li>'] if pie else [])
     body = (card("📘", "Cours", f"{len(cours)} parties, preuves repliables, pièges", f'<a class="mk-btn" href="{cp}">En ligne</a><a class="mk-btn alt" href="ressources/cpge/pdf/cours-{id_}.pdf">PDF{pdfs}</a>',
                  "<details><summary>Plan du cours</summary>" + ul(plan_li) + "</details>")
-            + card("✏️", "Exercices", f"{len(exs)} exercices corrigés, dont une série ★★★ grandes prépas", f'<a class="mk-btn" href="{cp}#{eA}">Voir</a>',
-                   "<details><summary>Liste des exercices</summary>" + ul(f'<li><a href="{cp}#{a}">{tx(t)}</a></li>' for a, t in exs) + "</details>")
-            + card("🧭", "Méthodes", f"{len(meths)} méthodes types avec exemple chiffré", f'<a class="mk-btn" href="{cp}#{mA}">Voir</a>',
+            + card("✏️", "Exercices", f"{len(exs)} exercices corrigés, dont une série ★★★ grandes prépas", f'<a class="mk-btn" href="{ep}">Voir</a>',
+                   "<details><summary>Liste des exercices</summary>" + ul(f'<li><a href="{ep}#{a}">{tx(t)}</a></li>' for a, t in exs) + "</details>")
+            + card("🧭", "Méthodes", f"{len(meths)} méthodes types avec exemple chiffré", f'<a class="mk-btn" href="{mp}">Voir</a>',
                    "<details><summary>Liste des méthodes</summary>" + ul(meth_li) + "</details>"))
     body = re.sub(r'\$\$.*?\$\$|\$[^$]*\$', lambda m: m.group(0).replace('<', '\\lt '), body, flags=re.S)
     head = s[:min(x for x in (s.find('<style>.mk-wrap'), s.find('<style id="mk2"')) if x >= 0)]
