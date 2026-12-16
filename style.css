@@ -937,3 +937,23 @@ body{background-image:linear-gradient(color-mix(in srgb,var(--accent,#6366f1) 9%
 .res-list li.row a.bt.eleve,.res-list li.row a.bt.cor{background:var(--accent);border-color:var(--accent);color:#fff}
 .res-list li.row a.bt.prof:hover,.res-list li.row a.bt.eleve:hover,.res-list li.row a.bt.cor:hover{background:var(--ink);border-color:var(--ink)}
 .res-list li.row a.bt.a3{border-style:dashed}
+
+/* === Pages de séquence : Cours / Exercices / Vidéos / Outils bien en évidence === */
+.seq-page .res-cours{--tc:#5E5CE6}.seq-page .res-exercices{--tc:#F08400}.seq-page .res-videos{--tc:#E11D48}.seq-page .res-outils{--tc:#A233D8}
+.seq-page .toc{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0 22px;padding:10px 0;background:linear-gradient(var(--bg,#fbfaf7) 75%,transparent)}
+.seq-page .toc a{--tc:#5E5CE6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:12px 6px;border:0;border-radius:16px;background:var(--tc);color:#fff;font-family:var(--font-title,inherit);font-weight:800;font-size:1.15rem;letter-spacing:.01em;box-shadow:0 6px 0 rgba(21,24,49,.22),0 10px 20px -10px var(--tc);transition:transform .12s,box-shadow .12s}
+.seq-page .toc a:nth-child(2){--tc:#F08400}.seq-page .toc a:nth-child(3){--tc:#E11D48}.seq-page .toc a:nth-child(4){--tc:#A233D8}
+.seq-page .toc a:hover{color:#fff;transform:translateY(-2px);box-shadow:0 8px 0 rgba(21,24,49,.22),0 14px 24px -10px var(--tc)}
+.seq-page .toc a:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(21,24,49,.22)}
+.seq-page .toc a .tc-ic{width:30px;height:30px;margin:0;vertical-align:0;stroke:#fff;stroke-width:2}
+.seq-page .res{padding:0;overflow:hidden;border-top:0;scroll-margin-top:150px}
+.seq-page .res .res-head{align-items:center;gap:14px;margin:0;padding:14px 18px;background:var(--tc,var(--accent));color:#fff}
+.seq-page .res .res-head h2{margin:0;font-size:1.7rem;font-weight:800;letter-spacing:.01em;color:#fff;text-transform:uppercase}
+.seq-page .res .res-head .rs-ic{width:54px;height:54px;border:0;background:#fff;box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.seq-page .res .res-head .rs-ic svg{width:30px;height:30px;stroke:var(--tc,var(--accent))}
+.seq-page .res:hover .rs-ic{background:#fff}.seq-page .res:hover .rs-ic svg{stroke:var(--tc,var(--accent))}
+.seq-page .res>.res-list{padding:16px 18px 18px}
+.seq-page .res-cours,.seq-page .res-exercices,.seq-page .res-videos,.seq-page .res-outils{box-shadow:0 0 0 2px var(--tc),0 12px 28px -16px var(--tc)}
+.seq-page .res-list a:hover,.seq-page .res-list li.vid:hover{border-color:var(--tc,var(--accent))}
+@media (max-width:560px){.seq-page .toc{gap:6px}.seq-page .toc a{font-size:.82rem;padding:9px 2px;border-radius:12px}.seq-page .toc a .tc-ic{width:24px;height:24px}.seq-page .res .res-head h2{font-size:1.35rem}}
+@media (min-width:761px){.seq-page .toc{position:sticky;top:var(--hh,62px);z-index:9}}
