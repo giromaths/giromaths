@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="style.css?v=2fc50428">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <script src="visibilite.js"></script>
-</head>
+<style id="pc-tabs">.pc-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}.pc-tabs a{flex:1 1 120px;text-align:center;text-decoration:none;font-weight:700;padding:10px 12px;border-radius:12px;border:2px solid var(--c);color:var(--c);background:#fff}.pc-tabs a.on{background:var(--c);color:#fff}@media print{.pc-tabs{display:none}}</style></head>
 <body class="lvl pc" style="--accent:#991b1b;--accent-light:#fde8e8">
 <header class="site-header">
   <div class="wrap header-inner">
@@ -75,7 +75,7 @@
 .pc-ex[hidden]{display:none}.pc-bd.an{background:#fde8e8;color:#991b1b}
 @media print{.site-header,.site-footer,.level-hero,.pc-noprint{display:none!important}}
 .pf{font-size:.8rem}.pf>p{margin:.35em 0}.pf>summary{margin-bottom:.4em}
-</style><section class="level-hero"><div class="wrap"><p class="crumbs"><a href="index.html">Accueil</a> / <a href="prepa-cpge.html">CPGE</a> / <a href="prepa-seq-int.html">Chapitre 9</a> / Cours</p><h1>Intégration</h1><p class="lead">Intégrale de Riemann, théorème fondamental, intégration par parties, changement de variable, sommes de Riemann, Wallis, Cauchy-Schwarz. Preuves, méthodes, pièges, exercices niveau grandes prépas.</p></div><span class="hero-sym" aria-hidden="true">∫</span></section><div class="wrap seq-page pc-page"><p class="pc-noprint"><button class="pc-btn alt" onclick="window.print()">Imprimer</button> <button class="pc-btn alt" onclick="document.querySelectorAll('details.pf').forEach(function(d){d.open=false})">Replier les preuves</button> <button class="pc-btn alt" onclick="document.querySelectorAll('details.pf').forEach(function(d){d.open=true})">Déplier les preuves</button> <a class="pc-btn" href="ressources/calcul-mental/index.html?niveau=prepa&amp;quiz=1" target="_blank" rel="noopener">Quiz CPGE</a> <a class="pc-btn" href="ressources/cpge/pdf/cours-int.pdf" download>Télécharger le PDF</a></p><div class="cr-toc pc-noprint"><a href="#i1">Intégrale et théorème fondamental</a><a href="#i2">Techniques de calcul</a><a href="#i3">Sommes de Riemann</a><a href="#i9">Méthodes</a><a href="#i4">Exercices et série grandes prépas</a><a href="#ip">⚠ Pièges classiques</a><a href="#i6">À savoir refaire</a></div>
+</style><section class="level-hero"><div class="wrap"><p class="crumbs"><a href="index.html">Accueil</a> / <a href="prepa-cpge.html">CPGE</a> / <a href="prepa-seq-int.html">Chapitre 9</a> / Cours</p><h1>Intégration</h1><p class="lead">Intégrale de Riemann, théorème fondamental, intégration par parties, changement de variable, sommes de Riemann, Wallis, Cauchy-Schwarz. Preuves, méthodes, pièges, exercices niveau grandes prépas.</p></div><span class="hero-sym" aria-hidden="true">∫</span></section><div class="wrap seq-page pc-page"><p class="pc-noprint"><button class="pc-btn alt" onclick="window.print()">Imprimer</button> <button class="pc-btn alt" onclick="document.querySelectorAll('details.pf').forEach(function(d){d.open=false})">Replier les preuves</button> <button class="pc-btn alt" onclick="document.querySelectorAll('details.pf').forEach(function(d){d.open=true})">Déplier les preuves</button> <a class="pc-btn" href="ressources/calcul-mental/index.html?niveau=prepa&amp;quiz=1" target="_blank" rel="noopener">Quiz CPGE</a> <a class="pc-btn" href="ressources/cpge/pdf/cours-int.pdf" download>Télécharger le PDF</a></p><nav class="pc-tabs pc-noprint"><a href="prepa-cours-int.html" style="--c:#5E5CE6" class=on>📘 Cours en ligne</a><a href="prepa-exos-int.html" style="--c:#E11D48">✏️ Exercices</a><a href="prepa-meth-int.html" style="--c:#F08400">🧭 Méthodes</a><a href="prepa-seq-int.html" style="--c:#991b1b">↩ Chapitre</a></nav><div class="cr-toc pc-noprint"><a href="#i1">1. Intégrale et théorème fondamental</a><a href="#i2">2. Techniques de calcul</a><a href="#i3">3. Sommes de Riemann</a><a href="#ip">⚠ Pièges classiques (à connaître avant la colle)</a><a href="#i6">À savoir refaire (checklist de colle)</a></div>
 <div class="cr-intro"><b>Synthèse.</b> Pour $f$ continue sur $[a,b]$ : $\int_a^bf$ est linéaire, vérifie Chasles, est croissante ; $|\int f|\le\int|f|$ ; $F(x)=\int_a^xf$ est l'unique primitive nulle en $a$, donc $\int_a^bf=F(b)-F(a)$ ; $\int uv'=[uv]-\int u'v$ ; $\int_a^bf(\varphi(t))\varphi'(t)\,dt=\int_{\varphi(a)}^{\varphi(b)}f(u)\,du$ ; sommes de Riemann $\frac{b-a}n\sum f\big(a+k\frac{b-a}n\big)\to\int_a^bf$.
 <br><b>Niveau.</b> <span class="pc-st">★</span> programme ; <span class="pc-st">★★★</span> concours. Les preuves sont exigibles.</div>
 
@@ -109,66 +109,6 @@
 <p>(2) <b>Cas $C^1$, $|f'|\le M$.</b> Pour $t\in[x_{k-1},x_k]$, l'inégalité des accroissements finis donne $|f(x_k)-f(t)|\le M(x_k-t)$. Donc $\big|\int_{x_{k-1}}^{x_k}(f(x_k)-f(t))\,dt\big|\le M\int_{x_{k-1}}^{x_k}(x_k-t)\,dt=\frac{M\delta^2}2$.</p>
 <p>(3) <b>Somme des $n$ termes.</b> $\big|S_n-\int_a^bf\big|\le n\frac{M\delta^2}2=\frac{M(b-a)^2}{2n}$. ∎</p></details>
 <div class="exm"><b>Exemple 3.</b> $\sum_{k=1}^n\frac1{n+k}=\frac1n\sum_{k=1}^n\frac1{1+k/n}\to\int_0^1\frac{dx}{1+x}=\ln2$ ; $\sum_{k=1}^n\frac n{n^2+k^2}=\frac1n\sum\frac1{1+(k/n)^2}\to\int_0^1\frac{dx}{1+x^2}=\frac\pi4$. <em>Contrôle :</em> $n=500$ : $0{,}69265$ et $0{,}78490$ ✓.</div>
-
-<h2 class="pc-th" id="i9">Méthodes</h2>
-<div class="meth" id="m1"><b>Méthode 1 — Calculer une primitive ou une intégrale.</b><ol>
-<div class="meth" id="m2"><b>Méthode 6 — Primitive de $\frac1{ax^2+bx+c}$ (trinôme).</b><ol><li>Calculer $\Delta=b^2-4ac$.</li><li>$\Delta>0$ : décomposition en éléments simples $\frac A{x-x_1}+\frac B{x-x_2}$, primitives en $\ln|\cdot|$.</li><li>$\Delta=0$ : $\frac1{a(x-x_0)^2}$, primitive $-\frac1{a(x-x_0)}$.</li><li>$\Delta\lt 0$ : <b>forme canonique</b> $a\big[(x+\frac b{2a})^2+\frac{|\Delta|}{4a^2}\big]$ puis $\frac1{u^2+k^2}\to\frac1k\arctan\frac uk$.</li></ol><em>Exemple chiffré.</em> $\displaystyle\int_0^1\frac{dx}{x^2+x+1}$ : $\Delta=-3$, $x^2+x+1=\big(x+\frac12\big)^2+\frac34$, primitive $\frac2{\sqrt3}\arctan\frac{2x+1}{\sqrt3}$, valeur $\frac2{\sqrt3}\big(\frac\pi3-\frac\pi6\big)=\frac\pi{3\sqrt3}\approx0{,}6046$ ✓ (calcul numérique).<br><em>À éviter.</em> Écrire $\ln(x^2+x+1)$ : cela donne la primitive de $\frac{2x+1}{x^2+x+1}$, pas de $\frac1{x^2+x+1}$.</div>
-<div class="meth" id="m3"><b>Méthode 7 — Encadrer une intégrale ou majorer une intégrale à paramètre.</b><ol><li>Encadrer l'intégrande sur $[a,b]$ par des fonctions simples ($0\le f\le g$) ; croissance de l'intégrale : $\int f\le\int g$.</li><li>Majoration grossière : $\big|\int f\big|\le\int|f|\le M(b-a)$.</li><li>Cauchy–Schwarz : $\big(\int fg\big)^2\le\int f^2\int g^2$ (cas d'égalité : $f$ et $g$ proportionnelles).</li><li>Un encadrement par une suite de limite connue donne la limite de $I_n$ (gendarmes).</li></ol><em>Exemple chiffré.</em> $I_n=\int_0^1\frac{x^n}{1+x}dx$ : $\frac1{2(n+1)}\le I_n\le\frac1{n+1}$ (car $\frac12\le\frac1{1+x}\le1$), donc $I_n\to0$. Contrôle $n=3$ : $I_3=\frac56-\ln2\approx0{,}1402\in[0{,}125,\,0{,}25]$ ✓. Cauchy–Schwarz avec $f=x$, $g=1$ : $\big(\int_0^1x\big)^2=\frac14\le\int_0^1x^2=\frac13$ ✓.<br><em>À éviter.</em> Intégrer une inégalité $f\le g$ dont les bornes sont dans le mauvais ordre ($b\lt a$ renverse le sens).</div>
-<div class="meth" id="m4"><b>Méthode 8 — Intégrales de Wallis et puissances de $\sin$, $\cos$.</b><ol><li>$W_n=\int_0^{\pi/2}\sin^nt\,dt$ ; intégration par parties sur $\sin^{n-1}t\cdot\sin t$ : $nW_n=(n-1)W_{n-2}$.</li><li>Valeurs de départ $W_0=\frac\pi2$, $W_1=1$ ; on obtient les pairs avec $\pi$ et les impairs rationnels.</li><li>Pour $\cos^n$ : le changement $t\mapsto\frac\pi2-t$ donne la même valeur.</li><li>Pour un exposant impair isolé : écrire $\sin^{2p+1}=\sin(1-\cos^2)^p$ et poser $u=\cos t$.</li></ol><em>Exemple chiffré.</em> $W_4=\frac34W_2=\frac34\cdot\frac12\cdot\frac\pi2=\frac{3\pi}{16}$ ; $W_5=\frac45W_3=\frac45\cdot\frac23\cdot1=\frac8{15}$. Contrôle : $\frac{3\pi}{16}\approx0{,}5890$ et $\frac8{15}\approx0{,}5333$ (intégrales numériques identiques) ✓.<br><em>À éviter.</em> Appliquer $nW_n=(n-1)W_{n-2}$ pour $n=1$ (il faut $W_{-1}$) ; la récurrence commence à $n=2$.</div>
-<div class="meth" id="m5"><b>Méthode 9 — Exploiter une symétrie (parité, périodicité, $t\mapsto a+b-t$).</b><ol><li>Intervalle symétrique $[-a,a]$ : $f$ impaire $\Rightarrow\int=0$ ; $f$ paire $\Rightarrow\int=2\int_0^a$.</li><li>$f$ $T$-périodique : $\int_a^{a+T}f$ ne dépend pas de $a$.</li><li>Poser $t=a+b-s$ pour comparer $I=\int_a^bf(t)\,dt$ à $\int_a^bf(a+b-s)\,ds$ ; additionner les deux écritures de $I$.</li></ol><em>Exemple chiffré.</em> $I=\int_0^{\pi/2}\frac{\sin t}{\sin t+\cos t}dt$ : le changement $t\mapsto\frac\pi2-t$ donne $I=\int_0^{\pi/2}\frac{\cos s}{\sin s+\cos s}ds$ ; en additionnant, $2I=\int_0^{\pi/2}1=\frac\pi2$, $I=\frac\pi4$ ✓ ($\approx0{,}7854$ numériquement).<br><em>À éviter.</em> Utiliser la parité sur un intervalle non symétrique.</div>
-<div class="meth" id="m6"><b>Méthode 10 — Étudier une fonction définie par une intégrale $F(x)=\int_a^xf(t)\,dt$.</b><ol><li>Si $f$ est continue : $F$ est de classe $\mathcal C^1$ et $F'=f$ (théorème fondamental).</li><li>Signe de $F'$ : variations ; parité de $F$ selon celle de $f$ (changement $t\to-t$).</li><li>Limites : majorer l'intégrande par une fonction intégrable ou comparer à une intégrale connue.</li><li>Bornes variables $G(x)=\int_{u(x)}^{v(x)}f$ : $G'=v'f(v)-u'f(u)$.</li></ol><em>Exemple chiffré.</em> $F(x)=\int_0^xe^{-t^2}dt$ : $F'=e^{-x^2}>0$, $F$ impaire, $F(1)\approx0{,}7468$, et $F(x)\le\int_0^1dt+\int_1^{+\infty}e^{-t}dt=1+e^{-1}$, donc $F$ est majorée et $F(x)\to\frac{\sqrt\pi}2\approx0{,}8862$ en $+\infty$. Pour $G(x)=\int_x^{2x}\frac{dt}{1+t^4}$ : $G'=\frac2{1+16x^4}-\frac1{1+x^4}$.<br><em>À éviter.</em> Oublier la dérivée de la borne ($v'(x)$) dans $G'$.</div>
-<h3>Quelle méthode choisir ?</h3>
-<table class="cr-pieges"><thead><tr><th>Si l'intégrande est…</th><th>Réflexe</th></tr></thead><tbody>
-<tr><td>de la forme $u'u^\alpha$, $\frac{u'}u$, $u'e^u$</td><td>primitive directe (Méthode 1)</td></tr>
-<tr><td>un produit polynôme × ($\sin$, $\cos$, $\exp$) ou $\ln$, $\arctan$ seul</td><td>intégration par parties (Méthode 2)</td></tr>
-<tr><td>une composée avec $\sqrt\ $, $e^x$, $\cos x$</td><td>changement de variable (Méthode 3)</td></tr>
-<tr><td>$\frac1{ax^2+bx+c}$</td><td>forme canonique, $\arctan$ ou éléments simples (Méthode 6)</td></tr>
-<tr><td>$\sin^n$, $\cos^n$</td><td>Wallis, linéarisation (Méthode 8)</td></tr>
-<tr><td>une somme $\frac1n\sum f(\frac kn)$</td><td>somme de Riemann (Méthode 4)</td></tr>
-<tr><td>une suite $I_n$</td><td>monotonie, encadrement, récurrence (Méthodes 5, 7)</td></tr>
-<tr><td>une symétrie apparente</td><td>parité, $t\mapsto a+b-t$ (Méthode 9)</td></tr>
-</tbody></table>
-<li>Reconnaître une forme $u'u^\alpha$, $\frac{u'}u$, $\frac{u'}{1+u^2}$, $u'e^u$.</li>
-<li>Produit polynôme × ($\exp$, $\sin$, $\cos$) ou ($\ln$, $\arctan$) : <b>intégration par parties</b> (dériver le polynôme ou le $\ln$).</li>
-<li>Fraction rationnelle : décomposition en éléments simples.</li>
-<li>Fonction trigonométrique : linéariser, ou changement de variable ($t=\tan\frac x2$ en dernier recours).</li>
-<li>Vérifier en dérivant le résultat.</li></ol>
-<em>Exemple.</em> $\int\frac{dx}{x^2-1}=\frac12\int\Big(\frac1{x-1}-\frac1{x+1}\Big)dx=\frac12\ln\Big|\frac{x-1}{x+1}\Big|$.</div>
-<div class="meth" id="m7"><b>Méthode 2 — Intégration par parties.</b><ol>
-<li>Choisir $u$ (ce qu'on veut dériver : $\ln$, polynôme, $\arctan$) et $v'$ (ce qu'on sait intégrer).</li>
-<li>Vérifier que $u,v$ sont $C^1$ sur le segment.</li>
-<li>Calculer le crochet <em>avec les bornes</em>.</li>
-<li>Cas du cycle : deux IPP de suite font réapparaître l'intégrale de départ ; résoudre l'équation en l'inconnue.</li></ol>
-<em>Exemple.</em> $\int_0^1\ln(1+t)dt$ : $u=\ln(1+t)$, $v=t+1$ : $[ (1+t)\ln(1+t)]_0^1-\int_0^11\,dt=2\ln2-1$.</div>
-<div class="meth" id="m8"><b>Méthode 3 — Changement de variable.</b><ol>
-<li>Poser $u=\varphi(t)$ ; calculer $du=\varphi'(t)dt$.</li>
-<li><b>Changer les bornes</b> et vérifier que $\varphi$ est $C^1$ et que $f$ est continue sur l'image.</li>
-<li>Pour une bijection : $t=\varphi^{-1}(u)$.</li></ol>
-<em>Exemple.</em> $\int_0^1\frac{t}{1+t^2}dt$ avec $u=t^2$ : $\frac12\int_0^1\frac{du}{1+u}=\frac12\ln2$.</div>
-<div class="meth" id="m9"><b>Méthode 4 — Reconnaître une somme de Riemann.</b><ol>
-<li>Mettre en facteur $\frac1n$ : $\frac1n\sum f\big(\frac kn\big)$.</li>
-<li>Identifier $f$ et les bornes ($k=1..n$ donne $[0,1]$).</li>
-<li>Conclure : la limite est $\int_0^1f$.</li></ol>
-<em>Exemple.</em> Exemple 3.</div>
-<div class="meth" id="m10"><b>Méthode 5 — Suites d'intégrales $I_n=\int f_n$.</b><ol>
-<li>Monotonie par comparaison des intégrandes (positivité).</li>
-<li>Limite par encadrement (majorer par $(b-a)\sup|f_n|$).</li>
-<li>Relation de récurrence par IPP.</li></ol>
-<em>Exemple.</em> $I_n=\int_0^1t^ne^t\,dt$ : $0\le I_n\le e\int_0^1t^n=\frac e{n+1}\to0$ ; IPP : $I_n=e-nI_{n-1}$, $I_0=e-1$ ; $I_1=1$ ✓.</div>
-
-<h2 class="pc-th" id="i4">4. Exercices types corrigés</h2>
-<div class="pc-ex" id="e1"><h3><span>1</span>Intégration par parties répétée</h3><p>Calculer $\int_0^{\pi}t^2\cos t\,dt$.</p>
-<details><summary>Solution</summary><div>Une IPP : $[t^2\sin t]_0^\pi-2\int_0^\pi t\sin t\,dt=-2\int_0^\pi t\sin t\,dt$. Seconde IPP : $\int_0^\pi t\sin t\,dt=[-t\cos t]_0^\pi+\int_0^\pi\cos t\,dt=\pi$. Résultat : $-2\pi$ ✓.</div></details></div>
-<div class="pc-ex" id="e2"><h3><span>2</span>Dérivée d'une intégrale à bornes variables</h3><p>Soit $\Phi(x)=\int_x^{2x}\frac{dt}{1+t^4}$. Calculer $\Phi'$.</p>
-<details><summary>Solution</summary><div>Avec $F$ primitive de $\frac1{1+t^4}$ : $\Phi(x)=F(2x)-F(x)$, d'où $\Phi'(x)=\frac2{1+16x^4}-\frac1{1+x^4}$ ✓.</div></details></div>
-
-<h4>Série « niveau grandes prépas » ★★★ (Louis-le-Grand, Henri-IV, Saint-Louis)</h4>
-<div class="pc-ex" id="e3"><h3><span>3</span>Intégrales de Wallis</h3><p>Soit $W_n=\int_0^{\pi/2}\sin^nt\,dt$. Montrer $W_{n+2}=\frac{n+1}{n+2}W_n$, puis $W_nW_{n+1}=\frac\pi{2(n+1)}$, puis $W_n\sim\sqrt{\frac\pi{2n}}$.</p>
-<details><summary>Solution</summary><div>IPP : $W_{n+2}=\int\sin^{n+1}t\sin t\,dt=[-\sin^{n+1}t\cos t]_0^{\pi/2}+(n+1)\int\sin^nt\cos^2t\,dt=(n+1)(W_n-W_{n+2})$, d'où $W_{n+2}=\frac{n+1}{n+2}W_n$. Alors $(n+2)W_{n+2}W_{n+1}=(n+1)W_{n+1}W_n$ : la suite $(n+1)W_nW_{n+1}$ est constante, égale à $W_0W_1=\frac\pi2$. Comme $(W_n)$ décroît ($\sin^{n+1}\le\sin^n$) et $W_{n+2}\sim W_n$, on a $W_n^2\sim W_nW_{n+1}=\frac\pi{2(n+1)}$ ✓. Contrôle : $W_5W_6=\frac8{15}\cdot\frac{5\pi}{32}=\frac\pi{12}$ ✓.</div></details></div>
-<div class="pc-ex" id="e4"><h3><span>4</span>Cauchy-Schwarz intégral</h3><p>Pour $f,g$ continues sur $[a,b]$ : $\big(\int fg\big)^2\le\int f^2\int g^2$. En déduire $\big(\int_0^1\sqrt{t}\,dt\big)^2\le\frac12$.</p>
-<details><summary>Solution</summary><div>Si $\int f^2=0$, $f=0$ (Proposition 1 (v)) et l'inégalité est triviale. Sinon $\int(xf+g)^2=Ax^2+2Bx+C\ge0$ pour tout $x$ avec $A=\int f^2>0$ : le discriminant est $\le0$, soit $B^2\le AC$. Avec $f=1$, $g=\sqrt t$ : $\big(\int\sqrt t\big)^2\le\int1\cdot\int t=\frac12$ ; en fait $\int\sqrt t=\frac23$ et $\frac49\le\frac12$ ✓.</div></details></div>
-<div class="pc-ex" id="e5"><h3><span>5</span>Une intégrale de Euler</h3><p>Montrer $\int_0^{\pi/2}\ln(\sin t)\,dt=-\frac\pi2\ln2$ (l'intégrale converge car $\ln\sin t\sim\ln t$ en $0$).</p>
-<details><summary>Solution</summary><div>Soit $I=\int_0^{\pi/2}\ln\sin t\,dt$. Le changement $t\to\frac\pi2-t$ donne $I=\int\ln\cos t$, donc $2I=\int\ln(\sin t\cos t)=\int\ln\frac{\sin2t}2=-\frac\pi2\ln2+\int_0^{\pi/2}\ln\sin2t\,dt$. Avec $u=2t$ : $\int_0^{\pi/2}\ln\sin2t\,dt=\frac12\int_0^\pi\ln\sin u\,du=\frac12\cdot2I=I$ (symétrie de $\sin$ autour de $\frac\pi2$). Donc $2I=-\frac\pi2\ln2+I$, soit $I=-\frac\pi2\ln2$ ✓ ($\approx-1{,}0888$).</div></details></div>
 
 <h2 class="pc-th" id="ip">⚠ Pièges classiques (à connaître avant la colle)</h2>
 <table class="cr-pieges"><thead><tr><th>Faux</th><th>Correct</th></tr></thead><tbody>
