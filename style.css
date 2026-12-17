@@ -1049,3 +1049,37 @@ html[data-theme=dark] .level-meta b,html[data-theme=dark] .level-meta span:last-
 html[data-theme=dark] .en-filters .en-random,html[data-theme=dark] .en-random{background:var(--accent,#7c3aed)!important;border-color:var(--accent,#7c3aed)!important;color:#fff!important}
 body.lvl .seq-page .toc a.toc-evaluations{display:none!important}
 .vis-admin body.lvl .seq-page .toc a.toc-evaluations{display:flex!important;border:2px dashed #b91c1c}
+/* --- Mode sombre : meilleur contraste des textes gris et des fonds clairs (2026-12-17) --- */
+html[data-theme=dark] body{--muted:#bcc4e6;--text:#e8ebf9;--accent-light:color-mix(in srgb,var(--accent,#6366f1) 24%,#0a0e22)!important}
+html[data-theme=dark] .site-footer,html[data-theme=dark] .site-footer *{color:#bcc4e6}
+html[data-theme=dark] .res-list .src,html[data-theme=dark] .res-list .src a,html[data-theme=dark] .src{color:#bcc4e6}
+html[data-theme=dark] .hist-savais,html[data-theme=dark] .meth-ex,html[data-theme=dark] .meth-plan th,html[data-theme=dark] .en-help details,html[data-theme=dark] .tag.en-type,html[data-theme=dark] .tag.en-lvl{color:#e8ebf9}
+html[data-theme=dark] .en-help details,html[data-theme=dark] .hist-panel,html[data-theme=dark] .meth-card,html[data-theme=dark] .meth-nivcard,html[data-theme=dark] .meth-intro{background:#141a3a!important}
+html[data-theme=dark] .meth-onglets button{background:#141a3a}
+html[data-theme=dark] .meth-onglets button[aria-selected="true"],html[data-theme=dark] .meth-onglets button:hover{background:var(--c);color:#0a0e22}
+html[data-theme=dark] .meth-btn,html[data-theme=dark] .meth-nivpdf,html[data-theme=dark] .co-btn,html[data-theme=dark] .qz .go,html[data-theme=dark] .at-go{color:#0a0e22}
+html[data-theme=dark] [style*="--accent-light"]{--accent-light:color-mix(in srgb,var(--accent,#6366f1) 24%,#0a0e22)!important}
+html[data-theme=dark] .co-badge,html[data-theme=dark] .co-ticket,html[data-theme=dark] .co-btn{background:#2b3466;color:#fff}
+html[data-theme=dark] .annee summary{color:var(--ink)}
+html[data-theme=dark] .annee summary:hover{background:#1b2350}
+html[data-theme=dark] .annee-nb{background:#3a3470;color:#fde68a}
+html[data-theme=dark] .annee-dos,html[data-theme=dark] .res-icon{color:var(--ink)}
+html[data-theme=dark] .co-err summary{color:#fca5a5}
+html[data-theme=dark] .src-met,html[data-theme=dark] .src-fc,html[data-theme=dark] .cul-meta,html[data-theme=dark] .cul-ext,html[data-theme=dark] .pod-count{color:#fda4b8}
+html[data-theme=dark] .meth-card h2,html[data-theme=dark] .meth-bandeau b,html[data-theme=dark] .meth-bandeau a,html[data-theme=dark] .meth-nivtxt a{color:#fdba74}
+html[data-theme=dark] .meth-err h2,html[data-theme=dark] .ko{color:#fca5a5}html[data-theme=dark] .ok{color:#86efac}
+html[data-theme=dark] .meth-btn,html[data-theme=dark] .meth-nivpdf{color:#0a0e22}
+html[data-theme=dark] .ly-ch,html[data-theme=dark] .ly-ic b{background:#141a3a;border-color:#2b3466;color:var(--text)}
+html[data-theme=dark] .ly-ic a,html[data-theme=dark] .ly-ic span{color:var(--text)}
+html[data-theme=dark] .ly-card{background:color-mix(in srgb,var(--ly) 22%,#0a0e22);color:var(--text)}
+html[data-theme=dark] .ly-card h2{color:color-mix(in srgb,var(--ly) 50%,#fff)}
+html[data-theme=dark] .ly-ch small{opacity:1;color:var(--muted)}
+html[data-theme=dark] .vl-tab,html[data-theme=dark] .vl-tab td{background:#141a3a;color:var(--text);border-color:#2b3466}
+html[data-theme=dark] .vl-tab b,html[data-theme=dark] .vl-tab small{color:var(--text)}
+html[data-theme=dark] .vl-tab small{color:var(--muted)}
+html[data-theme=dark] .vl-livret:hover{background:#1b2350}
+html[data-theme=dark] .tg-gate{background:#141a3a!important;color:var(--text)}
+html[data-theme=dark] .tg-gate *{color:var(--text)}
+html[data-theme=dark] .tg-gate button{color:#fff}
+html[data-theme=dark] .vl-btn2,html[data-theme=dark] a.meth-band-btn{color:#0a0e22}
+html[data-theme=dark] .ly-soon{background:transparent;color:var(--text)}
