@@ -1047,3 +1047,5 @@ html[data-theme=dark] img{opacity:.92}
 html[data-theme=dark] .level-card h2,html[data-theme=dark] .level-card h3,html[data-theme=dark] .level-card .level-name{color:color-mix(in srgb,var(--c) 45%,#fff)!important}
 html[data-theme=dark] .level-meta b,html[data-theme=dark] .level-meta span:last-child{color:color-mix(in srgb,var(--c) 45%,#fff)}
 html[data-theme=dark] .en-filters .en-random,html[data-theme=dark] .en-random{background:var(--accent,#7c3aed)!important;border-color:var(--accent,#7c3aed)!important;color:#fff!important}
+body.lvl .seq-page .toc a.toc-evaluations{display:none!important}
+.vis-admin body.lvl .seq-page .toc a.toc-evaluations{display:flex!important;border:2px dashed #b91c1c}
