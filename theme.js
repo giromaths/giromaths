@@ -2,7 +2,7 @@
 (function () {
   var d = document.documentElement, t = null;
   // Mode sombre seulement sur les pages relues une à une (les autres pages gardent leur thème clair, sans bouton)
-  var OK = /(^|\/)(index|3eme|4eme|5eme|6eme|brevet|concours|culture|enigmes|podcasts|methode|vers-lycee|lycee-1ere|lycee-2nde|lycee-terminale|lycee-stmg)\.html$|\/$|\/(3eme|4eme|5eme|6eme)\/[^\/]+\/index\.html$/.test(location.pathname);
+  var OK = /(^|\/)(index|3eme|4eme|5eme|6eme|brevet|concours|culture|enigmes|podcasts|methode|vers-lycee|lycee-1ere|lycee-2nde|lycee-terminale|lycee-stmg|prepa-[a-z0-9-]+)\.html$|\/$|\/(3eme|4eme|5eme|6eme)\/[^\/]+\/index\.html$/.test(location.pathname);
   if (!OK) return;
   try { t = localStorage.getItem('giro-theme'); } catch (e) {}
   d.dataset.theme = t || (window.matchMedia && matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light');
