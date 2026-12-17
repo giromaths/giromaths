@@ -49,12 +49,12 @@ function end(){
   var k=stat(),pct=Math.round(100*k.re/N);
   $("jeu").hidden=true;$("fin").hidden=false;
   $("total").className="total "+(k.cl||"");$("total").textContent=k.re+" / "+N;
-  $("bilan").textContent=pct>=75?"Très bien : tu maîtrises le cours de cette séquence.":pct>=50?"C’est un bon début : relis les points ratés dans le cours puis refais une série.":"Relis le cours, puis refais une série : les questions seront mélangées.";
+  $("bilan").textContent=pct>=75?"Très bien : tu maîtrises "+(Q.niveau?"ces séquences.":"le cours de cette séquence."):pct>=50?"C’est un bon début : relis les points ratés dans le cours puis refais une série.":"Relis le cours, puis refais une série : les questions seront mélangées.";
   $("rev").innerHTML=st.ord.map(function(qi,p){var q=Q.q[qi],ok=st.res[p]==="ok";
     return '<li class="'+(ok?"ok":"ko")+'"><span class="mk">'+(ok?"✓":"✗")+'</span><div>'+fr(q[0])+(ok?"":'<div class="bonne">Bonne réponse : '+fr(q[1])+'</div><div class="expl">'+fr(q[3])+'</div>')+'</div></li>';}).join("");
 }
 function again(){fresh();save();show();window.scrollTo(0,0);}
-document.addEventListener("DOMContentLoaded",function(){
+function init(){
   $("choix").addEventListener("click",function(e){var b=e.target.closest(".ch");if(b)choose(b);});
   $("val").addEventListener("click",validate);$("suiv").addEventListener("click",next);$("again").addEventListener("click",again);
   document.addEventListener("keydown",function(e){
@@ -68,5 +68,6 @@ document.addEventListener("DOMContentLoaded",function(){
   fs.addEventListener("click",function(){if(document.fullscreenElement)document.exitFullscreen();else if(root.requestFullscreen)root.requestFullscreen();});
   var d=store.load();if(valid(d)){st=d;if(st.pos<N&&st.res[st.pos])st.pos++;}else{fresh();save();}
   show();
-});
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();

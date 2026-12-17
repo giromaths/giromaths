@@ -100,3 +100,50 @@ for(const niv of ["6eme","3eme"]){
     fs.writeFileSync(f,h.slice(0,at)+LINK+h.slice(at));
   }
 }
+
+/* Quiz par niveau : toutes les questions des séquences disponibles, nombre de questions au choix. */
+const CSS=`
+.setup{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:12px 0}
+.setup h2{font:700 1rem "Space Grotesk",sans-serif;margin:0 0 8px;color:var(--acc2)}
+.setup label.sq{display:flex;gap:8px;align-items:center;padding:3px 0}
+.setup .nb{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.setup .nb button{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 14px;font:600 .95rem Inter,sans-serif;cursor:pointer}
+.setup .nb button.on{border-color:var(--acc);background:var(--soft);color:var(--acc2)}
+.setup input[type=number]{width:5em;padding:6px 8px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:600 1rem Inter,sans-serif}
+.setup .lien{background:none;border:0;color:var(--acc2);text-decoration:underline;cursor:pointer;font:inherit;padding:0 6px}
+body.setupmode .bar,body.setupmode .pb,body.setupmode #jeu,body.setupmode #fin{display:none}
+body:not(.setupmode) #setup{display:none}`;
+function pageNiveau(niv,list){
+  const t={ "6eme":"6ème","3eme":"3ème"}[niv];
+  const pool=[];list.forEach((s,i)=>s.q.forEach(q=>pool.push([i,q])));
+  const seqs=list.map(s=>s.titre);
+  let h=page(niv,{dir:"niveau",titre:"Quiz "+t,q:[]});
+  h=h.replace(/\.\.\/\.\.\/\.\.\/ressources/g,"../ressources")
+     .replace("<title>Quiz de cours : Quiz "+t+"</title>","<title>Quiz "+t+" : toutes les séquences disponibles</title>")
+     .replace("quiz de cours</div>","quiz du niveau</div>")
+     .replace("<h1>Quiz "+t+"</h1>","<h1>Quiz "+t+" : toutes les séquences disponibles</h1>")
+     .replace(/<p>10 questions du cours\./,"<p>Tu choisis les séquences et le nombre de questions.")
+     .replace("</style>",CSS+"\n</style>").replace("<body>",'<body class="setupmode">')
+     .replace('<div class="bar">',`<section class="setup" id="setup">
+  <h2>1. Séquences</h2><div id="seqs"></div>
+  <h2 style="margin-top:12px">2. Nombre de questions <span id="dispo" style="font-weight:500;color:var(--muted)"></span></h2>
+  <div class="nb" id="nb"></div>
+  <button class="btn" id="go" type="button">Commencer</button>
+</section>
+<div class="bar">`);
+  h=h.replace(/<script>window\.QUIZ=[\s\S]*?<\/script>\n<script src="..\/ressources\/outils\/scores.js"><\/script>\n<script src="[^"]*"><\/script>/,
+`<script>window.POOL=${JSON.stringify({seqs,pool,key:niv}).replace(/</g,"\\u003c")};</script>
+<script src="../ressources/outils/scores.js"></script>
+<script src="../ressources/outils/quiz-niveau.js?v=${V}"></script>`);
+  return h;
+}
+for(const niv of ["6eme","3eme"])
+  fs.writeFileSync(path.join(niv,"quiz-niveau.html"),pageNiveau(niv,require("./data-"+niv+".js")));
+for(const niv of ["6eme","3eme"]){
+  const f=niv+".html";let h=fs.readFileSync(f,"utf8");
+  if(h.includes('href="'+niv+'/quiz-niveau.html"'))continue;
+  const t=niv==="6eme"?"6ème":"3ème";
+  const band=`<a class="cm-band" href="${niv}/quiz-niveau.html" aria-label="Quiz ${t} : choisis le nombre de questions"><span class="cm-eq" aria-hidden="true">QCM <span class="cm-q">?</span></span><span class="cm-txt"><b><span aria-hidden="true">❓</span> Quiz ${t}</b><span>Questions de cours de toutes les séquences disponibles : tu choisis le nombre.</span></span><span class="cm-go"><span class="cm-go-t">C'est parti </span>→</span></a>\n`;
+  const m='<div class="wrap-commun">';if(!h.includes(m))throw new Error("pas de wrap-commun : "+f);
+  fs.writeFileSync(f,h.replace(m,band+m));
+}
