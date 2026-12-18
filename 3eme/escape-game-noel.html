@@ -124,56 +124,61 @@ h1.t span{color:var(--red)}
 const fr=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
 const ROOMS=[
  {seq:"Séquence 1 · Rappels",titre:"Le sas d'entrée",col:"#38bdf8",
-  intro:"Le sas se referme derrière vous. Sur la porte, un schéma du Professeur Giro et un cadenas à un chiffre.",
-  fig:`<svg viewBox="0 0 300 200"><polygon points="40,160 40,50 220,160" fill="#38bdf822" stroke="#38bdf8" stroke-width="3"/><path d="M40,145h15v15" fill="none" stroke="#38bdf8" stroke-width="2"/><text x="22" y="110" fill="#fff" font-size="15">AB = 9 cm</text><text x="95" y="182" fill="#fff" font-size="15">BC = 12 cm</text><text x="150" y="95" fill="#fde68a" font-size="15">AC = ?</text><text x="30" y="45" fill="#fff" font-size="16">A</text><text x="24" y="172" fill="#fff" font-size="16">B</text><text x="224" y="175" fill="#fff" font-size="16">C</text></svg>`,
+  intro:"Le sas se referme derrière vous. Une échelle est appuyée contre un mur, et un cadenas à un chiffre barre la porte.",
+  fig:`<svg viewBox="0 0 300 200"><line x1="40" y1="20" x2="40" y2="170" stroke="#94a3b8" stroke-width="6"/><line x1="10" y1="170" x2="290" y2="170" stroke="#64748b" stroke-width="3"/><line x1="40" y1="40" x2="170" y2="170" stroke="#38bdf8" stroke-width="5"/><path d="M40,155h15v15" fill="none" stroke="#fff" stroke-width="2"/><text x="125" y="95" fill="#fff" font-size="15" transform="rotate(45 125 95)">échelle 6,5 m</text><text x="75" y="188" fill="#fff" font-size="14">pied à 2,5 m du mur</text><text x="52" y="104" fill="#fde68a" font-size="15">h = ?</text></svg>`,
   steps:[
-   {q:"Le triangle ABC est rectangle en B. Calcule la longueur AC (en cm).",ans:15,unit:"cm",
-    h:["Dans un triangle rectangle, quel est le côté le plus long, et quelle égalité relie les trois côtés ?","AC² = AB² + BC² = 81 + 144 = 225."],sol:"Triangle rectangle en B : AC² = AB² + BC² = 9² + 12² = 81 + 144 = 225, donc AC = 15 cm."},
-   {q:`Le cadenas affiche N = ${fr(2,5)} × AC − 3 + (−2) × (−2). Calcule N.`,ans:7,digit:true,
-    h:["Respecte les priorités : multiplications d'abord. Moins par moins donne plus.",`${fr(2,5)} × 15 = 6 et (−2) × (−2) = +4.`],sol:"N = 2/5 × 15 − 3 + 4 = 6 − 3 + 4 = 7."}]},
+   {q:"À quelle hauteur h (en m) l'échelle touche-t-elle le mur ?",ans:6,unit:"m",h:["Le mur et le sol forment un angle droit : l'échelle est l'hypoténuse d'un triangle rectangle.","h² = 6,5² − 2,5² = 42,25 − 6,25 = 36."],sol:"Triangle rectangle : 6,5² = h² + 2,5², donc h² = 42,25 − 6,25 = 36 et h = 6 m."},
+   {q:`Soit x = h. Le cadenas affiche N = x × (${fr(2,3)} − ${fr(1,2)}) + (−2) × (−3). Calcule N.`,ans:7,digit:true,h:["Calcule d'abord la parenthèse avec un dénominateur commun (6).",`${fr(2,3)} − ${fr(1,2)} = ${fr(1,6)}, puis 6 × ${fr(1,6)} = 1. Et (−2) × (−3) = +6.`],sol:"2/3 − 1/2 = 4/6 − 3/6 = 1/6. N = 6 × 1/6 + 6 = 1 + 6 = 7."}]},
  {seq:"Séquence 2 · Théorème de Thalès",titre:"La salle des miroirs",col:"#34d399",
-  intro:"Des rayons laser croisent la pièce. Giro a laissé un plan : (MN) est parallèle à (BC). Il faut trouver les longueurs manquantes.",
-  fig:`<svg viewBox="0 0 300 210"><polygon points="150,20 40,185 260,185" fill="#34d39914" stroke="#34d399" stroke-width="3"/><line x1="95" y1="102" x2="205" y2="102" stroke="#fde68a" stroke-width="3"/><text x="145" y="14" fill="#fff" font-size="16">A</text><text x="68" y="106" fill="#fff" font-size="16">M</text><text x="208" y="106" fill="#fff" font-size="16">N</text><text x="22" y="195" fill="#fff" font-size="16">B</text><text x="262" y="195" fill="#fff" font-size="16">C</text><text x="95" y="60" fill="#fff" font-size="13">AM = 2</text><text x="20" y="150" fill="#fff" font-size="13">AB = 8</text><text x="190" y="60" fill="#fff" font-size="13">AN = 3</text><text x="125" y="95" fill="#fde68a" font-size="13">MN = 2,5</text></svg>`,
-  note:"M ∈ [AB], N ∈ [AC], (MN) // (BC). Longueurs en cm.",
+  intro:"Des faisceaux de bougies se reflètent à l'infini. Quelqu'un a laissé un schéma sur la glace… et une vieille énigme d'ombres.",
+  fig:`<div style="padding:10px 14px;color:#fff;font-size:.95rem"><b>Énigme des ombres.</b> À la même heure, un arbre a une ombre de 15 m ; un bâton vertical de 1,5 m a une ombre de 2 m.</div><svg viewBox="0 0 300 230"><line x1="95" y1="30" x2="205" y2="30" stroke="#fde68a" stroke-width="2"/><polygon points="150,90 95,30 205,30" fill="#34d39914" stroke="#34d399" stroke-width="3"/><polygon points="150,90 260,210 40,210" fill="#34d39914" stroke="#34d399" stroke-width="3"/><line x1="40" y1="210" x2="260" y2="210" stroke="#fde68a" stroke-width="2"/><text x="142" y="82" fill="#fff" font-size="15">A</text><text x="76" y="30" fill="#fff" font-size="15">B</text><text x="209" y="30" fill="#fff" font-size="15">C</text><text x="262" y="214" fill="#fff" font-size="15">M</text><text x="22" y="214" fill="#fff" font-size="15">N</text><text x="125" y="50" fill="#fde68a" font-size="12">BC = 6</text><text x="110" y="228" fill="#fff" font-size="12">MN = ?</text></svg>`,
+  note:"Papillon : (BM) et (CN) sécantes en A, (BC) // (MN), A entre B et M et entre C et N. AB = 5 ; AM = 10 ; AC = 7 ; BC = 6 (en cm, figure non à l'échelle).",
   steps:[
-   {q:"Calcule AC (en cm).",ans:12,unit:"cm",h:["Écris l'égalité de Thalès : AM/AB = AN/AC = MN/BC.","AM/AB = 2/8 = 1/4, donc AC = 4 × AN."],sol:"AM/AB = AN/AC donc AC = AN × AB / AM = 3 × 8 / 2 = 12 cm."},
-   {q:"Calcule BC (en cm).",ans:10,unit:"cm",h:["Utilise le rapport 2/8 = 1/4 avec MN et BC.","BC = 4 × MN."],sol:"BC = MN × AB / AM = 2,5 × 8 / 2 = 10 cm."},
-   {q:"Le cadenas affiche AC − BC.",ans:2,digit:true,h:["Tu as déjà les deux longueurs."],sol:"AC − BC = 12 − 10 = 2."}]},
+   {q:"Énigme des ombres : quelle est la hauteur de l'arbre (en m) ?",ans:11.25,unit:"m",h:["Les rayons du soleil sont parallèles : l'arbre et le bâton ont des ombres proportionnelles.","hauteur ÷ 1,5 = 15 ÷ 2."],sol:"Triangles semblables : h / 1,5 = 15 / 2, donc h = 1,5 × 15 ÷ 2 = 11,25 m."},
+   {q:"Dans la figure papillon, calcule AN (en cm).",ans:14,unit:"cm",h:["Écris l'égalité de Thalès : AM/AB = AN/AC = MN/BC.","AM/AB = 10/5 = 2."],sol:"AM/AB = AN/AC = 10/5 = 2 donc AN = 2 × 7 = 14 cm."},
+   {q:"Calcule MN (en cm).",ans:12,unit:"cm",h:["Même rapport : MN/BC = 2."],sol:"MN = 2 × BC = 2 × 6 = 12 cm."},
+   {q:"Le cadenas affiche AN − MN.",ans:2,digit:true,h:["Tu as déjà les deux longueurs."],sol:"AN − MN = 14 − 12 = 2."}]},
  {seq:"Séquence 3 · Calcul littéral (développement)",titre:"Le bureau chiffré",col:"#fbbf24",
-  intro:"Sur le tableau noir, un calcul effacé à moitié. La clé du tiroir est un nombre qui dépend de x.",
-  fig:`<svg viewBox="0 0 300 150"><rect x="8" y="8" width="284" height="134" rx="8" fill="#10281c" stroke="#a16207" stroke-width="6"/><text x="150" y="62" fill="#fff" font-size="21" text-anchor="middle" font-family="Georgia,serif">B = (x + 4)(x − 1) − x²</text><text x="150" y="105" fill="#fde68a" font-size="17" text-anchor="middle" font-family="Georgia,serif">B = a x + b ?</text></svg>`,
+  intro:"Sur le tableau noir, un calcul à moitié effacé. Pour ouvrir le tiroir, il faut réduire l'expression A.",
+  fig:`<svg viewBox="0 0 300 170"><rect x="8" y="8" width="284" height="154" rx="8" fill="#10281c" stroke="#a16207" stroke-width="6"/><text x="150" y="50" fill="#fff" font-size="17" text-anchor="middle" font-family="Georgia,serif">A = (2x − 3)(x + 5) − (x − 4)(x + 4) − 4</text><text x="150" y="88" fill="#fde68a" font-size="16" text-anchor="middle" font-family="Georgia,serif">A = ax² + bx + c</text><text x="150" y="130" fill="#bbf7d0" font-size="14" text-anchor="middle" font-family="Georgia,serif">et : 2023² − 2022 × 2024 = ?</text></svg>`,
   steps:[
-   {q:"Développe et réduis B : B = a x + b. Donne a.",ans:3,h:["Double distributivité : (x + 4)(x − 1) = x·x + x·(−1) + 4·x + 4·(−1).","x² − x + 4x − 4 − x² : les x² disparaissent."],sol:"B = x² − x + 4x − 4 − x² = 3x − 4, donc a = 3."},
-   {q:"Donne b.",ans:-4,h:["Le terme sans x."],sol:"b = −4."},
-   {q:"Le cadenas affiche la valeur de B quand x = 3.",ans:5,digit:true,h:["Remplace x par 3 dans 3x − 4."],sol:"B = 3 × 3 − 4 = 5."}]},
+   {q:"Sans calculatrice : calcule 2023² − 2022 × 2024.",ans:1,h:["Pose n = 2023 : 2022 = n − 1 et 2024 = n + 1.","n² − (n − 1)(n + 1) = n² − (n² − 1)."],sol:"n² − (n − 1)(n + 1) = n² − (n² − 1) = 1, donc le résultat est 1."},
+   {q:"Développe et réduis A. Donne le coefficient b de x.",ans:7,h:["(2x − 3)(x + 5) = 2x² + 10x − 3x − 15 = 2x² + 7x − 15.","(x − 4)(x + 4) = x² + 4x − 4x − 16 = x² − 16. Attention au signe moins devant la parenthèse."],sol:"A = 2x² + 7x − 15 − (x² − 16) − 4 = x² + 7x − 3 : b = 7."},
+   {q:"Donne le terme constant c.",ans:-3,h:["−15 − (−16) − 4."],sol:"c = −15 + 16 − 4 = −3."},
+   {q:"Le cadenas affiche la valeur de A pour x = 1.",ans:5,digit:true,h:["Remplace x par 1 dans x² + 7x − 3."],sol:"A(1) = 1 + 7 − 3 = 5."}]},
  {seq:"Séquence 4 · Fonctions : notions",titre:"La salle des machines",col:"#fb923c",
-  intro:"Une machine affiche des valeurs. Un tableau de la fonction f, effacé en partie, et un levier qui attend un nombre.",
-  fig:`<svg viewBox="0 0 300 120"><text x="150" y="30" fill="#fff" font-size="19" text-anchor="middle" font-family="Georgia,serif">f(x) = x² − 4x + 1</text><foreignObject x="0" y="40" width="300" height="80"><div xmlns="http://www.w3.org/1999/xhtml" style="color:#fff;font:13px system-ui"><table style="border-collapse:collapse;margin:auto"><tr><th style="border:1px solid #fff6;padding:2px 8px">x</th><td style="border:1px solid #fff6;padding:2px 8px">−1</td><td style="border:1px solid #fff6;padding:2px 8px">0</td><td style="border:1px solid #fff6;padding:2px 8px">1</td><td style="border:1px solid #fff6;padding:2px 8px">2</td><td style="border:1px solid #fff6;padding:2px 8px">3</td><td style="border:1px solid #fff6;padding:2px 8px">4</td></tr><tr><th style="border:1px solid #fff6;padding:2px 8px">f(x)</th><td style="border:1px solid #fff6;padding:2px 8px">6</td><td style="border:1px solid #fff6;padding:2px 8px">1</td><td style="border:1px solid #fff6;padding:2px 8px">−2</td><td style="border:1px solid #fff6;padding:2px 8px">−3</td><td style="border:1px solid #fff6;padding:2px 8px">−2</td><td style="border:1px solid #fff6;padding:2px 8px">1</td></tr></table></div></foreignObject></svg>`,
+  intro:"Deux machines sont reliées par des tuyaux : la sortie de l'une entre dans l'autre. Il faut régler un levier.",
+  fig:`<svg viewBox="0 0 300 130"><rect x="14" y="20" width="118" height="46" rx="8" fill="#fb923c22" stroke="#fb923c" stroke-width="3"/><text x="73" y="49" fill="#fff" font-size="15" text-anchor="middle" font-family="Georgia,serif">f(x) = 2x² − 3x − 5</text><rect x="168" y="20" width="118" height="46" rx="8" fill="#fb923c22" stroke="#fb923c" stroke-width="3"/><text x="227" y="49" fill="#fff" font-size="15" text-anchor="middle" font-family="Georgia,serif">g(x) = 3x − 9</text><text x="150" y="105" fill="#fde68a" font-size="13" text-anchor="middle">l'image d'un nombre par f peut entrer dans g</text></svg>`,
   steps:[
-   {q:"Quel est l'antécédent de −3 par f ? On le note x₀.",ans:2,h:["Un antécédent de −3 est un nombre dont l'image est −3 : cherche −3 dans la deuxième ligne du tableau.","Lis la valeur de x au-dessus."],sol:"f(2) = 4 − 8 + 1 = −3, donc x₀ = 2."},
-   {q:"Le levier affiche f(x₀ + 3). Calcule cette image.",ans:6,digit:true,h:["x₀ + 3 vaut 5 : cette valeur n'est pas dans le tableau, il faut utiliser la formule.","f(5) = 5² − 4 × 5 + 1."],sol:"f(5) = 25 − 20 + 1 = 6."}]},
+   {q:"Calcule g(f(3)) : on calcule d'abord f(3), puis l'image de ce résultat par g.",ans:3,h:["f(3) = 2 × 3² − 3 × 3 − 5.","f(3) = 18 − 9 − 5 = 4, puis g(4) = 3 × 4 − 9."],sol:"f(3) = 18 − 9 − 5 = 4 et g(4) = 12 − 9 = 3."},
+   {q:"Calcule l'image de −2 par f.",ans:9,h:["Attention : (−2)² = 4 et −3 × (−2) = +6."],sol:"f(−2) = 2 × 4 + 6 − 5 = 9."},
+   {q:"Le levier affiche l'antécédent x₀ de 9 par g. Calcule x₀.",ans:6,digit:true,h:["Un antécédent de 9 par g est un nombre x tel que g(x) = 9.","Résous 3x − 9 = 9."],sol:"3x − 9 = 9 donc 3x = 18 et x₀ = 6."}]},
  {seq:"Séquence 5 · Réciproque et contraposée de Thalès",titre:"Le couloir des verrous",col:"#f472b6",
-  intro:"Six verrous, six triangles. Dans chacun, M est sur [AB] et N sur [AC] (A, M, B et A, N, C alignés dans le même ordre). Seuls certains plans ont (MN) parallèle à (BC).",
+  intro:"Huit verrous, huit triangles. Dans chacun, M est sur [AB] et N sur [AC] (A, M, B et A, N, C alignés dans le même ordre). Attention : on donne AM et MB, AN et NC, pas AB ni AC.",
   fig:`<div style="padding:12px;color:#fff"><div class="cases">
-   <div><b>Verrou 1</b> : AM = 6 ; AB = 9 ; AN = 8 ; AC = 12</div>
-   <div><b>Verrou 2</b> : AM = 2 ; AB = 5 ; AN = 3 ; AC = 7</div>
-   <div><b>Verrou 3</b> : AM = 1,5 ; AB = 6 ; AN = 2 ; AC = 8</div>
-   <div><b>Verrou 4</b> : AM = 4 ; AB = 10 ; AN = 5 ; AC = 12,5</div>
-   <div><b>Verrou 5</b> : AM = 5 ; AB = 7 ; AN = 6 ; AC = 8</div>
-   <div><b>Verrou 6</b> : AM = 2,4 ; AB = 6 ; AN = 4 ; AC = 10</div></div><div style="font-size:.9rem;color:#fbcfe8">Longueurs en cm.</div></div>`,
+   <div><b>Verrou 1</b> : AM = 3 ; MB = 6 ; AN = 4 ; NC = 8</div>
+   <div><b>Verrou 2</b> : AM = 2 ; MB = 3 ; AN = 3 ; NC = 4</div>
+   <div><b>Verrou 3</b> : AM = 1,5 ; MB = 4,5 ; AN = 2 ; NC = 6</div>
+   <div><b>Verrou 4</b> : AM = 4 ; MB = 6 ; AN = 5 ; NC = 7,5</div>
+   <div><b>Verrou 5</b> : AM = 5 ; MB = 2 ; AN = 6 ; NC = 2</div>
+   <div><b>Verrou 6</b> : AM = 2,4 ; MB = 3,6 ; AN = 4 ; NC = 6</div>
+   <div><b>Verrou 7</b> : AM = 3 ; MB = 5 ; AN = 4 ; NC = 5</div>
+   <div><b>Verrou 8</b> : AM = 7 ; MB = 3 ; AN = 8 ; NC = 4</div></div><div style="font-size:.9rem;color:#fbcfe8">Longueurs en cm.</div></div>`,
   steps:[
-   {q:"Calcule AM/AB et AN/AC pour chaque verrou. Pour combien de verrous les droites (MN) et (BC) sont-elles parallèles ? Ce nombre est le chiffre du cadenas.",ans:4,digit:true,
-    h:["Compare les deux quotients : s'ils sont égaux (et les points dans le même ordre), c'est la réciproque de Thalès ; s'ils sont différents, c'est la contraposée.","Verrou 2 : 2/5 = 0,4 et 3/7 ≈ 0,43. Verrou 5 : 5/7 et 6/8 = 3/4 : produits en croix 5 × 8 = 40 et 7 × 6 = 42."],
-    sol:"V1 : 6/9 = 2/3 et 8/12 = 2/3 → parallèles. V2 : 2/5 = 0,4 ≠ 3/7 → non. V3 : 1,5/6 = 1/4 et 2/8 = 1/4 → parallèles. V4 : 4/10 = 0,4 et 5/12,5 = 0,4 → parallèles. V5 : 5/7 ≠ 6/8 (40 ≠ 42) → non. V6 : 2,4/6 = 0,4 et 4/10 = 0,4 → parallèles. Réponse : 4 verrous."}]},
+   {q:"Verrou 5 : calcule AB × AN − AC × AM (les produits en croix de AM/AB et AN/AC).",ans:2,h:["Commence par AB = AM + MB et AC = AN + NC.","AB = 7 et AC = 8 : 7 × 6 − 8 × 5."],sol:"AB = 5 + 2 = 7 et AC = 6 + 2 = 8. AB × AN − AC × AM = 7 × 6 − 8 × 5 = 42 − 40 = 2 ≠ 0 : les quotients sont différents."},
+   {q:"Pour combien de verrous les droites (MN) et (BC) sont-elles parallèles ? Ce nombre est le chiffre du cadenas.",ans:4,digit:true,
+    h:["Pour chaque verrou, calcule AB = AM + MB et AC = AN + NC, puis compare AM/AB et AN/AC.","Si les quotients sont égaux (et les points dans le même ordre), c'est la réciproque de Thalès ; sinon, la contraposée.","Verrou 2 : 2/5 = 0,4 et 3/7 ≈ 0,43 : non parallèles."],
+    sol:"V1 : 3/9 = 1/3 et 4/12 = 1/3 → parallèles. V2 : 2/5 = 0,4 ≠ 3/7 → non. V3 : 1,5/6 = 1/4 et 2/8 = 1/4 → parallèles. V4 : 4/10 = 0,4 et 5/12,5 = 0,4 → parallèles. V5 : 5/7 ≠ 6/8 → non. V6 : 2,4/6 = 0,4 et 4/10 = 0,4 → parallèles. V7 : 3/8 = 0,375 ≠ 4/9 → non. V8 : 7/10 = 0,7 ≠ 8/12 = 2/3 → non. Réponse : 4 verrous."}]},
  {seq:"Séquence 6 · Statistiques",titre:"La salle des archives",col:"#a78bfa",
-  intro:"Dans le dernier tiroir, la liste des durées (en minutes) de 9 expériences du Professeur Giro. Le coffre veut un calcul sur cette série.",
-  fig:`<div style="padding:16px;color:#fff;text-align:center"><div style="font-size:.85rem;color:#c4b5fd">Durées des 9 expériences (min)</div><div style="font:800 1.5rem ui-monospace,monospace;margin:8px 0;letter-spacing:.08em">9 · 2 · 13 · 7 · 5 · 15 · 4 · 7 · 10</div></div>`,
+  intro:"Dans le dernier tiroir, les notes du dernier contrôle des 20 élèves de la classe, rangées dans un tableau. Le coffre veut un calcul sur cette série.",
+  fig:`<div style="padding:14px;color:#fff;text-align:center"><div style="font-size:.85rem;color:#c4b5fd">Notes sur 20 du dernier contrôle</div><table class="t" style="margin:8px auto"><tr><th>Note</th><td>5</td><td>7</td><td>8</td><td>9</td><td>14</td></tr><tr><th>Effectif</th><td>2</td><td>2</td><td>3</td><td>6</td><td>7</td></tr></table></div>`,
   steps:[
-   {q:"Calcule l'étendue de la série.",ans:13,h:["Étendue = plus grande valeur − plus petite valeur."],sol:"15 − 2 = 13."},
-   {q:"Calcule la moyenne de la série.",ans:8,h:["Additionne les 9 valeurs, puis divise par 9.","La somme vaut 72."],sol:"(9+2+13+7+5+15+4+7+10) ÷ 9 = 72 ÷ 9 = 8."},
-   {q:"Calcule la médiane de la série.",ans:7,h:["Il faut d'abord ranger les valeurs dans l'ordre croissant.","Série ordonnée : 2 ; 4 ; 5 ; 7 ; 7 ; 9 ; 10 ; 13 ; 15. Quelle est la valeur centrale ?"],sol:"9 valeurs, la médiane est la 5ᵉ : 7."},
-   {q:"Le coffre affiche moyenne − médiane.",ans:1,digit:true,h:["Tu as déjà les deux nombres."],sol:"8 − 7 = 1."}]}
+   {q:"Calcule l'étendue de la série.",ans:9,h:["Étendue = plus grande valeur − plus petite valeur."],sol:"14 − 5 = 9."},
+   {q:"Calcule la moyenne de la série.",ans:10,h:["Multiplie chaque note par son effectif, additionne, puis divise par l'effectif total (20).","5×2 + 7×2 + 8×3 + 9×6 + 14×7 = 200."],sol:"(10 + 14 + 24 + 54 + 98) ÷ 20 = 200 ÷ 20 = 10."},
+   {q:"Calcule la médiane de la série.",ans:9,h:["20 notes : la médiane est entre la 10ᵉ et la 11ᵉ note, une fois rangées dans l'ordre.","Effectifs cumulés : 2 ; 4 ; 7 ; 13 ; 20."],sol:"Effectifs cumulés 2, 4, 7, 13, 20 : la 10ᵉ et la 11ᵉ notes valent 9, donc la médiane est 9."},
+   {q:"Le coffre affiche moyenne − médiane.",ans:1,digit:true,h:["Tu as déjà les deux nombres."],sol:"10 − 9 = 1."}]}
 ];
+
 /* --- habillage Cluedo / Noël (les énoncés et réponses ci-dessus sont ceux des séquences 1 à 6) --- */
 const THEME=[
  {titre:"Le hall aux armures",col:"#7aa2ff",win:[40,265],intro:"La porte claque derrière vous. Dans le hall, une armure tient un plan de la maison, déchiré. Pour ouvrir la porte de l'office, il faut d'abord le décoder.",
@@ -199,9 +204,10 @@ let audio=null,muted=false,voix=false,drone=null,beat=null;
 function ac(){if(!audio){const C=window.AudioContext||window.webkitAudioContext;if(C)audio=new C()}if(audio&&audio.state==="suspended")audio.resume();return audio}
 function tone(f,d,type="sine",v=.1,t0=0){const a=ac();if(!a||muted)return;const o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.value=f;const t=a.currentTime+t0;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(a.destination);o.start(t);o.stop(t+d+.05)}
 function noise(d,v=.15,fq=600){const a=ac();if(!a||muted)return;const b=a.createBuffer(1,a.sampleRate*d,a.sampleRate),x=b.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=(Math.random()*2-1)*(1-i/x.length);const s=a.createBufferSource(),g=a.createGain(),f=a.createBiquadFilter();f.type="lowpass";f.frequency.value=fq;g.gain.value=v;s.buffer=b;s.connect(f).connect(g).connect(a.destination);s.start()}
-const fx={ok(){tone(523,.3,"triangle",.1);tone(659,.3,"triangle",.1,.12);tone(784,.6,"triangle",.1,.24)},ko(){tone(90,.4,"sawtooth",.1);tone(96,.4,"sawtooth",.08,.04)},
+function nz(d,v,f1,f2,t0=0){const a=ac();if(!a||muted)return;const b=a.createBuffer(1,a.sampleRate*d,a.sampleRate),x=b.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=(Math.random()*2-1)*(1-i/x.length);const s=a.createBufferSource(),g=a.createGain(),f=a.createBiquadFilter();f.type="bandpass";f.Q.value=3;f.frequency.setValueAtTime(f1,a.currentTime+t0);f.frequency.linearRampToValueAtTime(f2,a.currentTime+t0+d);g.gain.value=v;s.buffer=b;s.connect(f).connect(g).connect(a.destination);s.start(a.currentTime+t0)}
+const fx={ok(){noise(.05,.5,5000);tone(2300,.07,"square",.05);noise(.05,.5,5000);tone(1500,.1,"square",.05,.14);nz(.5,.18,900,200,.3);tone(70,.9,"sine",.35,.8);tone(46,1.2,"sawtooth",.05,.8);tone(233,1.4,"sawtooth",.025,.9);tone(247,1.4,"sawtooth",.02,.9)},ko(){[0,.13,.26].forEach(t=>{noise(.09,.35,350);tone(140,.08,"square",.05,t)});tone(110,.7,"sawtooth",.1,.35);tone(116.5,.7,"sawtooth",.09,.35);tone(55,.9,"sine",.3,.4);nz(.8,.15,300,80,.4)},
  thunder(){noise(2.5,.3,300);tone(40,2.5,"sawtooth",.12)},creak(){tone(180,.5,"sawtooth",.03);tone(150,.7,"sawtooth",.03,.2)},
- bell(){[1318,1760,1568,1046].forEach((f,i)=>tone(f,1.4,"sine",.1,i*.3))},click(){noise(.06,.2,2000);tone(1600,.05,"square",.04)}};
+ bell(){[1318,1760,1568,1046].forEach((f,i)=>tone(f,1.4,"sine",.1,i*.3))},click(){noise(.04,.5,4000);tone(1900,.04,"square",.04)}};
 function startAmbience(){const a=ac();if(!a||drone)return;const g=a.createGain();g.gain.value=muted?0:.05;const f=a.createBiquadFilter();f.type="lowpass";f.frequency.value=300;[49,49.5,73.4,98.6].forEach(fr=>{const o=a.createOscillator();o.type="sawtooth";o.frequency.value=fr;o.connect(f);o.start()});f.connect(g).connect(a.destination);drone=g;
  let n=0;beat=setInterval(()=>{if(muted||!debut)return;const prog=Math.min(1,(Date.now()-debut)/(45*60e3));const p=Math.max(500,1100-600*prog);tone(55,.18,"sine",.09+.1*prog);tone(50,.2,"sine",.06+.08*prog,.22)},1100)}
 function dire(h){$("#sub").innerHTML=h;if(voix&&window.speechSynthesis){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(h.replace(/<[^>]+>/g,""));u.lang="fr-FR";u.rate=.9;u.pitch=.8;speechSynthesis.speak(u)}}
