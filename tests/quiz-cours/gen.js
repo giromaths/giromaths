@@ -115,7 +115,8 @@ body.setupmode .bar,body.setupmode .pb,body.setupmode #jeu,body.setupmode #fin{d
 body:not(.setupmode) #setup{display:none}`;
 function pageNiveau(niv,list){
   const t={ "6eme":"6ème","3eme":"3ème"}[niv];
-  const pool=[];list.forEach((s,i)=>s.q.forEach(q=>pool.push([i,q])));
+  const extra=require("./data-extra-"+niv+".js"),pool=[];
+  list.forEach((s,i)=>s.q.concat(extra[s.dir]).forEach(q=>pool.push([i,q])));
   const seqs=list.map(s=>s.titre);
   let h=page(niv,{dir:"niveau",titre:"Quiz "+t,q:[]});
   h=h.replace(/\.\.\/\.\.\/\.\.\/ressources/g,"../ressources")
