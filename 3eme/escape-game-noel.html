@@ -17,7 +17,7 @@ canvas#snow{position:fixed;inset:0;width:100%;height:100%;z-index:3;pointer-even
 .top{position:fixed;top:8px;right:10px;z-index:70;display:flex;gap:6px}
 .top button,.top a{background:#000a;color:#fff;border:1px solid #fff5;border-radius:10px;padding:4px 10px;font:600 13px system-ui;cursor:pointer;text-decoration:none}
 .screen{display:none;position:relative;z-index:5;min-height:100vh;padding:14px 12px 50px}.screen.on{display:block;animation:fade 1s}
-@keyframes fade{from{opacity:0}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
 .center{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:92vh}
 .eye{letter-spacing:.45em;text-transform:uppercase;font:600 .78rem Georgia,serif;color:var(--mut);opacity:0;animation:fade 2s .3s forwards}
 h1.t{font:900 clamp(2.2rem,8vw,5rem)/1 Georgia,serif;margin:.3em 0;color:#f1e4d0;text-transform:uppercase;letter-spacing:.05em;text-shadow:0 0 30px #c1121f88;animation:ttl 3.5s 1s both,flick 7s 5s infinite}
