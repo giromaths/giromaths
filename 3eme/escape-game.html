@@ -314,7 +314,7 @@ async function ouvrirSalle(i){
  $("#panel").querySelectorAll("input").forEach((inp,k)=>inp.addEventListener("keydown",e=>{if(e.key==="Enter")verifier(k)}));
  $("#panel").querySelectorAll("button[data-h]").forEach(b=>b.onclick=()=>indice(+b.dataset.h,b));
  clearInterval(tm);tm=setInterval(tick,1000);if(!clkOn){clkOn=true;clkT=performance.now();requestAnimationFrame(clkLoop)}window.scrollTo(0,0)}
-function indice(k,b){const R=ROOMS[salle].steps[k],n=b.dataset.n|0;if(n>=R.h.length)return;b.dataset.n=n+1;nbIndices++;debut-=60000;$("#hn"+k).innerHTML+=`<p>▸ ${R.h[n]}</p>`;tick()}
+function indice(k,b){if(b.dataset.arm!=="1"){b.dataset.arm="1";b.dataset.lab=b.innerHTML;b.innerHTML="⚠ Confirmer (−1 min) ?";clearTimeout(b._t);b._t=setTimeout(()=>{b.dataset.arm="";b.innerHTML=b.dataset.lab},4000);return}clearTimeout(b._t);b.dataset.arm="";b.innerHTML=b.dataset.lab;const R=ROOMS[salle].steps[k],n=b.dataset.n|0;if(n>=R.h.length)return;b.dataset.n=n+1;nbIndices++;debut-=60000;$("#hn"+k).innerHTML+=`<p>▸ ${R.h[n]}</p>`;tick()}
 function verifier(k){
  const R=ROOMS[salle].steps[k],inp=$("#in"+k),fb=$("#fb"+k),v=val(inp.value);
  if(Math.abs(v-R.ans)<1e-9){fx.ok();fb.className="fb ok";fb.textContent="✔ Verrou libéré.";inp.disabled=true;$("#st"+k).classList.add("done");

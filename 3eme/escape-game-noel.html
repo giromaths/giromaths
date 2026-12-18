@@ -350,7 +350,7 @@ function ouvrir(i){if(!debut)return;cur=i;const R=ROOMS[i];fx.creak();
 let closing=false;
 $("#mback").onclick=()=>fermer();addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#finm").classList.contains("on"))fermer()});
 function fermer(){if(closing||!$("#modal").classList.contains("on"))return;closing=true;const d=$("#drw");if(d){d.classList.add("c");d.classList.remove("o");fx.creakDoor(true)}setTimeout(()=>{$("#modal").classList.remove("on");closing=false},d?950:0)}
-function indice(k,b){const S=ROOMS[cur].steps[k],n=b.dataset.n|0;if(n>=S.h.length)return;b.dataset.n=n+1;nbInd++;debut-=60000;$("#hn"+k).innerHTML+=`<p>💡 ${S.h[n]}</p>`}
+function indice(k,b){if(b.dataset.arm!=="1"){b.dataset.arm="1";b.dataset.lab=b.innerHTML;b.innerHTML="⚠ Confirmer (−1 min) ?";clearTimeout(b._t);b._t=setTimeout(()=>{b.dataset.arm="";b.innerHTML=b.dataset.lab},4000);return}clearTimeout(b._t);b.dataset.arm="";b.innerHTML=b.dataset.lab;const S=ROOMS[cur].steps[k],n=b.dataset.n|0;if(n>=S.h.length)return;b.dataset.n=n+1;nbInd++;debut-=60000;$("#hn"+k).innerHTML+=`<p>💡 ${S.h[n]}</p>`}
 async function verif(k){
  const R=ROOMS[cur],S=R.steps[k],inp=$("#in"+k),fb=$("#fb"+k),v=val(inp.value);
  if(Math.abs(v-S.ans)<1e-9){fx.ok();fb.className="fb ok";fb.textContent="✔ Le cadenas cède.";inp.disabled=true;$("#st"+k).classList.add("done");
