@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Escape game 3ème : Meurtre au manoir, la nuit de Noël</title>
+<style>
+:root{--red:#c1121f;--gold:#f4c95d;--ink:#efe6d8;--mut:#a89a86;--bg:#050308;--card:#120c10ee;--ok:#6ee7a0;--bad:#ff6b6b;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:16px/1.5 Georgia,"Times New Roman",serif}
+canvas#snow{position:fixed;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+#flash{position:fixed;inset:0;background:#cfe0ff;opacity:0;z-index:50;pointer-events:none}
+.vig{position:fixed;inset:0;z-index:4;pointer-events:none;background:radial-gradient(ellipse at center,transparent 40%,#000d 100%)}
+.bar{position:fixed;left:0;right:0;height:0;background:#000;z-index:60;transition:height 1s}.bar.t{top:0}.bar.b{bottom:0}body.cine .bar{height:11vh}
+.sub{position:fixed;left:50%;bottom:13vh;transform:translateX(-50%);z-index:61;max-width:min(840px,92vw);text-align:center;font:italic 600 clamp(1rem,2.5vw,1.4rem)/1.35 Georgia,serif;text-shadow:0 2px 8px #000;pointer-events:none}
+.sub b{color:var(--red);font-style:normal}
+.top{position:fixed;top:8px;right:10px;z-index:70;display:flex;gap:6px}
+.top button,.top a{background:#000a;color:#fff;border:1px solid #fff5;border-radius:10px;padding:4px 10px;font:600 13px system-ui;cursor:pointer;text-decoration:none}
+.screen{display:none;position:relative;z-index:5;min-height:100vh;padding:14px 12px 50px}.screen.on{display:block;animation:fade 1s}
+@keyframes fade{from{opacity:0}}
+.center{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:92vh}
+.eye{letter-spacing:.45em;text-transform:uppercase;font:600 .78rem Georgia,serif;color:var(--mut);opacity:0;animation:fade 2s .3s forwards}
+h1.t{font:900 clamp(2.2rem,8vw,5rem)/1 Georgia,serif;margin:.3em 0;color:#f1e4d0;text-transform:uppercase;letter-spacing:.05em;text-shadow:0 0 30px #c1121f88;animation:ttl 3.5s 1s both,flick 7s 5s infinite}
+h1.t span{color:var(--red)}
+@keyframes ttl{from{opacity:0;letter-spacing:.5em;filter:blur(14px)}to{opacity:1;filter:none}}
+@keyframes flick{0%,92%,100%{opacity:1}93%{opacity:.3}95%{opacity:1}97%{opacity:.5}}
+.tag{font:italic 1.15rem Georgia,serif;color:var(--mut);opacity:0;animation:fade 2s 3.5s forwards}
+.cta{margin-top:26px;opacity:0;animation:fade 1.5s 4.5s forwards}
+.btn{background:linear-gradient(#8f0d18,#5a0910);color:#fff;border:1px solid #ff6b6b66;border-radius:10px;padding:11px 24px;font:700 1.05rem Georgia,serif;cursor:pointer;box-shadow:0 0 22px #c1121f55}
+.btn:hover{filter:brightness(1.2)}.btn:disabled{opacity:.4;cursor:default}
+.btn.g{background:linear-gradient(#a37d1c,#6b4f0d);box-shadow:0 0 22px #f4c95d44}
+.wrap{max-width:1100px;margin:0 auto;display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:900px){.wrap{grid-template-columns:1.7fr 1fr}}
+.hud{padding-right:150px;grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.hud .ti{font:700 1.2rem Georgia,serif;color:var(--gold)}
+.clock{font:700 1.3rem ui-monospace,monospace;color:var(--mut)}.clock.late{color:var(--red);animation:flick 2s infinite}
+.mapbox{align-self:start;position:relative;border:1px solid #fff2;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 0 40px #000}
+.mapbox svg{display:block;width:100%;height:auto}
+.rm{cursor:pointer}.rm rect.hit{fill:#f4c95d;opacity:.05;transition:.2s}.rm:hover rect.hit{opacity:.35}
+.rm.done rect.hit{fill:#6ee7a0;opacity:.28}.rm.done:hover rect.hit{opacity:.4}
+.rm text{pointer-events:none}
+.lamp{animation:lamp 4s infinite alternate}
+@keyframes lamp{0%{opacity:.55}8%{opacity:.9}12%{opacity:.4}20%,100%{opacity:.75}}
+.hint-map{position:absolute;left:0;right:0;bottom:6px;text-align:center;font:italic .9rem Georgia;color:#fff9;pointer-events:none}
+.card{background:var(--card);border:1px solid #fff2;border-radius:14px;padding:14px 16px}
+.card h2{margin:0 0 6px;font:800 1.2rem Georgia,serif;color:var(--gold)}
+.col{margin:8px 0}.col h3{margin:0 0 4px;font:700 .78rem system-ui;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{padding:3px 10px;border:1px solid #fff4;border-radius:999px;font-size:.92rem;background:#ffffff0c}
+.chip.out{text-decoration:line-through;color:#8b7b6b;border-color:#c1121f77;background:#c1121f14}
+.clues{margin:8px 0 0;padding:0;list-style:none;font-size:.9rem}
+.clues li{border-left:3px solid var(--red);padding:3px 8px;margin:5px 0;background:#ffffff08;border-radius:0 8px 8px 0}
+.clues li.new{animation:glow 2s}
+@keyframes glow{from{background:#f4c95d55}}
+.modal{position:fixed;inset:0;z-index:40;display:none;overflow:auto;background:#000d;padding:14px 10px 60px}
+.modal.on{display:block;animation:fade .5s}
+.room{max-width:900px;margin:30px auto;display:grid;gap:12px}
+@media(min-width:800px){.room{grid-template-columns:1fr 1fr}}
+.scene{border:1px solid #fff2;border-radius:14px;overflow:hidden;background:#0a0608;color:#fff}
+.scene .deco{height:110px;background:radial-gradient(ellipse at 50% 120%,var(--rc),transparent 70%),#0a0608;position:relative;overflow:hidden}
+.scene .deco i{position:absolute;bottom:-20px;font:normal 2rem Georgia;color:var(--rc);opacity:0;animation:rise 7s infinite}
+@keyframes rise{0%{transform:translateY(0);opacity:0}30%{opacity:.7}100%{transform:translateY(-140px);opacity:0}}
+.step{margin:10px 0;padding:8px 10px;border-left:3px solid var(--red);background:#ffffff0b;border-radius:0 10px 10px 0}
+.step.done{border-color:var(--ok)}.step.lock{opacity:.3;pointer-events:none}
+.step label{display:block;font-weight:700;margin-bottom:6px}
+.ans{display:flex;gap:8px;flex-wrap:wrap}.ans input{background:#000b;border:1.5px solid #fff5;color:#fff;border-radius:8px;padding:8px 10px;font:700 1.1rem ui-monospace,monospace;width:8.5em}
+.ans button{background:#8f0d18;color:#fff;border:0;border-radius:8px;padding:8px 14px;font:700 1rem system-ui;cursor:pointer}
+.fb{min-height:1.3em;font-weight:700;margin-top:4px}.fb.ok{color:var(--ok)}.fb.ko{color:var(--bad)}
+.shake{animation:shake .4s}@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.hint{margin-top:6px;font-size:.9rem;color:var(--mut)}.hint button{background:none;border:1px dashed #fff5;color:var(--gold);border-radius:8px;padding:2px 10px;cursor:pointer;font:600 .85rem system-ui}
+.hint p{margin:6px 0 0;padding:5px 10px;background:#f4c95d18;border-radius:8px;color:#fde9a8}
+.cases{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin:8px 0}.cases div{background:#ffffff0d;border:1px solid #fff3;border-radius:10px;padding:6px 10px;font-size:.92rem}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.9em;line-height:1.15;margin:0 2px}.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+.close{float:right;background:none;border:1px solid #fff5;color:#fff;border-radius:8px;cursor:pointer;padding:2px 10px}
+.accuse select{background:#000b;color:#fff;border:1.5px solid #fff5;border-radius:8px;padding:7px;font:1rem Georgia;width:100%;margin:3px 0 8px}
+.profbox{display:none;max-width:900px;margin:10px auto;background:#f4c95d10;border:1px dashed var(--gold);border-radius:12px;padding:10px 14px;font-size:.9rem}body.prof .profbox{display:block}
+.reveal{position:fixed;inset:0;z-index:80;display:none;background:#000;align-items:center;justify-content:center;text-align:center;padding:20px}
+.reveal.on{display:flex;animation:fade 1s}
+.reveal.noel{background:radial-gradient(circle,#4a2a05,#0b0604)}
+.reveal .tx{max-width:640px;font:italic 1.25rem/1.6 Georgia,serif}.reveal h2{font:900 2.6rem Georgia;margin:.2em 0;color:var(--gold)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas><div id="flash"></div><div class="vig"></div>
+<div class="bar t"></div><div class="bar b"></div><div class="sub" id="sub" aria-live="polite"></div>
+<div class="top"><a href="../3eme.html">← 3ème</a><button id="mute" type="button">🔊 Son</button><button id="voix" type="button">🗣 Voix off</button><button id="skip" type="button" hidden>⏭ Passer</button></div>
+
+<section class="screen on" id="s-titre"><div class="center">
+ <div class="eye">GiroMaths présente · escape game 3ème</div>
+ <h1 class="t">Meurtre<br>au manoir <span>Giro</span></h1>
+ <div class="tag">Une nuit de Noël. Une disparition. Six salles. Un seul coupable.</div>
+ <div class="cta"><button class="btn" id="go" type="button">🕯 Entrer dans le manoir</button><p style="color:var(--mut);font-size:.85rem;max-width:480px">Enquête en équipe de 2 ou 3, avec brouillon et calculatrice. Son conseillé, lumières tamisées. Les maths des séquences 1 à 6 te donneront les indices.</p></div>
+</div></section>
+
+<section class="screen" id="s-map">
+ <div class="wrap">
+  <div class="hud"><div class="ti">🕯 Le manoir Giro, nuit de Noël</div><div class="clock" id="clock">45:00</div></div>
+  <div class="mapbox"><svg id="mapsvg" viewBox="0 0 800 520" aria-label="Plan du manoir"></svg><div class="hint-map">Clique sur une fenêtre éclairée pour entrer dans la salle.</div></div>
+  <div class="card"><h2>📓 Carnet d'enquête</h2>
+   <div class="col"><h3>Suspects</h3><div class="chips" id="c-s"></div></div>
+   <div class="col"><h3>Objets</h3><div class="chips" id="c-w"></div></div>
+   <div class="col"><h3>Lieux</h3><div class="chips" id="c-l"></div></div>
+   <ul class="clues" id="clues"></ul>
+   <button class="btn g" id="acc" type="button" style="margin-top:10px;width:100%" disabled>⚖ Désigner le coupable (<span id="nres">0</span>/6 salles)</button>
+  </div>
+ </div>
+ <div class="profbox" id="profall"></div>
+</section>
+
+<div class="modal" id="modal"><div class="room">
+ <div class="scene" id="rscene"></div><div class="card" id="rpanel"></div>
+</div><div class="profbox" id="rprof"></div></div>
+
+<div class="modal" id="accm"><div class="room" style="grid-template-columns:1fr;max-width:520px"><div class="card accuse">
+ <button class="close" id="acx" type="button">✕</button><h2>⚖ Mon accusation</h2><p style="margin:0 0 8px;color:var(--mut)">Il ne doit rester qu'un nom, un objet, un lieu dans ton carnet.</p>
+ <label>Le coupable</label><select id="a-s"></select><label>L'objet utilisé</label><select id="a-w"></select><label>Le lieu</label><select id="a-l"></select>
+ <div class="fb" id="afb"></div><button class="btn" id="ago" type="button" style="width:100%">Accuser</button></div></div></div>
+
+<div class="reveal" id="reveal"><div class="tx" id="revtx"></div></div>
+
+<script>
+"use strict";
+const fr=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const ROOMS=[
+ {seq:"Séquence 1 · Rappels",titre:"Le sas d'entrée",col:"#38bdf8",
+  intro:"Le sas se referme derrière vous. Sur la porte, un schéma du Professeur Giro et un cadenas à un chiffre.",
+  fig:`<svg viewBox="0 0 300 200"><polygon points="40,160 40,50 220,160" fill="#38bdf822" stroke="#38bdf8" stroke-width="3"/><path d="M40,145h15v15" fill="none" stroke="#38bdf8" stroke-width="2"/><text x="22" y="110" fill="#fff" font-size="15">AB = 9 cm</text><text x="95" y="182" fill="#fff" font-size="15">BC = 12 cm</text><text x="150" y="95" fill="#fde68a" font-size="15">AC = ?</text><text x="30" y="45" fill="#fff" font-size="16">A</text><text x="24" y="172" fill="#fff" font-size="16">B</text><text x="224" y="175" fill="#fff" font-size="16">C</text></svg>`,
+  steps:[
+   {q:"Le triangle ABC est rectangle en B. Calcule la longueur AC (en cm).",ans:15,unit:"cm",
+    h:["Dans un triangle rectangle, quel est le côté le plus long, et quelle égalité relie les trois côtés ?","AC² = AB² + BC² = 81 + 144 = 225."],sol:"Triangle rectangle en B : AC² = AB² + BC² = 9² + 12² = 81 + 144 = 225, donc AC = 15 cm."},
+   {q:`Le cadenas affiche N = ${fr(2,5)} × AC − 3 + (−2) × (−2). Calcule N.`,ans:7,digit:true,
+    h:["Respecte les priorités : multiplications d'abord. Moins par moins donne plus.",`${fr(2,5)} × 15 = 6 et (−2) × (−2) = +4.`],sol:"N = 2/5 × 15 − 3 + 4 = 6 − 3 + 4 = 7."}]},
+ {seq:"Séquence 2 · Théorème de Thalès",titre:"La salle des miroirs",col:"#34d399",
+  intro:"Des rayons laser croisent la pièce. Giro a laissé un plan : (MN) est parallèle à (BC). Il faut trouver les longueurs manquantes.",
+  fig:`<svg viewBox="0 0 300 210"><polygon points="150,20 40,185 260,185" fill="#34d39914" stroke="#34d399" stroke-width="3"/><line x1="95" y1="102" x2="205" y2="102" stroke="#fde68a" stroke-width="3"/><text x="145" y="14" fill="#fff" font-size="16">A</text><text x="68" y="106" fill="#fff" font-size="16">M</text><text x="208" y="106" fill="#fff" font-size="16">N</text><text x="22" y="195" fill="#fff" font-size="16">B</text><text x="262" y="195" fill="#fff" font-size="16">C</text><text x="95" y="60" fill="#fff" font-size="13">AM = 2</text><text x="20" y="150" fill="#fff" font-size="13">AB = 8</text><text x="190" y="60" fill="#fff" font-size="13">AN = 3</text><text x="125" y="95" fill="#fde68a" font-size="13">MN = 2,5</text></svg>`,
+  note:"M ∈ [AB], N ∈ [AC], (MN) // (BC). Longueurs en cm.",
+  steps:[
+   {q:"Calcule AC (en cm).",ans:12,unit:"cm",h:["Écris l'égalité de Thalès : AM/AB = AN/AC = MN/BC.","AM/AB = 2/8 = 1/4, donc AC = 4 × AN."],sol:"AM/AB = AN/AC donc AC = AN × AB / AM = 3 × 8 / 2 = 12 cm."},
+   {q:"Calcule BC (en cm).",ans:10,unit:"cm",h:["Utilise le rapport 2/8 = 1/4 avec MN et BC.","BC = 4 × MN."],sol:"BC = MN × AB / AM = 2,5 × 8 / 2 = 10 cm."},
+   {q:"Le cadenas affiche AC − BC.",ans:2,digit:true,h:["Tu as déjà les deux longueurs."],sol:"AC − BC = 12 − 10 = 2."}]},
+ {seq:"Séquence 3 · Calcul littéral (développement)",titre:"Le bureau chiffré",col:"#fbbf24",
+  intro:"Sur le tableau noir, un calcul effacé à moitié. La clé du tiroir est un nombre qui dépend de x.",
+  fig:`<svg viewBox="0 0 300 150"><rect x="8" y="8" width="284" height="134" rx="8" fill="#10281c" stroke="#a16207" stroke-width="6"/><text x="150" y="62" fill="#fff" font-size="21" text-anchor="middle" font-family="Georgia,serif">B = (x + 4)(x − 1) − x²</text><text x="150" y="105" fill="#fde68a" font-size="17" text-anchor="middle" font-family="Georgia,serif">B = a x + b ?</text></svg>`,
+  steps:[
+   {q:"Développe et réduis B : B = a x + b. Donne a.",ans:3,h:["Double distributivité : (x + 4)(x − 1) = x·x + x·(−1) + 4·x + 4·(−1).","x² − x + 4x − 4 − x² : les x² disparaissent."],sol:"B = x² − x + 4x − 4 − x² = 3x − 4, donc a = 3."},
+   {q:"Donne b.",ans:-4,h:["Le terme sans x."],sol:"b = −4."},
+   {q:"Le cadenas affiche la valeur de B quand x = 3.",ans:5,digit:true,h:["Remplace x par 3 dans 3x − 4."],sol:"B = 3 × 3 − 4 = 5."}]},
+ {seq:"Séquence 4 · Fonctions : notions",titre:"La salle des machines",col:"#fb923c",
+  intro:"Une machine affiche des valeurs. Un tableau de la fonction f, effacé en partie, et un levier qui attend un nombre.",
+  fig:`<svg viewBox="0 0 300 120"><text x="150" y="30" fill="#fff" font-size="19" text-anchor="middle" font-family="Georgia,serif">f(x) = x² − 4x + 1</text><foreignObject x="0" y="40" width="300" height="80"><div xmlns="http://www.w3.org/1999/xhtml" style="color:#fff;font:13px system-ui"><table style="border-collapse:collapse;margin:auto"><tr><th style="border:1px solid #fff6;padding:2px 8px">x</th><td style="border:1px solid #fff6;padding:2px 8px">−1</td><td style="border:1px solid #fff6;padding:2px 8px">0</td><td style="border:1px solid #fff6;padding:2px 8px">1</td><td style="border:1px solid #fff6;padding:2px 8px">2</td><td style="border:1px solid #fff6;padding:2px 8px">3</td><td style="border:1px solid #fff6;padding:2px 8px">4</td></tr><tr><th style="border:1px solid #fff6;padding:2px 8px">f(x)</th><td style="border:1px solid #fff6;padding:2px 8px">6</td><td style="border:1px solid #fff6;padding:2px 8px">1</td><td style="border:1px solid #fff6;padding:2px 8px">−2</td><td style="border:1px solid #fff6;padding:2px 8px">−3</td><td style="border:1px solid #fff6;padding:2px 8px">−2</td><td style="border:1px solid #fff6;padding:2px 8px">1</td></tr></table></div></foreignObject></svg>`,
+  steps:[
+   {q:"Quel est l'antécédent de −3 par f ? On le note x₀.",ans:2,h:["Un antécédent de −3 est un nombre dont l'image est −3 : cherche −3 dans la deuxième ligne du tableau.","Lis la valeur de x au-dessus."],sol:"f(2) = 4 − 8 + 1 = −3, donc x₀ = 2."},
+   {q:"Le levier affiche f(x₀ + 3). Calcule cette image.",ans:6,digit:true,h:["x₀ + 3 vaut 5 : cette valeur n'est pas dans le tableau, il faut utiliser la formule.","f(5) = 5² − 4 × 5 + 1."],sol:"f(5) = 25 − 20 + 1 = 6."}]},
+ {seq:"Séquence 5 · Réciproque et contraposée de Thalès",titre:"Le couloir des verrous",col:"#f472b6",
+  intro:"Six verrous, six triangles. Dans chacun, M est sur [AB] et N sur [AC] (A, M, B et A, N, C alignés dans le même ordre). Seuls certains plans ont (MN) parallèle à (BC).",
+  fig:`<div style="padding:12px;color:#fff"><div class="cases">
+   <div><b>Verrou 1</b> : AM = 6 ; AB = 9 ; AN = 8 ; AC = 12</div>
+   <div><b>Verrou 2</b> : AM = 2 ; AB = 5 ; AN = 3 ; AC = 7</div>
+   <div><b>Verrou 3</b> : AM = 1,5 ; AB = 6 ; AN = 2 ; AC = 8</div>
+   <div><b>Verrou 4</b> : AM = 4 ; AB = 10 ; AN = 5 ; AC = 12,5</div>
+   <div><b>Verrou 5</b> : AM = 5 ; AB = 7 ; AN = 6 ; AC = 8</div>
+   <div><b>Verrou 6</b> : AM = 2,4 ; AB = 6 ; AN = 4 ; AC = 10</div></div><div style="font-size:.9rem;color:#fbcfe8">Longueurs en cm.</div></div>`,
+  steps:[
+   {q:"Calcule AM/AB et AN/AC pour chaque verrou. Pour combien de verrous les droites (MN) et (BC) sont-elles parallèles ? Ce nombre est le chiffre du cadenas.",ans:4,digit:true,
+    h:["Compare les deux quotients : s'ils sont égaux (et les points dans le même ordre), c'est la réciproque de Thalès ; s'ils sont différents, c'est la contraposée.","Verrou 2 : 2/5 = 0,4 et 3/7 ≈ 0,43. Verrou 5 : 5/7 et 6/8 = 3/4 : produits en croix 5 × 8 = 40 et 7 × 6 = 42."],
+    sol:"V1 : 6/9 = 2/3 et 8/12 = 2/3 → parallèles. V2 : 2/5 = 0,4 ≠ 3/7 → non. V3 : 1,5/6 = 1/4 et 2/8 = 1/4 → parallèles. V4 : 4/10 = 0,4 et 5/12,5 = 0,4 → parallèles. V5 : 5/7 ≠ 6/8 (40 ≠ 42) → non. V6 : 2,4/6 = 0,4 et 4/10 = 0,4 → parallèles. Réponse : 4 verrous."}]},
+ {seq:"Séquence 6 · Statistiques",titre:"La salle des archives",col:"#a78bfa",
+  intro:"Dans le dernier tiroir, la liste des durées (en minutes) de 9 expériences du Professeur Giro. Le coffre veut un calcul sur cette série.",
+  fig:`<div style="padding:16px;color:#fff;text-align:center"><div style="font-size:.85rem;color:#c4b5fd">Durées des 9 expériences (min)</div><div style="font:800 1.5rem ui-monospace,monospace;margin:8px 0;letter-spacing:.08em">9 · 2 · 13 · 7 · 5 · 15 · 4 · 7 · 10</div></div>`,
+  steps:[
+   {q:"Calcule l'étendue de la série.",ans:13,h:["Étendue = plus grande valeur − plus petite valeur."],sol:"15 − 2 = 13."},
+   {q:"Calcule la moyenne de la série.",ans:8,h:["Additionne les 9 valeurs, puis divise par 9.","La somme vaut 72."],sol:"(9+2+13+7+5+15+4+7+10) ÷ 9 = 72 ÷ 9 = 8."},
+   {q:"Calcule la médiane de la série.",ans:7,h:["Il faut d'abord ranger les valeurs dans l'ordre croissant.","Série ordonnée : 2 ; 4 ; 5 ; 7 ; 7 ; 9 ; 10 ; 13 ; 15. Quelle est la valeur centrale ?"],sol:"9 valeurs, la médiane est la 5ᵉ : 7."},
+   {q:"Le coffre affiche moyenne − médiane.",ans:1,digit:true,h:["Tu as déjà les deux nombres."],sol:"8 − 7 = 1."}]}
+];
+/* --- habillage Cluedo / Noël (les énoncés et réponses ci-dessus sont ceux des séquences 1 à 6) --- */
+const THEME=[
+ {titre:"Le hall aux armures",col:"#7aa2ff",win:[40,265],intro:"La porte claque derrière vous. Dans le hall, une armure tient un plan de la maison, déchiré. Pour ouvrir la porte de l'office, il faut d'abord le décoder.",
+  clue:"Mme Houx n'a pas quitté la table du réveillon : douze témoins. Elle est innocente. Et la guirlande électrique est toujours branchée, intacte.",out:["s0","w0"]},
+ {titre:"Le salon des miroirs",col:"#6ee7a0",win:[290,265],intro:"Des faisceaux de bougies se reflètent à l'infini. Quelqu'un a griffonné un plan de triangles sur la glace.",
+  clue:"Mlle Flocon figure sur la photo de minuit, au bras du maire. Elle ne peut pas être la coupable.",out:["s3"]},
+ {titre:"Le bureau du notaire",col:"#f4c95d",win:[540,265],intro:"Sur le bureau, le testament du Père Noël… et un calcul à moitié effacé. Le tiroir ne s'ouvre qu'avec la bonne valeur.",
+  clue:"Le Dr Sapin a signé le registre de l'hôpital à 23 h 58 : il n'était pas au manoir.",out:["s2"]},
+ {titre:"La salle des horloges",col:"#ff9f5a",win:[40,130],intro:"Tic. Tac. Toutes les horloges sonnent à des heures différentes. Un tableau de valeurs est gravé dans le cadran.",
+  clue:"La poussière du grand salon est intacte, et le pique de houx est toujours planté dans la couronne de la porte.",out:["l3","w3"]},
+ {titre:"La bibliothèque aux verrous",col:"#ff7aa8",win:[290,130],intro:"Six livres sont verrouillés, chacun avec son triangle. Seuls certains verrous cachent un passage secret.",
+  clue:"L'orangerie est fermée de l'intérieur depuis trois jours, et la canne en sucre d'orge, intacte, fond dans une assiette du buffet.",out:["l2","w2"]},
+ {titre:"Les archives du sous-sol",col:"#b08cff",win:[540,130],intro:"Il fait froid. Un registre des durées de neuf visites nocturnes est resté ouvert sur le pupitre.",
+  clue:"La cave : verrou rouillé, toiles d'araignées intactes. Personne n'y est descendu. Il ne reste qu'un nom, qu'un objet, qu'un lieu.",out:["l0"]}];
+ROOMS.forEach((r,i)=>Object.assign(r,THEME[i]));
+const CARDS={s:["Mme Houx","Colonel Gui","Dr Sapin","Mlle Flocon"],w:["Guirlande électrique","Casse-noisettes","Canne en sucre d'orge","Pique de houx"],l:["Cave","Grenier","Orangerie","Grand salon"]};
+const WHO={s:1,w:1,l:1}; // coupable : Colonel Gui, casse-noisettes, grenier
+const INTRO=[[4300,"Réveillon de Noël, <b>minuit moins le quart</b>. Le manoir Giro est coupé du monde par la neige."],[4600,"Un cri. Puis le silence. Le <b>Père Noël</b> a disparu, juste avant la distribution des cadeaux."],[4600,"Quatre invités. Quatre objets suspects. Quatre lieux possibles. <b>Un seul coupable.</b>"],[4400,"Chaque salle cache une énigme de maths. Chaque énigme, un indice."],[3800,"Vous avez 45 minutes avant le dernier coup de minuit…"]];
+
+const $=s=>document.querySelector(s),wait=ms=>new Promise(r=>setTimeout(r,ms));
+/* --- sons --- */
+let audio=null,muted=false,voix=false,drone=null,beat=null;
+function ac(){if(!audio){const C=window.AudioContext||window.webkitAudioContext;if(C)audio=new C()}if(audio&&audio.state==="suspended")audio.resume();return audio}
+function tone(f,d,type="sine",v=.1,t0=0){const a=ac();if(!a||muted)return;const o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.value=f;const t=a.currentTime+t0;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(a.destination);o.start(t);o.stop(t+d+.05)}
+function noise(d,v=.15,fq=600){const a=ac();if(!a||muted)return;const b=a.createBuffer(1,a.sampleRate*d,a.sampleRate),x=b.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=(Math.random()*2-1)*(1-i/x.length);const s=a.createBufferSource(),g=a.createGain(),f=a.createBiquadFilter();f.type="lowpass";f.frequency.value=fq;g.gain.value=v;s.buffer=b;s.connect(f).connect(g).connect(a.destination);s.start()}
+const fx={ok(){tone(523,.3,"triangle",.1);tone(659,.3,"triangle",.1,.12);tone(784,.6,"triangle",.1,.24)},ko(){tone(90,.4,"sawtooth",.1);tone(96,.4,"sawtooth",.08,.04)},
+ thunder(){noise(2.5,.3,300);tone(40,2.5,"sawtooth",.12)},creak(){tone(180,.5,"sawtooth",.03);tone(150,.7,"sawtooth",.03,.2)},
+ bell(){[1318,1760,1568,1046].forEach((f,i)=>tone(f,1.4,"sine",.1,i*.3))},click(){noise(.06,.2,2000);tone(1600,.05,"square",.04)}};
+function startAmbience(){const a=ac();if(!a||drone)return;const g=a.createGain();g.gain.value=muted?0:.05;const f=a.createBiquadFilter();f.type="lowpass";f.frequency.value=300;[49,49.5,73.4,98.6].forEach(fr=>{const o=a.createOscillator();o.type="sawtooth";o.frequency.value=fr;o.connect(f);o.start()});f.connect(g).connect(a.destination);drone=g;
+ let n=0;beat=setInterval(()=>{if(muted||!debut)return;const prog=Math.min(1,(Date.now()-debut)/(45*60e3));const p=Math.max(500,1100-600*prog);tone(55,.18,"sine",.09+.1*prog);tone(50,.2,"sine",.06+.08*prog,.22)},1100)}
+function dire(h){$("#sub").innerHTML=h;if(voix&&window.speechSynthesis){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(h.replace(/<[^>]+>/g,""));u.lang="fr-FR";u.rate=.9;u.pitch=.8;speechSynthesis.speak(u)}}
+$("#mute").onclick=()=>{muted=!muted;$("#mute").textContent=muted?"🔇 Son":"🔊 Son";if(drone)drone.gain.value=muted?0:.05};
+$("#voix").onclick=()=>{voix=!voix;$("#voix").style.borderColor=voix?"#f4c95d":"";if(!voix&&window.speechSynthesis)speechSynthesis.cancel()};
+
+/* --- neige + éclairs --- */
+let noel=false;
+(function(){const c=$("#snow"),x=c.getContext("2d");let F=[];function fit(){c.width=innerWidth;c.height=innerHeight;F=Array.from({length:160},()=>({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*2.2+.5,v:Math.random()*.9+.3,d:Math.random()*6}))}fit();addEventListener("resize",fit);
+ (function loop(t){x.clearRect(0,0,c.width,c.height);x.fillStyle=noel?"#ffe9a8":"#fff";F.forEach(f=>{f.y+=f.v;f.x+=Math.sin(t/1500+f.d)*.4;if(f.y>c.height){f.y=-5;f.x=Math.random()*c.width}x.globalAlpha=.35+f.r/5;x.beginPath();x.arc(f.x,f.y,f.r,0,7);x.fill()});requestAnimationFrame(loop)})(0)})();
+async function eclair(){const f=$("#flash");for(const o of [.7,0,.5,0]){f.style.opacity=o;await wait(70)}fx.thunder()}
+setInterval(()=>{if(!noel&&started&&Math.random()<.35)eclair()},14000);
+setInterval(()=>{if(!noel&&started&&Math.random()<.3)fx.creak()},9000);
+
+/* --- plan du manoir (SVG) --- */
+function buildMap(){
+ const win=(i)=>{const r=ROOMS[i],[x,y]=r.win;return `<g class="rm" data-i="${i}" tabindex="0" role="button" aria-label="Salle ${i+1} : ${r.titre}">
+  <rect x="${x}" y="${y}" width="220" height="115" fill="#1a0e08" stroke="#3a2415" stroke-width="3"/>
+  <rect class="lamp" x="${x+6}" y="${y+6}" width="208" height="103" fill="${r.col}" opacity=".6" style="animation-delay:${i*.7}s"/>
+  <path d="M${x+110},${y}v115M${x},${y+57}h220" stroke="#120804" stroke-width="5"/>
+  <text x="${x+110}" y="${y+104}" text-anchor="middle" font-size="14" fill="#fff" font-family="Georgia" stroke="#0008" stroke-width="3" paint-order="stroke">${i+1}. ${r.titre}</text>
+  <text class="ck" x="${x+205}" y="${y+24}" text-anchor="end" font-size="22" fill="#6ee7a0" stroke="#000" stroke-width="3" paint-order="stroke"></text>
+  <rect class="hit" x="${x}" y="${y}" width="220" height="115"/></g>`};
+ const trees=[60,740,700].map((x,k)=>`<g transform="translate(${x},${460-k*0}) scale(${1.1-k*.12})"><polygon points="0,-110 -40,-20 40,-20" fill="#0d2a1a"/><polygon points="0,-70 -55,20 55,20" fill="#0b2216"/>${[[-10,-60],[14,-30],[-24,-4],[26,6],[0,-90]].map(([a,b],j)=>`<circle cx="${a}" cy="${b}" r="4" fill="${["#ff3b3b","#ffd84a","#6aa7ff","#ff7ad9"][j%4]}"><animate attributeName="opacity" values="1;.2;1" dur="${1.2+j*.4}s" repeatCount="indefinite"/></circle>`).join("")}</g>`).join("");
+ $("#mapsvg").innerHTML=`<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a0f24"/><stop offset="1" stop-color="#241022"/></linearGradient></defs>
+ <rect width="800" height="520" fill="url(#sky)"/><circle cx="690" cy="55" r="30" fill="#f3ecdc"/><circle cx="702" cy="48" r="26" fill="#0a0f24" opacity=".85"/>
+ <polygon points="15,110 400,25 785,110" fill="#1b1016" stroke="#3a2415" stroke-width="3"/><rect x="620" y="38" width="30" height="55" fill="#1b1016" stroke="#3a2415"/>
+ <rect x="15" y="110" width="770" height="300" fill="#26150d" stroke="#3a2415" stroke-width="3"/>
+ ${[0,1,2,3,4,5].map(win).join("")}
+ <rect x="360" y="395" width="80" height="22" fill="#0d0508"/>
+ <rect x="0" y="410" width="800" height="110" fill="#d8e2ee"/><rect x="0" y="410" width="800" height="110" fill="#05030a" opacity=".62"/>
+ ${trees}
+ <g id="shadow" opacity="0"><ellipse cx="0" cy="0" rx="9" ry="12" fill="#000"/><rect x="-12" y="10" width="24" height="40" rx="8" fill="#000"/><animate attributeName="opacity" values="0;0;.95;0;0" dur="9s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="translate" values="150,320;150,320;175,320;200,320;200,320" dur="9s" repeatCount="indefinite"/></g>
+ <g><path d="M-60,380 q30,-18 60,0 t60,0" fill="none" stroke="#fff" stroke-opacity=".15" stroke-width="30"><animateTransform attributeName="transform" type="translate" values="0,0;900,0" dur="26s" repeatCount="indefinite"/></path></g>`;
+ document.querySelectorAll(".rm").forEach(g=>{const i=+g.dataset.i;g.onclick=()=>ouvrir(i);g.onkeydown=e=>{if(e.key==="Enter"||e.key===" ")ouvrir(i)}});
+}
+/* --- carnet --- */
+let out=new Set(),solved=Array(6).fill(false),started=false,debut=0,cur=0,nbInd=0;
+function carnet(){for(const k of "swl")$("#c-"+k).innerHTML=CARDS[k].map((n,j)=>`<span class="chip ${out.has(k+j)?"out":""}">${n}</span>`).join("");
+ $("#nres").textContent=solved.filter(Boolean).length;$("#acc").disabled=solved.filter(Boolean).length<6;
+ document.querySelectorAll(".rm").forEach(g=>{const d=solved[+g.dataset.i];g.classList.toggle("done",d);g.querySelector(".ck").textContent=d?"✔":""})}
+function addClue(i){const li=document.createElement("li");li.className="new";li.innerHTML=`<b>Salle ${i+1}.</b> ${ROOMS[i].clue}`;$("#clues").appendChild(li);ROOMS[i].out.forEach(c=>out.add(c))}
+
+/* --- film d'intro --- */
+let skipI=false;
+async function lancer(){ac();startAmbience();started=true;$("#s-titre").classList.remove("on");$("#s-map").classList.add("on");buildMap();carnet();
+ document.body.classList.add("cine");$("#skip").hidden=false;await wait(1500);eclair();await wait(1800);
+ for(let i=0;i<INTRO.length&&!skipI;i++){dire(INTRO[i][1]);if(i==1)fx.creak();for(let t=0;t<INTRO[i][0]&&!skipI;t+=100)await wait(100)}
+ if(window.speechSynthesis)speechSynthesis.cancel();dire("");$("#skip").hidden=true;document.body.classList.remove("cine");debut=Date.now();setInterval(tickClock,1000);
+}
+$("#go").onclick=lancer;$("#skip").onclick=()=>{skipI=true};
+function tickClock(){const s=45*60-(((Date.now()-debut)/1000)|0),a=Math.abs(s),c=$("#clock");
+ c.textContent=(s<0?"+":"")+String(a/60|0).padStart(2,"0")+":"+String(a%60).padStart(2,"0");if(s<=0&&!c.classList.contains("late")){c.classList.add("late");dire("<b>Minuit a sonné.</b> Le Père Noël compte sur vous, continuez…");fx.bell();eclair();setTimeout(()=>dire(""),6000)}}
+
+/* --- une salle --- */
+const norm=s=>s.trim().toLowerCase().replace(/\s+/g,"").replace(",",".").replace("−","-").replace(/(cm|min)$/,"");
+const val=s=>{s=norm(s);return /^-?\d+(\.\d+)?$/.test(s)?Number(s):NaN};
+function ouvrir(i){if(!debut)return;cur=i;const R=ROOMS[i];fx.creak();
+ $("#modal").style.setProperty("--rc",R.col);
+ $("#rscene").style.setProperty("--rc",R.col);
+ $("#rscene").innerHTML=`<div class="deco">${["π","√","x²","∑","%","?","7","="].map((s,k)=>`<i style="left:${6+k*12}%;animation-delay:${k*.8}s">${s}</i>`).join("")}</div><div style="padding:10px 14px"><div style="color:${R.col};font:700 .75rem system-ui;letter-spacing:.1em;text-transform:uppercase">Salle ${i+1} · ${R.seq}</div><h2 style="margin:2px 0 6px;font:800 1.3rem Georgia;color:#fff">${R.titre}</h2><p style="margin:0 0 8px;color:#cdbfa9;font-style:italic">${R.intro}</p></div>${R.fig}`;
+ $("#rpanel").innerHTML=`<button class="close" id="rx" type="button">✕ Sortir</button><h2>🔒 Cadenas de la salle</h2>${R.note?`<p style="margin:0 0 6px;font-size:.88rem;color:#a7f3d0">${R.note}</p>`:""}`+R.steps.map((s,k)=>`<div class="step ${k&&!solved[i]?"lock":""} ${solved[i]?"done":""}" id="st${k}"><label>${k+1}. ${s.q}</label><div class="ans"><input id="in${k}" inputmode="decimal" autocomplete="off" aria-label="Réponse ${k+1}" ${solved[i]?`value="${s.ans}" disabled`:""}><button type="button" data-k="${k}" ${solved[i]?"disabled":""}>Valider</button></div><div class="fb" id="fb${k}"></div>${solved[i]?"":`<div class="hint"><button type="button" data-h="${k}">💡 Indice (−1 min)</button><span id="hn${k}"></span></div>`}</div>`).join("");
+ $("#rprof").innerHTML="<b>Corrigé (professeur) :</b><br>"+R.steps.map((s,k)=>`${k+1}. ${s.sol}`).join("<br>");
+ $("#modal").classList.add("on");dire("");
+ $("#rx").onclick=fermer;
+ $("#rpanel").querySelectorAll("button[data-k]").forEach(b=>b.onclick=()=>verif(+b.dataset.k));
+ $("#rpanel").querySelectorAll("input").forEach((el,k)=>el.addEventListener("keydown",e=>{if(e.key==="Enter")verif(k)}));
+ $("#rpanel").querySelectorAll("button[data-h]").forEach(b=>b.onclick=()=>indice(+b.dataset.h,b));
+ const f=$("#in0");if(f&&!f.disabled)f.focus();
+}
+function fermer(){$("#modal").classList.remove("on")}
+function indice(k,b){const S=ROOMS[cur].steps[k],n=b.dataset.n|0;if(n>=S.h.length)return;b.dataset.n=n+1;nbInd++;debut-=60000;$("#hn"+k).innerHTML+=`<p>💡 ${S.h[n]}</p>`}
+async function verif(k){
+ const R=ROOMS[cur],S=R.steps[k],inp=$("#in"+k),fb=$("#fb"+k),v=val(inp.value);
+ if(Math.abs(v-S.ans)<1e-9){fx.ok();fb.className="fb ok";fb.textContent="✔ Le cadenas cède.";inp.disabled=true;$("#st"+k).classList.add("done");
+  const nx=$("#st"+(k+1));
+  if(nx){nx.classList.remove("lock");$("#in"+(k+1)).focus()}
+  else{solved[cur]=true;fx.click();addClue(cur);carnet();fb.innerHTML="🔓 Un indice est ajouté à ton carnet !";await wait(2200);fermer();
+   if(cur==5||solved.every(Boolean))dire("<b>Tout est dans le carnet.</b> Il est temps de désigner le coupable.");else dire("Un indice de plus… <b>mais la nuit n'est pas finie.</b>");setTimeout(()=>dire(""),5000)}
+ }else{fx.ko();fb.className="fb ko";fb.textContent=isNaN(v)?"Écris un nombre (ex. 12 ou 2,5).":"✘ Rien ne bouge… vérifie ton calcul.";const p=inp.closest(".step");p.classList.remove("shake");void p.offsetWidth;p.classList.add("shake")}
+}
+
+/* --- accusation et dénouement --- */
+$("#acc").onclick=()=>{for(const k of "swl")$("#a-"+k).innerHTML=CARDS[k].map((n,j)=>`<option value="${j}">${n}</option>`).join("");$("#afb").textContent="";$("#accm").classList.add("on")};
+$("#acx").onclick=()=>$("#accm").classList.remove("on");
+$("#ago").onclick=async()=>{
+ const g={s:+$("#a-s").value,w:+$("#a-w").value,l:+$("#a-l").value};
+ const ok=["s","w","l"].filter(k=>g[k]===WHO[k]).length;
+ if(ok<3){fx.ko();eclair();$("#afb").className="fb ko";$("#afb").textContent=`✘ ${ok} élément${ok>1?"s":""} sur 3 exact${ok>1?"s":""}. Relis ton carnet : il ne doit rester qu'une carte non barrée par catégorie.`;return}
+ $("#accm").classList.remove("on");const s=((Date.now()-debut)/1000)|0,m=s/60|0;
+ const R=$("#reveal");R.classList.add("on");const T=$("#revtx");
+ T.innerHTML="<p>Le silence tombe sur le manoir…</p>";fx.creak();await wait(3000);
+ T.innerHTML="<p>Le <b style='color:#ff6b6b'>Colonel Gui</b> recule, le <b>casse-noisettes</b> tremble dans sa main.</p><p>Il s'est caché au <b>grenier</b>, avec le Père Noël ligoté sur sa chaise…</p>";eclair();await wait(6500);
+ noel=true;R.classList.add("noel");fx.bell();
+ T.innerHTML=`<h2>🎄 Joyeux Noël !</h2><p>Grâce à vous, le Père Noël est libre. Il rit, les cloches sonnent, et la neige se remet à briller.</p><p style="font-size:1rem;color:#cdbfa9">Enquête résolue en <b style="color:#f4c95d">${m} min ${String(s%60).padStart(2,"0")} s</b> (${nbInd} indice${nbInd>1?"s":""}, 1 min chacun).<br>Scénario, énigmes et réalisation : GiroMaths. Sons synthétisés dans le navigateur.</p><button class="btn g" onclick="location.reload()">↻ Rejouer</button>`;
+};
+if(/[?&]prof/.test(location.search)){document.body.classList.add("prof");$("#profall").innerHTML="<b>Corrigé (professeur) : coupable Colonel Gui, casse-noisettes, grenier.</b><br>"+ROOMS.map((r,i)=>`Salle ${i+1} : `+r.steps.map(s=>s.ans).join(" ; ")).join("<br>")}
+</script>
+</body>
+</html>
