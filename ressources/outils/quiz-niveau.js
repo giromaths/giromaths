@@ -13,7 +13,7 @@ function pick(v){n=v;$("custom").value=v;maj();}
 document.addEventListener("DOMContentLoaded",function(){
   $("seqs").innerHTML=P.seqs.map(function(t,i){var c=P.pool.filter(function(p){return p[0]===i;}).length;
     return '<label class="sq"><input type="checkbox" value="'+i+'" checked> <span>S'+(i+1)+' · '+t+' <small>('+c+' questions)</small></span></label>';}).join("");
-  $("nb").innerHTML=[5,10,15,20,30].map(function(v){return '<button type="button" data-n="'+v+'">'+v+'</button>';}).join("")+
+  $("nb").innerHTML=[5,10,15,20,30,50,100].map(function(v){return '<button type="button" data-n="'+v+'">'+v+'</button>';}).join("")+
     '<button type="button" data-n="all">Toutes</button> <label>ou : <input type="number" id="custom" min="1" value="10"></label>';
   $("seqs").addEventListener("change",maj);
   $("nb").addEventListener("click",function(e){var b=e.target.closest("button");if(b)pick(b.dataset.n==="all"?dispo().length:+b.dataset.n);});

@@ -33,4 +33,40 @@ const med=a=>{a=[...a].sort((x,y)=>x-y);const m=a.length;return m%2?a[(m-1)/2]:(
 eq(med([13,16,17,5,4,5,7,59,12]),12,"médiane 9");eq(med([13,6,19,7,15,14]),13.5,"médiane 6");
 const notes=[7,12,13,6,7,17,11,20,9,9,10,9,11,12,14,10,13,10,11,10];assert.strictEqual(notes.filter(x=>x===10).length,4);assert.strictEqual(new Set(notes).size,10);assert.strictEqual(notes.length,20);
 eq(19+37+46,102,"ECC");
+// questions supplémentaires (quiz par niveau) : structure + calculs
+for(const niv of ["6eme","3eme"]){const E=require("./data-extra-"+niv+".js"),dirs=require("./data-"+niv+".js").map(s=>s.dir);
+  assert.deepStrictEqual(Object.keys(E),dirs,niv+" : mêmes séquences");
+  for(const d of dirs){assert.strictEqual(E[d].length,10,d+" : 10 questions en plus");
+    const base=require("./data-"+niv+".js").find(s=>s.dir===d).q.map(q=>q[0]);
+    E[d].forEach((q,i)=>{const id=d+" extra Q"+(i+1);
+      assert(q.length===4&&q[2].length===3&&q[3],id+" : format");
+      const all=[q[1]].concat(q[2]);assert.strictEqual(new Set(all).size,4,id+" : 4 réponses différentes");
+      all.forEach(a=>assert((a.match(/\{/g)||[]).length===(a.match(/\}/g)||[]).length,id+" : accolades"));
+      assert(!base.includes(q[0]),id+" : doublon avec le quiz de séquence");n+=1;});}}
+const r1=x=>Math.round(x*10)/10,rad=a=>a*Math.PI/180;
+// 6e supplémentaires
+eq(8*37*125,37000,"8×37×125");eq(7000-2345,4655,"7000−2345");eq(8.5-3.27,5.23,"8,5−3,27");eq(45.6-9.99,35.61,"45,6−9,99");eq(98.7-30.2,68.5,"og");
+eq(3*2.4,7.2,"pommes");eq(6*1.5,9,"bouteilles");eq(12.5*8,100,"12,5×8");eq(.06*5,.3,"0,06×5");eq(3.2*.5,1.6,"3,2×0,5");eq(.0042*1000,4.2,"0,0042×1000");
+eq(180-90-25,65,"C");eq((180-30)/2,75,"base 30");eq(6+6+5,17,"périmètre");eq(135-40*3,15,"cars");eq(200-15*13,5,"livre");
+assert.strictEqual(47%5,2);assert.strictEqual((47-2)/5,9);assert.strictEqual(100%12,4);assert.strictEqual(Math.floor(100/12),8);
+assert([1235].every(x=>x%5===0)&&[1234,1236,1232].every(x=>x%5));assert(2451%3===0&&[2452,2453,2455].every(x=>x%3));assert(3270%10===0&&[3207,3727,3072].every(x=>x%10));
+assert.strictEqual(7*8,56);assert(3+4<8&&4+4>7&&5+6>7&&3+3>3);
+// 3e supplémentaires
+eq(-12/4,-3,"÷");eq(-4+9,5,"relatifs");eq(2/3+1/4,11/12,"2/3+1/4");eq(3/5*10/9,2/3,"3/5×10/9");eq(Math.hypot(5,12),13,"5-12-13");eq(Math.sqrt(100-36),8,"AC");
+assert(8*8!==5*5+6*6);eq(2-3*-4,14,"2−3×(−4)");eq(18/24,3/4,"simpl.");
+eq(2*7.5/5,3,"MN");eq(3*10/4,7.5,"AN");eq(4*6/3,8,"DE");eq(.4*10,4,"MN 0,4");eq(6*4/8,3,"x");eq(2*12/5,4.8,"x2");eq(1.8*10/2,9,"arbre");
+eq(2*2+3*(2-0),10,"id"); // sentinelle
+const dev=(f,g,x)=>eq(f(x),g(x),"développement");
+[-3,0,1.5,4,7].forEach(x=>{dev(x=>(x+3)*(x-2),x=>x*x+x-6,x);dev(x=>(x-5)**2,x=>x*x-10*x+25,x);dev(x=>(x+6)*(x-6),x=>x*x-36,x);
+  dev(x=>(2*x+5)**2,x=>4*x*x+20*x+25,x);dev(x=>3*x*(2*x-4),x=>6*x*x-12*x,x);dev(x=>2*(x+1)-3*(x-4),x=>-x+14,x);dev(x=>x*(x-3),x=>x*x-3*x,x);dev(x=>5*(x+2),x=>5*x+10,x);});
+eq(101**2,10201,"101²");eq(51*49,2499,"51×49");
+eq(3*4-1,11,"f(4)");eq((11-5)/2,3,"antécédent");eq(2*(0-3)+5,-1,"f(0)");eq(2*3+1,7,"f(3)");eq(4*-2+1,-7,"f(−2)");
+eq(6/9,8/12,"Thalès réc.");assert(3/5!==4/7);eq(4+2,6,"AM");eq(8*15/10,12,"AN réc.");eq(2.5/5,3/6,"0,5");eq(4.5/6,.75,"0,75");assert(5*16===8*10);
+eq((8+12+10+14+6)/5,10,"moy");const med2=a=>{a=[...a].sort((x,y)=>x-y);const m=a.length;return m%2?a[(m-1)/2]:(a[m/2-1]+a[m/2])/2;};
+eq(med2([3,9,4,7,5]),5,"méd");eq(19-5,14,"étendue");eq(6/24,.25,"25 %");eq((2*10+3*14)/5,12.4,"pondérée");eq(med2([2,4,8,10]),6,"méd 4");eq(5+12+8+3,28,"eff.");eq(4+6,10,"ECC");
+eq(3/5,.6,"cos");eq(10*Math.sin(rad(30)),5,"AB");eq(Math.sin(rad(30)),.5,"sin30");assert.strictEqual(r1(8*Math.tan(rad(50))),9.5);assert.strictEqual(r1(8/Math.tan(rad(50))),6.7);
+assert.strictEqual(r1(8*Math.cos(rad(50))),5.1);assert.strictEqual(r1(8/Math.cos(rad(50))),12.4);eq(5/Math.cos(rad(60)),10,"BC");assert.strictEqual(r1(10*Math.cos(rad(30))),8.7);
+eq(10/4,2.5,"g");eq(-12/-3,4,"x");eq(50*1.1,55,"+10 %");eq(6/2,15/5,"proportion");
+eq(10*.5,5,"réd.");eq(4*9,36,"aire ×9");eq(5*8,40,"vol ×8");eq(Math.sqrt(16),4,"k");eq(Math.cbrt(8),2,"k3");eq(1/27,(1/3)**3,"cône");eq(Math.sqrt(200/50),2,"k aire");
+eq(4*50000/100000,2,"échelle");eq(12*2.25,27,"aire 1,5²");eq(6**3,216,"cube");
 console.log("OK : "+D.length+" quiz, "+n+" questions, calculs vérifiés");
