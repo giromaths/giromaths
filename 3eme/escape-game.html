@@ -219,7 +219,7 @@ function filmScene(i){
  const moon=`<circle cx="650" cy="80" r="34" fill="#f5f0ff"/><circle cx="662" cy="72" r="30" fill="#07040d"/>`;
  const syms=["π","√x","x²","∑","∞","%"].map((s,k)=>`<text x="${80+k*130}" y="${300}" font-size="34" fill="${col}" fill-opacity=".7" font-family="Georgia"><animate attributeName="y" values="320;60;320" dur="${7+k}s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.9;0" dur="${7+k}s" repeatCount="indefinite"/>${s}</text>`).join("");
  const eye=`<g><ellipse cx="400" cy="200" rx="90" ry="34" fill="none" stroke="${col}" stroke-width="3"/><circle cx="400" cy="200" r="22" fill="${col}"><animate attributeName="cx" values="370;430;370" dur="4s" repeatCount="indefinite"/></circle></g>`;
- const door=`<g><rect x="300" y="110" width="200" height="240" fill="#1a0f26" stroke="${col}" stroke-width="3"/><circle cx="400" cy="230" r="26" fill="none" stroke="#fbbf24" stroke-width="4"><animateTransform attributeName="transform" type="rotate" values="0 400 230;360 400 230" dur="6s" repeatCount="indefinite"/></circle><text x="400" y="238" fill="#fbbf24" text-anchor="middle" font-size="22" font-family="Georgia">?</text></g>`;
+ const door=`<g><rect x="300" y="110" width="200" height="240" fill="#1a0f26" stroke="${col}" stroke-width="3"/><circle cx="400" cy="230" r="26" fill="none" stroke="#fbbf24" stroke-width="4"><animateTransform attributeName="transform" type="rotate" values="0 400 230;360 400 230" dur="6s" repeatCount="indefinite"/></circle><circle cx="400" cy="226" r="7" fill="#fbbf24"/><path d="M396,230h8l3,16h-14z" fill="#fbbf24"/></g>`;
  const scenes=[moon+bld,bld+syms,door,syms+door,eye,door+syms+moon];
  return base+floor+scenes[i]+`<rect width="800" height="450" fill="#000"><animate attributeName="opacity" values="1;0;0;0.8;1" keyTimes="0;.08;.9;.97;1" dur="${FILM[i][0]}ms" fill="freeze"/></rect>`;
 }
@@ -251,7 +251,7 @@ async function chapitre(n,t,s,ms=3000){
 let debut=0,salle=0,digits=Array(6).fill(null),tm=null;
 const norm=s=>s.trim().toLowerCase().replace(/\s+/g,"").replace(",",".").replace("−","-").replace(/(cm|min)$/,"");
 function val(s){s=norm(s);if(/^-?\d+(\.\d+)?\/\d+(\.\d+)?$/.test(s)){const[a,b]=s.split("/");return a/b}return /^-?\d+(\.\d+)?$/.test(s)?Number(s):NaN}
-function drawCode(){$("#code").innerHTML=digits.map((d,i)=>`<div class="dg ${d!=null?"on":i==salle?"cur":""}">${d!=null?d:"?"}</div>`).join("")}
+function drawCode(){$("#code").innerHTML=digits.map((d,i)=>`<div class="dg ${d!=null?"on":i==salle?"cur":""}">${d!=null?d:"🔒"}</div>`).join("")}
 function tick(){const s=((Date.now()-debut)/1000)|0;$("#timer").textContent=String(s/60|0).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
 async function ouvrirSalle(i){
  salle=i;const R=ROOMS[i];
@@ -280,9 +280,27 @@ function verifier(k){
    setTimeout(()=>salle<5?ouvrirSalle(salle+1):finale(),3500)}
  }else{fx.ko();fb.className="fb ko";fb.textContent=isNaN(v)?"Écris un nombre (ex. 12 ou 2,5).":"✘ Ce n'est pas ça, vérifie ton calcul.";const p=inp.closest(".step");p.classList.remove("shake");void p.offsetWidth;p.classList.add("shake")}
 }
+function motif(i,c){
+ const rot=(d,dir=1,cx=200,cy=75)=>`<animateTransform attributeName="transform" type="rotate" from="0 ${cx} ${cy}" to="${360*dir} ${cx} ${cy}" dur="${d}s" repeatCount="indefinite"/>`;
+ const eye=(x,y,k=1)=>`<g transform="translate(${x},${y}) scale(${k})"><path d="M-30,0 Q0,-22 30,0 Q0,22 -30,0Z" fill="#000" stroke="${c}" stroke-width="2"/><circle r="9" fill="${c}"><animate attributeName="cx" values="-6;6;-6" dur="3.5s" repeatCount="indefinite"/></circle><circle r="3.5" fill="#000"><animate attributeName="cx" values="-6;6;-6" dur="3.5s" repeatCount="indefinite"/></circle></g>`;
+ const key=(x,y)=>`<g transform="translate(${x},${y})" fill="${c}"><circle r="9"/><rect x="-2.5" y="4" width="5" height="14"/></g>`;
+ const M=[
+  // 1 : cercle de runes avec triangle 9-12-15 et oeil
+  `<g fill="none" stroke="${c}" stroke-width="1.5"><circle cx="200" cy="75" r="62" stroke-dasharray="4 6">${rot(30)}</circle><circle cx="200" cy="75" r="46"/><g>${rot(18,-1)}<polygon points="200,25 246,100 154,100" stroke-width="2"/></g><g stroke-opacity=".5"><path d="M200,13v124M138,75h124"/></g></g>${eye(200,78,.8)}<g fill="${c}" font-family="Georgia" font-size="13" opacity=".7"><text x="60" y="70">AB² + BC²</text><text x="290" y="90">= AC² ?</text></g>`,
+  // 2 : miroirs à l'infini + rayons
+  `<g fill="none" stroke="${c}">${[0,1,2,3,4,5,6].map(k=>`<rect x="${70+k*9}" y="${20+k*7}" width="${260-k*18}" height="${110-k*14}" stroke-width="${2-k*.2}" opacity="${1-k*.12}"/>`).join("")}</g><g stroke="#fde68a" stroke-width="1.5">${[0,1,2].map(k=>`<line x1="70" y1="${40+k*30}" x2="330" y2="${110-k*30}"><animate attributeName="opacity" values="0;1;0" dur="${2+k}s" repeatCount="indefinite"/></line>`).join("")}</g>${eye(200,75,.7)}`,
+  // 3 : disque de chiffrement + trou de serrure
+  `<g font-family="Georgia" fill="${c}" font-size="15" text-anchor="middle"><g>${rot(40)}<circle cx="200" cy="75" r="62" fill="none" stroke="${c}" stroke-width="2"/>${["x","3","−4","+","x²","(","5",")"].map((t,k)=>{const a=k*Math.PI/4;return `<text x="${200+Math.cos(a)*50}" y="${80+Math.sin(a)*50}">${t}</text>`}).join("")}</g><g>${rot(25,-1)}<circle cx="200" cy="75" r="34" fill="none" stroke="${c}" stroke-opacity=".6" stroke-dasharray="3 5"/></g></g><circle cx="200" cy="72" r="10" fill="#000" stroke="${c}"/><path d="M196,76h8l3,18h-14z" fill="#000" stroke="${c}"/>`,
+  // 4 : engrenages
+  `<g fill="none" stroke="${c}" stroke-width="3">${[[150,75,42,1,14],[228,60,30,-1,10],[262,112,22,1,7]].map(([x,y,r,d,t])=>`<g>${rot(t*1.6,d,x,y)}<circle cx="${x}" cy="${y}" r="${r}"/><circle cx="${x}" cy="${y}" r="${r+6}" stroke-dasharray="${(r/3.2).toFixed(1)} ${(r/3.2).toFixed(1)}" stroke-width="7"/><circle cx="${x}" cy="${y}" r="4" fill="${c}"/></g>`).join("")}</g><text x="60" y="128" font-family="Georgia" font-size="13" fill="${c}" opacity=".7">f(x) → ?</text>`,
+  // 5 : six cadenas
+  `${[0,1,2,3,4,5].map(k=>{const x=62+k*55;return `<g transform="translate(${x},82)"><path d="M-12,-8v-14a12,12 0 0 1 24,0v14" fill="none" stroke="${c}" stroke-width="4"/><rect x="-18" y="-8" width="36" height="32" rx="4" fill="#000" stroke="${c}" stroke-width="2"/><circle cx="0" cy="5" r="4" fill="${c}"><animate attributeName="opacity" values=".2;1;.2" dur="${2+k*.5}s" repeatCount="indefinite"/></circle><text y="44" text-anchor="middle" font-family="Georgia" font-size="12" fill="${c}" opacity=".8">${k+1}</text></g>`}).join("")}${eye(200,24,.6)}`,
+  // 6 : constellation / diagramme
+  `<g stroke="${c}" stroke-width="1.5" fill="${c}">${[[60,95],[110,50],[160,80],[205,30],[255,70],[300,45],[345,100]].map((q,k,A)=>`${k?`<line x1="${A[k-1][0]}" y1="${A[k-1][1]}" x2="${q[0]}" y2="${q[1]}" stroke-opacity=".6"/>`:""}<circle cx="${q[0]}" cy="${q[1]}" r="4"><animate attributeName="r" values="3;6;3" dur="${2+k*.4}s" repeatCount="indefinite"/></circle>`).join("")}</g><g fill="${c}" opacity=".3">${[18,34,26,48,40,30,22].map((h,k)=>`<rect x="${52+k*48}" y="${140-h}" width="18" height="${h}"/>`).join("")}</g>${eye(200,100,.6)}`];
+ return M[i]}
 function sceneHTML(i){
  const R=ROOMS[i],c=R.col;
- const deco=`<svg viewBox="0 0 400 130" style="background:linear-gradient(#0a0612,#1a0f26)"><defs><radialGradient id="rg${i}" cx="50%" cy="100%" r="80%"><stop offset="0" stop-color="${c}" stop-opacity=".5"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient></defs><rect width="400" height="130" fill="url(#rg${i})"/><rect x="0" y="100" width="400" height="30" fill="#0d0716"/><g stroke="${c}" fill="none" stroke-width="2"><rect x="170" y="30" width="60" height="70" rx="3"/><circle cx="222" cy="68" r="3" fill="${c}"/></g>${[0,1,2,3,4].map(k=>`<text x="${40+k*80}" y="90" fill="${c}" font-size="26" font-family="Georgia" opacity=".6">${["π","√","x²","∑","%"][(k+i)%5]}<animate attributeName="y" values="95;20;95" dur="${5+k}s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.8;0" dur="${5+k}s" repeatCount="indefinite"/></text>`).join("")}</svg>`;
+ const deco=`<svg viewBox="0 0 400 150" style="background:radial-gradient(ellipse at 50% 100%,${c}44,#0a0612 70%)">${motif(i,c)}</svg>`;
  return deco+`<div style="background:#0b0612;color:#fff">${R.fig}</div>`;
 }
 function finale(){
