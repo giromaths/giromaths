@@ -368,30 +368,14 @@ const PLAN=[ // [x,y,w,h, étiquette, n° de salle ou lieu (clé de carte)]
  [60,208,310,70,"Grand salon","l3"],[380,208,300,70,"Orangerie","l2"],
  [60,330,200,90,"Salle des horloges",3],[270,330,200,90,"Bibliothèque",4],[480,330,200,90,"Grenier","l1"],
  [60,500,200,90,"Archives",5],[270,500,200,90,"Cave","l0"]];
-function buildPlan(){
- const svg=$("#plansvg");
- let h=`<defs><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="4" seed="3"/><feDisplacementMap in="SourceGraphic" scale="14"/></filter><radialGradient id="pg" cx="50%" cy="45%" r="75%"><stop offset="0" stop-color="#f1deb0"/><stop offset=".7" stop-color="#d9bc82"/><stop offset="1" stop-color="#9c7a45"/></radialGradient><filter id="tex"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="8"/><feColorMatrix values="0 0 0 0 .35  0 0 0 0 .22  0 0 0 0 .08  0 0 0 .22 0"/></filter></defs>
- <g filter="url(#rough)"><rect x="14" y="14" width="772" height="612" rx="10" fill="url(#pg)"/></g><rect x="14" y="14" width="772" height="612" fill="#fff0" filter="url(#tex)"/>
- <circle cx="110" cy="70" r="60" fill="#8a5a1c" opacity=".12"/><circle cx="700" cy="560" r="90" fill="#8a5a1c" opacity=".1"/>
- <text x="400" y="64" text-anchor="middle" class="ink" font-size="38" fill="#3b2410">Plan du manoir Giro</text>
- <text x="400" y="92" text-anchor="middle" class="ink" font-size="17" fill="#5c3b17">« à ne montrer à personne… » — nuit de Noël</text>
- <text x="40" y="108" class="ink" font-size="19" fill="#7a2418">Rez-de-chaussée</text>
- <text x="40" y="318" class="ink" font-size="19" fill="#7a2418">Étage</text>
- <text x="40" y="490" class="ink" font-size="19" fill="#7a2418">Sous-sol</text>`;
- PLAN.forEach(([x,y,w,hh,t,k],j)=>{const room=typeof k==="number",done=room&&solved[k],gone=!room&&out.has(k);
-  h+=`<g class="${room?"rr":""}" ${room?`data-i="${k}" tabindex="0" role="button" aria-label="Salle ${k+1} : ${t}"`:""}>
-  <rect class="rb" x="${x}" y="${y}" width="${w}" height="${hh}" fill="${done?"#6ee7a033":"#fff0"}" stroke="#3b2410" stroke-width="${room?3.5:2}" ${room?"":'stroke-dasharray="7 5"'} stroke-linejoin="round"/>
-  <text x="${x+w/2}" y="${y+hh/2+(room?-4:6)}" text-anchor="middle" class="ink" font-size="${room?23:21}" fill="#2d1b0a">${t}</text>
-  ${room?`<text x="${x+w/2}" y="${y+hh/2+22}" text-anchor="middle" font-size="15" fill="#7a2418" font-family="Georgia">${done?"✔ indice trouvé":"🔒 salle "+(k+1)}</text>`:""}
-  ${gone?`<line x1="${x+12}" y1="${y+hh-10}" x2="${x+w-12}" y2="${y+10}" stroke="#a4161a" stroke-width="5" stroke-linecap="round"/><line x1="${x+12}" y1="${y+10}" x2="${x+w-12}" y2="${y+hh-10}" stroke="#a4161a" stroke-width="5" stroke-linecap="round"/>`:""}</g>`});
- // escaliers + portes
- h+=`<g stroke="#3b2410" stroke-width="2.5" fill="none"><path d="M700,130h50v140h-50M705,150h40M705,172h40M705,194h40M705,216h40M705,238h40"/><path d="M700,345h50v150h-50M705,365h40M705,387h40M705,409h40M705,431h40"/><path d="M700,510h50v70h-50M705,530h40M705,552h40"/></g>
- <text x="725" y="120" text-anchor="middle" class="ink" font-size="16" fill="#3b2410">escalier</text>
- <g transform="translate(120,262)" fill="#7a2418" class="ink" font-size="15"><text>entrée ↑</text></g>
- <g transform="translate(700,40)"><circle r="26" fill="none" stroke="#3b2410" stroke-width="2"/><path d="M0,-34V34M-34,0H34" stroke="#3b2410" stroke-width="1.5"/><path d="M0,-26L6,0L0,26L-6,0Z" fill="#7a2418"/><text y="-38" text-anchor="middle" class="ink" font-size="18" fill="#3b2410">N</text></g>
- <g transform="translate(120,610)"><circle r="20" fill="#a4161a"/><circle r="14" fill="none" stroke="#6e0d12" stroke-width="2"/><text y="6" text-anchor="middle" font-size="16" fill="#6e0d12" font-family="Georgia" font-weight="700">G</text></g>
- <text x="400" y="622" text-anchor="middle" class="ink" font-size="16" fill="#5c3b17">Clique sur une salle numérotée pour y entrer. Une croix rouge : lieu écarté.</text>`;
- svg.innerHTML=h;
+function buildPlan(){const svg=$("#plansvg");
+ const RM=[[31,112,182,96],[226,112,137,96],[378,112,135,96],[31,312,180,106],[222,312,154,106],[38,468,177,92]],
+  PL={l3:[38,210,330,62],l2:[376,210,144,62],l1:[386,312,132,106],l0:[226,468,272,92]};
+ let h=`<image href="img/plan-manoir.jpg" width="596" height="630"/>`;
+ RM.forEach(([x,y,w,hh],k)=>{const done=solved[k];
+  h+=`<g class="rr" data-i="${k}" tabindex="0" role="button" aria-label="Salle ${k+1}" style="cursor:pointer"><rect class="rb" x="${x}" y="${y}" width="${w}" height="${hh}" rx="4" fill="${done?"#6ee7a033":"#ffffff00"}" stroke="${done?"#6ee7a0":"#f4c95d"}" stroke-width="${done?3:2}" stroke-dasharray="${done?"0":"6 5"}"/><rect x="${x+w/2-48}" y="${y+5}" width="96" height="18" rx="9" fill="#1b0f0acc"/><text x="${x+w/2}" y="${y+18}" text-anchor="middle" font-size="12" fill="${done?"#86efac":"#f4c95d"}" font-family="Georgia" font-weight="700">${done?"✔ indice trouvé":"▶ entrer"}</text></g>`});
+ Object.entries(PL).forEach(([key,[x,y,w,hh]])=>{if(out.has(key))h+=`<rect x="${x}" y="${y}" width="${w}" height="${hh}" fill="#00000066"/><line x1="${x+10}" y1="${y+hh-8}" x2="${x+w-10}" y2="${y+8}" stroke="#ef4444" stroke-width="6" stroke-linecap="round"/><line x1="${x+10}" y1="${y+8}" x2="${x+w-10}" y2="${y+hh-8}" stroke="#ef4444" stroke-width="6" stroke-linecap="round"/>`});
+ svg.setAttribute("viewBox","0 0 596 630");svg.innerHTML=h;
  svg.querySelectorAll(".rr").forEach(g=>{const i=+g.dataset.i;g.onclick=()=>{$("#planm").classList.remove("on");ouvrir(i)};g.onkeydown=e=>{if(e.key==="Enter"||e.key===" ")g.onclick()}});
 }
 $("#planb").onclick=()=>{if(!debut)return;buildPlan();fx.creak();$("#planm").classList.add("on")};
