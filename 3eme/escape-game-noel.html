@@ -82,6 +82,20 @@ h1.t span{color:var(--red)}
 .plan svg{display:block;width:100%;height:auto;border-radius:6px;box-shadow:0 10px 50px #000}
 .plan .rr{cursor:pointer}.plan .rr:hover rect.rb{fill:#e9c46a55}
 .plan .ink{font-family:"Brush Script MT","Segoe Script","Bradley Hand",cursive}
+.trans{position:fixed;inset:0;z-index:95;display:none;align-items:center;justify-content:center;flex-direction:column;background:radial-gradient(circle,#1b0f2a,#000 70%);text-align:center;padding:20px;clip-path:circle(0% at 50% 50%)}
+.trans.on{display:flex;animation:iris 3.4s ease-in-out forwards}
+@keyframes iris{0%{clip-path:circle(0% at 50% 50%)}20%{clip-path:circle(80% at 50% 50%)}84%{clip-path:circle(80% at 50% 50%)}100%{clip-path:circle(0% at 50% 50%)}}
+.trans svg{width:120px;height:120px;overflow:visible}
+.trans .sh{transform-box:fill-box;transform-origin:left bottom}
+.trans.on .sh{animation:unl .9s .9s cubic-bezier(.3,1.6,.5,1) forwards}
+@keyframes unl{to{transform:translate(0,-13px) rotate(-32deg)}}
+.trans .ring{position:absolute;width:120px;height:120px;border-radius:50%;border:3px solid #fbbf24;opacity:0}
+.trans.on .ring{animation:ring 1.3s 1s ease-out}
+@keyframes ring{from{transform:scale(.6);opacity:1}to{transform:scale(7);opacity:0}}
+.trans .tt{opacity:0;margin-top:14px;font:italic 1.05rem Georgia,serif;color:#cdbfa9;max-width:560px}
+.trans .big{opacity:0;font:900 clamp(1.8rem,6vw,3.2rem) Georgia,serif;color:#fbbf24;text-shadow:0 0 24px #fbbf2488}
+.trans.on .tt,.trans.on .big{animation:fadein .8s 1.5s forwards}
+@keyframes fadein{to{opacity:1}}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -122,6 +136,7 @@ h1.t span{color:var(--red)}
  <label>Le coupable</label><select id="a-s"></select><label>L'objet utilisé</label><select id="a-w"></select><label>Le lieu</label><select id="a-l"></select>
  <div class="fb" id="afb"></div><button class="btn" id="ago" type="button" style="width:100%">Accuser</button></div></div></div>
 
+<div class="trans" id="trans"></div>
 <div class="modal" id="planm"><div class="plan"><button class="close" id="plx" type="button" style="position:relative;z-index:2;margin-bottom:6px">✕ Fermer le plan</button><svg id="plansvg" viewBox="0 0 800 640"></svg></div></div>
 
 <div class="reveal" id="reveal"><div class="tx" id="revtx"></div></div>
@@ -292,7 +307,7 @@ async function verif(k){
  if(Math.abs(v-S.ans)<1e-9){fx.ok();fb.className="fb ok";fb.textContent="✔ Le cadenas cède.";inp.disabled=true;$("#st"+k).classList.add("done");
   const nx=$("#st"+(k+1));
   if(nx){nx.classList.remove("lock");$("#in"+(k+1)).focus()}
-  else{solved[cur]=true;fx.click();addClue(cur);carnet();fb.innerHTML="🔓 Un indice est ajouté à ton carnet !";await wait(2200);fermer();
+  else{solved[cur]=true;fx.click();addClue(cur);carnet();fb.innerHTML="🔓 Un indice est ajouté à ton carnet !";await wait(1800);fermer();await transition("Salle "+(cur+1)+" résolue","Indice : "+ROOMS[cur].clue);
    if(cur==5||solved.every(Boolean))dire("<b>Tout est dans le carnet.</b> Il est temps de désigner le coupable.");else dire("Un indice de plus… <b>mais la nuit n'est pas finie.</b>");setTimeout(()=>dire(""),5000)}
  }else{fx.ko();fb.className="fb ko";fb.textContent=isNaN(v)?"Écris un nombre (ex. 12 ou 2,5).":"✘ Rien ne bouge… vérifie ton calcul.";const p=inp.closest(".step");p.classList.remove("shake");void p.offsetWidth;p.classList.add("shake")}
 }
@@ -332,6 +347,11 @@ function buildPlan(){
 }
 $("#planb").onclick=()=>{if(!debut)return;buildPlan();fx.creak();$("#planm").classList.add("on")};
 $("#plx").onclick=()=>$("#planm").classList.remove("on");
+
+
+/* --- transition quand une salle est terminée --- */
+async function transition(big,sub){const t=$("#trans");t.innerHTML=`<div class="ring"></div><svg viewBox="0 0 64 64"><path class="sh" d="M20 30V20a12 12 0 0 1 24 0v10" fill="none" stroke="#fbbf24" stroke-width="5" stroke-linecap="round"/><rect x="12" y="30" width="40" height="28" rx="5" fill="#2a1a38" stroke="#fbbf24" stroke-width="3"/><circle cx="32" cy="42" r="4" fill="#fbbf24"/><path d="M32 44v8" stroke="#fbbf24" stroke-width="3"/></svg><div class="big">${big}</div><div class="tt">${sub}</div>`;t.classList.remove("on");void t.offsetWidth;t.classList.add("on");
+ noise(.7,.25,1500);setTimeout(()=>{fx.click();tone(392,.9,"triangle",.07);tone(523,1.2,"triangle",.07,.25)},900);await wait(3400);t.classList.remove("on")}
 
 /* --- accusation et dénouement --- */
 $("#acc").onclick=()=>{for(const k of "swl")$("#a-"+k).innerHTML=CARDS[k].map((n,j)=>`<option value="${j}">${n}</option>`).join("");$("#afb").textContent="";$("#accm").classList.add("on")};
