@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Escape game 3ème : Le laboratoire du Professeur Giro</title>
+<style>
+:root{--g:#e879f9;--g2:#c026d3;--gold:#fbbf24;--ink:#f3e8ff;--mut:#b9a3c8;--bg:#07040d;--card:#150c20cc;--ok:#4ade80;--bad:#f87171;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
+canvas#stars{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+.vig{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at center,transparent 45%,#000a 100%)}
+.bar{position:fixed;left:0;right:0;height:0;background:#000;z-index:30;transition:height 1s ease}
+.bar.t{top:0}.bar.b{bottom:0}body.cine .bar{height:11vh}
+.sub{position:fixed;left:50%;bottom:13vh;transform:translateX(-50%);z-index:31;max-width:min(860px,92vw);text-align:center;font:600 clamp(1rem,2.6vw,1.45rem)/1.35 Georgia,serif;text-shadow:0 2px 8px #000;min-height:2em;pointer-events:none}
+.sub i{color:var(--gold);font-style:normal}
+.topbtns{position:fixed;top:8px;right:10px;z-index:40;display:flex;gap:6px}
+.topbtns button,.topbtns a{background:#0008;color:#fff;border:1px solid #fff5;border-radius:10px;padding:4px 10px;font:600 13px system-ui;cursor:pointer;text-decoration:none}
+.screen{position:relative;z-index:5;min-height:100vh;display:none;padding:22px 16px 60px}
+.screen.on{display:block;animation:fade 1s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.center{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:90vh}
+.logo{letter-spacing:.5em;font:600 .8rem Georgia,serif;color:var(--mut);text-transform:uppercase;opacity:0;animation:fade 2s .3s forwards}
+h1.titre{font:900 clamp(2.2rem,8vw,5rem)/1 Georgia,serif;margin:.3em 0;background:linear-gradient(90deg,#fff,var(--g),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:.06em;text-transform:uppercase;opacity:0;animation:titre 3s 1s forwards}
+@keyframes titre{from{opacity:0;letter-spacing:.6em;filter:blur(12px)}to{opacity:1;letter-spacing:.06em;filter:none}}
+.tag{color:var(--mut);font:italic 1.1rem Georgia,serif;opacity:0;animation:fade 2s 3.2s forwards}
+.cta{margin-top:28px;opacity:0;animation:fade 1.5s 4.2s forwards}
+.btn{background:linear-gradient(135deg,var(--g2),#701a75);color:#fff;border:1px solid #fff4;border-radius:12px;padding:12px 26px;font:700 1.05rem system-ui;cursor:pointer;box-shadow:0 0 24px #c026d366}
+.btn:hover{filter:brightness(1.15)}.btn.sec{background:#0006}
+.btn:disabled{opacity:.5;cursor:default}
+.film{position:fixed;inset:0;z-index:20;display:none;overflow:hidden}
+.film.on{display:block}
+.film svg{position:absolute;inset:0;width:100%;height:100%}
+.pan{animation:pan 14s ease-in-out infinite alternate}
+@keyframes pan{from{transform:scale(1.05) translateX(-1.5%)}to{transform:scale(1.18) translateX(1.5%)}}
+.chap{position:fixed;inset:0;z-index:25;display:none;align-items:center;justify-content:center;flex-direction:column;background:#000;text-align:center}
+.chap.on{display:flex;animation:fade .6s}
+.chap .n{font:600 1rem Georgia,serif;letter-spacing:.5em;color:var(--gold);text-transform:uppercase}
+.chap .t{font:900 clamp(1.8rem,6vw,3.6rem) Georgia,serif;margin:.2em 0;animation:titre 2s forwards}
+.chap .s{color:var(--mut);font:italic 1.1rem Georgia,serif}
+.hud{max-width:960px;margin:0 auto 14px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.code{display:flex;gap:6px}
+.dg{width:38px;height:50px;border:2px solid #fff3;border-radius:8px;display:grid;place-items:center;font:800 1.6rem ui-monospace,monospace;background:#0008;color:var(--gold)}
+.dg.on{border-color:var(--gold);box-shadow:0 0 14px #fbbf2488}
+.dg.cur{border-color:var(--g);animation:blink 1.2s infinite}
+@keyframes blink{50%{box-shadow:0 0 14px var(--g)}}
+.timer{font:700 1.2rem ui-monospace,monospace;color:var(--mut)}
+.room{max-width:960px;margin:0 auto;display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:820px){.room{grid-template-columns:1.1fr 1fr}}
+.card{background:var(--card);border:1px solid #ffffff26;border-radius:16px;padding:16px 18px;backdrop-filter:blur(6px)}
+.card h2{margin:0 0 4px;font:800 1.35rem Georgia,serif;color:var(--g)}
+.seq{font:600 .75rem system-ui;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.scene{border-radius:16px;overflow:hidden;border:1px solid #ffffff26;background:#000;min-height:220px}
+.scene svg{display:block;width:100%;height:auto}
+.step{margin:12px 0;padding:10px 12px;border-left:3px solid var(--g2);background:#ffffff0d;border-radius:0 10px 10px 0}
+.step.done{border-color:var(--ok)}
+.step.lock{opacity:.35;pointer-events:none}
+.step label{display:block;font-weight:600;margin-bottom:6px}
+.ans{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ans input{background:#000a;border:1.5px solid #fff4;color:#fff;border-radius:8px;padding:8px 12px;font:700 1.1rem ui-monospace,monospace;width:9em}
+.ans input:focus{outline:2px solid var(--g)}
+.ans button{background:var(--g2);color:#fff;border:0;border-radius:8px;padding:9px 16px;font:700 1rem system-ui;cursor:pointer}
+.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.fb{min-height:1.4em;font-weight:600;margin-top:4px}.fb.ok{color:var(--ok)}.fb.ko{color:var(--bad)}
+.hint{margin-top:6px;font-size:.92rem;color:var(--mut)}
+.hint button{background:none;border:1px dashed #fff5;color:var(--gold);border-radius:8px;padding:2px 10px;cursor:pointer;font:600 .85rem system-ui}
+.hint p{margin:6px 0 0;padding:6px 10px;background:#fbbf2418;border-radius:8px;color:#fde68a}
+table.t{border-collapse:collapse;margin:8px 0}table.t th,table.t td{border:1.5px solid #fff4;padding:4px 10px;text-align:center;font-variant-numeric:tabular-nums}
+table.t th{background:#ffffff14}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.9em;line-height:1.15;margin:0 2px}.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+.cases{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin:8px 0}
+.cases div{background:#ffffff0d;border:1px solid #fff3;border-radius:10px;padding:6px 10px;font-size:.95rem}
+.keypad{display:flex;gap:8px;justify-content:center;margin:18px 0}
+.keypad input{width:46px;height:62px;text-align:center;font:800 1.9rem ui-monospace,monospace;background:#000a;border:2px solid var(--gold);color:var(--gold);border-radius:10px}
+.door{width:min(420px,90vw);height:260px;margin:10px auto;position:relative;perspective:900px}
+.door .l,.door .r{position:absolute;top:0;width:50%;height:100%;background:linear-gradient(#2a1a38,#12081c);border:2px solid #fbbf2466;transition:transform 3s ease-in-out}
+.door .l{left:0;transform-origin:left}.door .r{right:0;transform-origin:right}
+.door.open .l{transform:rotateY(-105deg)}.door.open .r{transform:rotateY(105deg)}
+.door .light{position:absolute;inset:0;background:radial-gradient(circle,#fff,#fbbf24 30%,transparent 70%);opacity:0;transition:opacity 3s}
+.door.open .light{opacity:1}
+.credits{max-width:600px;margin:0 auto;text-align:center;color:var(--mut)}
+.profbox{display:none;max-width:960px;margin:20px auto;background:#fbbf2410;border:1px dashed var(--gold);border-radius:12px;padding:10px 16px;font-size:.92rem}
+body.prof .profbox{display:block}
+[hidden]{display:none!important}
+@media print{.topbtns,canvas,.vig,.bar,.sub{display:none}}
+</style>
+</head>
+<body>
+<canvas id="stars"></canvas><div class="vig"></div>
+<div class="bar t"></div><div class="bar b"></div>
+<div class="sub" id="sub" aria-live="polite"></div>
+<div class="topbtns"><a href="../3eme.html">← 3ème</a><button id="mute" type="button" title="Son">🔊 Son</button><button id="voix" type="button" title="Voix off">🗣 Voix off</button><button id="skip" type="button" hidden>⏭ Passer</button></div>
+
+<section class="screen on" id="s-titre"><div class="center">
+  <div class="logo">GiroMaths productions présente</div>
+  <h1 class="titre">Le laboratoire<br>du Professeur Giro</h1>
+  <div class="tag">Un escape game en 6 salles · 3ème · séquences 1 à 6</div>
+  <div class="cta"><button class="btn" id="go" type="button">▶ Lancer le film</button><p style="color:var(--mut);font-size:.85rem;max-width:460px">À jouer en équipe de 2 ou 3, avec brouillon et calculatrice. Active le son pour l'ambiance (casque conseillé).</p></div>
+</div></section>
+
+<div class="film" id="film"></div>
+<div class="chap" id="chap"><div class="n"></div><div class="t"></div><div class="s"></div></div>
+
+<section class="screen" id="s-salle">
+  <div class="hud"><div><div class="seq" id="hs"></div></div><div class="code" id="code"></div><div class="timer" id="timer">00:00</div></div>
+  <div class="room"><div><div class="scene" id="scene"></div></div><div class="card" id="panel"></div></div>
+  <div class="profbox" id="prof"></div>
+</section>
+
+<section class="screen" id="s-final"><div class="center" style="min-height:0;padding-top:20px">
+  <div class="seq">Salle finale</div>
+  <h1 class="titre" style="font-size:clamp(1.8rem,5vw,3rem);animation-delay:0s">La porte du laboratoire</h1>
+  <p style="max-width:560px">Les six chiffres sont sur le cadran. Remets-les dans l'ordre des salles pour déverrouiller la porte.</p>
+  <div class="door" id="door"><div class="light"></div><div class="l"></div><div class="r"></div></div>
+  <div class="keypad" id="kp"></div>
+  <div class="fb" id="kfb"></div>
+  <button class="btn" id="kgo" type="button">Ouvrir la porte</button>
+</div></section>
+
+<section class="screen" id="s-fin"><div class="center">
+  <div class="logo" style="opacity:1">Évadés !</div>
+  <h1 class="titre" style="animation-delay:0s">Fin</h1>
+  <div class="credits" id="cred"></div>
+  <button class="btn sec" style="margin-top:20px" onclick="location.reload()">↻ Rejouer</button>
+</div></section>
+
+<script>
+"use strict";
+/* ============ données du jeu ============ */
+const CODE="725641";
+const fr=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const ROOMS=[
+ {seq:"Séquence 1 · Rappels",titre:"Le sas d'entrée",col:"#38bdf8",
+  intro:"Le sas se referme derrière vous. Sur la porte, un schéma du Professeur Giro et un cadenas à un chiffre.",
+  fig:`<svg viewBox="0 0 300 200"><polygon points="40,160 40,50 220,160" fill="#38bdf822" stroke="#38bdf8" stroke-width="3"/><path d="M40,145h15v15" fill="none" stroke="#38bdf8" stroke-width="2"/><text x="22" y="110" fill="#fff" font-size="15">AB = 9 cm</text><text x="95" y="182" fill="#fff" font-size="15">BC = 12 cm</text><text x="150" y="95" fill="#fde68a" font-size="15">AC = ?</text><text x="30" y="45" fill="#fff" font-size="16">A</text><text x="24" y="172" fill="#fff" font-size="16">B</text><text x="224" y="175" fill="#fff" font-size="16">C</text></svg>`,
+  steps:[
+   {q:"Le triangle ABC est rectangle en B. Calcule la longueur AC (en cm).",ans:15,unit:"cm",
+    h:["Dans un triangle rectangle, quel est le côté le plus long, et quelle égalité relie les trois côtés ?","AC² = AB² + BC² = 81 + 144 = 225."],sol:"Triangle rectangle en B : AC² = AB² + BC² = 9² + 12² = 81 + 144 = 225, donc AC = 15 cm."},
+   {q:`Le cadenas affiche N = ${fr(2,5)} × AC − 3 + (−2) × (−2). Calcule N.`,ans:7,digit:true,
+    h:["Respecte les priorités : multiplications d'abord. Moins par moins donne plus.",`${fr(2,5)} × 15 = 6 et (−2) × (−2) = +4.`],sol:"N = 2/5 × 15 − 3 + 4 = 6 − 3 + 4 = 7."}]},
+ {seq:"Séquence 2 · Théorème de Thalès",titre:"La salle des miroirs",col:"#34d399",
+  intro:"Des rayons laser croisent la pièce. Giro a laissé un plan : (MN) est parallèle à (BC). Il faut trouver les longueurs manquantes.",
+  fig:`<svg viewBox="0 0 300 210"><polygon points="150,20 40,185 260,185" fill="#34d39914" stroke="#34d399" stroke-width="3"/><line x1="95" y1="102" x2="205" y2="102" stroke="#fde68a" stroke-width="3"/><text x="145" y="14" fill="#fff" font-size="16">A</text><text x="68" y="106" fill="#fff" font-size="16">M</text><text x="208" y="106" fill="#fff" font-size="16">N</text><text x="22" y="195" fill="#fff" font-size="16">B</text><text x="262" y="195" fill="#fff" font-size="16">C</text><text x="95" y="60" fill="#fff" font-size="13">AM = 2</text><text x="20" y="150" fill="#fff" font-size="13">AB = 8</text><text x="190" y="60" fill="#fff" font-size="13">AN = 3</text><text x="125" y="95" fill="#fde68a" font-size="13">MN = 2,5</text></svg>`,
+  note:"M ∈ [AB], N ∈ [AC], (MN) // (BC). Longueurs en cm.",
+  steps:[
+   {q:"Calcule AC (en cm).",ans:12,unit:"cm",h:["Écris l'égalité de Thalès : AM/AB = AN/AC = MN/BC.","AM/AB = 2/8 = 1/4, donc AC = 4 × AN."],sol:"AM/AB = AN/AC donc AC = AN × AB / AM = 3 × 8 / 2 = 12 cm."},
+   {q:"Calcule BC (en cm).",ans:10,unit:"cm",h:["Utilise le rapport 2/8 = 1/4 avec MN et BC.","BC = 4 × MN."],sol:"BC = MN × AB / AM = 2,5 × 8 / 2 = 10 cm."},
+   {q:"Le cadenas affiche AC − BC.",ans:2,digit:true,h:["Tu as déjà les deux longueurs."],sol:"AC − BC = 12 − 10 = 2."}]},
+ {seq:"Séquence 3 · Calcul littéral (développement)",titre:"Le bureau chiffré",col:"#fbbf24",
+  intro:"Sur le tableau noir, un calcul effacé à moitié. La clé du tiroir est un nombre qui dépend de x.",
+  fig:`<svg viewBox="0 0 300 150"><rect x="8" y="8" width="284" height="134" rx="8" fill="#10281c" stroke="#a16207" stroke-width="6"/><text x="150" y="62" fill="#fff" font-size="21" text-anchor="middle" font-family="Georgia,serif">B = (x + 4)(x − 1) − x²</text><text x="150" y="105" fill="#fde68a" font-size="17" text-anchor="middle" font-family="Georgia,serif">B = a x + b ?</text></svg>`,
+  steps:[
+   {q:"Développe et réduis B : B = a x + b. Donne a.",ans:3,h:["Double distributivité : (x + 4)(x − 1) = x·x + x·(−1) + 4·x + 4·(−1).","x² − x + 4x − 4 − x² : les x² disparaissent."],sol:"B = x² − x + 4x − 4 − x² = 3x − 4, donc a = 3."},
+   {q:"Donne b.",ans:-4,h:["Le terme sans x."],sol:"b = −4."},
+   {q:"Le cadenas affiche la valeur de B quand x = 3.",ans:5,digit:true,h:["Remplace x par 3 dans 3x − 4."],sol:"B = 3 × 3 − 4 = 5."}]},
+ {seq:"Séquence 4 · Fonctions : notions",titre:"La salle des machines",col:"#fb923c",
+  intro:"Une machine affiche des valeurs. Un tableau de la fonction f, effacé en partie, et un levier qui attend un nombre.",
+  fig:`<svg viewBox="0 0 300 120"><text x="150" y="30" fill="#fff" font-size="19" text-anchor="middle" font-family="Georgia,serif">f(x) = x² − 4x + 1</text><foreignObject x="0" y="40" width="300" height="80"><div xmlns="http://www.w3.org/1999/xhtml" style="color:#fff;font:13px system-ui"><table style="border-collapse:collapse;margin:auto"><tr><th style="border:1px solid #fff6;padding:2px 8px">x</th><td style="border:1px solid #fff6;padding:2px 8px">−1</td><td style="border:1px solid #fff6;padding:2px 8px">0</td><td style="border:1px solid #fff6;padding:2px 8px">1</td><td style="border:1px solid #fff6;padding:2px 8px">2</td><td style="border:1px solid #fff6;padding:2px 8px">3</td><td style="border:1px solid #fff6;padding:2px 8px">4</td></tr><tr><th style="border:1px solid #fff6;padding:2px 8px">f(x)</th><td style="border:1px solid #fff6;padding:2px 8px">6</td><td style="border:1px solid #fff6;padding:2px 8px">1</td><td style="border:1px solid #fff6;padding:2px 8px">−2</td><td style="border:1px solid #fff6;padding:2px 8px">−3</td><td style="border:1px solid #fff6;padding:2px 8px">−2</td><td style="border:1px solid #fff6;padding:2px 8px">1</td></tr></table></div></foreignObject></svg>`,
+  steps:[
+   {q:"Quel est l'antécédent de −3 par f ? On le note x₀.",ans:2,h:["Un antécédent de −3 est un nombre dont l'image est −3 : cherche −3 dans la deuxième ligne du tableau.","Lis la valeur de x au-dessus."],sol:"f(2) = 4 − 8 + 1 = −3, donc x₀ = 2."},
+   {q:"Le levier affiche f(x₀ + 3). Calcule cette image.",ans:6,digit:true,h:["x₀ + 3 vaut 5 : cette valeur n'est pas dans le tableau, il faut utiliser la formule.","f(5) = 5² − 4 × 5 + 1."],sol:"f(5) = 25 − 20 + 1 = 6."}]},
+ {seq:"Séquence 5 · Réciproque et contraposée de Thalès",titre:"Le couloir des verrous",col:"#f472b6",
+  intro:"Six verrous, six triangles. Dans chacun, M est sur [AB] et N sur [AC] (A, M, B et A, N, C alignés dans le même ordre). Seuls certains plans ont (MN) parallèle à (BC).",
+  fig:`<div style="padding:12px;color:#fff"><div class="cases">
+   <div><b>Verrou 1</b> : AM = 6 ; AB = 9 ; AN = 8 ; AC = 12</div>
+   <div><b>Verrou 2</b> : AM = 2 ; AB = 5 ; AN = 3 ; AC = 7</div>
+   <div><b>Verrou 3</b> : AM = 1,5 ; AB = 6 ; AN = 2 ; AC = 8</div>
+   <div><b>Verrou 4</b> : AM = 4 ; AB = 10 ; AN = 5 ; AC = 12,5</div>
+   <div><b>Verrou 5</b> : AM = 5 ; AB = 7 ; AN = 6 ; AC = 8</div>
+   <div><b>Verrou 6</b> : AM = 2,4 ; AB = 6 ; AN = 4 ; AC = 10</div></div><div style="font-size:.9rem;color:#fbcfe8">Longueurs en cm.</div></div>`,
+  steps:[
+   {q:"Calcule AM/AB et AN/AC pour chaque verrou. Pour combien de verrous les droites (MN) et (BC) sont-elles parallèles ? Ce nombre est le chiffre du cadenas.",ans:4,digit:true,
+    h:["Compare les deux quotients : s'ils sont égaux (et les points dans le même ordre), c'est la réciproque de Thalès ; s'ils sont différents, c'est la contraposée.","Verrou 2 : 2/5 = 0,4 et 3/7 ≈ 0,43. Verrou 5 : 5/7 et 6/8 = 3/4 : produits en croix 5 × 8 = 40 et 7 × 6 = 42."],
+    sol:"V1 : 6/9 = 2/3 et 8/12 = 2/3 → parallèles. V2 : 2/5 = 0,4 ≠ 3/7 → non. V3 : 1,5/6 = 1/4 et 2/8 = 1/4 → parallèles. V4 : 4/10 = 0,4 et 5/12,5 = 0,4 → parallèles. V5 : 5/7 ≠ 6/8 (40 ≠ 42) → non. V6 : 2,4/6 = 0,4 et 4/10 = 0,4 → parallèles. Réponse : 4 verrous."}]},
+ {seq:"Séquence 6 · Statistiques",titre:"La salle des archives",col:"#a78bfa",
+  intro:"Dans le dernier tiroir, la liste des durées (en minutes) de 9 expériences du Professeur Giro. Le coffre veut un calcul sur cette série.",
+  fig:`<div style="padding:16px;color:#fff;text-align:center"><div style="font-size:.85rem;color:#c4b5fd">Durées des 9 expériences (min)</div><div style="font:800 1.5rem ui-monospace,monospace;margin:8px 0;letter-spacing:.08em">9 · 2 · 13 · 7 · 5 · 15 · 4 · 7 · 10</div></div>`,
+  steps:[
+   {q:"Calcule l'étendue de la série.",ans:13,h:["Étendue = plus grande valeur − plus petite valeur."],sol:"15 − 2 = 13."},
+   {q:"Calcule la moyenne de la série.",ans:8,h:["Additionne les 9 valeurs, puis divise par 9.","La somme vaut 72."],sol:"(9+2+13+7+5+15+4+7+10) ÷ 9 = 72 ÷ 9 = 8."},
+   {q:"Calcule la médiane de la série.",ans:7,h:["Il faut d'abord ranger les valeurs dans l'ordre croissant.","Série ordonnée : 2 ; 4 ; 5 ; 7 ; 7 ; 9 ; 10 ; 13 ; 15. Quelle est la valeur centrale ?"],sol:"9 valeurs, la médiane est la 5ᵉ : 7."},
+   {q:"Le coffre affiche moyenne − médiane.",ans:1,digit:true,h:["Tu as déjà les deux nombres."],sol:"8 − 7 = 1."}]}
+];
+const FILM=[ // [durée ms, texte]
+ [4200,"Minuit. Le <i>Professeur Giro</i> n'est pas rentré chez lui."],
+ [4800,"On raconte qu'il a découvert un secret… <i>que les nombres peuvent ouvrir n'importe quelle porte.</i>"],
+ [4600,"Ce soir, la porte de son laboratoire s'est refermée sur vous."],
+ [4800,"Six salles. Six cadenas. Six chiffres cachés dans les maths de la 3ème."],
+ [4400,"Le temps file. Et quelqu'un vous observe…"],
+ [3600,"<i>Bonne chance, élèves.</i>"]];
+
+/* ============ utilitaires ============ */
+const $=s=>document.querySelector(s);
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+let audio=null,muted=false,voix=false;
+function ac(){if(!audio){const C=window.AudioContext||window.webkitAudioContext;if(C)audio=new C()}if(audio&&audio.state==="suspended")audio.resume();return audio}
+function tone(f,d,type="sine",v=.1,t0=0){const a=ac();if(!a||muted)return;const o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.value=f;const t=a.currentTime+t0;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(a.destination);o.start(t);o.stop(t+d+.05)}
+function noise(d,v=.15){const a=ac();if(!a||muted)return;const b=a.createBuffer(1,a.sampleRate*d,a.sampleRate),x=b.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=(Math.random()*2-1)*(1-i/x.length);const s=a.createBufferSource(),g=a.createGain(),f=a.createBiquadFilter();f.type="lowpass";f.frequency.value=600;g.gain.value=v;s.buffer=b;s.connect(f).connect(g).connect(a.destination);s.start()}
+const fx={ok(){tone(660,.25,"triangle",.12);tone(880,.4,"triangle",.12,.12)},ko(){tone(110,.35,"sawtooth",.1);tone(98,.4,"sawtooth",.1,.05)},
+ sting(){noise(1.2,.25);tone(55,2.2,"sawtooth",.12);tone(58,2.2,"sawtooth",.08)},
+ win(){[523,659,784,1047].forEach((f,i)=>tone(f,.9,"triangle",.14,i*.16))},click(){noise(.06,.2);tone(1800,.05,"square",.05)}};
+let drone=null;
+function startDrone(){const a=ac();if(!a||drone)return;const g=a.createGain();g.gain.value=muted?0:.05;const f=a.createBiquadFilter();f.type="lowpass";f.frequency.value=380;[55,55.4,82.5].forEach(fr=>{const o=a.createOscillator();o.type="sawtooth";o.frequency.value=fr;o.connect(f);o.start()});const l=a.createOscillator(),lg=a.createGain();l.frequency.value=.08;lg.gain.value=160;l.connect(lg).connect(f.frequency);l.start();f.connect(g).connect(a.destination);drone=g}
+function dire(html){const el=$("#sub");el.innerHTML=html;if(voix&&window.speechSynthesis){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(html.replace(/<[^>]+>/g,""));u.lang="fr-FR";u.rate=.95;speechSynthesis.speak(u)}}
+$("#mute").onclick=()=>{muted=!muted;$("#mute").textContent=muted?"🔇 Son":"🔊 Son";if(drone)drone.gain.value=muted?0:.05};
+$("#voix").onclick=()=>{voix=!voix;$("#voix").style.borderColor=voix?"#fbbf24":"";if(!voix&&window.speechSynthesis)speechSynthesis.cancel()};
+
+/* ============ fond étoilé ============ */
+(function(){const c=$("#stars"),x=c.getContext("2d");let S=[];function fit(){c.width=innerWidth;c.height=innerHeight;S=Array.from({length:130},()=>({x:Math.random()*c.width,y:Math.random()*c.height,z:Math.random()*2+.3,s:["π","√","∑","x","7","∞","%","=","+"][Math.random()*9|0]}))}fit();addEventListener("resize",fit);
+ (function loop(){x.clearRect(0,0,c.width,c.height);S.forEach(s=>{s.y+=.15*s.z;if(s.y>c.height){s.y=-10;s.x=Math.random()*c.width}x.globalAlpha=.15+.12*s.z;x.fillStyle="#e9d5ff";x.font=(8+s.z*5)+"px Georgia";x.fillText(s.s,s.x,s.y)});requestAnimationFrame(loop)})()})();
+
+/* ============ le film d'intro (animation SVG) ============ */
+function filmScene(i){
+ const col=["#38bdf8","#34d399","#fbbf24","#fb923c","#f472b6","#a78bfa"][i];
+ const base=`<defs><radialGradient id="gl" cx="50%" cy="60%" r="60%"><stop offset="0" stop-color="${col}" stop-opacity=".55"/><stop offset="1" stop-color="#07040d" stop-opacity="0"/></radialGradient></defs><rect width="800" height="450" fill="#07040d"/><rect width="800" height="450" fill="url(#gl)"/>`;
+ const floor=`<polygon points="0,330 800,330 800,450 0,450" fill="#0d0716"/><line x1="0" y1="330" x2="800" y2="330" stroke="${col}" stroke-opacity=".5"/>`;
+ const bld=`<g fill="#120a1d" stroke="${col}" stroke-opacity=".6"><rect x="240" y="150" width="320" height="180"/><polygon points="220,150 400,70 580,150"/></g><g fill="${col}"><rect x="290" y="190" width="30" height="40" opacity=".9"><animate attributeName="opacity" values=".2;1;.2" dur="3s" repeatCount="indefinite"/></rect><rect x="480" y="190" width="30" height="40" opacity=".6"><animate attributeName="opacity" values="1;.1;1" dur="2.3s" repeatCount="indefinite"/></rect></g><rect x="370" y="250" width="60" height="80" fill="#000" stroke="${col}"/>`;
+ const moon=`<circle cx="650" cy="80" r="34" fill="#f5f0ff"/><circle cx="662" cy="72" r="30" fill="#07040d"/>`;
+ const syms=["π","√x","x²","∑","∞","%"].map((s,k)=>`<text x="${80+k*130}" y="${300}" font-size="34" fill="${col}" fill-opacity=".7" font-family="Georgia"><animate attributeName="y" values="320;60;320" dur="${7+k}s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.9;0" dur="${7+k}s" repeatCount="indefinite"/>${s}</text>`).join("");
+ const eye=`<g><ellipse cx="400" cy="200" rx="90" ry="34" fill="none" stroke="${col}" stroke-width="3"/><circle cx="400" cy="200" r="22" fill="${col}"><animate attributeName="cx" values="370;430;370" dur="4s" repeatCount="indefinite"/></circle></g>`;
+ const door=`<g><rect x="300" y="110" width="200" height="240" fill="#1a0f26" stroke="${col}" stroke-width="3"/><circle cx="400" cy="230" r="26" fill="none" stroke="#fbbf24" stroke-width="4"><animateTransform attributeName="transform" type="rotate" values="0 400 230;360 400 230" dur="6s" repeatCount="indefinite"/></circle><text x="400" y="238" fill="#fbbf24" text-anchor="middle" font-size="22" font-family="Georgia">?</text></g>`;
+ const scenes=[moon+bld,bld+syms,door,syms+door,eye,door+syms+moon];
+ return base+floor+scenes[i]+`<rect width="800" height="450" fill="#000"><animate attributeName="opacity" values="1;0;0;0.8;1" keyTimes="0;.08;.9;.97;1" dur="${FILM[i][0]}ms" fill="freeze"/></rect>`;
+}
+let skipFilm=false;
+async function lancerFilm(){
+ ac();startDrone();document.body.classList.add("cine");
+ $("#s-titre").classList.remove("on");$("#film").classList.add("on");$("#skip").hidden=false;
+ fx.sting();await wait(1200);
+ for(let i=0;i<FILM.length&&!skipFilm;i++){
+  $("#film").innerHTML=`<svg class="pan" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice">${filmScene(i)}</svg>`;dire(FILM[i][1]);if(i%2==1)noise(.8,.1);
+  for(let t=0;t<FILM[i][0]&&!skipFilm;t+=100)await wait(100);
+ }
+ if(window.speechSynthesis)speechSynthesis.cancel();
+ dire("");$("#skip").hidden=true;$("#film").classList.remove("on");
+ await chapitre("Prologue","Pas de temps à perdre","Le chronomètre démarre au premier pas dans la salle 1.",3200);
+ document.body.classList.remove("cine");
+ debut=Date.now();ouvrirSalle(0);
+}
+$("#go").onclick=lancerFilm;$("#skip").onclick=()=>{skipFilm=true};
+
+/* ============ cartons de chapitre ============ */
+async function chapitre(n,t,s,ms=3000){
+ dire("");
+ const c=$("#chap");c.querySelector(".n").textContent=n;c.querySelector(".t").textContent=t;c.querySelector(".s").textContent=s;c.querySelector(".t").style.animation="none";void c.offsetWidth;c.querySelector(".t").style.animation="";
+ document.body.classList.add("cine");c.classList.add("on");fx.sting();await wait(ms);c.classList.remove("on");
+}
+
+/* ============ la partie ============ */
+let debut=0,salle=0,digits=Array(6).fill(null),tm=null;
+const norm=s=>s.trim().toLowerCase().replace(/\s+/g,"").replace(",",".").replace("−","-").replace(/(cm|min)$/,"");
+function val(s){s=norm(s);if(/^-?\d+(\.\d+)?\/\d+(\.\d+)?$/.test(s)){const[a,b]=s.split("/");return a/b}return /^-?\d+(\.\d+)?$/.test(s)?Number(s):NaN}
+function drawCode(){$("#code").innerHTML=digits.map((d,i)=>`<div class="dg ${d!=null?"on":i==salle?"cur":""}">${d!=null?d:"?"}</div>`).join("")}
+function tick(){const s=((Date.now()-debut)/1000)|0;$("#timer").textContent=String(s/60|0).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
+async function ouvrirSalle(i){
+ salle=i;const R=ROOMS[i];
+ await chapitre("Salle "+(i+1)+" sur 6",R.titre,R.seq);
+ document.body.classList.remove("cine");
+ $("#s-salle").classList.add("on");
+ $("#hs").textContent="Salle "+(i+1)+" / 6 · "+R.seq;drawCode();
+ $("#scene").innerHTML=sceneHTML(i);
+ $("#panel").innerHTML=`<h2>${R.titre}</h2><p style="margin:.2em 0 .6em;color:var(--mut)">${R.intro}</p>${R.note?`<p style="margin:0 0 6px;font-size:.9rem;color:#a7f3d0">${R.note}</p>`:""}`+R.steps.map((s,k)=>`<div class="step ${k?"lock":""}" id="st${k}"><label>${k+1}. ${s.q}</label><div class="ans"><input id="in${k}" inputmode="decimal" autocomplete="off" aria-label="Réponse ${k+1}"><button type="button" data-k="${k}">Valider</button></div><div class="fb" id="fb${k}"></div><div class="hint"><button type="button" data-h="${k}">💡 Indice (−1 min)</button><span id="hn${k}"></span></div></div>`).join("");
+ dire(R.intro.split(".")[0]+".");setTimeout(()=>{if($("#s-salle").classList.contains("on"))dire("")},6000);
+ $("#prof").innerHTML="<b>Corrigé (mode professeur) :</b><br>"+R.steps.map((s,k)=>`${k+1}. ${s.sol}`).join("<br>");
+ $("#panel").querySelectorAll("button[data-k]").forEach(b=>b.onclick=()=>verifier(+b.dataset.k));
+ $("#panel").querySelectorAll("input").forEach((inp,k)=>inp.addEventListener("keydown",e=>{if(e.key==="Enter")verifier(k)}));
+ $("#panel").querySelectorAll("button[data-h]").forEach(b=>b.onclick=()=>indice(+b.dataset.h,b));
+ clearInterval(tm);tm=setInterval(tick,1000);window.scrollTo(0,0);
+}
+let penalite=0,nbIndices=0;
+function indice(k,b){const R=ROOMS[salle].steps[k];const n=(b.dataset.n|0);if(n>=R.h.length)return;b.dataset.n=n+1;nbIndices++;penalite+=60000;debut-=60000;$("#hn"+k).innerHTML+=`<p>💡 ${R.h[n]}</p>`;tick()}
+function verifier(k){
+ const R=ROOMS[salle].steps[k],inp=$("#in"+k),fb=$("#fb"+k),v=val(inp.value);
+ if(Math.abs(v-R.ans)<1e-9){
+  fx.ok();fb.className="fb ok";fb.textContent="✔ Correct !";inp.disabled=true;$("#st"+k).classList.add("done");
+  const nxt=$("#st"+(k+1));
+  if(nxt){nxt.classList.remove("lock");$("#in"+(k+1)).focus()}
+  else{digits[salle]=R.ans;drawCode();fx.click();fb.innerHTML=`✔ Cadenas ouvert : le chiffre est <b style="color:var(--gold);font-size:1.3em">${R.ans}</b>. Note-le !`;
+   setTimeout(()=>salle<5?ouvrirSalle(salle+1):finale(),3500)}
+ }else{fx.ko();fb.className="fb ko";fb.textContent=isNaN(v)?"Écris un nombre (ex. 12 ou 2,5).":"✘ Ce n'est pas ça, vérifie ton calcul.";const p=inp.closest(".step");p.classList.remove("shake");void p.offsetWidth;p.classList.add("shake")}
+}
+function sceneHTML(i){
+ const R=ROOMS[i],c=R.col;
+ const deco=`<svg viewBox="0 0 400 130" style="background:linear-gradient(#0a0612,#1a0f26)"><defs><radialGradient id="rg${i}" cx="50%" cy="100%" r="80%"><stop offset="0" stop-color="${c}" stop-opacity=".5"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient></defs><rect width="400" height="130" fill="url(#rg${i})"/><rect x="0" y="100" width="400" height="30" fill="#0d0716"/><g stroke="${c}" fill="none" stroke-width="2"><rect x="170" y="30" width="60" height="70" rx="3"/><circle cx="222" cy="68" r="3" fill="${c}"/></g>${[0,1,2,3,4].map(k=>`<text x="${40+k*80}" y="90" fill="${c}" font-size="26" font-family="Georgia" opacity=".6">${["π","√","x²","∑","%"][(k+i)%5]}<animate attributeName="y" values="95;20;95" dur="${5+k}s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.8;0" dur="${5+k}s" repeatCount="indefinite"/></text>`).join("")}</svg>`;
+ return deco+`<div style="background:#0b0612;color:#fff">${R.fig}</div>`;
+}
+function finale(){
+ clearInterval(tm);$("#s-salle").classList.remove("on");$("#s-final").classList.add("on");dire("Les six chiffres sont réunis.");
+ $("#kp").innerHTML=Array.from({length:6},(_,i)=>`<input maxlength="1" inputmode="numeric" aria-label="Chiffre ${i+1}">`).join("");
+ const ins=[...document.querySelectorAll("#kp input")];
+ ins.forEach((el,i)=>{el.oninput=()=>{el.value=el.value.replace(/\D/g,"");if(el.value&&ins[i+1])ins[i+1].focus()};el.onkeydown=e=>{if(e.key==="Backspace"&&!el.value&&ins[i-1])ins[i-1].focus();if(e.key==="Enter")$("#kgo").click()}});ins[0].focus();
+ $("#kgo").onclick=async()=>{
+  if(ins.map(x=>x.value).join("")===CODE){
+   $("#kgo").disabled=true;fx.win();$("#kfb").className="fb ok";$("#kfb").textContent="✔ Déverrouillé !";$("#door").classList.add("open");dire("<i>Clac.</i> La porte s'ouvre sur la lumière.");
+   await wait(4200);const s=((Date.now()-debut)/1000)|0;
+   $("#s-final").classList.remove("on");$("#s-fin").classList.add("on");dire("");document.body.classList.add("cine");
+   $("#cred").innerHTML=`<p style="font:italic 1.2rem Georgia,serif;color:#fff">« Bravo, élèves. Vous avez trouvé ce que je cherchais : <i style="color:var(--gold)">des esprits qui raisonnent.</i> »<br>— Professeur Giro</p><p>Temps : <b style="color:var(--gold)">${String(s/60|0)} min ${String(s%60).padStart(2,"0")} s</b> (indices : ${nbIndices}, chacun compte 1 min)</p><p style="font-size:.85rem;margin-top:30px">Un film GiroMaths · Scénario, énigmes et réalisation : GiroMaths · Musique et bruitages synthétiques générés dans ton navigateur</p>`;
+  }else{fx.ko();$("#kfb").className="fb ko";$("#kfb").textContent="✘ Code incorrect : relis l'ordre des salles (1 à 6).";}
+ };
+}
+if(/[?&]prof/.test(location.search))document.body.classList.add("prof");
+</script>
+</body>
+</html>
