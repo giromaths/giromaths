@@ -5,385 +5,317 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Escape game 3ème : Le laboratoire du Professeur Giro</title>
 <style>
-:root{--g:#e879f9;--g2:#c026d3;--gold:#fbbf24;--ink:#f3e8ff;--mut:#b9a3c8;--bg:#07040d;--card:#150c20cc;--ok:#4ade80;--bad:#f87171;color-scheme:dark}
+:root{--c:#22d3ee;--c2:#0e7490;--lime:#a3e635;--red:#ff4d6d;--ink:#d6fbff;--mut:#7fb3bd;--bg:#031014;--card:#06222bd9;--ok:#a3e635;--bad:#ff4d6d;color-scheme:dark}
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
-canvas#stars{position:fixed;inset:0;width:100%;height:100%;z-index:0}
-.vig{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at center,transparent 45%,#000a 100%)}
-.bar{position:fixed;left:0;right:0;height:0;background:#000;z-index:30;transition:height 1s ease}
-.bar.t{top:0}.bar.b{bottom:0}body.cine .bar{height:11vh}
-.sub{position:fixed;left:50%;bottom:13vh;transform:translateX(-50%);z-index:31;max-width:min(860px,92vw);text-align:center;font:600 clamp(1rem,2.6vw,1.45rem)/1.35 Georgia,serif;text-shadow:0 2px 8px #000;min-height:2em;pointer-events:none}
-.sub i{color:var(--gold);font-style:normal}
-.topbtns{position:fixed;top:8px;right:10px;z-index:40;display:flex;gap:6px}
-.topbtns button,.topbtns a{background:#0008;color:#fff;border:1px solid #fff5;border-radius:10px;padding:4px 10px;font:600 13px system-ui;cursor:pointer;text-decoration:none}
-.screen{position:relative;z-index:5;min-height:100vh;display:none;padding:22px 16px 60px}
-.screen.on{display:block;animation:fade 1s ease}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:15px/1.5 ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,monospace;overflow-x:hidden}
+canvas#rain{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.55}
+.scan{position:fixed;inset:0;z-index:3;pointer-events:none;background:repeating-linear-gradient(transparent 0 2px,#00000030 2px 3px)}
+.scan::after{content:"";position:absolute;left:0;right:0;height:90px;background:linear-gradient(transparent,#22d3ee14,transparent);animation:sweep 6s linear infinite}
+@keyframes sweep{from{top:-90px}to{top:100%}}
+.bar{position:fixed;left:0;right:0;height:0;background:#000;z-index:60;transition:height 1s}.bar.t{top:0}.bar.b{bottom:0}body.cine .bar{height:11vh}
+.sub{position:fixed;left:50%;bottom:13vh;transform:translateX(-50%);z-index:61;max-width:min(840px,92vw);text-align:center;font:600 clamp(.95rem,2.4vw,1.25rem)/1.4 ui-monospace,Menlo,monospace;color:#e6fdff;text-shadow:0 0 10px #22d3ee88;pointer-events:none}
+.sub b{color:var(--lime)}
+.topbtns{position:fixed;top:8px;right:10px;z-index:70;display:flex;gap:6px}
+.topbtns button,.topbtns a{background:#031a22cc;color:var(--c);border:1px solid #22d3ee77;border-radius:4px;padding:4px 10px;font:600 12px ui-monospace,monospace;cursor:pointer;text-decoration:none}
+.screen{display:none;position:relative;z-index:5;min-height:100vh;padding:14px 12px 50px}.screen.on{display:block;animation:fade 1s}
 @keyframes fade{from{opacity:0}to{opacity:1}}
-.center{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:90vh}
-.logo{letter-spacing:.5em;font:600 .8rem Georgia,serif;color:var(--mut);text-transform:uppercase;opacity:0;animation:fade 2s .3s forwards}
-h1.titre{font:900 clamp(2.2rem,8vw,5rem)/1 Georgia,serif;margin:.3em 0;background:linear-gradient(90deg,#fff,var(--g),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:.06em;text-transform:uppercase;opacity:0;animation:titre 3s 1s forwards}
-@keyframes titre{from{opacity:0;letter-spacing:.6em;filter:blur(12px)}to{opacity:1;letter-spacing:.06em;filter:none}}
-.tag{color:var(--mut);font:italic 1.1rem Georgia,serif;opacity:0;animation:fade 2s 3.2s forwards}
-.cta{margin-top:28px;opacity:0;animation:fade 1.5s 4.2s forwards}
-.btn{background:linear-gradient(135deg,var(--g2),#701a75);color:#fff;border:1px solid #fff4;border-radius:12px;padding:12px 26px;font:700 1.05rem system-ui;cursor:pointer;box-shadow:0 0 24px #c026d366}
-.btn:hover{filter:brightness(1.15)}.btn.sec{background:#0006}
-.btn:disabled{opacity:.5;cursor:default}
-.film{position:fixed;inset:0;z-index:20;display:none;overflow:hidden}
-.film.on{display:block}
+.center{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:92vh}
+.logo{letter-spacing:.35em;font:600 .75rem ui-monospace,monospace;color:var(--c);text-transform:uppercase;opacity:0;animation:fade 2s .3s forwards}
+h1.titre{font:800 clamp(2rem,7.5vw,4.6rem)/1.05 ui-monospace,Menlo,monospace;margin:.3em 0;color:#e6fdff;text-transform:uppercase;letter-spacing:.04em;text-shadow:0 0 18px #22d3ee,0 0 42px #0891b2;position:relative;animation:glitchin 2.5s 1s both}
+h1.titre::before,h1.titre::after{content:attr(data-t);position:absolute;left:0;right:0;top:0;opacity:.7;pointer-events:none}
+h1.titre::before{color:#ff4d6d;animation:gl1 4s 4s infinite}h1.titre::after{color:#a3e635;animation:gl2 4s 4.1s infinite}
+@keyframes glitchin{from{opacity:0;filter:blur(10px)}to{opacity:1;filter:none}}
+@keyframes gl1{0%,92%,100%{transform:none;clip-path:inset(0 0 100% 0)}93%{transform:translate(-4px,0);clip-path:inset(20% 0 55% 0)}96%{transform:translate(3px,0);clip-path:inset(60% 0 10% 0)}}
+@keyframes gl2{0%,92%,100%{transform:none;clip-path:inset(0 0 100% 0)}94%{transform:translate(4px,0);clip-path:inset(45% 0 30% 0)}97%{transform:translate(-3px,0);clip-path:inset(10% 0 70% 0)}}
+.tag{font:1rem ui-monospace,monospace;color:var(--mut);opacity:0;animation:fade 2s 3.2s forwards}
+.cta{margin-top:26px;opacity:0;animation:fade 1.5s 4.2s forwards}
+.btn{background:#052a34;color:var(--c);border:1.5px solid var(--c);border-radius:4px;padding:11px 24px;font:700 1rem ui-monospace,monospace;cursor:pointer;box-shadow:0 0 20px #22d3ee44,inset 0 0 14px #22d3ee22;letter-spacing:.05em;text-transform:uppercase}
+.btn:hover{background:#0a4252}.btn:disabled{opacity:.4;cursor:default}
+.film{position:fixed;inset:0;z-index:20;display:none;overflow:hidden;background:#000}.film.on{display:block}
 .film svg{position:absolute;inset:0;width:100%;height:100%}
-.pan{animation:pan 14s ease-in-out infinite alternate}
-@keyframes pan{from{transform:scale(1.05) translateX(-1.5%)}to{transform:scale(1.18) translateX(1.5%)}}
-.chap{position:fixed;inset:0;z-index:25;display:none;align-items:center;justify-content:center;flex-direction:column;background:#000;text-align:center}
-.chap.on{display:flex;animation:fade .6s}
-.chap .n{font:600 1rem Georgia,serif;letter-spacing:.5em;color:var(--gold);text-transform:uppercase}
-.chap .t{font:900 clamp(1.8rem,6vw,3.6rem) Georgia,serif;margin:.2em 0;animation:titre 2s forwards}
-.chap .s{color:var(--mut);font:italic 1.1rem Georgia,serif}
-.hud{max-width:960px;margin:0 auto 14px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.pan{animation:pan 12s ease-in-out infinite alternate}@keyframes pan{from{transform:scale(1.04)}to{transform:scale(1.14)}}
+.chap{position:fixed;inset:0;z-index:25;display:none;align-items:center;justify-content:center;flex-direction:column;background:#010608;text-align:center}
+.chap.on{display:flex;animation:fade .5s}
+.chap .n{font:700 .95rem ui-monospace,monospace;letter-spacing:.4em;color:var(--lime);text-transform:uppercase}
+.chap .t{font:800 clamp(1.6rem,5.5vw,3.2rem) ui-monospace,monospace;margin:.25em 0;color:#e6fdff;text-shadow:0 0 18px var(--c);animation:glitchin 1.4s both}
+.chap .s{color:var(--mut)}
+.hud{max-width:980px;margin:0 auto 12px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.seq{font:700 .72rem ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--lime)}
 .code{display:flex;gap:6px}
-.dg{width:38px;height:50px;border:2px solid #fff3;border-radius:8px;display:grid;place-items:center;font:800 1.6rem ui-monospace,monospace;background:#0008;color:var(--gold)}
-.dg.on{border-color:var(--gold);box-shadow:0 0 14px #fbbf2488}
-.dg.cur{border-color:var(--g);animation:blink 1.2s infinite}
-@keyframes blink{50%{box-shadow:0 0 14px var(--g)}}
-.timer{display:flex;align-items:center;gap:8px;font:700 1.2rem ui-monospace,monospace;color:var(--mut)}
-.room{max-width:960px;margin:0 auto;display:grid;grid-template-columns:1fr;gap:14px}
-@media(min-width:820px){.room{grid-template-columns:1.1fr 1fr}}
-.card{background:var(--card);border:1px solid #ffffff26;border-radius:16px;padding:16px 18px;backdrop-filter:blur(6px)}
-.card h2{margin:0 0 4px;font:800 1.35rem Georgia,serif;color:var(--g)}
-.seq{font:600 .75rem system-ui;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
-.scene{border-radius:16px;overflow:hidden;border:1px solid #ffffff26;background:#000;min-height:220px}
-.scene svg{display:block;width:100%;height:auto}
-.step{margin:12px 0;padding:10px 12px;border-left:3px solid var(--g2);background:#ffffff0d;border-radius:0 10px 10px 0}
-.step.done{border-color:var(--ok)}
-.step.lock{opacity:.35;pointer-events:none}
-.step label{display:block;font-weight:600;margin-bottom:6px}
-.ans{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.ans input{background:#000a;border:1.5px solid #fff4;color:#fff;border-radius:8px;padding:8px 12px;font:700 1.1rem ui-monospace,monospace;width:9em}
-.ans input:focus{outline:2px solid var(--g)}
-.ans button{background:var(--g2);color:#fff;border:0;border-radius:8px;padding:9px 16px;font:700 1rem system-ui;cursor:pointer}
-.shake{animation:shake .4s}
-@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
-.fb{min-height:1.4em;font-weight:600;margin-top:4px}.fb.ok{color:var(--ok)}.fb.ko{color:var(--bad)}
-.hint{margin-top:6px;font-size:.92rem;color:var(--mut)}
-.hint button{background:none;border:1px dashed #fff5;color:var(--gold);border-radius:8px;padding:2px 10px;cursor:pointer;font:600 .85rem system-ui}
-.hint p{margin:6px 0 0;padding:6px 10px;background:#fbbf2418;border-radius:8px;color:#fde68a}
-table.t{border-collapse:collapse;margin:8px 0}table.t th,table.t td{border:1.5px solid #fff4;padding:4px 10px;text-align:center;font-variant-numeric:tabular-nums}
-table.t th{background:#ffffff14}
+.dg{width:36px;height:46px;border:1.5px solid #22d3ee55;border-radius:4px;display:grid;place-items:center;font:800 1.5rem ui-monospace,monospace;background:#02161c;color:var(--lime)}
+.dg.on{border-color:var(--lime);box-shadow:0 0 14px #a3e63577}.dg.cur{border-color:var(--c);animation:blink 1.1s infinite}
+@keyframes blink{50%{box-shadow:0 0 14px var(--c)}}
+.timer{display:flex;align-items:center;gap:8px;font:700 1.15rem ui-monospace,monospace;color:var(--mut)}
+.room{max-width:980px;margin:0 auto;display:grid;gap:12px}@media(min-width:820px){.room{grid-template-columns:1fr 1fr}}
+.card{background:var(--card);border:1px solid #22d3ee44;border-radius:6px;padding:14px 16px;backdrop-filter:blur(5px);box-shadow:0 0 24px #0891b222}
+.card h2{margin:0 0 4px;font:800 1.15rem ui-monospace,monospace;color:var(--c);text-transform:uppercase;letter-spacing:.04em}
+.scene{border:1px solid #22d3ee44;border-radius:6px;overflow:hidden;background:#021419;color:#fff}
+.step{margin:10px 0;padding:8px 10px;border-left:3px solid var(--c);background:#22d3ee0d;border-radius:0 6px 6px 0}
+.step.done{border-color:var(--lime)}.step.lock{opacity:.3;pointer-events:none}
+.step label{display:block;font-weight:700;margin-bottom:6px}
+.ans{display:flex;gap:8px;flex-wrap:wrap}
+.ans input{background:#010b0e;border:1.5px solid #22d3ee77;color:#e6fdff;border-radius:4px;padding:8px 10px;font:700 1.1rem ui-monospace,monospace;width:8.5em}
+.ans input:focus{outline:2px solid var(--c)}
+.ans button{background:var(--c2);color:#fff;border:0;border-radius:4px;padding:8px 14px;font:700 .95rem ui-monospace,monospace;cursor:pointer;text-transform:uppercase}
+.shake{animation:shake .4s}@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.fb{min-height:1.3em;font-weight:700;margin-top:4px}.fb.ok{color:var(--ok)}.fb.ko{color:var(--bad)}
+.hint{margin-top:6px;font-size:.88rem;color:var(--mut)}
+.hint button{background:none;border:1px dashed #22d3ee77;color:var(--lime);border-radius:4px;padding:2px 10px;cursor:pointer;font:600 .8rem ui-monospace,monospace}
+.hint p{margin:6px 0 0;padding:5px 10px;background:#a3e63515;border-radius:4px;color:#d9f99d}
+table.t{border-collapse:collapse;margin:8px auto}table.t th,table.t td{border:1px solid #22d3ee66;padding:3px 9px;text-align:center}table.t th{background:#22d3ee18;color:var(--c)}
 .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.9em;line-height:1.15;margin:0 2px}.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
-.cases{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin:8px 0}
-.cases div{background:#ffffff0d;border:1px solid #fff3;border-radius:10px;padding:6px 10px;font-size:.95rem}
-.keypad{display:flex;gap:8px;justify-content:center;margin:18px 0}
-.keypad input{width:46px;height:62px;text-align:center;font:800 1.9rem ui-monospace,monospace;background:#000a;border:2px solid var(--gold);color:var(--gold);border-radius:10px}
-.door{width:min(420px,90vw);height:260px;margin:10px auto;position:relative;perspective:900px}
-.door .l,.door .r{position:absolute;top:0;width:50%;height:100%;background:linear-gradient(#2a1a38,#12081c);border:2px solid #fbbf2466;transition:transform 3s ease-in-out}
-.door .l{left:0;transform-origin:left}.door .r{right:0;transform-origin:right}
-.door.open .l{transform:rotateY(-105deg)}.door.open .r{transform:rotateY(105deg)}
-.door .light{position:absolute;inset:0;background:radial-gradient(circle,#fff,#fbbf24 30%,transparent 70%);opacity:0;transition:opacity 3s}
-.door.open .light{opacity:1}
-.credits{max-width:600px;margin:0 auto;text-align:center;color:var(--mut)}
-.profbox{display:none;max-width:960px;margin:20px auto;background:#fbbf2410;border:1px dashed var(--gold);border-radius:12px;padding:10px 16px;font-size:.92rem}
-body.prof .profbox{display:block}
+.cases{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin:8px 0}.cases div{background:#22d3ee10;border:1px solid #22d3ee44;border-radius:4px;padding:5px 9px;font-size:.88rem}
+.term{max-width:760px;margin:0 auto;text-align:left}
+.term .card{border-color:#a3e63588;box-shadow:0 0 30px #a3e63522}
+.term p{margin:.35em 0}.term .prm{color:var(--lime)}
+.term ol{padding-left:1.3em}.term li{margin:.5em 0}
+.keypad{display:flex;gap:8px;justify-content:center;margin:14px 0}
+.keypad input{width:46px;height:60px;text-align:center;font:800 1.8rem ui-monospace,monospace;background:#010b0e;border:2px solid var(--lime);color:var(--lime);border-radius:4px}
+.sas{width:min(440px,92vw);height:230px;margin:10px auto;position:relative;overflow:hidden;border:2px solid #22d3ee66;background:#fff0}
+.sas .l,.sas .r{position:absolute;top:0;width:50%;height:100%;background:repeating-linear-gradient(90deg,#0b2b34 0 14px,#08212a 14px 16px);border:1px solid #22d3ee66;transition:transform 2.4s ease-in-out;z-index:2}
+.sas .l{left:0}.sas .r{right:0}.sas.open .l{transform:translateX(-102%)}.sas.open .r{transform:translateX(102%)}
+.sas .light{position:absolute;inset:0;background:radial-gradient(circle,#fff,#a3e635 30%,#064e3b 75%);opacity:.15;transition:opacity 2.4s}.sas.open .light{opacity:1}
+.credits{max-width:620px;margin:0 auto;text-align:center;color:var(--mut)}
+.profbox{display:none;max-width:980px;margin:16px auto;background:#a3e63510;border:1px dashed var(--lime);border-radius:6px;padding:10px 14px;font-size:.88rem}body.prof .profbox{display:block}
 .pmodal{position:fixed;inset:0;z-index:90;display:none;overflow:auto;background:#000d;padding:14px 10px 60px}.pmodal.on{display:block}
-.plan{max-width:900px;margin:20px auto}.plan svg{display:block;width:100%;height:auto;border-radius:6px;box-shadow:0 10px 50px #000}.plan .ink{font-family:"Brush Script MT","Segoe Script","Bradley Hand",cursive}
-.plan .close{background:#000a;color:#fff;border:1px solid #fff5;border-radius:8px;padding:3px 12px;cursor:pointer;margin-bottom:6px}
-.trans{position:fixed;inset:0;z-index:95;display:none;align-items:center;justify-content:center;flex-direction:column;background:radial-gradient(circle,#1b0f2a,#000 70%);text-align:center;padding:20px;clip-path:circle(0% at 50% 50%)}
-.trans.on{display:flex;animation:iris 3.4s ease-in-out forwards}
-@keyframes iris{0%{clip-path:circle(0% at 50% 50%)}20%{clip-path:circle(80% at 50% 50%)}84%{clip-path:circle(80% at 50% 50%)}100%{clip-path:circle(0% at 50% 50%)}}
-.trans svg{width:120px;height:120px;overflow:visible}
-.trans .sh{transform-box:fill-box;transform-origin:left bottom}
-.trans.on .sh{animation:unl .9s .9s cubic-bezier(.3,1.6,.5,1) forwards}
-@keyframes unl{to{transform:translate(0,-13px) rotate(-32deg)}}
-.trans .ring{position:absolute;width:120px;height:120px;border-radius:50%;border:3px solid #fbbf24;opacity:0}
-.trans.on .ring{animation:ring 1.3s 1s ease-out}
-@keyframes ring{from{transform:scale(.6);opacity:1}to{transform:scale(7);opacity:0}}
-.trans .tt{opacity:0;margin-top:14px;font:italic 1.05rem Georgia,serif;color:#cdbfa9;max-width:560px}
-.trans .big{opacity:0;font:900 clamp(1.8rem,6vw,3.2rem) Georgia,serif;color:#fbbf24;text-shadow:0 0 24px #fbbf2488}
-.trans.on .tt,.trans.on .big{animation:fadein .8s 1.5s forwards}
-@keyframes fadein{to{opacity:1}}
+.plan{max-width:900px;margin:20px auto}.plan svg{display:block;width:100%;height:auto;border-radius:6px;box-shadow:0 0 50px #0891b244}
+.plan .close{background:#031a22;color:var(--c);border:1px solid var(--c);border-radius:4px;padding:3px 12px;cursor:pointer;margin-bottom:6px;font:600 13px ui-monospace,monospace}
+.trans{position:fixed;inset:0;z-index:95;display:none;align-items:center;justify-content:center;flex-direction:column;background:#010d11;text-align:center;padding:20px;clip-path:inset(0 50% 0 50%)}
+.trans.on{display:flex;animation:airlock 3.2s ease-in-out forwards}
+@keyframes airlock{0%{clip-path:inset(0 50% 0 50%)}18%{clip-path:inset(0 0 0 0)}84%{clip-path:inset(0 0 0 0)}100%{clip-path:inset(0 50% 0 50%)}}
+.trans svg{width:150px;height:150px;overflow:visible}
+.trans .sw{transform-origin:75px 75px;animation:rot 1.4s linear 2}
+@keyframes rot{to{transform:rotate(360deg)}}
+.trans .ck{stroke-dasharray:60;stroke-dashoffset:60}.trans.on .ck{animation:draw .6s 1.3s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.trans .big{opacity:0;margin-top:10px;font:800 clamp(1.4rem,5vw,2.6rem) ui-monospace,monospace;color:var(--lime);text-shadow:0 0 20px #a3e63588;text-transform:uppercase;letter-spacing:.05em}
+.trans .tt{opacity:0;margin-top:8px;color:var(--mut);max-width:520px}
+.trans.on .big,.trans.on .tt{animation:fadein .6s 1.4s forwards}@keyframes fadein{to{opacity:1}}
+.reveal{position:fixed;inset:0;z-index:80;display:none;background:#010608;align-items:center;justify-content:center;text-align:center;padding:20px}.reveal.on{display:flex;animation:fade 1s}
 [hidden]{display:none!important}
-@media print{.topbtns,canvas,.vig,.bar,.sub{display:none}}
+@media print{.topbtns,canvas,.scan,.bar,.sub{display:none}}
 </style>
 </head>
 <body>
-<canvas id="stars"></canvas><div class="vig"></div>
-<div class="bar t"></div><div class="bar b"></div>
-<div class="sub" id="sub" aria-live="polite"></div>
-<div class="topbtns"><a href="../3eme.html">← 3ème</a><button id="planb" type="button">🗺 Plan</button><button id="mute" type="button" title="Son">🔊 Son</button><button id="voix" type="button" title="Voix off">🗣 Voix off</button><button id="skip" type="button" hidden>⏭ Passer</button></div>
+<canvas id="rain"></canvas><div class="scan"></div>
+<div class="bar t"></div><div class="bar b"></div><div class="sub" id="sub" aria-live="polite"></div>
+<div class="topbtns"><a href="../3eme.html">← 3ème</a><button id="planb" type="button">▦ Plan</button><button id="mute" type="button">🔊 Son</button><button id="voix" type="button">🗣 Voix</button><button id="skip" type="button" hidden>⏭ Passer</button></div>
 
 <section class="screen on" id="s-titre"><div class="center">
-  <div class="logo">GiroMaths productions présente</div>
-  <h1 class="titre">Le laboratoire<br>du Professeur Giro</h1>
-  <div class="tag">Un escape game en 6 salles · 3ème · séquences 1 à 6</div>
-  <div class="cta"><button class="btn" id="go" type="button">▶ Lancer le film</button><p style="color:var(--mut);font-size:.85rem;max-width:460px">À jouer en équipe de 2 ou 3, avec brouillon et calculatrice. Active le son pour l'ambiance (casque conseillé).</p></div>
+ <div class="logo">GiroMaths · base de recherche · niveau 3ème</div>
+ <h1 class="titre" data-t="LABORATOIRE GIRO">LABORATOIRE<br>GIRO</h1>
+ <div class="tag">Protocole de confinement · 6 sas · 6 chiffres · 1 code</div>
+ <div class="cta"><button class="btn" id="go" type="button">▶ Initialiser</button><p style="color:var(--mut);font-size:.82rem;max-width:480px">Mission en équipe de 2 ou 3, avec brouillon et calculatrice. Son conseillé. Séquences 1 à 6 du programme.</p></div>
 </div></section>
 
 <div class="film" id="film"></div>
 <div class="chap" id="chap"><div class="n"></div><div class="t"></div><div class="s"></div></div>
 
 <section class="screen" id="s-salle">
-  <div class="hud"><div><div class="seq" id="hs"></div></div><div class="code" id="code"></div><div class="timer"><svg id="clk" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="#0a0612" stroke="#fbbf24" stroke-width="3"/><line x1="32" y1="6" x2="32" y2="12" stroke="#fbbf24" stroke-width="2.5" transform="rotate(0 32 32)"/><line x1="32" y1="6" x2="32" y2="10" stroke="#fbbf24" stroke-width="1" transform="rotate(30 32 32)"/><line x1="32" y1="6" x2="32" y2="10" stroke="#fbbf24" stroke-width="1" transform="rotate(60 32 32)"/><line x1="32" y1="6" x2="32" y2="12" stroke="#fbbf24" stroke-width="2.5" transform="rotate(90 32 32)"/><line x1="32" y1="6" x2="32" y2="10" stroke="#fbbf24" stroke-width="1" transform="rotate(120 32 32)"/><line x1="32" y1="6" x2="32" y2="10" stroke="#fbbf24" stroke-width="1" transform="rotate(150 32 32)"/><line x1="32" y1="6" x2="32" y2="12" stroke="#fbbf24" stroke-width="2.5" transform="rotate(180 32 32)"/><line x1="32" y1="6" x2="32" y2="10" stroke="#fbbf24" stroke-width="1" transform="rotate(210 32 32)"/><line x1="32" y1="6" x2="32" y2="10" stroke="#fbbf24" stroke-width="1" transform="rotate(240 32 32)"/><line x1="32" y1="6" x2="32" y2="12" stroke="#fbbf24" stroke-width="2.5" transform="rotate(270 32 32)"/><line x1="32" y1="6" x2="32" y2="10" stroke="#fbbf24" stroke-width="1" transform="rotate(300 32 32)"/><line x1="32" y1="6" x2="32" y2="10" stroke="#fbbf24" stroke-width="1" transform="rotate(330 32 32)"/><line id="hh" x1="32" y1="32" x2="32" y2="19" stroke="#fff" stroke-width="3" stroke-linecap="round"/><line id="mh" x1="32" y1="32" x2="32" y2="11" stroke="#e879f9" stroke-width="2" stroke-linecap="round"/><circle cx="32" cy="32" r="3" fill="#fbbf24"/></svg><span id="timer">00:00</span></div></div>
-  <div class="room"><div><div class="scene" id="scene"></div></div><div class="card" id="panel"></div></div>
-  <div class="profbox" id="prof"></div>
+ <div class="hud"><div class="seq" id="hs"></div><div style="display:flex;align-items:center;gap:6px"><span style="color:var(--mut);font-size:.72rem;text-transform:uppercase">chiffres</span><div class="code" id="code"></div></div>
+  <div class="timer"><svg id="clk" viewBox="0 0 64 64" width="60" height="60" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="#02161c" stroke="#22d3ee" stroke-width="3"/><line x1="32" y1="6" x2="32" y2="12" stroke="#22d3ee" stroke-width="2.5" transform="rotate(0 32 32)"/><line x1="32" y1="6" x2="32" y2="10" stroke="#22d3ee" stroke-width="1" transform="rotate(30 32 32)"/><line x1="32" y1="6" x2="32" y2="10" stroke="#22d3ee" stroke-width="1" transform="rotate(60 32 32)"/><line x1="32" y1="6" x2="32" y2="12" stroke="#22d3ee" stroke-width="2.5" transform="rotate(90 32 32)"/><line x1="32" y1="6" x2="32" y2="10" stroke="#22d3ee" stroke-width="1" transform="rotate(120 32 32)"/><line x1="32" y1="6" x2="32" y2="10" stroke="#22d3ee" stroke-width="1" transform="rotate(150 32 32)"/><line x1="32" y1="6" x2="32" y2="12" stroke="#22d3ee" stroke-width="2.5" transform="rotate(180 32 32)"/><line x1="32" y1="6" x2="32" y2="10" stroke="#22d3ee" stroke-width="1" transform="rotate(210 32 32)"/><line x1="32" y1="6" x2="32" y2="10" stroke="#22d3ee" stroke-width="1" transform="rotate(240 32 32)"/><line x1="32" y1="6" x2="32" y2="12" stroke="#22d3ee" stroke-width="2.5" transform="rotate(270 32 32)"/><line x1="32" y1="6" x2="32" y2="10" stroke="#22d3ee" stroke-width="1" transform="rotate(300 32 32)"/><line x1="32" y1="6" x2="32" y2="10" stroke="#22d3ee" stroke-width="1" transform="rotate(330 32 32)"/><line id="hh" x1="32" y1="32" x2="32" y2="19" stroke="#e6fdff" stroke-width="3" stroke-linecap="round"/><line id="mh" x1="32" y1="32" x2="32" y2="11" stroke="#a3e635" stroke-width="2" stroke-linecap="round"/><circle cx="32" cy="32" r="3" fill="#22d3ee"/></svg><span id="timer">00:00</span></div></div>
+ <div class="room"><div class="scene" id="scene"></div><div class="card" id="panel"></div></div>
+ <div class="profbox" id="prof"></div>
 </section>
+
+<section class="screen" id="s-final"><div class="term">
+ <div class="seq">Sas principal · épreuve finale</div>
+ <div class="card">
+  <h2>&gt; protocole_ouverture.exe</h2>
+  <p>Le code du sas principal est un nombre de <b>6 chiffres</b>. Il utilise <b>une seule fois chacun</b> des six chiffres que tu as obtenus. Ils sont dans l'ordre où tu les as trouvés : <b class="prm" id="fdig"></b>, mais le code les a mélangés.</p>
+  <p>Le Professeur Giro a laissé ces indices :</p>
+  <ol>
+   <li>Mon chiffre des <b>unités</b> est un carré parfait pair.</li>
+   <li>Mon chiffre des <b>centaines de mille</b> est le plus grand de tes six chiffres.</li>
+   <li>Mon chiffre des <b>dizaines</b> est un multiple de 4 (autre que mon chiffre des unités).</li>
+   <li>Mon chiffre des <b>centaines</b> est pair.</li>
+   <li>Mon chiffre des <b>dizaines de mille</b> est plus petit que mon chiffre des <b>milliers</b>.</li>
+  </ol>
+  <div class="keypad" id="kp"></div>
+  <div class="fb" id="kfb" style="text-align:center"></div>
+  <div style="text-align:center"><button class="btn" id="kgo" type="button">Déverrouiller</button></div>
+  <div class="profbox" id="fprof"></div>
+ </div>
+ <div class="sas" id="sas"><div class="light"></div><div class="l"></div><div class="r"></div></div>
+</div></section>
+
+<section class="screen" id="s-fin"><div class="center"><div class="logo" style="opacity:1">Sas principal ouvert</div><h1 class="titre" data-t="ÉVACUÉS">ÉVACUÉS</h1><div class="credits" id="cred"></div><button class="btn" style="margin-top:20px" onclick="location.reload()">↻ Recommencer</button></div></section>
 
 <div class="trans" id="trans"></div>
 <div class="pmodal" id="planm"><div class="plan"><button class="close" id="plx" type="button">✕ Fermer le plan</button><svg id="plansvg" viewBox="0 0 800 640"></svg></div></div>
-<section class="screen" id="s-final"><div class="center" style="min-height:0;padding-top:20px">
-  <div class="seq">Salle finale</div>
-  <h1 class="titre" style="font-size:clamp(1.8rem,5vw,3rem);animation-delay:0s">La porte du laboratoire</h1>
-  <p style="max-width:560px">Les six chiffres sont sur le cadran. Remets-les dans l'ordre des salles pour déverrouiller la porte.</p>
-  <div class="door" id="door"><div class="light"></div><div class="l"></div><div class="r"></div></div>
-  <div class="keypad" id="kp"></div>
-  <div class="fb" id="kfb"></div>
-  <button class="btn" id="kgo" type="button">Ouvrir la porte</button>
-</div></section>
-
-<section class="screen" id="s-fin"><div class="center">
-  <div class="logo" style="opacity:1">Évadés !</div>
-  <h1 class="titre" style="animation-delay:0s">Fin</h1>
-  <div class="credits" id="cred"></div>
-  <button class="btn sec" style="margin-top:20px" onclick="location.reload()">↻ Rejouer</button>
-</div></section>
 
 <script>
 "use strict";
-/* ============ données du jeu ============ */
-const CODE="725641";
+const CODE="937684";
 const fr=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
 const ROOMS=[
- {seq:"Séquence 1 · Rappels",titre:"Le sas d'entrée",col:"#38bdf8",
-  intro:"Le sas se referme derrière vous. Une échelle est appuyée contre un mur, et un cadenas à un chiffre barre la porte.",
-  fig:`<svg viewBox="0 0 300 200"><line x1="40" y1="20" x2="40" y2="170" stroke="#94a3b8" stroke-width="6"/><line x1="10" y1="170" x2="290" y2="170" stroke="#64748b" stroke-width="3"/><line x1="40" y1="40" x2="170" y2="170" stroke="#38bdf8" stroke-width="5"/><path d="M40,155h15v15" fill="none" stroke="#fff" stroke-width="2"/><text x="125" y="95" fill="#fff" font-size="15" transform="rotate(45 125 95)">échelle 6,5 m</text><text x="75" y="188" fill="#fff" font-size="14">pied à 2,5 m du mur</text><text x="52" y="104" fill="#fde68a" font-size="15">h = ?</text></svg>`,
+ {seq:"Séquence 1 · Rappels",titre:"Le sas de décontamination",col:"#22d3ee",
+  intro:"Le sas se verrouille. Sur l'écran, le trajet d'un drone de livraison. Il faut calculer sa distance directe pour libérer le cadenas.",
+  fig:`<svg viewBox="0 0 300 200"><rect width="300" height="200" fill="#021419"/><g stroke="#22d3ee22">${[1,2,3,4,5,6,7,8,9].map(k=>`<line x1="${k*30}" y1="0" x2="${k*30}" y2="200"/><line x1="0" y1="${k*20}" x2="300" y2="${k*20}"/>`).join("")}</g><polygon points="40,170 190,170 190,30" fill="#22d3ee14" stroke="#22d3ee" stroke-width="3"/><path d="M190,155h-15v15" fill="none" stroke="#fff" stroke-width="2"/><line x1="40" y1="170" x2="190" y2="30" stroke="#a3e635" stroke-width="2" stroke-dasharray="6 5"/><text x="95" y="190" fill="#fff" font-size="14">15 m vers l'est</text><text x="196" y="105" fill="#fff" font-size="14">20 m vers le nord</text><text x="62" y="92" fill="#a3e635" font-size="15">d = ?</text><circle cx="40" cy="170" r="6" fill="#a3e635"/><text x="26" y="188" fill="#fff" font-size="13">A</text><text x="194" y="190" fill="#fff" font-size="13">B</text><text x="194" y="28" fill="#fff" font-size="13">C</text></svg>`,
   steps:[
-   {q:"À quelle hauteur h (en m) l'échelle touche-t-elle le mur ?",ans:6,unit:"m",h:["Le mur et le sol forment un angle droit : l'échelle est l'hypoténuse d'un triangle rectangle.","h² = 6,5² − 2,5² = 42,25 − 6,25 = 36."],sol:"Triangle rectangle : 6,5² = h² + 2,5², donc h² = 42,25 − 6,25 = 36 et h = 6 m."},
-   {q:`Soit x = h. Le cadenas affiche N = x × (${fr(2,3)} − ${fr(1,2)}) + (−2) × (−3). Calcule N.`,ans:7,digit:true,h:["Calcule d'abord la parenthèse avec un dénominateur commun (6).",`${fr(2,3)} − ${fr(1,2)} = ${fr(1,6)}, puis 6 × ${fr(1,6)} = 1. Et (−2) × (−3) = +6.`],sol:"2/3 − 1/2 = 4/6 − 3/6 = 1/6. N = 6 × 1/6 + 6 = 1 + 6 = 7."}]},
- {seq:"Séquence 2 · Théorème de Thalès",titre:"La salle des miroirs",col:"#34d399",
-  intro:"Des faisceaux de bougies se reflètent à l'infini. Quelqu'un a laissé un schéma sur la glace… et une vieille énigme d'ombres.",
-  fig:`<div style="padding:10px 14px;color:#fff;font-size:.95rem"><b>Énigme des ombres.</b> À la même heure, un arbre a une ombre de 15 m ; un bâton vertical de 1,5 m a une ombre de 2 m.</div><svg viewBox="0 0 300 230"><line x1="95" y1="30" x2="205" y2="30" stroke="#fde68a" stroke-width="2"/><polygon points="150,90 95,30 205,30" fill="#34d39914" stroke="#34d399" stroke-width="3"/><polygon points="150,90 260,210 40,210" fill="#34d39914" stroke="#34d399" stroke-width="3"/><line x1="40" y1="210" x2="260" y2="210" stroke="#fde68a" stroke-width="2"/><text x="142" y="82" fill="#fff" font-size="15">A</text><text x="76" y="30" fill="#fff" font-size="15">B</text><text x="209" y="30" fill="#fff" font-size="15">C</text><text x="262" y="214" fill="#fff" font-size="15">M</text><text x="22" y="214" fill="#fff" font-size="15">N</text><text x="125" y="50" fill="#fde68a" font-size="12">BC = 6</text><text x="110" y="228" fill="#fff" font-size="12">MN = ?</text></svg>`,
-  note:"Papillon : (BM) et (CN) sécantes en A, (BC) // (MN), A entre B et M et entre C et N. AB = 5 ; AM = 10 ; AC = 7 ; BC = 6 (en cm, figure non à l'échelle).",
+   {q:"Un drone part de A, vole 15 m vers l'est jusqu'en B, puis 20 m vers le nord jusqu'en C. Quelle est la distance directe d = AC (en m) ?",ans:25,unit:"m",h:["Le trajet vers l'est et vers le nord forme un angle droit en B.","d² = 15² + 20² = 225 + 400 = 625."],sol:"Triangle rectangle en B : AC² = 15² + 20² = 625, donc AC = 25 m."},
+   {q:"Le cadenas affiche N = (−3)² − d ÷ 5. Calcule N.",ans:4,digit:true,h:["(−3)² = (−3) × (−3), attention au signe.","(−3)² = 9 et 25 ÷ 5 = 5."],sol:"N = 9 − 25 ÷ 5 = 9 − 5 = 4."}]},
+ {seq:"Séquence 2 · Théorème de Thalès",titre:"Le banc d'optique",col:"#38bdf8",
+  intro:"Un faisceau laser traverse deux écrans : (MN) est parallèle à (BC). Les mesures manquantes ouvrent le verrou.",
+  fig:`<svg viewBox="0 0 300 210"><rect width="300" height="210" fill="#021419"/><polygon points="150,18 40,185 260,185" fill="#38bdf814" stroke="#38bdf8" stroke-width="3"/><line x1="95" y1="102" x2="205" y2="102" stroke="#a3e635" stroke-width="3"/><text x="145" y="13" fill="#fff" font-size="15">A</text><text x="72" y="106" fill="#fff" font-size="15">M</text><text x="208" y="106" fill="#fff" font-size="15">N</text><text x="22" y="198" fill="#fff" font-size="15">B</text><text x="262" y="198" fill="#fff" font-size="15">C</text><text x="64" y="58" fill="#fff" font-size="13">AM = 3</text><text x="14" y="150" fill="#fff" font-size="13">AB = 9</text><text x="185" y="58" fill="#fff" font-size="13">AN = 5</text><text x="118" y="96" fill="#a3e635" font-size="13">MN = 4</text></svg>`,
+  note:"M ∈ [AB], N ∈ [AC], (MN) // (BC). Figure non à l'échelle, longueurs en cm.",
   steps:[
-   {q:"Énigme des ombres : quelle est la hauteur de l'arbre (en m) ?",ans:11.25,unit:"m",h:["Les rayons du soleil sont parallèles : l'arbre et le bâton ont des ombres proportionnelles.","hauteur ÷ 1,5 = 15 ÷ 2."],sol:"Triangles semblables : h / 1,5 = 15 / 2, donc h = 1,5 × 15 ÷ 2 = 11,25 m."},
-   {q:"Dans la figure papillon, calcule AN (en cm).",ans:14,unit:"cm",h:["Écris l'égalité de Thalès : AM/AB = AN/AC = MN/BC.","AM/AB = 10/5 = 2."],sol:"AM/AB = AN/AC = 10/5 = 2 donc AN = 2 × 7 = 14 cm."},
-   {q:"Calcule MN (en cm).",ans:12,unit:"cm",h:["Même rapport : MN/BC = 2."],sol:"MN = 2 × BC = 2 × 6 = 12 cm."},
-   {q:"Le cadenas affiche AN − MN.",ans:2,digit:true,h:["Tu as déjà les deux longueurs."],sol:"AN − MN = 14 − 12 = 2."}]},
- {seq:"Séquence 3 · Calcul littéral (développement)",titre:"Le bureau chiffré",col:"#fbbf24",
-  intro:"Sur le tableau noir, un calcul à moitié effacé. Pour ouvrir le tiroir, il faut réduire l'expression A.",
-  fig:`<svg viewBox="0 0 300 170"><rect x="8" y="8" width="284" height="154" rx="8" fill="#10281c" stroke="#a16207" stroke-width="6"/><text x="150" y="50" fill="#fff" font-size="17" text-anchor="middle" font-family="Georgia,serif">A = (2x − 3)(x + 5) − (x − 4)(x + 4) − 4</text><text x="150" y="88" fill="#fde68a" font-size="16" text-anchor="middle" font-family="Georgia,serif">A = ax² + bx + c</text><text x="150" y="130" fill="#bbf7d0" font-size="14" text-anchor="middle" font-family="Georgia,serif">et : 2023² − 2022 × 2024 = ?</text></svg>`,
+   {q:"Calcule AC (en cm).",ans:15,unit:"cm",h:["Écris l'égalité de Thalès : AM/AB = AN/AC = MN/BC.","AM/AB = 3/9 = 1/3."],sol:"AM/AB = AN/AC donc AC = AN × AB / AM = 5 × 9 / 3 = 15 cm."},
+   {q:"Calcule BC (en cm).",ans:12,unit:"cm",h:["Même rapport : MN/BC = 1/3."],sol:"BC = MN × AB / AM = 4 × 9 / 3 = 12 cm."},
+   {q:"Le cadenas affiche AC − BC.",ans:3,digit:true,h:["Tu as déjà les deux longueurs."],sol:"AC − BC = 15 − 12 = 3."}]},
+ {seq:"Séquence 3 · Calcul littéral (développement)",titre:"Le terminal de calcul",col:"#a3e635",
+  intro:"Le terminal de contrôle exige la réduction d'une expression avant d'afficher le chiffre du cadenas.",
+  fig:`<svg viewBox="0 0 300 150"><rect width="300" height="150" fill="#010b0e"/><rect x="6" y="6" width="288" height="138" rx="6" fill="none" stroke="#a3e635" stroke-width="2"/><text x="14" y="28" fill="#a3e635" font-size="12">&gt; reduire(B)</text><text x="150" y="68" fill="#e6fdff" font-size="15" text-anchor="middle">B = (3x − 2)(x + 4) − (x + 1)(3x − 1)</text><text x="150" y="108" fill="#a3e635" font-size="15" text-anchor="middle">B = ax + b</text><rect x="260" y="118" width="9" height="14" fill="#a3e635"><animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/></rect></svg>`,
   steps:[
-   {q:"Sans calculatrice : calcule 2023² − 2022 × 2024.",ans:1,h:["Pose n = 2023 : 2022 = n − 1 et 2024 = n + 1.","n² − (n − 1)(n + 1) = n² − (n² − 1)."],sol:"n² − (n − 1)(n + 1) = n² − (n² − 1) = 1, donc le résultat est 1."},
-   {q:"Développe et réduis A. Donne le coefficient b de x.",ans:7,h:["(2x − 3)(x + 5) = 2x² + 10x − 3x − 15 = 2x² + 7x − 15.","(x − 4)(x + 4) = x² + 4x − 4x − 16 = x² − 16. Attention au signe moins devant la parenthèse."],sol:"A = 2x² + 7x − 15 − (x² − 16) − 4 = x² + 7x − 3 : b = 7."},
-   {q:"Donne le terme constant c.",ans:-3,h:["−15 − (−16) − 4."],sol:"c = −15 + 16 − 4 = −3."},
-   {q:"Le cadenas affiche la valeur de A pour x = 1.",ans:5,digit:true,h:["Remplace x par 1 dans x² + 7x − 3."],sol:"A(1) = 1 + 7 − 3 = 5."}]},
- {seq:"Séquence 4 · Fonctions : notions",titre:"La salle des machines",col:"#fb923c",
-  intro:"Deux machines sont reliées par des tuyaux : la sortie de l'une entre dans l'autre. Il faut régler un levier.",
-  fig:`<svg viewBox="0 0 300 130"><rect x="14" y="20" width="118" height="46" rx="8" fill="#fb923c22" stroke="#fb923c" stroke-width="3"/><text x="73" y="49" fill="#fff" font-size="15" text-anchor="middle" font-family="Georgia,serif">f(x) = 2x² − 3x − 5</text><rect x="168" y="20" width="118" height="46" rx="8" fill="#fb923c22" stroke="#fb923c" stroke-width="3"/><text x="227" y="49" fill="#fff" font-size="15" text-anchor="middle" font-family="Georgia,serif">g(x) = 3x − 9</text><text x="150" y="105" fill="#fde68a" font-size="13" text-anchor="middle">l'image d'un nombre par f peut entrer dans g</text></svg>`,
+   {q:"Développe et réduis B. Donne le coefficient a de x.",ans:8,h:["(3x − 2)(x + 4) = 3x² + 12x − 2x − 8 = 3x² + 10x − 8.","(x + 1)(3x − 1) = 3x² − x + 3x − 1 = 3x² + 2x − 1. Attention au signe moins devant."],sol:"B = 3x² + 10x − 8 − (3x² + 2x − 1) = 8x − 7 : a = 8."},
+   {q:"Donne le terme constant b.",ans:-7,h:["−8 − (−1)."],sol:"b = −8 + 1 = −7."},
+   {q:"Le cadenas affiche la valeur de B pour x = 2.",ans:9,digit:true,h:["Remplace x par 2 dans 8x − 7."],sol:"B(2) = 8 × 2 − 7 = 9. Vérification : 4 × 6 − 3 × 5 = 24 − 15 = 9."}]},
+ {seq:"Séquence 4 · Fonctions : notions",titre:"La salle des capteurs",col:"#f59e0b",
+  intro:"Un capteur mesure une grandeur en fonction du temps : f(x) = x² − 6x + 5. Une partie de ses valeurs est affichée.",
+  fig:`<div style="padding:14px;text-align:center;background:#021419;color:#fff"><div style="color:#f59e0b;font-weight:700">f(x) = x² − 6x + 5</div><table class="t"><tr><th>x</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr><tr><th>f(x)</th><td>5</td><td>0</td><td>−3</td><td>−4</td><td>−3</td><td>0</td><td>5</td></tr></table></div>`,
   steps:[
-   {q:"Calcule g(f(3)) : on calcule d'abord f(3), puis l'image de ce résultat par g.",ans:3,h:["f(3) = 2 × 3² − 3 × 3 − 5.","f(3) = 18 − 9 − 5 = 4, puis g(4) = 3 × 4 − 9."],sol:"f(3) = 18 − 9 − 5 = 4 et g(4) = 12 − 9 = 3."},
-   {q:"Calcule l'image de −2 par f.",ans:9,h:["Attention : (−2)² = 4 et −3 × (−2) = +6."],sol:"f(−2) = 2 × 4 + 6 − 5 = 9."},
-   {q:"Le levier affiche l'antécédent x₀ de 9 par g. Calcule x₀.",ans:6,digit:true,h:["Un antécédent de 9 par g est un nombre x tel que g(x) = 9.","Résous 3x − 9 = 9."],sol:"3x − 9 = 9 donc 3x = 18 et x₀ = 6."}]},
- {seq:"Séquence 5 · Réciproque et contraposée de Thalès",titre:"Le couloir des verrous",col:"#f472b6",
-  intro:"Huit verrous, huit triangles. Dans chacun, M est sur [AB] et N sur [AC] (A, M, B et A, N, C alignés dans le même ordre). Attention : on donne AM et MB, AN et NC, pas AB ni AC.",
-  fig:`<div style="padding:12px;color:#fff"><div class="cases">
-   <div><b>Verrou 1</b> : AM = 3 ; MB = 6 ; AN = 4 ; NC = 8</div>
-   <div><b>Verrou 2</b> : AM = 2 ; MB = 3 ; AN = 3 ; NC = 4</div>
-   <div><b>Verrou 3</b> : AM = 1,5 ; MB = 4,5 ; AN = 2 ; NC = 6</div>
-   <div><b>Verrou 4</b> : AM = 4 ; MB = 6 ; AN = 5 ; NC = 7,5</div>
-   <div><b>Verrou 5</b> : AM = 5 ; MB = 2 ; AN = 6 ; NC = 2</div>
-   <div><b>Verrou 6</b> : AM = 2,4 ; MB = 3,6 ; AN = 4 ; NC = 6</div>
-   <div><b>Verrou 7</b> : AM = 3 ; MB = 5 ; AN = 4 ; NC = 5</div>
-   <div><b>Verrou 8</b> : AM = 7 ; MB = 3 ; AN = 8 ; NC = 4</div></div><div style="font-size:.9rem;color:#fbcfe8">Longueurs en cm.</div></div>`,
+   {q:"Calcule l'image de 7 par f.",ans:12,h:["Remplace x par 7 : 7² − 6 × 7 + 5.","49 − 42 + 5."],sol:"f(7) = 49 − 42 + 5 = 12."},
+   {q:"Le nombre −3 a deux antécédents a et b par f. Le cadenas affiche a + b.",ans:6,digit:true,h:["Cherche −3 dans la deuxième ligne du tableau.","Les deux antécédents sont symétriques autour de 3."],sol:"f(2) = −3 et f(4) = −3, donc a + b = 2 + 4 = 6."}]},
+ {seq:"Séquence 5 · Réciproque et contraposée de Thalès",titre:"Le sas des verrous",col:"#fb7185",
+  intro:"Cinq verrous optiques et un réglage à faire : on parle de droites parallèles, donc de réciproque et de contraposée.",
+  fig:`<div style="padding:12px;color:#fff;background:#021419"><div class="cases">
+   <div><b>Verrou 1</b> : AM = 3 ; AB = 4 ; AN = 9 ; AC = 12</div>
+   <div><b>Verrou 2</b> : AM = 4 ; AB = 9 ; AN = 5 ; AC = 11</div>
+   <div><b>Verrou 3</b> : AM = 2 ; AB = 5 ; AN = 3 ; AC = 7,5</div>
+   <div><b>Verrou 4</b> : AM = 6 ; AB = 8 ; AN = 7 ; AC = 10</div>
+   <div><b>Verrou 5</b> : AM = 1 ; AB = 3 ; AN = 2 ; AC = 6</div></div><div style="font-size:.85rem;color:#fda4af">M ∈ [AB], N ∈ [AC] ; longueurs en cm.</div></div>`,
   steps:[
-   {q:"Verrou 5 : calcule AB × AN − AC × AM (les produits en croix de AM/AB et AN/AC).",ans:2,h:["Commence par AB = AM + MB et AC = AN + NC.","AB = 7 et AC = 8 : 7 × 6 − 8 × 5."],sol:"AB = 5 + 2 = 7 et AC = 6 + 2 = 8. AB × AN − AC × AM = 7 × 6 − 8 × 5 = 42 − 40 = 2 ≠ 0 : les quotients sont différents."},
-   {q:"Pour combien de verrous les droites (MN) et (BC) sont-elles parallèles ? Ce nombre est le chiffre du cadenas.",ans:4,digit:true,
-    h:["Pour chaque verrou, calcule AB = AM + MB et AC = AN + NC, puis compare AM/AB et AN/AC.","Si les quotients sont égaux (et les points dans le même ordre), c'est la réciproque de Thalès ; sinon, la contraposée.","Verrou 2 : 2/5 = 0,4 et 3/7 ≈ 0,43 : non parallèles."],
-    sol:"V1 : 3/9 = 1/3 et 4/12 = 1/3 → parallèles. V2 : 2/5 = 0,4 ≠ 3/7 → non. V3 : 1,5/6 = 1/4 et 2/8 = 1/4 → parallèles. V4 : 4/10 = 0,4 et 5/12,5 = 0,4 → parallèles. V5 : 5/7 ≠ 6/8 → non. V6 : 2,4/6 = 0,4 et 4/10 = 0,4 → parallèles. V7 : 3/8 = 0,375 ≠ 4/9 → non. V8 : 7/10 = 0,7 ≠ 8/12 = 2/3 → non. Réponse : 4 verrous."}]},
- {seq:"Séquence 6 · Statistiques",titre:"La salle des archives",col:"#a78bfa",
-  intro:"Dans le dernier tiroir, les notes du dernier contrôle des 20 élèves de la classe, rangées dans un tableau. Le coffre veut un calcul sur cette série.",
-  fig:`<div style="padding:14px;color:#fff;text-align:center"><div style="font-size:.85rem;color:#c4b5fd">Notes sur 20 du dernier contrôle</div><table class="t" style="margin:8px auto"><tr><th>Note</th><td>5</td><td>7</td><td>8</td><td>9</td><td>14</td></tr><tr><th>Effectif</th><td>2</td><td>2</td><td>3</td><td>6</td><td>7</td></tr></table></div>`,
+   {q:"Réglage : AM = 8, AB = 12, AC = 15. Pour que (MN) soit parallèle à (BC), quelle doit être la longueur AN (en cm) ?",ans:10,unit:"cm",h:["Il faut AM/AB = AN/AC.","AM/AB = 8/12 = 2/3 : AN = 2/3 × 15."],sol:"AN = AC × AM / AB = 15 × 8 / 12 = 10 cm."},
+   {q:"Dans les 5 verrous, les droites (MN) et (BC) ne sont pas toujours parallèles. Multiplie entre eux les numéros des verrous pour lesquels elles ne sont PAS parallèles. Ce produit est le chiffre du cadenas.",ans:8,digit:true,
+    h:["Pour chaque verrou, compare AM/AB et AN/AC.","V2 : 4/9 ≈ 0,444 et 5/11 ≈ 0,4545 : différents.","Il y a deux verrous non parallèles."],
+    sol:"V1 : 3/4 = 9/12 → parallèles. V2 : 4/9 ≠ 5/11 → non. V3 : 2/5 = 0,4 et 3/7,5 = 0,4 → parallèles. V4 : 6/8 = 0,75 ≠ 7/10 = 0,7 → non. V5 : 1/3 = 2/6 → parallèles. Non parallèles : 2 et 4, produit 2 × 4 = 8."}]},
+ {seq:"Séquence 6 · Statistiques",titre:"La salle des données",col:"#c084fc",
+  intro:"Dernier sas : huit relevés de température (en °C) de la chambre froide. Le coffre veut un calcul sur la série.",
+  fig:`<div style="padding:14px;text-align:center;background:#021419;color:#fff"><div style="color:#c084fc;font-size:.85rem">Températures relevées (°C)</div><table class="t"><tr><th>Jour</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td></tr><tr><th>°C</th><td>−4</td><td>3</td><td>0</td><td>−2</td><td>4</td><td>2</td><td>7</td><td>6</td></tr></table></div>`,
   steps:[
-   {q:"Calcule l'étendue de la série.",ans:9,h:["Étendue = plus grande valeur − plus petite valeur."],sol:"14 − 5 = 9."},
-   {q:"Calcule la moyenne de la série.",ans:10,h:["Multiplie chaque note par son effectif, additionne, puis divise par l'effectif total (20).","5×2 + 7×2 + 8×3 + 9×6 + 14×7 = 200."],sol:"(10 + 14 + 24 + 54 + 98) ÷ 20 = 200 ÷ 20 = 10."},
-   {q:"Calcule la médiane de la série.",ans:9,h:["20 notes : la médiane est entre la 10ᵉ et la 11ᵉ note, une fois rangées dans l'ordre.","Effectifs cumulés : 2 ; 4 ; 7 ; 13 ; 20."],sol:"Effectifs cumulés 2, 4, 7, 13, 20 : la 10ᵉ et la 11ᵉ notes valent 9, donc la médiane est 9."},
-   {q:"Le coffre affiche moyenne − médiane.",ans:1,digit:true,h:["Tu as déjà les deux nombres."],sol:"10 − 9 = 1."}]}
+   {q:"Calcule l'étendue de la série (en °C).",ans:11,h:["Étendue = plus grande valeur − plus petite valeur.","Attention : la plus petite est négative."],sol:"7 − (−4) = 11."},
+   {q:"Calcule la moyenne de la série.",ans:2,h:["Additionne les 8 valeurs (négatives comprises), puis divise par 8.","La somme vaut 16."],sol:"(−4 + 3 + 0 − 2 + 4 + 2 + 7 + 6) ÷ 8 = 16 ÷ 8 = 2."},
+   {q:"Calcule la médiane de la série.",ans:2.5,h:["Range d'abord les valeurs dans l'ordre croissant.","−4 ; −2 ; 0 ; 2 ; 3 ; 4 ; 6 ; 7. Il y a 8 valeurs : la médiane est entre la 4ᵉ et la 5ᵉ."],sol:"Valeurs rangées : −4 ; −2 ; 0 ; 2 ; 3 ; 4 ; 6 ; 7. Médiane = (2 + 3) ÷ 2 = 2,5."},
+   {q:"Le coffre affiche 2 × médiane + moyenne.",ans:7,digit:true,h:["Tu as déjà les deux nombres."],sol:"2 × 2,5 + 2 = 5 + 2 = 7."}]}
 ];
+const FILM=[
+ [4200,"<b>03 h 12.</b> Base de recherche Giro. Une alarme silencieuse vient de s'activer."],
+ [4700,"Le <b>Professeur Giro</b> a verrouillé tout le laboratoire au milieu d'une expérience."],
+ [4700,"Six sas se sont refermés, un par couloir. Chacun cache un <b>chiffre</b>."],
+ [4800,"Les six chiffres forment le code du sas principal… mais ils sont <b>mélangés</b>."],
+ [4200,"Saturation de l'air dans <b>45 minutes</b>. Au travail."]];
 
-const FILM=[ // [durée ms, texte]
- [4200,"Minuit. Le <i>Professeur Giro</i> n'est pas rentré chez lui."],
- [4800,"On raconte qu'il a découvert un secret… <i>que les nombres peuvent ouvrir n'importe quelle porte.</i>"],
- [4600,"Ce soir, la porte de son laboratoire s'est refermée sur vous."],
- [4800,"Six salles. Six cadenas. Six chiffres cachés dans les maths de la 3ème."],
- [4400,"Le temps file. Et quelqu'un vous observe…"],
- [3600,"<i>Bonne chance, élèves.</i>"]];
+const $=s=>document.querySelector(s),wait=ms=>new Promise(r=>setTimeout(r,ms));
+/* ---- son : ambiance électronique ---- */
+let audio=null,muted=false,voix=false,master=null;
+function ac(){if(!audio){const C=window.AudioContext||window.webkitAudioContext;if(C){audio=new C();master=audio.createGain();master.gain.value=1;master.connect(audio.destination)}}if(audio&&audio.state==="suspended")audio.resume();return audio}
+function tone(f,d,type="sine",v=.1,t0=0,f2=null){const a=ac();if(!a||muted)return;const o=a.createOscillator(),g=a.createGain();o.type=type;const t=a.currentTime+t0;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(master);o.start(t);o.stop(t+d+.05)}
+function noise(d,v=.15,fq=600,type="lowpass",t0=0){const a=ac();if(!a||muted)return;const b=a.createBuffer(1,a.sampleRate*d,a.sampleRate),x=b.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=(Math.random()*2-1)*(1-i/x.length);const s=a.createBufferSource(),g=a.createGain(),f=a.createBiquadFilter();f.type=type;f.frequency.value=fq;g.gain.value=v;s.buffer=b;s.connect(f).connect(g).connect(master);s.start(a.currentTime+t0)}
+const fx={
+ ok(){tone(120,.55,"sawtooth",.07,0,820);noise(.06,.4,3000,"highpass",.55);tone(2600,.04,"square",.04,.56);noise(.7,.18,4000,"highpass",.62);tone(55,.8,"sine",.3,.6);tone(440,.5,"triangle",.05,.9);tone(659,.7,"triangle",.05,1.05)},
+ ko(){[0,.22].forEach(t=>{tone(466,.18,"square",.07,t);tone(311,.18,"square",.07,t+.1)});noise(.5,.2,500,"lowpass",.1);tone(60,.8,"sawtooth",.18,.1,40)},
+ click(){noise(.03,.5,4500,"highpass");tone(2200,.03,"square",.04)},
+ alarm(){[0,.4,.8].forEach(t=>tone(300,.35,"sawtooth",.06,t,520))},
+ sting(){noise(1.4,.25,200);tone(40,2,"sawtooth",.15,0,30)},
+ win(){[392,523,659,784,1047].forEach((f,i)=>tone(f,.8,"triangle",.1,i*.14))}};
+/* musique : électro dont le tempo s'accélère avec le temps */
+let musicOn=false,step=0;
+const BASS=[73.4,0,73.4,87.3,0,73.4,0,110,73.4,0,87.3,0,98,0,110,130.8],LEAD=[0,0,587,0,0,0,698,0,0,0,880,0,0,784,0,0];
+function musicTick(){if(!musicOn)return;const e=debut?(Date.now()-debut)/1000:0,bpm=98+Math.min(52,e/40),dur=60/bpm/4;
+ const s=step%16;if(!muted){if(s%4===0){tone(150,.18,"sine",.2,0,45)}if(s%4===2)noise(.05,.07,7000,"highpass");if(BASS[s])tone(BASS[s],dur*1.8,"sawtooth",.035);if(LEAD[s]&&e>20)tone(LEAD[s],dur*.8,"square",.012);if(s===0&&step%64===0)tone(36,dur*8,"sine",.12)}
+ step++;setTimeout(musicTick,dur*1000)}
+function startMusic(){if(musicOn||!ac())return;musicOn=true;musicTick()}
+function dire(h){$("#sub").innerHTML=h;if(voix&&window.speechSynthesis){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(h.replace(/<[^>]+>/g,""));u.lang="fr-FR";u.rate=1;u.pitch=.7;speechSynthesis.speak(u)}}
+$("#mute").onclick=()=>{muted=!muted;$("#mute").textContent=muted?"🔇 Son":"🔊 Son"};
+$("#voix").onclick=()=>{voix=!voix;$("#voix").style.borderColor=voix?"#a3e635":"";if(!voix&&window.speechSynthesis)speechSynthesis.cancel()};
 
-/* ============ utilitaires ============ */
-const $=s=>document.querySelector(s);
-const wait=ms=>new Promise(r=>setTimeout(r,ms));
-let audio=null,muted=false,voix=false;
-function ac(){if(!audio){const C=window.AudioContext||window.webkitAudioContext;if(C)audio=new C()}if(audio&&audio.state==="suspended")audio.resume();return audio}
-function tone(f,d,type="sine",v=.1,t0=0){const a=ac();if(!a||muted)return;const o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.value=f;const t=a.currentTime+t0;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(a.destination);o.start(t);o.stop(t+d+.05)}
-function noise(d,v=.15){const a=ac();if(!a||muted)return;const b=a.createBuffer(1,a.sampleRate*d,a.sampleRate),x=b.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=(Math.random()*2-1)*(1-i/x.length);const s=a.createBufferSource(),g=a.createGain(),f=a.createBiquadFilter();f.type="lowpass";f.frequency.value=600;g.gain.value=v;s.buffer=b;s.connect(f).connect(g).connect(a.destination);s.start()}
-function nz(d,v,f1,f2,t0=0){const a=ac();if(!a||muted)return;const b=a.createBuffer(1,a.sampleRate*d,a.sampleRate),x=b.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=(Math.random()*2-1)*(1-i/x.length);const s=a.createBufferSource(),g=a.createGain(),f=a.createBiquadFilter();f.type="bandpass";f.Q.value=3;f.frequency.setValueAtTime(f1,a.currentTime+t0);f.frequency.linearRampToValueAtTime(f2,a.currentTime+t0+d);g.gain.value=v;s.buffer=b;s.connect(f).connect(g).connect(a.destination);s.start(a.currentTime+t0)}
-const fx={ok(){noise(.05,.5,5000);tone(2300,.07,"square",.05);noise(.05,.5,5000);tone(1500,.1,"square",.05,.14);nz(.5,.18,900,200,.3);tone(70,.9,"sine",.35,.8);tone(46,1.2,"sawtooth",.05,.8);tone(233,1.4,"sawtooth",.025,.9);tone(247,1.4,"sawtooth",.02,.9)},ko(){[0,.13,.26].forEach(t=>{noise(.09,.35,350);tone(140,.08,"square",.05,t)});tone(110,.7,"sawtooth",.1,.35);tone(116.5,.7,"sawtooth",.09,.35);tone(55,.9,"sine",.3,.4);nz(.8,.15,300,80,.4)},
- sting(){noise(1.2,.25);tone(55,2.2,"sawtooth",.12);tone(58,2.2,"sawtooth",.08)},
- win(){[523,659,784,1047].forEach((f,i)=>tone(f,.9,"triangle",.14,i*.16))},click(){noise(.04,.5,4000);tone(1900,.04,"square",.04)}};
-let drone=null;
-function startDrone(){const a=ac();if(!a||drone)return;const g=a.createGain();g.gain.value=muted?0:.05;const f=a.createBiquadFilter();f.type="lowpass";f.frequency.value=380;[55,55.4,82.5].forEach(fr=>{const o=a.createOscillator();o.type="sawtooth";o.frequency.value=fr;o.connect(f);o.start()});const l=a.createOscillator(),lg=a.createGain();l.frequency.value=.08;lg.gain.value=160;l.connect(lg).connect(f.frequency);l.start();f.connect(g).connect(a.destination);drone=g}
-function dire(html){const el=$("#sub");el.innerHTML=html;if(voix&&window.speechSynthesis){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(html.replace(/<[^>]+>/g,""));u.lang="fr-FR";u.rate=.95;speechSynthesis.speak(u)}}
-$("#mute").onclick=()=>{muted=!muted;$("#mute").textContent=muted?"🔇 Son":"🔊 Son";if(drone)drone.gain.value=muted?0:.05};
-$("#voix").onclick=()=>{voix=!voix;$("#voix").style.borderColor=voix?"#fbbf24":"";if(!voix&&window.speechSynthesis)speechSynthesis.cancel()};
+/* ---- pluie de chiffres ---- */
+(function(){const c=$("#rain"),x=c.getContext("2d");let cols=[];const G="0123456789π∑√x²=+−%";function fit(){c.width=innerWidth;c.height=innerHeight;cols=Array.from({length:Math.ceil(c.width/18)},()=>Math.random()*c.height/16)}fit();addEventListener("resize",fit);
+ (function loop(){x.fillStyle="rgba(3,16,20,.12)";x.fillRect(0,0,c.width,c.height);x.font="14px ui-monospace,monospace";cols.forEach((y,i)=>{x.fillStyle=Math.random()<.04?"#e6fdff":"#0e7490";x.fillText(G[Math.random()*G.length|0],i*18,y*16);cols[i]=y*16>c.height&&Math.random()>.975?0:y+.45});setTimeout(()=>requestAnimationFrame(loop),40)})()})();
 
-/* ============ fond étoilé ============ */
-(function(){const c=$("#stars"),x=c.getContext("2d");let S=[];function fit(){c.width=innerWidth;c.height=innerHeight;S=Array.from({length:130},()=>({x:Math.random()*c.width,y:Math.random()*c.height,z:Math.random()*2+.3,s:["π","√","∑","x","7","∞","%","=","+"][Math.random()*9|0]}))}fit();addEventListener("resize",fit);
- (function loop(){x.clearRect(0,0,c.width,c.height);S.forEach(s=>{s.y+=.15*s.z;if(s.y>c.height){s.y=-10;s.x=Math.random()*c.width}x.globalAlpha=.15+.12*s.z;x.fillStyle="#e9d5ff";x.font=(8+s.z*5)+"px Georgia";x.fillText(s.s,s.x,s.y)});requestAnimationFrame(loop)})()})();
-
-/* ============ le film d'intro (animation SVG) ============ */
+/* ---- film d'intro ---- */
 function filmScene(i){
- const col=["#38bdf8","#34d399","#fbbf24","#fb923c","#f472b6","#a78bfa"][i];
- const base=`<defs><radialGradient id="gl" cx="50%" cy="60%" r="60%"><stop offset="0" stop-color="${col}" stop-opacity=".55"/><stop offset="1" stop-color="#07040d" stop-opacity="0"/></radialGradient></defs><rect width="800" height="450" fill="#07040d"/><rect width="800" height="450" fill="url(#gl)"/>`;
- const floor=`<polygon points="0,330 800,330 800,450 0,450" fill="#0d0716"/><line x1="0" y1="330" x2="800" y2="330" stroke="${col}" stroke-opacity=".5"/>`;
- const bld=`<g fill="#120a1d" stroke="${col}" stroke-opacity=".6"><rect x="240" y="150" width="320" height="180"/><polygon points="220,150 400,70 580,150"/></g><g fill="${col}"><rect x="290" y="190" width="30" height="40" opacity=".9"><animate attributeName="opacity" values=".2;1;.2" dur="3s" repeatCount="indefinite"/></rect><rect x="480" y="190" width="30" height="40" opacity=".6"><animate attributeName="opacity" values="1;.1;1" dur="2.3s" repeatCount="indefinite"/></rect></g><rect x="370" y="250" width="60" height="80" fill="#000" stroke="${col}"/>`;
- const moon=`<circle cx="650" cy="80" r="34" fill="#f5f0ff"/><circle cx="662" cy="72" r="30" fill="#07040d"/>`;
- const syms=["π","√x","x²","∑","∞","%"].map((s,k)=>`<text x="${80+k*130}" y="${300}" font-size="34" fill="${col}" fill-opacity=".7" font-family="Georgia"><animate attributeName="y" values="320;60;320" dur="${7+k}s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.9;0" dur="${7+k}s" repeatCount="indefinite"/>${s}</text>`).join("");
- const eye=`<g><ellipse cx="400" cy="200" rx="90" ry="34" fill="none" stroke="${col}" stroke-width="3"/><circle cx="400" cy="200" r="22" fill="${col}"><animate attributeName="cx" values="370;430;370" dur="4s" repeatCount="indefinite"/></circle></g>`;
- const door=`<g><rect x="300" y="110" width="200" height="240" fill="#1a0f26" stroke="${col}" stroke-width="3"/><circle cx="400" cy="230" r="26" fill="none" stroke="#fbbf24" stroke-width="4"><animateTransform attributeName="transform" type="rotate" values="0 400 230;360 400 230" dur="6s" repeatCount="indefinite"/></circle><circle cx="400" cy="226" r="7" fill="#fbbf24"/><path d="M396,230h8l3,16h-14z" fill="#fbbf24"/></g>`;
- const scenes=[moon+bld,bld+syms,door,syms+door,eye,door+syms+moon];
- return base+floor+scenes[i]+`<rect width="800" height="450" fill="#000"><animate attributeName="opacity" values="1;0;0;0.8;1" keyTimes="0;.08;.9;.97;1" dur="${FILM[i][0]}ms" fill="freeze"/></rect>`;
-}
+ const C="#22d3ee",base=`<rect width="800" height="450" fill="#010608"/><g stroke="${C}" stroke-opacity=".12">${Array.from({length:20},(_,k)=>`<line x1="${k*40}" y1="0" x2="${k*40}" y2="450"/>`).join("")}${Array.from({length:12},(_,k)=>`<line x1="0" y1="${k*40}" x2="800" y2="${k*40}"/>`).join("")}</g>`;
+ const radar=`<g transform="translate(400,225)"><circle r="170" fill="none" stroke="${C}" stroke-width="2"/><circle r="110" fill="none" stroke="${C}" stroke-opacity=".6"/><circle r="50" fill="none" stroke="${C}" stroke-opacity=".6"/><path d="M0,0L170,0A170,170 0 0 0 120,-120Z" fill="${C}" fill-opacity=".35"><animateTransform attributeName="transform" type="rotate" values="0;360" dur="4s" repeatCount="indefinite"/></path><circle cx="80" cy="-60" r="6" fill="#ff4d6d"><animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/></circle></g>`;
+ const alarm=`<rect x="250" y="120" width="300" height="200" fill="#04202a" stroke="${C}" stroke-width="3"/><circle cx="400" cy="90" r="22" fill="#ff4d6d"><animate attributeName="opacity" values="1;.1;1" dur=".8s" repeatCount="indefinite"/></circle><rect x="350" y="220" width="100" height="100" fill="#010608" stroke="${C}"/><text x="400" y="190" fill="${C}" font-size="22" text-anchor="middle" font-family="monospace">ALERTE</text>`;
+ const hall=`<g stroke="${C}" stroke-width="2" fill="none">${[0,1,2,3,4,5].map(k=>{const s=1-k*.15;return `<rect x="${400-300*s}" y="${225-170*s}" width="${600*s}" height="${340*s}" opacity="${1-k*.12}"/>`}).join("")}<line x1="100" y1="55" x2="360" y2="195"/><line x1="700" y1="55" x2="440" y2="195"/><line x1="100" y1="395" x2="360" y2="255"/><line x1="700" y1="395" x2="440" y2="255"/></g><rect x="0" y="210" width="40" height="30" fill="#a3e635"><animate attributeName="x" values="-40;840" dur="3s" repeatCount="indefinite"/></rect>`;
+ const doors=[0,1,2,3,4,5].map(k=>`<g transform="translate(${70+k*112},150)"><rect width="90" height="170" fill="#04202a" stroke="${C}" stroke-width="2"/><circle cx="45" cy="85" r="14" fill="none" stroke="#a3e635" stroke-width="3"/><text x="45" y="92" fill="#a3e635" text-anchor="middle" font-size="18" font-family="monospace">${k+1}</text><rect width="90" height="170" fill="#ff4d6d" opacity="0"><animate attributeName="opacity" values="0;.35;0" dur="${1.4+k*.2}s" repeatCount="indefinite"/></rect></g>`).join("");
+ const digits=`<g font-family="monospace" font-size="64" fill="${C}" text-anchor="middle">${["9","3","7","6","8","4"].map((d,k)=>`<text x="${130+k*108}" y="240">${d}<animate attributeName="opacity" values="0;1;.3;1" dur="${2+k*.3}s" repeatCount="indefinite"/></text>`).join("")}</g><text x="400" y="330" fill="#a3e635" font-size="22" text-anchor="middle" font-family="monospace">? ? ? ? ? ?</text>`;
+ const timer=`<text x="400" y="260" fill="#ff4d6d" font-size="120" text-anchor="middle" font-family="monospace">45:00<animate attributeName="opacity" values="1;.4;1" dur="1s" repeatCount="indefinite"/></text><rect x="250" y="290" width="300" height="8" fill="#04202a"/><rect x="250" y="290" width="300" height="8" fill="#ff4d6d"><animate attributeName="width" values="300;40" dur="5s" fill="freeze"/></rect>`;
+ return base+[radar,alarm+radar.replace("translate(400,225)","translate(400,225) scale(.35) translate(0,0)").replace(/<g transform/,"<g opacity='0' transform"),hall,digits+doors.slice(0,0),digits,timer][i].replace("","")
+  +`<rect width="800" height="450" fill="#000"><animate attributeName="opacity" values="1;0;0;1" keyTimes="0;.1;.92;1" dur="${FILM[i][0]}ms" fill="freeze"/></rect>`}
 let skipFilm=false;
-async function lancerFilm(){
- ac();startDrone();document.body.classList.add("cine");
- $("#s-titre").classList.remove("on");$("#film").classList.add("on");$("#skip").hidden=false;
- fx.sting();await wait(1200);
- for(let i=0;i<FILM.length&&!skipFilm;i++){
-  $("#film").innerHTML=`<svg class="pan" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice">${filmScene(i)}</svg>`;dire(FILM[i][1]);if(i%2==1)noise(.8,.1);
-  for(let t=0;t<FILM[i][0]&&!skipFilm;t+=100)await wait(100);
- }
- if(window.speechSynthesis)speechSynthesis.cancel();
- dire("");$("#skip").hidden=true;$("#film").classList.remove("on");
- await chapitre("Prologue","Pas de temps à perdre","Le chronomètre démarre au premier pas dans la salle 1.",3200);
- document.body.classList.remove("cine");
- debut=Date.now();ouvrirSalle(0);
-}
+async function lancerFilm(){ac();startMusic();document.body.classList.add("cine");$("#s-titre").classList.remove("on");$("#film").classList.add("on");$("#skip").hidden=false;fx.alarm();await wait(900);
+ for(let i=0;i<FILM.length&&!skipFilm;i++){$("#film").innerHTML=`<svg class="pan" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice">${filmScene(i)}</svg>`;dire(FILM[i][1]);if(i===2)fx.alarm();for(let t=0;t<FILM[i][0]&&!skipFilm;t+=100)await wait(100)}
+ if(window.speechSynthesis)speechSynthesis.cancel();dire("");$("#skip").hidden=true;$("#film").classList.remove("on");
+ await chapitre("Initialisation","Sas 1 sur 6","Le chronomètre démarre.",2400);document.body.classList.remove("cine");debut=Date.now();ouvrirSalle(0)}
 $("#go").onclick=lancerFilm;$("#skip").onclick=()=>{skipFilm=true};
+async function chapitre(n,t,s,ms=2600){dire("");const c=$("#chap");c.querySelector(".n").textContent=n;c.querySelector(".t").textContent=t;c.querySelector(".s").textContent=s;c.querySelector(".t").style.animation="none";void c.offsetWidth;c.querySelector(".t").style.animation="";document.body.classList.add("cine");c.classList.add("on");fx.sting();await wait(ms);c.classList.remove("on")}
 
-/* ============ cartons de chapitre ============ */
-async function chapitre(n,t,s,ms=3000){
- dire("");
- const c=$("#chap");c.querySelector(".n").textContent=n;c.querySelector(".t").textContent=t;c.querySelector(".s").textContent=s;c.querySelector(".t").style.animation="none";void c.offsetWidth;c.querySelector(".t").style.animation="";
- document.body.classList.add("cine");c.classList.add("on");fx.sting();await wait(ms);c.classList.remove("on");
-}
-
-/* ============ la partie ============ */
-let debut=0,salle=0,digits=Array(6).fill(null),tm=null;
-const norm=s=>s.trim().toLowerCase().replace(/\s+/g,"").replace(",",".").replace("−","-").replace(/(cm|min)$/,"");
-function val(s){s=norm(s);if(/^-?\d+(\.\d+)?\/\d+(\.\d+)?$/.test(s)){const[a,b]=s.split("/");return a/b}return /^-?\d+(\.\d+)?$/.test(s)?Number(s):NaN}
-function drawCode(){$("#code").innerHTML=digits.map((d,i)=>`<div class="dg ${d!=null?"on":i==salle?"cur":""}">${d!=null?d:"🔒"}</div>`).join("")}
+/* ---- une salle ---- */
+let debut=0,salle=0,digits=Array(6).fill(null),order=[],tm=null,nbIndices=0;
+const norm=s=>s.trim().toLowerCase().replace(/\s+/g,"").replace(",",".").replace("−","-").replace(/(cm|m|°c)$/,"");
+const val=s=>{s=norm(s);return /^-?\d+(\.\d+)?$/.test(s)?Number(s):NaN};
+function drawCode(){$("#code").innerHTML=Array.from({length:6},(_,i)=>`<div class="dg ${i<order.length?"on":i===order.length?"cur":""}">${i<order.length?order[i]:"▮"}</div>`).join("")}
 let clkA=0,clkT=0,clkOn=false;
-function clkLoop(t){if(!clkOn)return;const e=(Date.now()-debut)/1000,dt=Math.min(.1,(t-clkT)/1000||0);clkT=t;clkA+=dt*6*(1+e/240); // aiguille des minutes : 1 tour/min au départ, de plus en plus vite
- $("#mh").setAttribute("transform","rotate("+clkA+" 32 32)");$("#hh").setAttribute("transform","rotate("+clkA/12+" 32 32)");$("#clk").style.filter=e>300?"drop-shadow(0 0 "+Math.min(8,(e-300)/60)+"px #f87171)":"";requestAnimationFrame(clkLoop)}
+function clkLoop(t){if(!clkOn)return;const e=(Date.now()-debut)/1000,dt=Math.min(.1,(t-clkT)/1000||0);clkT=t;clkA+=dt*6*(1+e/240);$("#mh").setAttribute("transform","rotate("+clkA+" 32 32)");$("#hh").setAttribute("transform","rotate("+clkA/12+" 32 32)");$("#clk").style.filter=e>300?"drop-shadow(0 0 "+Math.min(8,(e-300)/60)+"px #ff4d6d)":"";requestAnimationFrame(clkLoop)}
 function tick(){const s=((Date.now()-debut)/1000)|0;$("#timer").textContent=String(s/60|0).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
+function motif(i,c){
+ const M=[
+  `<g fill="none" stroke="${c}" stroke-width="1.5"><circle cx="200" cy="75" r="60"/><circle cx="200" cy="75" r="40" stroke-dasharray="4 5"/><path d="M200,75L260,75A60,60 0 0 0 242,32Z" fill="${c}" fill-opacity=".35" stroke="none"><animateTransform attributeName="transform" type="rotate" values="0 200 75;360 200 75" dur="4s" repeatCount="indefinite"/></path><circle cx="226" cy="55" r="4" fill="#ff4d6d" stroke="none"><animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/></circle></g><text x="40" y="70" fill="${c}" font-size="12" font-family="monospace">SAS 1 · DÉCONTAMINATION</text><text x="40" y="90" fill="${c}" opacity=".6" font-size="11" font-family="monospace">AB² + BC² = AC²</text>`,
+  `<g stroke="#ff4d6d" stroke-width="2">${[0,1,2].map(k=>`<line x1="20" y1="${50+k*25}" x2="380" y2="${50+k*25+(k-1)*10}"><animate attributeName="opacity" values="1;.3;1" dur="${1.2+k*.4}s" repeatCount="indefinite"/></line>`).join("")}</g><g fill="none" stroke="${c}" stroke-width="2"><ellipse cx="150" cy="75" rx="10" ry="40"/><ellipse cx="250" cy="75" rx="10" ry="40"/></g><text x="40" y="130" fill="${c}" font-size="11" font-family="monospace">BANC D'OPTIQUE · AM/AB = AN/AC</text>`,
+  `<g fill="${c}" font-family="monospace" font-size="12" opacity=".85">${["(3x − 2)(x + 4)","= 3x² + 10x − 8","− (x + 1)(3x − 1)","= ???"].map((t,k)=>`<text x="30" y="${30+k*26}">&gt; ${t}</text>`).join("")}</g><g fill="${c}" opacity=".5">${Array.from({length:14},(_,k)=>`<rect x="${210+k*12}" y="${40+(k*37%70)}" width="6" height="${10+(k*13%30)}"/>`).join("")}</g>`,
+  `<polyline fill="none" stroke="${c}" stroke-width="2" points="${Array.from({length:40},(_,k)=>`${k*10},${75+Math.sin(k/3)*Math.cos(k/9)*45}`).join(" ")}"><animate attributeName="stroke-dashoffset" values="0;-80" dur="3s" repeatCount="indefinite"/></polyline><g stroke="${c}" stroke-opacity=".3">${[0,1,2,3].map(k=>`<line x1="0" y1="${30+k*30}" x2="400" y2="${30+k*30}"/>`).join("")}</g><text x="12" y="20" fill="${c}" font-size="11" font-family="monospace">CAPTEUR · f(x)</text>`,
+  `${[0,1,2,3,4].map(k=>{const x=50+k*75;return `<g transform="translate(${x},80)"><rect x="-22" y="-20" width="44" height="44" rx="4" fill="#021419" stroke="${c}" stroke-width="2"/><circle r="9" fill="none" stroke="${c}" stroke-width="2"/><circle r="3" fill="${c}"><animate attributeName="opacity" values=".2;1;.2" dur="${1.5+k*.3}s" repeatCount="indefinite"/></circle><text y="40" text-anchor="middle" font-size="11" fill="${c}" font-family="monospace">V${k+1}</text></g>`}).join("")}`,
+  `<g fill="${c}" opacity=".35">${[18,34,26,48,40,30,22,44].map((h,k)=>`<rect x="${34+k*42}" y="${140-h}" width="26" height="${h}"/>`).join("")}</g><polyline fill="none" stroke="#e6fdff" stroke-width="2" points="47,95 89,70 131,92 173,60 215,76 257,88 299,50 341,64"/><text x="12" y="20" fill="${c}" font-size="11" font-family="monospace">ARCHIVES · T (°C)</text>`];
+ return M[i]}
+function sceneHTML(i){const R=ROOMS[i],c=R.col;return `<svg viewBox="0 0 400 150" style="display:block;width:100%;background:radial-gradient(ellipse at 50% 100%,${c}33,#021419 70%)">${motif(i,c)}</svg><div style="background:#021419">${R.fig}</div>`}
 async function ouvrirSalle(i){
- salle=i;const R=ROOMS[i];
- await chapitre("Salle "+(i+1)+" sur 6",R.titre,R.seq);
- document.body.classList.remove("cine");
- $("#s-salle").classList.add("on");
- $("#hs").textContent="Salle "+(i+1)+" / 6 · "+R.seq;drawCode();
- $("#scene").innerHTML=sceneHTML(i);
- $("#panel").innerHTML=`<h2>${R.titre}</h2><p style="margin:.2em 0 .6em;color:var(--mut)">${R.intro}</p>${R.note?`<p style="margin:0 0 6px;font-size:.9rem;color:#a7f3d0">${R.note}</p>`:""}`+R.steps.map((s,k)=>`<div class="step ${k?"lock":""}" id="st${k}"><label>${k+1}. ${s.q}</label><div class="ans"><input id="in${k}" inputmode="decimal" autocomplete="off" aria-label="Réponse ${k+1}"><button type="button" data-k="${k}">Valider</button></div><div class="fb" id="fb${k}"></div><div class="hint"><button type="button" data-h="${k}">💡 Indice (−1 min)</button><span id="hn${k}"></span></div></div>`).join("");
+ salle=i;const R=ROOMS[i];await chapitre("Sas "+(i+1)+" sur 6",R.titre,R.seq);document.body.classList.remove("cine");
+ $("#s-salle").classList.add("on");$("#hs").textContent="Sas "+(i+1)+" / 6 · "+R.seq;drawCode();$("#scene").innerHTML=sceneHTML(i);
+ $("#panel").innerHTML=`<h2>${R.titre}</h2><p style="margin:.2em 0 .6em;color:var(--mut)">${R.intro}</p>${R.note?`<p style="margin:0 0 6px;font-size:.85rem;color:#bef264">${R.note}</p>`:""}`+R.steps.map((s,k)=>`<div class="step ${k?"lock":""}" id="st${k}"><label>${k+1}. ${s.q}</label><div class="ans"><input id="in${k}" inputmode="decimal" autocomplete="off" aria-label="Réponse ${k+1}"><button type="button" data-k="${k}">Valider</button></div><div class="fb" id="fb${k}"></div><div class="hint"><button type="button" data-h="${k}">⚠ Indice (−1 min)</button><span id="hn${k}"></span></div></div>`).join("");
  dire(R.intro.split(".")[0]+".");setTimeout(()=>{if($("#s-salle").classList.contains("on"))dire("")},6000);
- $("#prof").innerHTML="<b>Corrigé (mode professeur) :</b><br>"+R.steps.map((s,k)=>`${k+1}. ${s.sol}`).join("<br>");
+ $("#prof").innerHTML="<b>Corrigé (professeur) :</b><br>"+R.steps.map((s,k)=>`${k+1}. ${s.sol}`).join("<br>");
  $("#panel").querySelectorAll("button[data-k]").forEach(b=>b.onclick=()=>verifier(+b.dataset.k));
  $("#panel").querySelectorAll("input").forEach((inp,k)=>inp.addEventListener("keydown",e=>{if(e.key==="Enter")verifier(k)}));
  $("#panel").querySelectorAll("button[data-h]").forEach(b=>b.onclick=()=>indice(+b.dataset.h,b));
- clearInterval(tm);tm=setInterval(tick,1000);if(!clkOn){clkOn=true;clkT=performance.now();requestAnimationFrame(clkLoop)}window.scrollTo(0,0);
-}
-let penalite=0,nbIndices=0;
-function indice(k,b){const R=ROOMS[salle].steps[k];const n=(b.dataset.n|0);if(n>=R.h.length)return;b.dataset.n=n+1;nbIndices++;penalite+=60000;debut-=60000;$("#hn"+k).innerHTML+=`<p>💡 ${R.h[n]}</p>`;tick()}
+ clearInterval(tm);tm=setInterval(tick,1000);if(!clkOn){clkOn=true;clkT=performance.now();requestAnimationFrame(clkLoop)}window.scrollTo(0,0)}
+function indice(k,b){const R=ROOMS[salle].steps[k],n=b.dataset.n|0;if(n>=R.h.length)return;b.dataset.n=n+1;nbIndices++;debut-=60000;$("#hn"+k).innerHTML+=`<p>▸ ${R.h[n]}</p>`;tick()}
 function verifier(k){
  const R=ROOMS[salle].steps[k],inp=$("#in"+k),fb=$("#fb"+k),v=val(inp.value);
- if(Math.abs(v-R.ans)<1e-9){
-  fx.ok();fb.className="fb ok";fb.textContent="✔ Correct !";inp.disabled=true;$("#st"+k).classList.add("done");
-  const nxt=$("#st"+(k+1));
-  if(nxt){nxt.classList.remove("lock");$("#in"+(k+1)).focus()}
-  else{digits[salle]=R.ans;drawCode();fx.click();fb.innerHTML=`✔ Cadenas ouvert : le chiffre est <b style="color:var(--gold);font-size:1.3em">${R.ans}</b>. Note-le !`;
-   setTimeout(async()=>{await transition("Salle "+(salle+1)+" terminée · chiffre "+R.ans,salle<5?"La porte s'ouvre sur la salle suivante…":"Plus qu'un dernier verrou…");salle<5?ouvrirSalle(salle+1):finale()},2200)}
- }else{fx.ko();fb.className="fb ko";fb.textContent=isNaN(v)?"Écris un nombre (ex. 12 ou 2,5).":"✘ Ce n'est pas ça, vérifie ton calcul.";const p=inp.closest(".step");p.classList.remove("shake");void p.offsetWidth;p.classList.add("shake")}
-}
-function motif(i,c){
- const rot=(d,dir=1,cx=200,cy=75)=>`<animateTransform attributeName="transform" type="rotate" from="0 ${cx} ${cy}" to="${360*dir} ${cx} ${cy}" dur="${d}s" repeatCount="indefinite"/>`;
- const eye=(x,y,k=1)=>`<g transform="translate(${x},${y}) scale(${k})"><path d="M-30,0 Q0,-22 30,0 Q0,22 -30,0Z" fill="#000" stroke="${c}" stroke-width="2"/><circle r="9" fill="${c}"><animate attributeName="cx" values="-6;6;-6" dur="3.5s" repeatCount="indefinite"/></circle><circle r="3.5" fill="#000"><animate attributeName="cx" values="-6;6;-6" dur="3.5s" repeatCount="indefinite"/></circle></g>`;
- const key=(x,y)=>`<g transform="translate(${x},${y})" fill="${c}"><circle r="9"/><rect x="-2.5" y="4" width="5" height="14"/></g>`;
- const M=[
-  // 1 : cercle de runes avec triangle 9-12-15 et oeil
-  `<g fill="none" stroke="${c}" stroke-width="1.5"><circle cx="200" cy="75" r="62" stroke-dasharray="4 6">${rot(30)}</circle><circle cx="200" cy="75" r="46"/><g>${rot(18,-1)}<polygon points="200,25 246,100 154,100" stroke-width="2"/></g><g stroke-opacity=".5"><path d="M200,13v124M138,75h124"/></g></g>${eye(200,78,.8)}<g fill="${c}" font-family="Georgia" font-size="13" opacity=".7"><text x="60" y="70">AB² + BC²</text><text x="290" y="90">= AC² ?</text></g>`,
-  // 2 : miroirs à l'infini + rayons
-  `<g fill="none" stroke="${c}">${[0,1,2,3,4,5,6].map(k=>`<rect x="${70+k*9}" y="${20+k*7}" width="${260-k*18}" height="${110-k*14}" stroke-width="${2-k*.2}" opacity="${1-k*.12}"/>`).join("")}</g><g stroke="#fde68a" stroke-width="1.5">${[0,1,2].map(k=>`<line x1="70" y1="${40+k*30}" x2="330" y2="${110-k*30}"><animate attributeName="opacity" values="0;1;0" dur="${2+k}s" repeatCount="indefinite"/></line>`).join("")}</g>${eye(200,75,.7)}`,
-  // 3 : disque de chiffrement + trou de serrure
-  `<g font-family="Georgia" fill="${c}" font-size="15" text-anchor="middle"><g>${rot(40)}<circle cx="200" cy="75" r="62" fill="none" stroke="${c}" stroke-width="2"/>${["x","3","−4","+","x²","(","5",")"].map((t,k)=>{const a=k*Math.PI/4;return `<text x="${200+Math.cos(a)*50}" y="${80+Math.sin(a)*50}">${t}</text>`}).join("")}</g><g>${rot(25,-1)}<circle cx="200" cy="75" r="34" fill="none" stroke="${c}" stroke-opacity=".6" stroke-dasharray="3 5"/></g></g><circle cx="200" cy="72" r="10" fill="#000" stroke="${c}"/><path d="M196,76h8l3,18h-14z" fill="#000" stroke="${c}"/>`,
-  // 4 : engrenages
-  `<g fill="none" stroke="${c}" stroke-width="3">${[[150,75,42,1,14],[228,60,30,-1,10],[262,112,22,1,7]].map(([x,y,r,d,t])=>`<g>${rot(t*1.6,d,x,y)}<circle cx="${x}" cy="${y}" r="${r}"/><circle cx="${x}" cy="${y}" r="${r+6}" stroke-dasharray="${(r/3.2).toFixed(1)} ${(r/3.2).toFixed(1)}" stroke-width="7"/><circle cx="${x}" cy="${y}" r="4" fill="${c}"/></g>`).join("")}</g><text x="60" y="128" font-family="Georgia" font-size="13" fill="${c}" opacity=".7">f(x) → ?</text>`,
-  // 5 : six cadenas
-  `${[0,1,2,3,4,5].map(k=>{const x=62+k*55;return `<g transform="translate(${x},82)"><path d="M-12,-8v-14a12,12 0 0 1 24,0v14" fill="none" stroke="${c}" stroke-width="4"/><rect x="-18" y="-8" width="36" height="32" rx="4" fill="#000" stroke="${c}" stroke-width="2"/><circle cx="0" cy="5" r="4" fill="${c}"><animate attributeName="opacity" values=".2;1;.2" dur="${2+k*.5}s" repeatCount="indefinite"/></circle><text y="44" text-anchor="middle" font-family="Georgia" font-size="12" fill="${c}" opacity=".8">${k+1}</text></g>`}).join("")}${eye(200,24,.6)}`,
-  // 6 : constellation / diagramme
-  `<g stroke="${c}" stroke-width="1.5" fill="${c}">${[[60,95],[110,50],[160,80],[205,30],[255,70],[300,45],[345,100]].map((q,k,A)=>`${k?`<line x1="${A[k-1][0]}" y1="${A[k-1][1]}" x2="${q[0]}" y2="${q[1]}" stroke-opacity=".6"/>`:""}<circle cx="${q[0]}" cy="${q[1]}" r="4"><animate attributeName="r" values="3;6;3" dur="${2+k*.4}s" repeatCount="indefinite"/></circle>`).join("")}</g><g fill="${c}" opacity=".3">${[18,34,26,48,40,30,22].map((h,k)=>`<rect x="${52+k*48}" y="${140-h}" width="18" height="${h}"/>`).join("")}</g>${eye(200,100,.6)}`];
- return M[i]}
-function sceneHTML(i){
- const R=ROOMS[i],c=R.col;
- const deco=`<svg viewBox="0 0 400 150" style="background:radial-gradient(ellipse at 50% 100%,${c}44,#0a0612 70%)">${motif(i,c)}</svg>`;
- return deco+`<div style="background:#0b0612;color:#fff">${R.fig}</div>`;
-}
-/* --- plan du manoir sur parchemin --- */
-const PLAN=[
- [60,118,200,90,"Le sas d'entrée",0],[270,118,200,90,"Salle des miroirs",1],[480,118,200,90,"Le bureau chiffré",2],
- [60,208,620,70,"Couloir de service",null],
- [60,330,200,90,"Salle des machines",3],[270,330,200,90,"Couloir des verrous",4],[480,330,200,90,"Réserve (fermée)",null],
- [60,500,200,90,"Salle des archives",5],[270,500,410,90,"Porte du laboratoire (code final)",null]];
-function buildPlan(){
- const svg=$("#plansvg");
- let h=`<defs><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="4" seed="3"/><feDisplacementMap in="SourceGraphic" scale="14"/></filter><radialGradient id="pg" cx="50%" cy="45%" r="75%"><stop offset="0" stop-color="#f1deb0"/><stop offset=".7" stop-color="#d9bc82"/><stop offset="1" stop-color="#9c7a45"/></radialGradient><filter id="tex"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="8"/><feColorMatrix values="0 0 0 0 .35  0 0 0 0 .22  0 0 0 0 .08  0 0 0 .22 0"/></filter></defs>
- <g filter="url(#rough)"><rect x="14" y="14" width="772" height="612" rx="10" fill="url(#pg)"/></g><rect x="14" y="14" width="772" height="612" fill="#fff0" filter="url(#tex)"/>
- <circle cx="110" cy="70" r="60" fill="#8a5a1c" opacity=".12"/><circle cx="700" cy="560" r="90" fill="#8a5a1c" opacity=".1"/>
- <text x="400" y="64" text-anchor="middle" class="ink" font-size="38" fill="#3b2410">Plan du laboratoire</text>
- <text x="400" y="92" text-anchor="middle" class="ink" font-size="17" fill="#5c3b17">Notes du Professeur Giro — confidentiel</text>
- <text x="40" y="108" class="ink" font-size="19" fill="#7a2418">Rez-de-chaussée</text>
- <text x="40" y="318" class="ink" font-size="19" fill="#7a2418">Étage</text>
- <text x="40" y="490" class="ink" font-size="19" fill="#7a2418">Sous-sol</text>`;
- PLAN.forEach(([x,y,w,hh,t,k],j)=>{const room=typeof k==="number",done=room&&digits[k]!=null,gone=false;
-  h+=`<g>
-  <rect class="rb" x="${x}" y="${y}" width="${w}" height="${hh}" fill="${done?"#6ee7a033":(room&&k===salle)?"#fbbf2455":"#fff0"}" stroke="#3b2410" stroke-width="${room?3.5:2}" ${room?"":'stroke-dasharray="7 5"'} stroke-linejoin="round"/>
-  <text x="${x+w/2}" y="${y+hh/2+(room?-4:6)}" text-anchor="middle" class="ink" font-size="${room?23:21}" fill="#2d1b0a">${t}</text>
-  ${room?`<text x="${x+w/2}" y="${y+hh/2+22}" text-anchor="middle" font-size="15" fill="#7a2418" font-family="Georgia">${done?"✔ chiffre trouvé":(k===salle?"▶ salle en cours":"🔒 salle "+(k+1))}</text>`:""}
-  ${gone?`<line x1="${x+12}" y1="${y+hh-10}" x2="${x+w-12}" y2="${y+10}" stroke="#a4161a" stroke-width="5" stroke-linecap="round"/><line x1="${x+12}" y1="${y+10}" x2="${x+w-12}" y2="${y+hh-10}" stroke="#a4161a" stroke-width="5" stroke-linecap="round"/>`:""}</g>`});
- // escaliers + portes
- h+=`<g stroke="#3b2410" stroke-width="2.5" fill="none"><path d="M700,130h50v140h-50M705,150h40M705,172h40M705,194h40M705,216h40M705,238h40"/><path d="M700,345h50v150h-50M705,365h40M705,387h40M705,409h40M705,431h40"/><path d="M700,510h50v70h-50M705,530h40M705,552h40"/></g>
- <text x="725" y="120" text-anchor="middle" class="ink" font-size="16" fill="#3b2410">escalier</text>
- <g transform="translate(120,262)" fill="#7a2418" class="ink" font-size="15"><text>entrée ↑</text></g>
- <g transform="translate(700,40)"><circle r="26" fill="none" stroke="#3b2410" stroke-width="2"/><path d="M0,-34V34M-34,0H34" stroke="#3b2410" stroke-width="1.5"/><path d="M0,-26L6,0L0,26L-6,0Z" fill="#7a2418"/><text y="-38" text-anchor="middle" class="ink" font-size="18" fill="#3b2410">N</text></g>
- <g transform="translate(120,610)"><circle r="20" fill="#a4161a"/><circle r="14" fill="none" stroke="#6e0d12" stroke-width="2"/><text y="6" text-anchor="middle" font-size="16" fill="#6e0d12" font-family="Georgia" font-weight="700">G</text></g>
- <text x="400" y="622" text-anchor="middle" class="ink" font-size="16" fill="#5c3b17">Tu avances de salle en salle : la salle en cours est surlignée. </text>`;
- svg.innerHTML=h;
-}
-$("#planb").onclick=()=>{ac();buildPlan();$("#planm").classList.add("on")};
-$("#plx").onclick=()=>$("#planm").classList.remove("on");
+ if(Math.abs(v-R.ans)<1e-9){fx.ok();fb.className="fb ok";fb.textContent="✔ Verrou libéré.";inp.disabled=true;$("#st"+k).classList.add("done");
+  const nx=$("#st"+(k+1));
+  if(nx){nx.classList.remove("lock");$("#in"+(k+1)).focus()}
+  else{digits[salle]=R.ans;order.push(R.ans);drawCode();fb.innerHTML=`✔ Cadenas ouvert : chiffre <b style="color:var(--lime);font-size:1.3em">${R.ans}</b>. Note-le !`;
+   setTimeout(async()=>{await transition("Sas "+(salle+1)+" validé · chiffre "+R.ans,salle<5?"Ouverture du sas suivant…":"Dernier sas : le code principal.");salle<5?ouvrirSalle(salle+1):finale()},2200)}
+ }else{fx.ko();fb.className="fb ko";fb.textContent=isNaN(v)?"Entrée invalide : écris un nombre (ex. 12 ou 2,5).":"✘ Accès refusé. Vérifie ton calcul.";const p=inp.closest(".step");p.classList.remove("shake");void p.offsetWidth;p.classList.add("shake")}}
 
+/* ---- transition : sas qui s'ouvre + radar ---- */
+async function transition(big,sub){const t=$("#trans");t.innerHTML=`<svg viewBox="0 0 150 150"><circle cx="75" cy="75" r="68" fill="none" stroke="#22d3ee" stroke-width="3"/><circle cx="75" cy="75" r="44" fill="none" stroke="#22d3ee" stroke-opacity=".5"/><g class="sw"><path d="M75,75L143,75A68,68 0 0 0 123,27Z" fill="#22d3ee" fill-opacity=".4"/></g><path class="ck" d="M48 78l20 20 36-44" fill="none" stroke="#a3e635" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="big">${big}</div><div class="tt">${sub}</div>`;t.classList.remove("on");void t.offsetWidth;t.classList.add("on");noise(.9,.2,4000,"highpass");tone(80,.9,"sawtooth",.1,0,500);await wait(3300);t.classList.remove("on")}
 
+/* ---- plan technique (schéma bleu) ---- */
+const PLAN=[[60,118,200,90,"Sas de décontamination",0],[270,118,200,90,"Banc d'optique",1],[480,118,200,90,"Terminal de calcul",2],[60,208,620,70,"Couloir de service",null],[60,330,200,90,"Salle des capteurs",3],[270,330,200,90,"Sas des verrous",4],[480,330,200,90,"Réserve (fermée)",null],[60,500,200,90,"Salle des données",5],[270,500,410,90,"SAS PRINCIPAL · code final",null]];
+function buildPlan(){let h=`<rect width="800" height="640" fill="#0b3a5c"/><g stroke="#ffffff1c">${Array.from({length:32},(_,k)=>`<line x1="${k*25}" y1="0" x2="${k*25}" y2="640"/>`).join("")}${Array.from({length:26},(_,k)=>`<line x1="0" y1="${k*25}" x2="800" y2="${k*25}"/>`).join("")}</g><rect x="14" y="14" width="772" height="612" fill="none" stroke="#fff" stroke-width="3"/>
+ <text x="400" y="62" text-anchor="middle" font-size="30" fill="#fff" font-family="monospace" font-weight="700">PLAN · BASE GIRO</text><text x="400" y="88" text-anchor="middle" font-size="14" fill="#a5d8ff" font-family="monospace">ÉCHELLE 1/200 · DOCUMENT CONFIDENTIEL</text>
+ <text x="40" y="108" font-size="14" fill="#fde047" font-family="monospace">REZ-DE-CHAUSSÉE</text><text x="40" y="318" font-size="14" fill="#fde047" font-family="monospace">NIVEAU 1</text><text x="40" y="490" font-size="14" fill="#fde047" font-family="monospace">SOUS-SOL</text>`;
+ PLAN.forEach(([x,y,w,hh,t,k])=>{const room=k!==null,done=room&&digits[k]!=null,cur=room&&k===salle&&digits[k]==null;
+  h+=`<rect x="${x}" y="${y}" width="${w}" height="${hh}" fill="${done?"#a3e63533":cur?"#22d3ee44":"#ffffff08"}" stroke="#fff" stroke-width="${room?3:1.5}" ${room?"":'stroke-dasharray="8 5"'}/><text x="${x+w/2}" y="${y+hh/2+(room?-4:5)}" text-anchor="middle" fill="#fff" font-size="${room?16:14}" font-family="monospace">${t}</text>${room?`<text x="${x+w/2}" y="${y+hh/2+20}" text-anchor="middle" fill="${done?"#bef264":"#a5d8ff"}" font-size="13" font-family="monospace">${done?"✔ chiffre "+digits[k]:cur?"▶ sas en cours":"verrouillé · sas "+(k+1)}</text>`:""}`});
+ h+=`<g stroke="#fff" stroke-width="2" fill="none"><path d="M700,130h50v140h-50M705,150h40M705,172h40M705,194h40M705,216h40M705,238h40"/></g><text x="725" y="120" text-anchor="middle" fill="#a5d8ff" font-size="12" font-family="monospace">escalier</text><text x="400" y="622" text-anchor="middle" fill="#a5d8ff" font-size="13" font-family="monospace">Les sas s'ouvrent dans l'ordre. Le sas en cours est surligné.</text>`;
+ $("#plansvg").innerHTML=h}
+$("#planb").onclick=()=>{ac();buildPlan();$("#planm").classList.add("on")};$("#plx").onclick=()=>$("#planm").classList.remove("on");
 
-/* --- transition quand une salle est terminée --- */
-async function transition(big,sub){const t=$("#trans");t.innerHTML=`<div class="ring"></div><svg viewBox="0 0 64 64"><path class="sh" d="M20 30V20a12 12 0 0 1 24 0v10" fill="none" stroke="#fbbf24" stroke-width="5" stroke-linecap="round"/><rect x="12" y="30" width="40" height="28" rx="5" fill="#2a1a38" stroke="#fbbf24" stroke-width="3"/><circle cx="32" cy="42" r="4" fill="#fbbf24"/><path d="M32 44v8" stroke="#fbbf24" stroke-width="3"/></svg><div class="big">${big}</div><div class="tt">${sub}</div>`;t.classList.remove("on");void t.offsetWidth;t.classList.add("on");
- noise(.7,.25,1500);setTimeout(()=>{fx.click();tone(392,.9,"triangle",.07);tone(523,1.2,"triangle",.07,.25)},900);await wait(3400);t.classList.remove("on")}
-function finale(){
- clearInterval(tm);clkOn=false;$("#s-salle").classList.remove("on");$("#s-final").classList.add("on");dire("Les six chiffres sont réunis.");
+/* ---- épreuve finale : le code à partir des six chiffres ---- */
+function finale(){clearInterval(tm);clkOn=false;$("#s-salle").classList.remove("on");$("#s-final").classList.add("on");dire("");
+ $("#fdig").textContent=order.join(" · ");
  $("#kp").innerHTML=Array.from({length:6},(_,i)=>`<input maxlength="1" inputmode="numeric" aria-label="Chiffre ${i+1}">`).join("");
  const ins=[...document.querySelectorAll("#kp input")];
  ins.forEach((el,i)=>{el.oninput=()=>{el.value=el.value.replace(/\D/g,"");if(el.value&&ins[i+1])ins[i+1].focus()};el.onkeydown=e=>{if(e.key==="Backspace"&&!el.value&&ins[i-1])ins[i-1].focus();if(e.key==="Enter")$("#kgo").click()}});ins[0].focus();
- $("#kgo").onclick=async()=>{
-  if(ins.map(x=>x.value).join("")===CODE){
-   $("#kgo").disabled=true;fx.win();$("#kfb").className="fb ok";$("#kfb").textContent="✔ Déverrouillé !";$("#door").classList.add("open");dire("<i>Clac.</i> La porte s'ouvre sur la lumière.");
-   await wait(4200);const s=((Date.now()-debut)/1000)|0;
-   $("#s-final").classList.remove("on");$("#s-fin").classList.add("on");dire("");document.body.classList.add("cine");
-   $("#cred").innerHTML=`<p style="font:italic 1.2rem Georgia,serif;color:#fff">« Bravo, élèves. Vous avez trouvé ce que je cherchais : <i style="color:var(--gold)">des esprits qui raisonnent.</i> »<br>— Professeur Giro</p><p>Temps : <b style="color:var(--gold)">${String(s/60|0)} min ${String(s%60).padStart(2,"0")} s</b> (indices : ${nbIndices}, chacun compte 1 min)</p><p style="font-size:.85rem;margin-top:30px">Un film GiroMaths · Scénario, énigmes et réalisation : GiroMaths · Musique et bruitages synthétiques générés dans ton navigateur</p>`;
-  }else{fx.ko();$("#kfb").className="fb ko";$("#kfb").textContent="✘ Code incorrect : relis l'ordre des salles (1 à 6).";}
- };
-}
+ $("#fprof").innerHTML="<b>Corrigé (professeur) :</b> code 937684. Unités : 4 (carré pair) ; centaines de mille : 9 ; dizaines : 8 (multiple de 4) ; centaines : 6 (pair parmi 3, 6, 7) ; dizaines de mille 3 &lt; milliers 7.";
+ $("#kgo").onclick=async()=>{const v=ins.map(x=>x.value).join("");
+  if(v===CODE){$("#kgo").disabled=true;fx.win();$("#kfb").className="fb ok";$("#kfb").textContent="✔ Code accepté. Ouverture du sas principal…";$("#sas").classList.add("open");dire("<b>Accès autorisé.</b> Le sas principal s'ouvre.");await wait(3800);
+   const s=((Date.now()-debut)/1000)|0;$("#s-final").classList.remove("on");$("#s-fin").classList.add("on");dire("");
+   $("#cred").innerHTML=`<p style="color:#e6fdff;font-size:1.1rem">« Bravo. Vous avez pensé comme des chercheurs : <b style="color:var(--lime)">on vérifie, on déduit, on conclut.</b> »<br>— Professeur Giro</p><p>Temps : <b style="color:var(--lime)">${s/60|0} min ${String(s%60).padStart(2,"0")} s</b> (indices : ${nbIndices}, 1 min chacun)</p><p style="font-size:.8rem;margin-top:26px">Un jeu GiroMaths · Énigmes et réalisation : GiroMaths · Musique et bruitages synthétisés dans ton navigateur</p>`}
+  else{fx.ko();$("#kfb").className="fb ko";$("#kfb").textContent="✘ Code incorrect. Relis les indices un par un.";const k=$("#kp");k.classList.remove("shake");void k.offsetWidth;k.classList.add("shake")}}}
 if(/[?&]prof/.test(location.search))document.body.classList.add("prof");
 </script>
 </body>
