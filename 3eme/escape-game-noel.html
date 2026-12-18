@@ -60,6 +60,7 @@ h1.t span{color:var(--red)}
 @keyframes glow{from{background:#f4c95d55}}
 .modal{position:fixed;inset:0;z-index:40;display:none;overflow:auto;background:#000d;padding:14px 10px 60px}
 .modal.on{display:block;animation:fade .5s}
+.mback{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:60;background:#1b0f0a;color:var(--gold,#f4c95d);border:1.5px solid var(--gold,#f4c95d);border-radius:20px;padding:8px 14px;font:700 .9rem Georgia,serif;cursor:pointer;box-shadow:0 2px 12px #000a}
 .room{max-width:900px;margin:30px auto;display:grid;gap:12px}
 @media(min-width:800px){.room{grid-template-columns:1fr 1fr}}
 .scene{border:1px solid #fff2;border-radius:14px;overflow:hidden;background:#0a0608;color:#fff}
@@ -114,7 +115,7 @@ h1.t span{color:var(--red)}
  <div class="eye">GiroMaths présente · escape game 3ème</div>
  <h1 class="t">Meurtre<br>au manoir <span>Giro</span></h1>
  <div class="tag">Une nuit de Noël. Une disparition. Six salles. Un seul coupable.</div>
- <div class="cta"><button class="btn" id="go" type="button">🕯 Entrer dans le manoir</button><p style="color:var(--mut);font-size:.85rem;max-width:480px">Enquête en équipe de 2 ou 3, avec brouillon et calculatrice. Son conseillé, lumières tamisées. Les maths des séquences 1 à 6 te donneront les indices.</p></div>
+ <div class="cta"><button class="btn" id="go" type="button">🕯 Entrer dans le manoir</button><p style="color:var(--gold);font-weight:700;margin:14px 0 2px">ESCAPE GAME INDIVIDUEL</p><p style="color:var(--mut);font-size:.85rem;max-width:480px;margin:0">Chaque élève a ses propres nombres, et même son propre coupable : inutile de se passer les réponses ! Brouillon et calculatrice autorisés, son conseillé, lumières tamisées. Les maths des séquences 1 à 6 te donneront les indices.</p><p style="font:700 .9rem Georgia,serif;color:var(--gold)">Code élève : <span id="ecode"></span></p><form id="pform" style="display:none;margin-top:6px;font-size:.8rem;color:var(--mut)">Corrigé prof, code élève : <input id="pin" size="6"> <button class="btn" style="padding:3px 10px;font-size:.8rem">Voir</button></form></div>
 </div></section>
 
 <section class="screen" id="s-map">
@@ -134,14 +135,14 @@ h1.t span{color:var(--red)}
  <div class="profbox" id="profall"></div>
 </section>
 
-<div class="modal" id="modal"><div class="room">
+<div class="modal" id="modal"><button class="mback" id="mback" type="button">← Retour au manoir</button><div class="room">
  <div class="scene" id="rscene"></div><div class="card" id="rpanel"></div>
 </div><div class="profbox" id="rprof"></div></div>
 
 <div class="modal" id="finm"><div class="room" style="grid-template-columns:1fr;max-width:560px"><div class="card accuse">
  <img src="img/cadenas.jpg" alt="Cadenas ancien aux yeux lumineux" style="float:right;width:120px;height:130px;object-fit:cover;border-radius:8px;margin:0 0 8px 12px;border:1px solid #f4c95d66"><h2>🗝 Le coffre du Père Noël</h2><p style="color:#cdbfa9">Le coupable est démasqué, mais le coffre où dort le Père Noël est fermé par un <b>code à six chiffres</b>. Il utilise <b>une seule fois chacun</b> des chiffres de vos six cadenas. Un message de Mme Houx, griffonné à la hâte, vous aide :</p>
- <ul id="finl"><li>« Mon chiffre des <b>unités</b> est le plus petit de tous. »</li><li>« Mon chiffre des <b>centaines de mille</b> est le plus grand. »</li><li>« Mon chiffre des <b>dizaines</b> est le double de celui des unités. »</li><li>« Mon chiffre des <b>milliers</b> est impair. »</li><li>« Mon chiffre des <b>dizaines de mille</b> est plus petit que celui des <b>centaines</b>. »</li></ul>
- <div class="kpx" id="fkp"></div><div class="fb" id="ffb"></div><button class="btn" id="fgo" type="button" style="width:100%">🗝 Ouvrir le coffre</button><div class="profbox" id="fprof"><b>Corrigé (professeur) :</b> code 745621.</div></div></div></div>
+ <ul id="finl"></ul>
+ <div class="kpx" id="fkp"></div><div class="fb" id="ffb"></div><button class="btn" id="fgo" type="button" style="width:100%">🗝 Ouvrir le coffre</button><div class="profbox" id="fprof"></div></div></div></div>
 <div class="modal" id="accm"><div class="room" style="grid-template-columns:1fr;max-width:520px"><div class="card accuse">
  <button class="close" id="acx" type="button">✕</button><h2>⚖ Mon accusation</h2><p style="margin:0 0 8px;color:var(--mut)">Il ne doit rester qu'un nom, un objet, un lieu dans ton carnet.</p>
  <label>Le coupable</label><select id="a-s"></select><label>L'objet utilisé</label><select id="a-w"></select><label>Le lieu</label><select id="a-l"></select>
@@ -152,65 +153,80 @@ h1.t span{color:var(--red)}
 
 <div class="reveal" id="reveal"><div class="tx" id="revtx"></div></div>
 
+<script src="escape-common.js"></script>
 <script>
 "use strict";
 const fr=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
-const ROOMS=[
- {seq:"Séquence 1 · Rappels",titre:"Le sas d'entrée",col:"#38bdf8",
-  intro:"Le sas se referme derrière vous. Une échelle est appuyée contre un mur, et un cadenas à un chiffre barre la porte.",
-  fig:`<svg viewBox="0 0 300 200"><line x1="40" y1="20" x2="40" y2="170" stroke="#94a3b8" stroke-width="6"/><line x1="10" y1="170" x2="290" y2="170" stroke="#64748b" stroke-width="3"/><line x1="40" y1="40" x2="170" y2="170" stroke="#38bdf8" stroke-width="5"/><path d="M40,155h15v15" fill="none" stroke="#fff" stroke-width="2"/><text x="125" y="95" fill="#fff" font-size="15" transform="rotate(45 125 95)">échelle 6,5 m</text><text x="75" y="188" fill="#fff" font-size="14">pied à 2,5 m du mur</text><text x="52" y="104" fill="#fde68a" font-size="15">h = ?</text></svg>`,
+const {rng,ri,pick,shuf,fmt}=EG;
+const PAPSVG=bc=>`<svg viewBox="0 0 300 230"><defs><radialGradient id="fl" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fde68a" stop-opacity=".95"/><stop offset="1" stop-color="#fde68a" stop-opacity="0"/></radialGradient></defs><circle cx="150" cy="90" r="40" fill="url(#fl)"><animate attributeName="r" values="34;46;34" dur="1.6s" repeatCount="indefinite"/></circle><polygon points="150,90 95,30 205,30" fill="#fde68a22"/><polygon points="150,90 260,210 40,210" fill="#fde68a18"/><g stroke="#fde68a" stroke-width="2" stroke-dasharray="5 5" fill="none"><line x1="150" y1="90" x2="95" y2="30"/><line x1="150" y1="90" x2="205" y2="30"/><line x1="150" y1="90" x2="260" y2="210"/><line x1="150" y1="90" x2="40" y2="210"/></g><rect x="88" y="24" width="124" height="7" rx="2" fill="#a7f3d055" stroke="#6ee7b7" stroke-width="2"/><rect x="30" y="208" width="240" height="8" rx="2" fill="#a7f3d055" stroke="#6ee7b7" stroke-width="2"/><path d="M150,100 q-7,-14 0,-26 q7,12 0,26z" fill="#f59e0b"><animate attributeName="opacity" values="1;.6;1" dur=".5s" repeatCount="indefinite"/></path><rect x="146" y="100" width="8" height="22" fill="#f1f5f9"/><text x="142" y="82" fill="#fff" font-size="15">A</text><text x="76" y="30" fill="#fff" font-size="15">B</text><text x="209" y="30" fill="#fff" font-size="15">C</text><text x="262" y="214" fill="#fff" font-size="15">M</text><text x="22" y="214" fill="#fff" font-size="15">N</text><text x="125" y="50" fill="#fde68a" font-size="12">BC = ${bc}</text><text x="110" y="228" fill="#fff" font-size="12">MN = ?</text></svg>`;
+const sg=n=>n<0?"−":"+";
+const gens=[
+ /* S1 : Pythagore + fractions + produit de négatifs */
+ r=>{const FR={4:[[3,4],[1,2]],6:[[2,3],[1,2]],8:[[1,2],[3,8]],10:[[3,5],[1,2]],12:[[3,4],[2,3]],15:[[2,3],[3,5]],20:[[1,4],[1,5]]};
+  const TR=[[3,4,5],[8,6,10],[6,8,10],[15,8,17],[24,10,26],[5,12,13],[9,12,15],[16,12,20],[8,15,17],[20,15,25],[15,20,25],[21,20,29],[2.5,6,6.5]];
+  const [a,b,c]=pick(r,TR),[f1,f2]=FR[b];let u,v;do{u=ri(r,1,4);v=ri(r,1,4)}while(u*v>8||u*v<1);const N=1+u*v;
+  return{dig:N,seq:"Séquence 1 · Rappels",
+  fig:`<svg viewBox="0 0 300 200"><line x1="40" y1="20" x2="40" y2="170" stroke="#94a3b8" stroke-width="6"/><line x1="10" y1="170" x2="290" y2="170" stroke="#64748b" stroke-width="3"/><line x1="40" y1="40" x2="170" y2="170" stroke="#38bdf8" stroke-width="5"/><path d="M40,155h15v15" fill="none" stroke="#fff" stroke-width="2"/><text x="125" y="95" fill="#fff" font-size="15" transform="rotate(45 125 95)">échelle ${fmt(c)} m</text><text x="75" y="188" fill="#fff" font-size="14">pied à ${fmt(a)} m du mur</text><text x="52" y="104" fill="#fde68a" font-size="15">h = ?</text></svg>`,
   steps:[
-   {q:"L'échelle du majordome s'est brisée contre le mur : elle y a laissé une trace. À quelle hauteur h, en m ?",ans:6,unit:"m",h:["Le mur et le sol forment un angle droit : l'échelle est l'hypoténuse d'un triangle rectangle.","h² = 6,5² − 2,5² = 42,25 − 6,25 = 36."],sol:"Triangle rectangle : 6,5² = h² + 2,5², donc h² = 42,25 − 6,25 = 36 et h = 6 m."},
-   {q:`Le cadenas de l'armure ne cède qu'au chiffre N obtenu avec x = h : N = x × (${fr(2,3)} − ${fr(1,2)}) + (−2) × (−3). Quel est ce chiffre ?`,ans:7,digit:true,h:["Calcule d'abord la parenthèse avec un dénominateur commun (6).",`${fr(2,3)} − ${fr(1,2)} = ${fr(1,6)}, puis 6 × ${fr(1,6)} = 1. Et (−2) × (−3) = +6.`],sol:"2/3 − 1/2 = 4/6 − 3/6 = 1/6. N = 6 × 1/6 + 6 = 1 + 6 = 7."}]},
- {seq:"Séquence 2 · Théorème de Thalès",titre:"La salle des miroirs",col:"#34d399",
-  intro:"Des faisceaux de bougies se reflètent à l'infini. Quelqu'un a laissé un schéma sur la glace… et une vieille énigme d'ombres.",
-  fig:`<div style="padding:10px 14px;color:#fff;font-size:.95rem"><b>Énigme des ombres.</b> À la même heure, un arbre a une ombre de 15 m ; un bâton vertical de 1,5 m a une ombre de 2 m.</div><svg viewBox="0 0 300 230"><defs><radialGradient id="fl" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fde68a" stop-opacity=".95"/><stop offset="1" stop-color="#fde68a" stop-opacity="0"/></radialGradient></defs><circle cx="150" cy="90" r="40" fill="url(#fl)"><animate attributeName="r" values="34;46;34" dur="1.6s" repeatCount="indefinite"/></circle><polygon points="150,90 95,30 205,30" fill="#fde68a22"/><polygon points="150,90 260,210 40,210" fill="#fde68a18"/><g stroke="#fde68a" stroke-width="2" stroke-dasharray="5 5" fill="none"><line x1="150" y1="90" x2="95" y2="30"/><line x1="150" y1="90" x2="205" y2="30"/><line x1="150" y1="90" x2="260" y2="210"/><line x1="150" y1="90" x2="40" y2="210"/></g><rect x="88" y="24" width="124" height="7" rx="2" fill="#a7f3d055" stroke="#6ee7b7" stroke-width="2"/><rect x="30" y="208" width="240" height="8" rx="2" fill="#a7f3d055" stroke="#6ee7b7" stroke-width="2"/><path d="M150,100 q-7,-14 0,-26 q7,12 0,26z" fill="#f59e0b"><animate attributeName="opacity" values="1;.6;1" dur=".5s" repeatCount="indefinite"/></path><rect x="146" y="100" width="8" height="22" fill="#f1f5f9"/><text x="142" y="82" fill="#fff" font-size="15">A</text><text x="76" y="30" fill="#fff" font-size="15">B</text><text x="209" y="30" fill="#fff" font-size="15">C</text><text x="262" y="214" fill="#fff" font-size="15">M</text><text x="22" y="214" fill="#fff" font-size="15">N</text><text x="125" y="50" fill="#fde68a" font-size="12">BC = 6</text><text x="110" y="228" fill="#fff" font-size="12">MN = ?</text></svg>`,
-  note:"Papillon : (BM) et (CN) sécantes en A, (BC) // (MN), A entre B et M et entre C et N. AB = 5 ; AM = 10 ; AC = 7 ; BC = 6 (en cm, figure non à l'échelle).",
+   {q:`L'échelle du majordome s'est brisée contre le mur : elle y a laissé une trace. À quelle hauteur h, en m ?`,ans:b,unit:"m",h:["Le mur et le sol forment un angle droit : l'échelle est l'hypoténuse d'un triangle rectangle.",`h² = ${fmt(c)}² − ${fmt(a)}² = ${fmt(c*c)} − ${fmt(a*a)} = ${b*b}.`],sol:`Triangle rectangle : ${fmt(c)}² = h² + ${fmt(a)}², donc h² = ${fmt(c*c)} − ${fmt(a*a)} = ${b*b} et h = ${b} m.`},
+   {q:`Le cadenas de l'armure ne cède qu'au chiffre N obtenu avec x = h : N = x × (${fr(f1[0],f1[1])} − ${fr(f2[0],f2[1])}) + (−${u}) × (−${v}). Quel est ce chiffre ?`,ans:N,digit:true,h:["Calcule d'abord la parenthèse avec un dénominateur commun.",`${fr(f1[0],f1[1])} − ${fr(f2[0],f2[1])} = ${fr(1,b)}, puis ${b} × ${fr(1,b)} = 1. Et (−${u}) × (−${v}) = +${u*v}.`],sol:`${f1[0]}/${f1[1]} − ${f2[0]}/${f2[1]} = 1/${b}. N = ${b} × 1/${b} + ${u*v} = 1 + ${u*v} = ${N}.`}]}},
+ /* S2 : ombres + Thalès papillon */
+ r=>{let h,s,S,H;do{h=pick(r,[1,1.5,2]);s=pick(r,[2,2.5,3,4,5]);S=ri(r,8,30);H=h*S/s}while(Math.abs(H*4-Math.round(H*4))>1e-9);
+  let k=pick(r,[2,3]),AB,AC,BC;do{AB=ri(r,3,6);AC=ri(r,5,9);BC=ri(r,3,8)}while(AC<=BC||k*(AC-BC)>9);const AM=k*AB,AN=k*AC,MN=k*BC,d=AN-MN;
+  return{dig:d,seq:"Séquence 2 · Théorème de Thalès",
+  fig:`<div style="padding:10px 14px;color:#fff;font-size:.95rem"><b>Énigme des ombres.</b> À la même heure, un arbre a une ombre de ${S} m ; un bâton vertical de ${fmt(h)} m a une ombre de ${fmt(s)} m.</div>${PAPSVG(BC)}`,
+  note:`Papillon : (BM) et (CN) sécantes en A, (BC) // (MN), A entre B et M et entre C et N. AB = ${AB} ; AM = ${AM} ; AC = ${AC} ; BC = ${BC} (en cm, figure non à l'échelle).`,
   steps:[
-   {q:"Le fantôme du jardinier te défie : quelle est la hauteur de l'arbre, en m ?",ans:11.25,unit:"m",h:["Les rayons du soleil sont parallèles : l'arbre et le bâton ont des ombres proportionnelles.","hauteur ÷ 1,5 = 15 ÷ 2."],sol:"Triangles semblables : h / 1,5 = 15 / 2, donc h = 1,5 × 15 ÷ 2 = 11,25 m."},
-   {q:"Sur la glace, la flamme d'une bougie en A se reflète en papillon dans deux miroirs. Quelle longueur AN, en cm ?",ans:14,unit:"cm",h:["Écris l'égalité de Thalès : AM/AB = AN/AC = MN/BC.","AM/AB = 10/5 = 2."],sol:"AM/AB = AN/AC = 10/5 = 2 donc AN = 2 × 7 = 14 cm."},
-   {q:"Et le trait MN qui relie les deux ailes, en cm ?",ans:12,unit:"cm",h:["Même rapport : MN/BC = 2."],sol:"MN = 2 × BC = 2 × 6 = 12 cm."},
-   {q:"Le cadenas s'ouvre sur l'écart AN − MN.",ans:2,digit:true,h:["Tu as déjà les deux longueurs."],sol:"AN − MN = 14 − 12 = 2."}]},
- {seq:"Séquence 3 · Calcul littéral (développement)",titre:"Le bureau chiffré",col:"#fbbf24",
-  intro:"Sur le tableau noir, un calcul à moitié effacé. Pour ouvrir le tiroir, il faut réduire l'expression A.",
-  fig:`<svg viewBox="0 0 300 170"><rect x="8" y="8" width="284" height="154" rx="8" fill="#10281c" stroke="#a16207" stroke-width="6"/><text x="150" y="50" fill="#fff" font-size="17" text-anchor="middle" font-family="Georgia,serif">A = (2x − 3)(x + 5) − (x − 4)(x + 4) − 4</text><text x="150" y="88" fill="#fde68a" font-size="16" text-anchor="middle" font-family="Georgia,serif">A = ax² + bx + c</text><text x="150" y="130" fill="#bbf7d0" font-size="14" text-anchor="middle" font-family="Georgia,serif">et : 2023² − 2022 × 2024 = ?</text></svg>`,
+   {q:"Le fantôme du jardinier te défie : quelle est la hauteur de l'arbre, en m ?",ans:H,unit:"m",h:["Les rayons du soleil sont parallèles : l'arbre et le bâton ont des ombres proportionnelles.",`hauteur ÷ ${fmt(h)} = ${S} ÷ ${fmt(s)}.`],sol:`Triangles semblables : h / ${fmt(h)} = ${S} / ${fmt(s)}, donc h = ${fmt(h)} × ${S} ÷ ${fmt(s)} = ${fmt(H)} m.`},
+   {q:"Sur la glace, la flamme d'une bougie en A se reflète en papillon dans deux miroirs. Quelle longueur AN, en cm ?",ans:AN,unit:"cm",h:["Écris l'égalité de Thalès : AM/AB = AN/AC = MN/BC.",`AM/AB = ${AM}/${AB} = ${k}.`],sol:`AM/AB = AN/AC = ${AM}/${AB} = ${k} donc AN = ${k} × ${AC} = ${AN} cm.`},
+   {q:"Et le trait MN qui relie les deux ailes, en cm ?",ans:MN,unit:"cm",h:[`Même rapport : MN/BC = ${k}.`],sol:`MN = ${k} × BC = ${k} × ${BC} = ${MN} cm.`},
+   {q:"Le cadenas s'ouvre sur l'écart AN − MN.",ans:d,digit:true,h:["Tu as déjà les deux longueurs."],sol:`AN − MN = ${AN} − ${MN} = ${d}.`}]}},
+ /* S3 : développement */
+ r=>{let n,k,q,rr,s,k0,u,b,c,dg;for(let i=0;i<2000;i++){k=ri(r,1,3);q=ri(r,1,4);rr=ri(r,1,5);s=ri(r,2,5);k0=ri(r,1,4);u=1;b=2*rr+q;c=q*rr+s*s-k0;dg=1+b+c;if(c>=1&&dg>=2&&dg<=9)break}
+  n=ri(r,1995,2099);
+  return{dig:dg,seq:"Séquence 3 · Calcul littéral (développement)",
+  fig:`<svg viewBox="0 0 300 170"><rect x="8" y="8" width="284" height="154" rx="8" fill="#10281c" stroke="#a16207" stroke-width="6"/><text x="150" y="50" fill="#fff" font-size="15" text-anchor="middle" font-family="Georgia,serif">A = (2x + ${q})(x + ${rr}) − (x − ${s})(x + ${s}) − ${k0}</text><text x="150" y="88" fill="#fde68a" font-size="16" text-anchor="middle" font-family="Georgia,serif">A = ax² + bx + c</text><text x="150" y="130" fill="#bbf7d0" font-size="14" text-anchor="middle" font-family="Georgia,serif">et : ${n}² − ${n-k} × ${n+k} = ?</text></svg>`,
   steps:[
-   {q:"Le notaire a daté le testament en 2023 et griffonné dans la marge : « 2023² − 2022 × 2024 = ? ». Que vaut cette énigme (sans calculatrice) ?",ans:1,h:["Pose n = 2023 : 2022 = n − 1 et 2024 = n + 1.","n² − (n − 1)(n + 1) = n² − (n² − 1)."],sol:"n² − (n − 1)(n + 1) = n² − (n² − 1) = 1, donc le résultat est 1."},
-   {q:"Une fois l'expression A nettoyée, elle devient x² + bx + c. Que vaut b, le multiplicateur de x ?",ans:7,h:["(2x − 3)(x + 5) = 2x² + 10x − 3x − 15 = 2x² + 7x − 15.","(x − 4)(x + 4) = x² + 4x − 4x − 16 = x² − 16. Attention au signe moins devant la parenthèse."],sol:"A = 2x² + 7x − 15 − (x² − 16) − 4 = x² + 7x − 3 : b = 7."},
-   {q:"Et c, le nombre solitaire qui reste à la fin ?",ans:-3,h:["−15 − (−16) − 4."],sol:"c = −15 + 16 − 4 = −3."},
-   {q:"Le tiroir s'ouvre quand x = 1 : quel nombre le cadenas affiche-t-il ?",ans:5,digit:true,h:["Remplace x par 1 dans x² + 7x − 3."],sol:"A(1) = 1 + 7 − 3 = 5."}]},
- {seq:"Séquence 4 · Fonctions : notions",titre:"La salle des machines",col:"#fb923c",
-  intro:"Deux machines sont reliées par des tuyaux : la sortie de l'une entre dans l'autre. Il faut régler un levier.",
-  fig:`<svg viewBox="0 0 300 130"><rect x="14" y="20" width="118" height="46" rx="8" fill="#fb923c22" stroke="#fb923c" stroke-width="3"/><text x="73" y="49" fill="#fff" font-size="15" text-anchor="middle" font-family="Georgia,serif">f(x) = 2x² − 3x − 5</text><rect x="168" y="20" width="118" height="46" rx="8" fill="#fb923c22" stroke="#fb923c" stroke-width="3"/><text x="227" y="49" fill="#fff" font-size="15" text-anchor="middle" font-family="Georgia,serif">g(x) = 3x − 9</text><text x="150" y="105" fill="#fde68a" font-size="13" text-anchor="middle">l'image d'un nombre par f peut entrer dans g</text></svg>`,
+   {q:`Le notaire a daté le testament en ${n} et griffonné dans la marge : « ${n}² − ${n-k} × ${n+k} = ? ». Que vaut cette énigme (sans calculatrice) ?`,ans:k*k,h:[`Pose n = ${n} : ${n-k} = n − ${k} et ${n+k} = n + ${k}.`,`n² − (n − ${k})(n + ${k}) = n² − (n² − ${k*k}).`],sol:`n² − (n − ${k})(n + ${k}) = n² − (n² − ${k*k}) = ${k*k}, donc le résultat est ${k*k}.`},
+   {q:"Une fois l'expression A nettoyée, elle devient ax² + bx + c avec a = 1. Que vaut b, le multiplicateur de x ?",ans:b,h:[`(2x + ${q})(x + ${rr}) = 2x² + ${2*rr}x + ${q}x + ${q*rr} = 2x² + ${b}x + ${q*rr}.`,`(x − ${s})(x + ${s}) = x² − ${s*s}. Attention au signe moins devant la parenthèse.`],sol:`A = 2x² + ${b}x + ${q*rr} − (x² − ${s*s}) − ${k0} = x² + ${b}x + ${c} : b = ${b}.`},
+   {q:"Et c, le nombre solitaire qui reste à la fin ?",ans:c,h:[`${q*rr} − (−${s*s}) − ${k0}.`],sol:`c = ${q*rr} + ${s*s} − ${k0} = ${c}.`},
+   {q:"Le tiroir s'ouvre quand x = 1 : quel nombre le cadenas affiche-t-il ?",ans:dg,digit:true,h:[`Remplace x par 1 dans x² + ${b}x + ${c}.`],sol:`A(1) = 1 + ${b} + ${c} = ${dg}.`}]}},
+ /* S4 : fonctions */
+ r=>{let al,be,ga,u,m,nn,x0,v,w,ok=0;for(let i=0;i<5000&&!ok;i++){al=ri(r,1,3);be=-ri(r,1,4);ga=ri(r,1,6)*(r()<.6?-1:1);u=ri(r,2,3);m=ri(r,2,4);nn=ri(r,1,9);x0=ri(r,2,9);v=m*x0-nn;w=ri(r,1,3);
+   const f=x=>al*x*x+be*x+ga;ok=v>=1&&v<=15&&m*f(u)-nn>=0&&f(-w)>=0&&f(u)>0&&f(u)<=40}
+  const f=x=>al*x*x+be*x+ga,F=`${al}x² ${sg(be)} ${Math.abs(be)}x ${sg(ga)} ${Math.abs(ga)}`,G=`${m}x − ${nn}`,fu=f(u),gu=m*fu-nn,fw=f(-w);
+  return{dig:x0,seq:"Séquence 4 · Fonctions : notions",
+  fig:`<svg viewBox="0 0 300 130"><rect x="8" y="20" width="132" height="46" rx="8" fill="#fb923c22" stroke="#fb923c" stroke-width="3"/><text x="74" y="49" fill="#fff" font-size="14" text-anchor="middle" font-family="Georgia,serif">f(x) = ${F}</text><rect x="168" y="20" width="124" height="46" rx="8" fill="#fb923c22" stroke="#fb923c" stroke-width="3"/><text x="230" y="49" fill="#fff" font-size="15" text-anchor="middle" font-family="Georgia,serif">g(x) = ${G}</text><text x="150" y="105" fill="#fde68a" font-size="13" text-anchor="middle">l'image d'un nombre par f peut entrer dans g</text></svg>`,
   steps:[
-   {q:"Les deux machines s'enchaînent : f avale 3 et recrache un nombre, que g avale à son tour. Qu'obtient-on à la sortie de g ?",ans:3,h:["f(3) = 2 × 3² − 3 × 3 − 5.","f(3) = 18 − 9 − 5 = 4, puis g(4) = 3 × 4 − 9."],sol:"f(3) = 18 − 9 − 5 = 4 et g(4) = 12 − 9 = 3."},
-   {q:"Et que recrache la machine f quand on lui donne −2 ?",ans:9,h:["Attention : (−2)² = 4 et −3 × (−2) = +6."],sol:"f(−2) = 2 × 4 + 6 − 5 = 9."},
-   {q:"Le levier ne bouge que pour le nombre x₀ qui fait sortir 9 de la machine g. Quel est x₀ ?",ans:6,digit:true,h:["Un antécédent de 9 par g est un nombre x tel que g(x) = 9.","Résous 3x − 9 = 9."],sol:"3x − 9 = 9 donc 3x = 18 et x₀ = 6."}]},
- {seq:"Séquence 5 · Réciproque et contraposée de Thalès",titre:"Le couloir des verrous",col:"#f472b6",
-  intro:"Huit verrous de coffre. Sur chacun, deux barres partent du sommet A : [AB] porte une poignée M et [AC] une poignée N (A, M, B et A, N, C alignés dans cet ordre). Attention : on donne AM et MB, AN et NC, pas AB ni AC.",
-  fig:`<div style="padding:12px;color:#fff"><div class="cases">
-   <div><b>Verrou 1</b> : AM = 3 ; MB = 6 ; AN = 4 ; NC = 8</div>
-   <div><b>Verrou 2</b> : AM = 2 ; MB = 3 ; AN = 3 ; NC = 4</div>
-   <div><b>Verrou 3</b> : AM = 1,5 ; MB = 4,5 ; AN = 2 ; NC = 6</div>
-   <div><b>Verrou 4</b> : AM = 4 ; MB = 6 ; AN = 5 ; NC = 7,5</div>
-   <div><b>Verrou 5</b> : AM = 5 ; MB = 2 ; AN = 6 ; NC = 2</div>
-   <div><b>Verrou 6</b> : AM = 2,4 ; MB = 3,6 ; AN = 4 ; NC = 6</div>
-   <div><b>Verrou 7</b> : AM = 3 ; MB = 5 ; AN = 4 ; NC = 5</div>
-   <div><b>Verrou 8</b> : AM = 7 ; MB = 3 ; AN = 8 ; NC = 4</div></div><div style="font-size:.9rem;color:#fbcfe8">Longueurs en cm.</div></div>`,
+   {q:`Les deux machines s'enchaînent : f avale ${u} et recrache un nombre, que g avale à son tour. Qu'obtient-on à la sortie de g ?`,ans:gu,h:[`f(${u}) = ${al} × ${u}² ${sg(be)} ${Math.abs(be)} × ${u} ${sg(ga)} ${Math.abs(ga)}.`,`f(${u}) = ${fu}, puis g(${fu}) = ${m} × ${fu} − ${nn}.`],sol:`f(${u}) = ${al*u*u} ${sg(be*u)} ${Math.abs(be*u)} ${sg(ga)} ${Math.abs(ga)} = ${fu} et g(${fu}) = ${m*fu} − ${nn} = ${gu}.`},
+   {q:`Et que recrache la machine f quand on lui donne −${w} ?`,ans:fw,h:[`Attention : (−${w})² = ${w*w} et ${be} × (−${w}) = ${be*-w}.`],sol:`f(−${w}) = ${al*w*w} ${sg(be*-w)} ${Math.abs(be*w)} ${sg(ga)} ${Math.abs(ga)} = ${fw}.`},
+   {q:`Le levier ne bouge que pour le nombre x₀ qui fait sortir ${v} de la machine g. Quel est x₀ ?`,ans:x0,digit:true,h:[`Un antécédent de ${v} par g est un nombre x tel que g(x) = ${v}.`,`Résous ${m}x − ${nn} = ${v}.`],sol:`${m}x − ${nn} = ${v} donc ${m}x = ${v+nn} et x₀ = ${x0}.`}]}},
+ /* S5 : étagères de la bibliothèque (ficelle parallèle ?) */
+ r=>{const RT=[[1,2],[1,3],[2,3],[3,2],[2,5],[3,4],[3,5],[4,3]];let D,par;
+  do{par=Array.from({length:6},()=>r()<.5);D=par.filter(Boolean).length}while(D<2||D>5);
+  const [a,b]=pick(r,RT),t=ri(r,1,3),u=ri(r,2,4),AM=a*t,MB=b*t,AB=AM+MB,AC=(a+b)*u,AN=a*u;
+  const V=par.map(p=>{const [x,y]=pick(r,RT),t1=ri(r,1,3),u1=ri(r,1,3);return{AM:x*t1,MB:y*t1,AN:x*u1+(p?0:(r()<.5?1:2)),NC:y*u1+0,par:p}});
+  const sol=V.map((v,i)=>`Étagère ${i+1} : AB = ${v.AM+v.MB}, AC = ${v.AN+v.NC} ; AM × AC = ${v.AM*(v.AN+v.NC)} et AN × AB = ${v.AN*(v.AM+v.MB)} → ${v.AM*(v.AN+v.NC)===v.AN*(v.AM+v.MB)?"égaux, ficelle parallèle":"différents, ficelle de travers"}`).join(". ");
+  V.forEach(v=>{v.par=v.AM*(v.AN+v.NC)===v.AN*(v.AM+v.MB)});D=V.filter(v=>v.par).length;
+  return{dig:D,seq:"Séquence 5 · Réciproque et contraposée de Thalès",
+  fig:`<div style="padding:12px;color:#fff"><div style="font-size:.95rem;margin-bottom:6px">Chaque étagère est un triangle ABC de bois. Le bibliothécaire a tendu une ficelle de M (sur [AB]) à N (sur [AC]). Seule une ficelle bien parallèle au sol (BC) fait pivoter le livre secret.</div><div class="cases">${V.map((v,i)=>`<div><b>Étagère ${i+1}</b> : AM = ${v.AM} ; MB = ${v.MB} ; AN = ${v.AN} ; NC = ${v.NC}</div>`).join("")}</div><div style="font-size:.9rem;color:#fbcfe8">Longueurs en cm ; A, M, B et A, N, C alignés dans cet ordre.</div></div>`,
   steps:[
-   {q:"Le verrou 5 est rouillé : teste-le avec la différence des produits en croix AB × AN − AC × AM.",ans:2,h:["Commence par AB = AM + MB et AC = AN + NC.","AB = 7 et AC = 8 : 7 × 6 − 8 × 5."],sol:"AB = 5 + 2 = 7 et AC = 6 + 2 = 8. AB × AN − AC × AM = 7 × 6 − 8 × 5 = 42 − 40 = 2 ≠ 0 : les quotients sont différents."},
-   {q:"Combien de verrous laissent ouvert le passage secret, ceux où (MN) est parallèle à (BC) ? Ce nombre est le chiffre du cadenas.",ans:4,digit:true,
-    h:["Pour chaque verrou, calcule AB = AM + MB et AC = AN + NC, puis compare AM/AB et AN/AC.","Si les quotients sont égaux (et les points dans le même ordre), c'est la réciproque de Thalès ; sinon, la contraposée.","Verrou 2 : 2/5 = 0,4 et 3/7 ≈ 0,43 : non parallèles."],
-    sol:"V1 : 3/9 = 1/3 et 4/12 = 1/3 → parallèles. V2 : 2/5 = 0,4 ≠ 3/7 → non. V3 : 1,5/6 = 1/4 et 2/8 = 1/4 → parallèles. V4 : 4/10 = 0,4 et 5/12,5 = 0,4 → parallèles. V5 : 5/7 ≠ 6/8 → non. V6 : 2,4/6 = 0,4 et 4/10 = 0,4 → parallèles. V7 : 3/8 = 0,375 ≠ 4/9 → non. V8 : 7/10 = 0,7 ≠ 8/12 = 2/3 → non. Réponse : 4 verrous."}]},
- {seq:"Séquence 6 · Statistiques",titre:"La salle des archives",col:"#a78bfa",
-  intro:"Dans le dernier tiroir, les notes du dernier contrôle des 20 élèves de la classe, rangées dans un tableau. Le coffre veut un calcul sur cette série.",
-  fig:`<div style="padding:14px;color:#fff;text-align:center"><div style="font-size:.85rem;color:#c4b5fd">Notes sur 20 du dernier contrôle</div><table class="t" style="margin:8px auto"><tr><th>Note</th><td>5</td><td>7</td><td>8</td><td>9</td><td>14</td></tr><tr><th>Effectif</th><td>2</td><td>2</td><td>3</td><td>6</td><td>7</td></tr></table></div>`,
+   {q:`Sur l'étagère maîtresse, le bois mesure AM = ${AM} cm et MB = ${MB} cm, et la planche [AC] mesure ${AC} cm. À quelle distance AN du sommet A faut-il accrocher la ficelle en N pour qu'elle soit parallèle au sol (BC), en cm ?`,ans:AN,unit:"cm",h:["Il faut AM/AB = AN/AC, avec AB = AM + MB.",`AB = ${AB} donc AM/AB = ${AM}/${AB} = ${a}/${a+b}.`],sol:`AB = ${AM} + ${MB} = ${AB}. AN = AC × AM / AB = ${AC} × ${AM} / ${AB} = ${AN} cm.`},
+   {q:"Combien d'étagères ont leur ficelle (MN) exactement parallèle à (BC) ? Ce nombre est le chiffre du cadenas.",ans:D,digit:true,
+    h:["Pour chaque étagère, calcule AB = AM + MB et AC = AN + NC, puis compare les produits en croix AM × AC et AN × AB.","Si les produits sont égaux (et les points dans le même ordre), c'est la réciproque de Thalès ; sinon, la contraposée."],
+    sol:`${sol}. Réponse : ${D} étagère${D>1?"s":""}.`}]}},
+ /* S6 : statistiques */
+ r=>{let N,E,so,mo,md,dg,ok=0;for(let i=0;i<200000&&!ok;i++){N=shuf(r,Array.from({length:12},(_,k)=>k+4)).slice(0,5).sort((a,b)=>a-b);E=[];let rest=20;for(let k=0;k<4;k++){const e=ri(r,1,Math.min(8,rest-(4-k)));E.push(e);rest-=e}if(rest<1||rest>9)continue;E.push(rest);so=N.reduce((s,x,k)=>s+x*E[k],0);if(so%20)continue;mo=so/20;let cum=0,xs=[];N.forEach((x,k)=>{for(let j=0;j<E[k];j++)xs.push(x)});if(xs[9]!==xs[10])continue;md=xs[9];dg=mo-md;ok=dg>=1&&dg<=9&&E.every(e=>e>=1)}
+  return{dig:dg,seq:"Séquence 6 · Statistiques",
+  fig:`<div style="padding:14px;color:#fff;text-align:center"><div style="font-size:.85rem;color:#c4b5fd">Notes sur 20 du dernier contrôle</div><table class="t" style="margin:8px auto"><tr><th>Note</th>${N.map(x=>`<td>${x}</td>`).join("")}</tr><tr><th>Effectif</th>${E.map(x=>`<td>${x}</td>`).join("")}</tr></table></div>`,
   steps:[
-   {q:"Quel écart sépare la plus petite et la plus grande des notes ?",ans:9,h:["Étendue = plus grande valeur − plus petite valeur."],sol:"14 − 5 = 9."},
-   {q:"Si tous les élèves avaient eu la même note, laquelle serait-ce ?",ans:10,h:["Multiplie chaque note par son effectif, additionne, puis divise par l'effectif total (20).","5×2 + 7×2 + 8×3 + 9×6 + 14×7 = 200."],sol:"(10 + 14 + 24 + 54 + 98) ÷ 20 = 200 ÷ 20 = 10."},
-   {q:"Quelle note coupe la classe en deux moitiés égales ?",ans:9,h:["20 notes : la médiane est entre la 10ᵉ et la 11ᵉ note, une fois rangées dans l'ordre.","Effectifs cumulés : 2 ; 4 ; 7 ; 13 ; 20."],sol:"Effectifs cumulés 2, 4, 7, 13, 20 : la 10ᵉ et la 11ᵉ notes valent 9, donc la médiane est 9."},
-   {q:"Le coffre s'ouvre sur l'écart entre la note moyenne et la note du milieu (moyenne − médiane).",ans:1,digit:true,h:["Tu as déjà les deux nombres."],sol:"10 − 9 = 1."}]}
+   {q:"Quel écart sépare la plus petite et la plus grande des notes ?",ans:N[4]-N[0],h:["Étendue = plus grande valeur − plus petite valeur."],sol:`${N[4]} − ${N[0]} = ${N[4]-N[0]}.`},
+   {q:"Si tous les élèves avaient eu la même note, laquelle serait-ce ?",ans:mo,h:["Multiplie chaque note par son effectif, additionne, puis divise par l'effectif total (20).",`${N.map((x,k)=>x+"×"+E[k]).join(" + ")} = ${so}.`],sol:`(${N.map((x,k)=>x*E[k]).join(" + ")}) ÷ 20 = ${so} ÷ 20 = ${mo}.`},
+   {q:"Quelle note coupe la classe en deux moitiés égales ?",ans:md,h:["20 notes : la médiane est entre la 10ᵉ et la 11ᵉ note, une fois rangées dans l'ordre.",`Effectifs cumulés : ${E.map((e,k)=>E.slice(0,k+1).reduce((a,b)=>a+b)).join(" ; ")}.`],sol:`Effectifs cumulés ${E.map((e,k)=>E.slice(0,k+1).reduce((a,b)=>a+b)).join(", ")} : la 10ᵉ et la 11ᵉ notes valent ${md}, donc la médiane est ${md}.`},
+   {q:"Le coffre s'ouvre sur l'écart entre la note moyenne et la note du milieu (moyenne − médiane).",ans:dg,digit:true,h:["Tu as déjà les deux nombres."],sol:`${mo} − ${md} = ${dg}.`}]}}
 ];
+const ROOMS=EG.build(gens,"man");
+const CL=EG.clues(ROOMS.map(R=>R.dig),"man"),CODE=CL.code;
 
 /* --- habillage Cluedo / Noël (les énoncés et réponses ci-dessus sont ceux des séquences 1 à 6) --- */
 const THEME=[
@@ -222,13 +238,17 @@ const THEME=[
   clue:"Le Dr Sapin a signé le registre de l'hôpital à 23 h 58 : il n'était pas au manoir.",out:["s2"]},
  {titre:"La salle des horloges",col:"#ff9f5a",win:[40,130],intro:"Tic. Tac. Toutes les horloges sonnent à des heures différentes. Un tableau de valeurs est gravé dans le cadran.",
   clue:"La poussière du grand salon est intacte, et le pique de houx est toujours planté dans la couronne de la porte.",out:["l3","w3"]},
- {titre:"La bibliothèque aux verrous",col:"#ff7aa8",win:[290,130],intro:"Six livres sont verrouillés, chacun avec deux poignées M et N. Seuls certains verrous cachent un passage secret.",
+ {titre:"La bibliothèque aux verrous",col:"#ff7aa8",win:[290,130],intro:"Des étagères triangulaires, une ficelle tendue sur chacune. Derrière les bonnes étagères, un livre pivote et cache un passage secret.",
   clue:"L'orangerie est fermée de l'intérieur depuis trois jours, et la canne en sucre d'orge, intacte, fond dans une assiette du buffet.",out:["l2","w2"]},
  {titre:"Les archives du sous-sol",col:"#b08cff",win:[540,130],intro:"Il fait froid. Un registre des durées de neuf visites nocturnes est resté ouvert sur le pupitre.",
   clue:"La cave : verrou rouillé, toiles d'araignées intactes. Personne n'y est descendu. Il ne reste qu'un nom, qu'un objet, qu'un lieu.",out:["l0"]}];
-ROOMS.forEach((r,i)=>Object.assign(r,THEME[i]));
+const ELIM={s:["Mme Houx n'a pas quitté la table du réveillon : douze témoins. Elle est innocente.","Le Colonel Gui dormait dans son fauteuil devant dix invités : son alibi est en béton.","Le Dr Sapin a signé le registre de l'hôpital à 23 h 58 : il n'était pas au manoir.","Mlle Flocon figure sur la photo de minuit, au bras du maire. Elle ne peut pas être la coupable."],
+ w:["La guirlande électrique est toujours branchée, intacte.","Le casse-noisettes trône, intact, sur le buffet des noix.","La canne en sucre d'orge, intacte, fond dans une assiette du buffet.","Le pique de houx est toujours planté dans la couronne de la porte."],
+ l:["À la cave, le verrou est rouillé et les toiles d'araignées sont intactes : personne n'y est descendu.","La trappe du grenier est clouée et couverte de poussière : personne n'y est monté.","L'orangerie est fermée de l'intérieur depuis trois jours.","La poussière du grand salon est intacte."]};
+const rW=EG.rng("who"),WHO={s:ri(rW,0,3),w:ri(rW,0,3),l:ri(rW,0,3)};
+{const E=[];for(const k of "swl")for(let j=0;j<4;j++)if(j!==WHO[k])E.push(k+j);const sh=shuf(rW,E),cnt=shuf(rW,[2,2,2,1,1,1]);let o=0;
+ ROOMS.forEach((r,i)=>{Object.assign(r,THEME[i]);const mine=sh.slice(o,o+cnt[i]);o+=cnt[i];r.out=mine;r.clue=mine.map(c=>ELIM[c[0]][+c[1]]).join(" ")+(i===5?" Il ne reste qu'un nom, qu'un objet, qu'un lieu.":"")})}
 const CARDS={s:["Mme Houx","Colonel Gui","Dr Sapin","Mlle Flocon"],w:["Guirlande électrique","Casse-noisettes","Canne en sucre d'orge","Pique de houx"],l:["Cave","Grenier","Orangerie","Grand salon"]};
-const WHO={s:1,w:1,l:1}; // coupable : Colonel Gui, casse-noisettes, grenier
 const INTRO=[[4300,"Réveillon de Noël, <b>minuit moins le quart</b>. Le manoir Giro est coupé du monde par la neige."],[4600,"Un cri. Puis le silence. Le <b>Père Noël</b> a disparu, juste avant la distribution des cadeaux."],[4600,"Quatre invités. Quatre objets suspects. Quatre lieux possibles. <b>Un seul coupable.</b>"],[4400,"Chaque salle cache une énigme de maths. Chaque énigme, un indice."],[3800,"Vous avez 45 minutes avant le dernier coup de minuit…"]];
 
 const $=s=>document.querySelector(s),wait=ms=>new Promise(r=>setTimeout(r,ms));
@@ -260,6 +280,7 @@ setInterval(()=>{if(!noel&&started&&Math.random()<.35)eclair()},14000);
 setInterval(()=>{if(!noel&&started&&Math.random()<.3)fx.creak()},9000);
 
 /* --- plan du manoir (SVG) --- */
+function SNOWSVG(){let h='<g pointer-events="none" fill="#fff">';for(let i=0;i<110;i++){const x=Math.random()*787,r=(Math.random()*2.6+.8).toFixed(1),d=(5+Math.random()*7).toFixed(1),dl=(-Math.random()*12).toFixed(1),sw=(8+Math.random()*22).toFixed(0);h+=`<circle cx="${x.toFixed(0)}" cy="0" r="${r}" opacity="${(.5+r/5).toFixed(2)}"><animateTransform attributeName="transform" type="translate" values="0,-10;${sw},330;0,660" dur="${d}s" begin="${dl}s" repeatCount="indefinite"/></circle>`}return h+'</g>'}
 function buildMap(){
  const HOT=[[434,425,56,100],[277,400,54,90],[549,410,54,80],[281,280,54,80],[429,278,60,70],[539,300,54,80]];
  const win=(i)=>{const r=ROOMS[i],[cx,cy,w,h]=HOT[i],x=cx-w/2,y=cy-h/2;return `<g class="rm" data-i="${i}" tabindex="0" role="button" aria-label="Salle ${i+1} : ${r.titre}"><title>${i+1}. ${r.titre}</title>
@@ -269,7 +290,7 @@ function buildMap(){
   <text class="ck" x="${x+w-4}" y="${y+h-6}" text-anchor="end" font-size="26" fill="#6ee7a0" stroke="#000" stroke-width="3" paint-order="stroke"></text>
   <rect class="hit" x="${x}" y="${y}" width="${w}" height="${h}" rx="8"/></g>`};
  $("#mapsvg").setAttribute("viewBox","0 0 787 630");
- $("#mapsvg").innerHTML=`<image href="img/manoir.jpg" x="0" y="0" width="787" height="630" preserveAspectRatio="xMidYMid slice"/>
+ $("#mapsvg").innerHTML=`<image href="img/manoir.jpg" x="0" y="0" width="787" height="630" preserveAspectRatio="xMidYMid slice"/>${SNOWSVG()}
  ${[0,1,2,3,4,5].map(win).join("")}
  <g id="shadow" opacity="0"><ellipse cx="0" cy="0" rx="9" ry="12" fill="#000"/><rect x="-12" y="10" width="24" height="40" rx="8" fill="#000"/><animate attributeName="opacity" values="0;0;.8;0;0" dur="9s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="translate" values="640,520;640,520;610,520;580,520;580,520" dur="9s" repeatCount="indefinite"/></g>
  <g><path d="M-60,560 q30,-18 60,0 t60,0" fill="none" stroke="#fff" stroke-opacity=".15" stroke-width="40"><animateTransform attributeName="transform" type="translate" values="0,0;900,0" dur="26s" repeatCount="indefinite"/></path></g>`;
@@ -327,6 +348,7 @@ function ouvrir(i){if(!debut)return;cur=i;const R=ROOMS[i];fx.creak();
  const f=$("#in0");if(f&&!f.disabled)f.focus();
 }
 let closing=false;
+$("#mback").onclick=()=>fermer();addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#finm").classList.contains("on"))fermer()});
 function fermer(){if(closing||!$("#modal").classList.contains("on"))return;closing=true;const d=$("#drw");if(d){d.classList.add("c");d.classList.remove("o");fx.creakDoor(true)}setTimeout(()=>{$("#modal").classList.remove("on");closing=false},d?950:0)}
 function indice(k,b){const S=ROOMS[cur].steps[k],n=b.dataset.n|0;if(n>=S.h.length)return;b.dataset.n=n+1;nbInd++;debut-=60000;$("#hn"+k).innerHTML+=`<p>💡 ${S.h[n]}</p>`}
 async function verif(k){
@@ -382,12 +404,12 @@ async function transition(big,sub){const t=$("#trans");t.innerHTML=`<div class="
 
 /* --- accusation et dénouement --- */
 
-function epreuve(){return new Promise(res=>{const M=$("#finm"),kp=$("#fkp");M.classList.add("on");
+function epreuve(){return new Promise(res=>{const M=$("#finm"),kp=$("#fkp");$("#finl").innerHTML=CL.list.map(t=>`<li>« ${t} »</li>`).join("");$("#fprof").innerHTML=`<b>Corrigé (professeur), code élève ${EG.code} :</b> code ${CODE}.`;M.classList.add("on");
  kp.innerHTML=Array.from({length:6},(_,i)=>`<input maxlength="1" inputmode="numeric" aria-label="Chiffre ${i+1}">`).join("");
  const ins=[...kp.querySelectorAll("input")];ins[0].focus();
  ins.forEach((el,i)=>{el.oninput=()=>{el.value=el.value.replace(/\D/g,"");if(el.value&&ins[i+1])ins[i+1].focus()};el.onkeydown=e=>{if(e.key==="Backspace"&&!el.value&&ins[i-1])ins[i-1].focus();if(e.key==="Enter")$("#fgo").click()}});
  $("#fgo").onclick=async()=>{const v=ins.map(x=>x.value).join(""),fb=$("#ffb");
-  if(v==="745621"){fx.ok();fb.className="fb ok";fb.textContent="✔ Le coffre s'ouvre dans un grincement…";await wait(1800);M.classList.remove("on");res()}
+  if(v===CODE){fx.ok();fb.className="fb ok";fb.textContent="✔ Le coffre s'ouvre dans un grincement…";await wait(1800);M.classList.remove("on");res()}
   else{fx.ko();fb.className="fb ko";fb.textContent="✘ Le coffre reste clos. Relis chaque message du carnet, un chiffre à la fois.";kp.classList.remove("shake");void kp.offsetWidth;kp.classList.add("shake")}}})}
 $("#acc").onclick=()=>{for(const k of "swl")$("#a-"+k).innerHTML=CARDS[k].map((n,j)=>`<option value="${j}">${n}</option>`).join("");$("#afb").textContent="";$("#accm").classList.add("on")};
 $("#acx").onclick=()=>$("#accm").classList.remove("on");
@@ -398,11 +420,13 @@ $("#ago").onclick=async()=>{
  $("#accm").classList.remove("on");await epreuve();const s=((Date.now()-debut)/1000)|0,m=s/60|0;
  const R=$("#reveal");R.classList.add("on");const T=$("#revtx");
  T.innerHTML="<p>Le silence tombe sur le manoir…</p>";fx.creak();await wait(3000);
- T.innerHTML="<p>Le <b style='color:#ff6b6b'>Colonel Gui</b> recule, le <b>casse-noisettes</b> tremble dans sa main.</p><p>Il s'est caché au <b>grenier</b>, avec le Père Noël ligoté sur sa chaise…</p>";eclair();await wait(6500);
+ const WN=["la guirlande électrique","le casse-noisettes","la canne en sucre d'orge","le pique de houx"],PL=["à la cave","au grenier","à l'orangerie","au grand salon"],PR=["Elle","Il","Il","Elle"];
+ T.innerHTML=`<p><b style='color:#ff6b6b'>${CARDS.s[WHO.s]}</b> recule, ${WN[WHO.w]} tremble à la main.</p><p>${PR[WHO.s]} s'est caché${WHO.s%3===0?"e":""} ${PL[WHO.l]}, avec le Père Noël ligoté sur sa chaise…</p>`;eclair();await wait(6500);
  noel=true;R.classList.add("noel");fx.bell();
- T.innerHTML=`<h2>🎄 Joyeux Noël !</h2><p>Grâce à vous, le Père Noël est libre. Il rit, les cloches sonnent, et la neige se remet à briller.</p><p style="font-size:1rem;color:#cdbfa9">Enquête résolue en <b style="color:#f4c95d">${m} min ${String(s%60).padStart(2,"0")} s</b> (${nbInd} indice${nbInd>1?"s":""}, 1 min chacun).<br>Scénario, énigmes et réalisation : GiroMaths. Illustrations du manoir, des portes et du cadenas générées avec ChatGPT. Sons synthétisés dans le navigateur.</p><button class="btn g" onclick="location.reload()">↻ Rejouer</button>`;
+ T.innerHTML=`<h2>🎄 Joyeux Noël !</h2><p style="font-size:1.05rem">Grâce à vous, le Père Noël est libre. Il rit, les cloches sonnent, et la neige se remet à briller.</p><div id="egbox"></div><p style="font-size:.8rem;color:#cdbfa9">Scénario, énigmes et réalisation : GiroMaths. Illustrations du manoir, des portes et du cadenas générées avec ChatGPT. Sons synthétisés dans le navigateur.</p>`;
+ R.style.overflow="auto";R.style.alignItems="flex-start";EG.recompense($("#egbox"),{lab:false,sec:s,hints:nbInd,tone});
 };
-if(/[?&]prof/.test(location.search)){document.body.classList.add("prof");$("#profall").innerHTML="<b>Corrigé (professeur) : coupable Colonel Gui, casse-noisettes, grenier.</b><br>"+ROOMS.map((r,i)=>`Salle ${i+1} : `+r.steps.map(s=>s.ans).join(" ; ")).join("<br>")}
+$("#ecode").textContent=EG.code;if(EG.prof){document.body.classList.add("prof");$("#pform").style.display="block";$("#pform").onsubmit=e=>{e.preventDefault();location.search="?prof&e="+encodeURIComponent($("#pin").value)};$("#profall").innerHTML=`<b>Corrigé (professeur), code élève ${EG.code} : coupable ${CARDS.s[WHO.s]}, ${CARDS.w[WHO.w]}, ${CARDS.l[WHO.l]}.</b><br>`+ROOMS.map((r,i)=>`Salle ${i+1} : `+r.steps.map(s=>s.ans).join(" ; ")).join("<br>")}
 </script>
 </body>
 </html>
