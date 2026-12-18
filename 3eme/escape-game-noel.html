@@ -249,7 +249,7 @@ const ELIM={s:["Mme Houx n'a pas quitté la table du réveillon : douze témoins
  l:["À la cave, le verrou est rouillé et les toiles d'araignées sont intactes : personne n'y est descendu.","La trappe du grenier est clouée et couverte de poussière : personne n'y est monté.","L'orangerie est fermée de l'intérieur depuis trois jours.","La poussière du grand salon est intacte."]};
 const rW=EG.rng("who"),WHO={s:ri(rW,0,3),w:ri(rW,0,3),l:ri(rW,0,3)};
 {const E=[];for(const k of "swl")for(let j=0;j<4;j++)if(j!==WHO[k])E.push(k+j);const sh=shuf(rW,E),cnt=shuf(rW,[2,2,2,1,1,1]);let o=0;
- ROOMS.forEach((r,i)=>{Object.assign(r,THEME[i]);const mine=sh.slice(o,o+cnt[i]);o+=cnt[i];r.out=mine;r.clue=mine.map(c=>ELIM[c[0]][+c[1]]).join(" ")+(i===5?" Il ne reste qu'un nom, qu'un objet, qu'un lieu.":"")})}
+ ROOMS.forEach((r,i)=>{Object.assign(r,THEME[i]);const mine=sh.slice(o,o+cnt[i]);o+=cnt[i];r.out=mine;r.clue=mine.map(c=>ELIM[c[0]][+c[1]]).join(" ")})}
 const CARDS={s:["Mme Houx","Colonel Gui","Dr Sapin","Mlle Flocon"],w:["Guirlande électrique","Casse-noisettes","Canne en sucre d'orge","Pique de houx"],l:["Cave","Grenier","Orangerie","Grand salon"]};
 const INTRO=[[4300,"Réveillon de Noël, <b>minuit moins le quart</b>. Le manoir Giro est coupé du monde par la neige."],[4600,"Un cri. Puis le silence. Le <b>Père Noël</b> a disparu, juste avant la distribution des cadeaux."],[4600,"Quatre invités. Quatre objets suspects. Quatre lieux possibles. <b>Un seul coupable.</b>"],[4400,"Chaque salle cache une énigme de maths. Chaque énigme, un indice."],[3800,"Vous avez 45 minutes avant le dernier coup de minuit…"]];
 
@@ -320,7 +320,7 @@ function carnet(){for(const k of "swl")$("#c-"+k).innerHTML=CARDS[k].map((n,j)=>
  $("#c-d").innerHTML=solved.map((d,i)=>`<span class="dg ${d?"":"e"}" title="Salle ${i+1}">${d?digOf(i):"?"}</span>`).join("");
  $("#nres").textContent=solved.filter(Boolean).length;$("#acc").disabled=solved.filter(Boolean).length<6;
  document.querySelectorAll(".rm").forEach(g=>{const d=solved[+g.dataset.i];g.classList.toggle("done",d);g.querySelector(".ck").textContent=d?"✔":""})}
-function addClue(i){const li=document.createElement("li");li.className="new";li.innerHTML=`<b>Salle ${i+1}.</b> ${ROOMS[i].clue} <b style="color:#f4c95d">Chiffre du cadenas : ${digOf(i)}.</b>`;$("#clues").appendChild(li);ROOMS[i].out.forEach(c=>out.add(c))}
+function addClue(i){const li=document.createElement("li");li.className="new";li.innerHTML=`<b>Salle ${i+1}.</b> ${ROOMS[i].clue} <b style="color:#f4c95d">Chiffre du cadenas : ${digOf(i)}.</b>`;ROOMS[i].out.forEach(c=>out.add(c));if(out.size===9)li.innerHTML+=" <i>Il ne reste plus qu'un nom, qu'un objet et qu'un lieu : accuse !</i>";$("#clues").appendChild(li)}
 
 /* --- film d'intro --- */
 let skipI=false;
