@@ -17,7 +17,7 @@ canvas#snow{position:fixed;inset:0;width:100%;height:100%;z-index:3;pointer-even
 .top{position:fixed;top:8px;right:10px;z-index:70;display:flex;gap:6px}
 .top button,.top a{background:#000a;color:#fff;border:1px solid #fff5;border-radius:10px;padding:4px 10px;font:600 13px system-ui;cursor:pointer;text-decoration:none}
 .screen{display:none;position:relative;z-index:5;min-height:100vh;padding:14px 12px 50px}.screen.on{display:block;animation:fade 1s}
-@keyframes fade{from{opacity:0}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
 .center{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:92vh}
 .eye{letter-spacing:.45em;text-transform:uppercase;font:600 .78rem Georgia,serif;color:var(--mut);opacity:0;animation:fade 2s .3s forwards}
 h1.t{font:900 clamp(2.2rem,8vw,5rem)/1 Georgia,serif;margin:.3em 0;color:#f1e4d0;text-transform:uppercase;letter-spacing:.05em;text-shadow:0 0 30px #c1121f88;animation:ttl 3.5s 1s both,flick 7s 5s infinite}
@@ -262,7 +262,7 @@ const val=s=>{s=norm(s);return /^-?\d+(\.\d+)?$/.test(s)?Number(s):NaN};
 function ouvrir(i){if(!debut)return;cur=i;const R=ROOMS[i];fx.creak();
  $("#modal").style.setProperty("--rc",R.col);
  $("#rscene").style.setProperty("--rc",R.col);
- $("#rscene").innerHTML=`<div class="deco">${["π","√","x²","∑","%","?","7","="].map((s,k)=>`<i style="left:${6+k*12}%;animation-delay:${k*.8}s">${s}</i>`).join("")}</div><div style="padding:10px 14px"><div style="color:${R.col};font:700 .75rem system-ui;letter-spacing:.1em;text-transform:uppercase">Salle ${i+1} · ${R.seq}</div><h2 style="margin:2px 0 6px;font:800 1.3rem Georgia;color:#fff">${R.titre}</h2><p style="margin:0 0 8px;color:#cdbfa9;font-style:italic">${R.intro}</p></div>${R.fig}`;
+ $("#rscene").innerHTML=`<div class="deco">${["π","√","x²","∑","%","☽","7","="].map((s,k)=>`<i style="left:${6+k*12}%;animation-delay:${k*.8}s">${s}</i>`).join("")}</div><div style="padding:10px 14px"><div style="color:${R.col};font:700 .75rem system-ui;letter-spacing:.1em;text-transform:uppercase">Salle ${i+1} · ${R.seq}</div><h2 style="margin:2px 0 6px;font:800 1.3rem Georgia;color:#fff">${R.titre}</h2><p style="margin:0 0 8px;color:#cdbfa9;font-style:italic">${R.intro}</p></div>${R.fig}`;
  $("#rpanel").innerHTML=`<button class="close" id="rx" type="button">✕ Sortir</button><h2>🔒 Cadenas de la salle</h2>${R.note?`<p style="margin:0 0 6px;font-size:.88rem;color:#a7f3d0">${R.note}</p>`:""}`+R.steps.map((s,k)=>`<div class="step ${k&&!solved[i]?"lock":""} ${solved[i]?"done":""}" id="st${k}"><label>${k+1}. ${s.q}</label><div class="ans"><input id="in${k}" inputmode="decimal" autocomplete="off" aria-label="Réponse ${k+1}" ${solved[i]?`value="${s.ans}" disabled`:""}><button type="button" data-k="${k}" ${solved[i]?"disabled":""}>Valider</button></div><div class="fb" id="fb${k}"></div>${solved[i]?"":`<div class="hint"><button type="button" data-h="${k}">💡 Indice (−1 min)</button><span id="hn${k}"></span></div>`}</div>`).join("");
  $("#rprof").innerHTML="<b>Corrigé (professeur) :</b><br>"+R.steps.map((s,k)=>`${k+1}. ${s.sol}`).join("<br>");
  $("#modal").classList.add("on");dire("");
