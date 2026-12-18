@@ -46,6 +46,11 @@ h1.t span{color:var(--red)}
 .card h2{margin:0 0 6px;font:800 1.2rem Georgia,serif;color:var(--gold)}
 .col{margin:8px 0}.col h3{margin:0 0 4px;font:700 .78rem system-ui;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
+.tile{position:relative;width:76px;text-align:center;font-size:.7rem;line-height:1.1;border:1px solid #fff3;border-radius:8px;background:#ffffff0c;padding:3px 2px 4px;color:#eadfca}.tile svg{width:58px;height:58px;display:block;margin:0 auto 2px}
+.tile.out{border-color:#c1121f88;color:#8b7b6b;text-decoration:line-through}.tile.out svg{filter:grayscale(1) brightness(.45)}.tile.out::after{content:"✕";position:absolute;top:0;left:0;right:0;font:700 46px/58px Georgia;color:#d0212e;text-decoration:none}
+.dg{width:34px;height:42px;border:2px solid #f4c95d;border-radius:5px;background:#1a0e08;color:#f4c95d;font:700 1.5rem/38px Georgia;text-align:center}.dg.e{border-style:dashed;border-color:#6b5b4b;color:#6b5b4b}
+.kpx{display:flex;gap:8px;justify-content:center;margin:10px 0}.kpx input{width:44px;height:56px;text-align:center;font:700 1.8rem Georgia;background:#1a0e08;color:#f4c95d;border:2px solid #a16207;border-radius:6px}
+#finl li{margin:.35em 0;color:#eadfca;font-style:italic}
 .chip{padding:3px 10px;border:1px solid #fff4;border-radius:999px;font-size:.92rem;background:#ffffff0c}
 .chip.out{text-decoration:line-through;color:#8b7b6b;border-color:#c1121f77;background:#c1121f14}
 .clues{margin:8px 0 0;padding:0;list-style:none;font-size:.9rem}
@@ -119,6 +124,7 @@ h1.t span{color:var(--red)}
    <div class="col"><h3>Suspects</h3><div class="chips" id="c-s"></div></div>
    <div class="col"><h3>Objets</h3><div class="chips" id="c-w"></div></div>
    <div class="col"><h3>Lieux</h3><div class="chips" id="c-l"></div></div>
+   <div class="col"><h3>Chiffres des cadenas</h3><div class="chips" id="c-d"></div></div>
    <ul class="clues" id="clues"></ul>
    <button class="btn" id="planb" type="button" style="margin-top:10px;width:100%">🗺 Plan du manoir</button>
    <button class="btn g" id="acc" type="button" style="margin-top:10px;width:100%" disabled>⚖ Désigner le coupable (<span id="nres">0</span>/6 salles)</button>
@@ -131,6 +137,10 @@ h1.t span{color:var(--red)}
  <div class="scene" id="rscene"></div><div class="card" id="rpanel"></div>
 </div><div class="profbox" id="rprof"></div></div>
 
+<div class="modal" id="finm"><div class="room" style="grid-template-columns:1fr;max-width:560px"><div class="card accuse">
+ <img src="img/cadenas.jpg" alt="Cadenas ancien aux yeux lumineux" style="float:right;width:120px;height:130px;object-fit:cover;border-radius:8px;margin:0 0 8px 12px;border:1px solid #f4c95d66"><h2>🗝 Le coffre du Père Noël</h2><p style="color:#cdbfa9">Le coupable est démasqué, mais le coffre où dort le Père Noël est fermé par un <b>code à six chiffres</b>. Il utilise <b>une seule fois chacun</b> des chiffres de vos six cadenas. Un message de Mme Houx, griffonné à la hâte, vous aide :</p>
+ <ul id="finl"><li>« Mon chiffre des <b>unités</b> est le plus petit de tous. »</li><li>« Mon chiffre des <b>centaines de mille</b> est le plus grand. »</li><li>« Mon chiffre des <b>dizaines</b> est le double de celui des unités. »</li><li>« Mon chiffre des <b>milliers</b> est impair. »</li><li>« Mon chiffre des <b>dizaines de mille</b> est plus petit que celui des <b>centaines</b>. »</li></ul>
+ <div class="kpx" id="fkp"></div><div class="fb" id="ffb"></div><button class="btn" id="fgo" type="button" style="width:100%">🗝 Ouvrir le coffre</button><div class="profbox" id="fprof"><b>Corrigé (professeur) :</b> code 745621.</div></div></div></div>
 <div class="modal" id="accm"><div class="room" style="grid-template-columns:1fr;max-width:520px"><div class="card accuse">
  <button class="close" id="acx" type="button">✕</button><h2>⚖ Mon accusation</h2><p style="margin:0 0 8px;color:var(--mut)">Il ne doit rester qu'un nom, un objet, un lieu dans ton carnet.</p>
  <label>Le coupable</label><select id="a-s"></select><label>L'objet utilisé</label><select id="a-w"></select><label>Le lieu</label><select id="a-l"></select>
@@ -231,6 +241,9 @@ const fx={ok(){noise(.05,.5,5000);tone(2300,.07,"square",.05);noise(.05,.5,5000)
  thunder(){noise(2.5,.3,300);tone(40,2.5,"sawtooth",.12)},creak(){tone(180,.5,"sawtooth",.03);tone(150,.7,"sawtooth",.03,.2)},
  bell(){[1318,1760,1568,1046].forEach((f,i)=>tone(f,1.4,"sine",.1,i*.3))},click(){noise(.04,.5,4000);tone(1900,.04,"square",.04)}};
 function startAmbience(){const a=ac();if(!a||drone)return;const g=a.createGain();g.gain.value=muted?0:.05;const f=a.createBiquadFilter();f.type="lowpass";f.frequency.value=300;[49,49.5,73.4,98.6].forEach(fr=>{const o=a.createOscillator();o.type="sawtooth";o.frequency.value=fr;o.connect(f);o.start()});f.connect(g).connect(a.destination);drone=g;
+ let mi=0;const MEL=[587,698,880,784,698,659,587,523,466,523,587,0,587,698,880,1047,988,880,784,0,698,659,587,0];
+ setInterval(()=>{if(muted||!debut)return;const f=MEL[mi++%MEL.length];if(!f)return;const prog=Math.min(1,(Date.now()-debut)/(45*60e3)),d=1.006;
+  tone(f,1.3,"triangle",.045);tone(f*2*d,.7,"sine",.016);tone(f,1.3,"triangle",.018,.42);tone(f*d,.9,"sine",.01,.84);if(prog>.66&&mi%6===0)tone(f*1.0595,1.2,"triangle",.02,.1)},520);
  let n=0;beat=setInterval(()=>{if(muted||!debut)return;const prog=Math.min(1,(Date.now()-debut)/(45*60e3));const p=Math.max(500,1100-600*prog);tone(55,.18,"sine",.09+.1*prog);tone(50,.2,"sine",.06+.08*prog,.22)},1100)}
 function dire(h){$("#sub").innerHTML=h;if(voix&&window.speechSynthesis){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(h.replace(/<[^>]+>/g,""));u.lang="fr-FR";u.rate=.9;u.pitch=.8;speechSynthesis.speak(u)}}
 $("#mute").onclick=()=>{muted=!muted;$("#mute").textContent=muted?"🔇 Son":"🔊 Son";if(drone)drone.gain.value=muted?0:.05};
@@ -246,32 +259,43 @@ setInterval(()=>{if(!noel&&started&&Math.random()<.3)fx.creak()},9000);
 
 /* --- plan du manoir (SVG) --- */
 function buildMap(){
- const win=(i)=>{const r=ROOMS[i],[x,y]=r.win;return `<g class="rm" data-i="${i}" tabindex="0" role="button" aria-label="Salle ${i+1} : ${r.titre}">
-  <rect x="${x}" y="${y}" width="220" height="115" fill="#1a0e08" stroke="#3a2415" stroke-width="3"/>
-  <rect class="lamp" x="${x+6}" y="${y+6}" width="208" height="103" fill="${r.col}" opacity=".6" style="animation-delay:${i*.7}s"/>
-  <path d="M${x+110},${y}v115M${x},${y+57}h220" stroke="#120804" stroke-width="5"/>
-  <text x="${x+110}" y="${y+104}" text-anchor="middle" font-size="14" fill="#fff" font-family="Georgia" stroke="#0008" stroke-width="3" paint-order="stroke">${i+1}. ${r.titre}</text>
-  <text class="ck" x="${x+205}" y="${y+24}" text-anchor="end" font-size="22" fill="#6ee7a0" stroke="#000" stroke-width="3" paint-order="stroke"></text>
-  <rect class="hit" x="${x}" y="${y}" width="220" height="115"/></g>`};
- const trees=[60,740,700].map((x,k)=>`<g transform="translate(${x},${460-k*0}) scale(${1.1-k*.12})"><polygon points="0,-110 -40,-20 40,-20" fill="#0d2a1a"/><polygon points="0,-70 -55,20 55,20" fill="#0b2216"/>${[[-10,-60],[14,-30],[-24,-4],[26,6],[0,-90]].map(([a,b],j)=>`<circle cx="${a}" cy="${b}" r="4" fill="${["#ff3b3b","#ffd84a","#6aa7ff","#ff7ad9"][j%4]}"><animate attributeName="opacity" values="1;.2;1" dur="${1.2+j*.4}s" repeatCount="indefinite"/></circle>`).join("")}</g>`).join("");
- $("#mapsvg").innerHTML=`<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a0f24"/><stop offset="1" stop-color="#241022"/></linearGradient></defs>
- <rect width="800" height="520" fill="url(#sky)"/><circle cx="690" cy="55" r="30" fill="#f3ecdc"/><circle cx="702" cy="48" r="26" fill="#0a0f24" opacity=".85"/>
- <polygon points="15,110 400,25 785,110" fill="#1b1016" stroke="#3a2415" stroke-width="3"/><rect x="620" y="38" width="30" height="55" fill="#1b1016" stroke="#3a2415"/>
- <rect x="15" y="110" width="770" height="300" fill="#26150d" stroke="#3a2415" stroke-width="3"/>
+ const HOT=[[434,425,56,100],[277,400,54,90],[549,410,54,80],[281,280,54,80],[429,278,60,70],[539,300,54,80]];
+ const win=(i)=>{const r=ROOMS[i],[cx,cy,w,h]=HOT[i],x=cx-w/2,y=cy-h/2;return `<g class="rm" data-i="${i}" tabindex="0" role="button" aria-label="Salle ${i+1} : ${r.titre}"><title>${i+1}. ${r.titre}</title>
+  <rect class="lamp" x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${r.col}" opacity=".16" style="animation-delay:${i*.7}s"/>
+  <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="none" stroke="${r.col}" stroke-width="2" stroke-dasharray="6 4"/>
+  <circle cx="${cx}" cy="${y-2}" r="13" fill="#120804" stroke="${r.col}" stroke-width="2"/><text x="${cx}" y="${y+3}" text-anchor="middle" font-size="15" font-weight="700" fill="#fff" font-family="Georgia">${i+1}</text>
+  <text class="ck" x="${x+w-4}" y="${y+h-6}" text-anchor="end" font-size="26" fill="#6ee7a0" stroke="#000" stroke-width="3" paint-order="stroke"></text>
+  <rect class="hit" x="${x}" y="${y}" width="${w}" height="${h}" rx="8"/></g>`};
+ $("#mapsvg").setAttribute("viewBox","0 0 787 630");
+ $("#mapsvg").innerHTML=`<image href="img/manoir.jpg" x="0" y="0" width="787" height="630" preserveAspectRatio="xMidYMid slice"/>
  ${[0,1,2,3,4,5].map(win).join("")}
- <rect x="360" y="395" width="80" height="22" fill="#0d0508"/>
- <rect x="0" y="410" width="800" height="110" fill="#d8e2ee"/><rect x="0" y="410" width="800" height="110" fill="#05030a" opacity=".62"/>
- ${trees}
- <g id="shadow" opacity="0"><ellipse cx="0" cy="0" rx="9" ry="12" fill="#000"/><rect x="-12" y="10" width="24" height="40" rx="8" fill="#000"/><animate attributeName="opacity" values="0;0;.95;0;0" dur="9s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="translate" values="150,320;150,320;175,320;200,320;200,320" dur="9s" repeatCount="indefinite"/></g>
- <g><path d="M-60,380 q30,-18 60,0 t60,0" fill="none" stroke="#fff" stroke-opacity=".15" stroke-width="30"><animateTransform attributeName="transform" type="translate" values="0,0;900,0" dur="26s" repeatCount="indefinite"/></path></g>`;
+ <g id="shadow" opacity="0"><ellipse cx="0" cy="0" rx="9" ry="12" fill="#000"/><rect x="-12" y="10" width="24" height="40" rx="8" fill="#000"/><animate attributeName="opacity" values="0;0;.8;0;0" dur="9s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="translate" values="640,520;640,520;610,520;580,520;580,520" dur="9s" repeatCount="indefinite"/></g>
+ <g><path d="M-60,560 q30,-18 60,0 t60,0" fill="none" stroke="#fff" stroke-opacity=".15" stroke-width="40"><animateTransform attributeName="transform" type="translate" values="0,0;900,0" dur="26s" repeatCount="indefinite"/></path></g>`;
  document.querySelectorAll(".rm").forEach(g=>{const i=+g.dataset.i;g.onclick=()=>ouvrir(i);g.onkeydown=e=>{if(e.key==="Enter"||e.key===" ")ouvrir(i)}});
 }
 /* --- carnet --- */
+
+const ART={
+s0:`<circle cx="30" cy="22" r="11" fill="#f1c9a5"/><path d="M17,22 q0,-16 13,-16 q13,0 13,16 q-6,-9 -13,-9 q-7,0 -13,9z" fill="#5b3a1f"/><circle cx="30" cy="9" r="6" fill="#5b3a1f"/><path d="M14,58 q2,-20 16,-20 q14,0 16,20z" fill="#b3122a"/><g fill="#1f7a3a"><path d="M36,10 l8,-3 l-2,7z"/><path d="M42,13 l8,1 l-6,5z"/></g><g fill="#e11d2e"><circle cx="40" cy="12" r="2.2"/><circle cx="44" cy="14" r="2.2"/></g><circle cx="26" cy="22" r="1.3"/><circle cx="34" cy="22" r="1.3"/><path d="M26,28 q4,3 8,0" stroke="#7a1d1d" fill="none"/>`,
+s1:`<circle cx="30" cy="25" r="11" fill="#e7b88f"/><path d="M17,19 q13,-18 26,0 v3 h-26z" fill="#1f5b34"/><rect x="17" y="18" width="26" height="4" fill="#b3122a"/><path d="M21,30 q9,-3 18,0 q-3,7 -9,5 q-6,2 -9,-5z" fill="#c9c9c9"/><circle cx="26" cy="25" r="1.3"/><circle cx="34" cy="25" r="1.3"/><path d="M12,58 q2,-18 18,-18 q16,0 18,18z" fill="#4a5d3a"/><g fill="#d9f2d0" stroke="#2f7d3b"><circle cx="46" cy="46" r="3"/><circle cx="51" cy="49" r="3"/></g><path d="M44,44 l-6,-4" stroke="#2f7d3b"/>`,
+s2:`<circle cx="30" cy="22" r="11" fill="#f1c9a5"/><path d="M18,20 q12,-18 24,0 q-4,-5 -12,-5 q-8,0 -12,5z" fill="#cfcfcf"/><g fill="none" stroke="#222" stroke-width="1.6"><circle cx="25.5" cy="23" r="4"/><circle cx="34.5" cy="23" r="4"/><path d="M29.5,23h1"/></g><path d="M13,58 q2,-20 17,-20 q15,0 17,20z" fill="#f4f4f4" stroke="#aaa"/><path d="M26,38 l4,10 l4,-10z" fill="#0e7490"/><path d="M42,46 l4,-8 l4,8z M42,50 l4,-8 l4,8z" fill="#1f7a3a"/>`,
+s3:`<circle cx="30" cy="22" r="11" fill="#f6d9c0"/><path d="M17,24 q-3,-20 13,-20 q16,0 13,20 q-2,-12 -13,-12 q-11,0 -13,12z" fill="#e8c46a"/><path d="M15,58 q2,-18 15,-18 q13,0 15,18z" fill="#4b7bd1"/><circle cx="26" cy="22" r="1.3"/><circle cx="34" cy="22" r="1.3"/><path d="M26,28 q4,3 8,0" stroke="#a34" fill="none"/><g stroke="#e0f2fe" stroke-width="1.6" transform="translate(47,12)"><path d="M0,-8v16M-7,-4l14,8M-7,4l14,-8"/></g>`,
+w0:`<path d="M4,30 q14,-22 26,-6 t26,-2" fill="none" stroke="#222" stroke-width="2"/>${[[10,24,"#e11d2e"],[22,22,"#ffd84a"],[34,26,"#3b82f6"],[46,24,"#e11d2e"]].map(([x,y,c])=>`<ellipse cx="${x}" cy="${y+6}" rx="4" ry="6" fill="${c}"/>`).join("")}<rect x="4" y="44" width="14" height="9" fill="#fff" stroke="#999"/><path d="M18,48h22" stroke="#222" stroke-width="2"/>`,
+w1:`<rect x="22" y="10" width="16" height="30" rx="3" fill="#b3122a"/><circle cx="30" cy="8" r="7" fill="#f1c9a5"/><rect x="22" y="1" width="16" height="6" fill="#1b1b1b"/><rect x="24" y="40" width="5" height="14" fill="#1b1b1b"/><rect x="31" y="40" width="5" height="14" fill="#1b1b1b"/><path d="M22,26 l-9,6 M38,26 l9,6" stroke="#b3122a" stroke-width="4"/><path d="M28,30h4" stroke="#facc15" stroke-width="3"/><path d="M26,13 q4,3 8,0" stroke="#fff" fill="none"/>`,
+w2:`<path d="M38,52 V20 q0,-14 -14,-14 q-10,0 -10,10" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M38,52 V20 q0,-14 -14,-14 q-10,0 -10,10" fill="none" stroke="#d0212e" stroke-width="7" stroke-linecap="round" stroke-dasharray="5 6"/>`,
+w3:`<path d="M30,56 L30,18" stroke="#6b3f1d" stroke-width="4"/><g fill="#1f7a3a"><path d="M30,20 q-14,-4 -18,-14 q14,0 18,14z"/><path d="M30,20 q14,-4 18,-14 q-14,0 -18,14z"/><path d="M30,28 q-12,0 -16,-8 q12,-2 16,8z"/></g><g fill="#e11d2e"><circle cx="30" cy="16" r="3"/><circle cx="26" cy="18" r="2.6"/><circle cx="34" cy="18" r="2.6"/></g><path d="M30,56 l-3,-6 h6z" fill="#9aa0a6"/>`,
+l0:`<path d="M8,56 V28 a22,22 0 0 1 44,0 V56z" fill="#5b5b66" stroke="#222"/><path d="M16,56 V30 a14,14 0 0 1 28,0 V56z" fill="#0b0609"/><path d="M22,56 v-12 M30,56 v-16 M38,56 v-12" stroke="#7c5a2a" stroke-width="3"/><ellipse cx="14" cy="50" rx="6" ry="5" fill="#7c5a2a"/>`,
+l1:`<path d="M4,30 L30,6 L56,30z" fill="#3a2a2a" stroke="#222"/><rect x="10" y="30" width="40" height="26" fill="#6b4a32"/><rect x="24" y="34" width="12" height="12" fill="#f4c95d"/><path d="M24,40h12M30,34v12" stroke="#3a2a2a"/><rect x="38" y="46" width="10" height="8" fill="#8b5a2b" stroke="#222"/>`,
+l2:`<path d="M6,56 V26 l24,-16 l24,16 V56z" fill="#a7f3d0" fill-opacity=".35" stroke="#5eead4" stroke-width="2"/><path d="M18,56 V26 M30,56 V12 M42,56 V26" stroke="#5eead4" stroke-opacity=".8"/><path d="M30,56 v-16" stroke="#6b3f1d" stroke-width="3"/><circle cx="30" cy="34" r="9" fill="#1f7a3a"/><g fill="#fb923c"><circle cx="26" cy="32" r="3"/><circle cx="34" cy="36" r="3"/><circle cx="31" cy="29" r="2.5"/></g>`,
+l3:`<path d="M30,4v8" stroke="#a16207" stroke-width="2"/><path d="M14,16 h32 l-4,10 h-24z" fill="#f4c95d"/><g fill="#fff4b0"><circle cx="18" cy="14" r="2"/><circle cx="30" cy="12" r="2"/><circle cx="42" cy="14" r="2"/></g><rect x="14" y="40" width="32" height="14" rx="4" fill="#8b1f2b"/><rect x="12" y="34" width="36" height="9" rx="4" fill="#a62535"/><path d="M16,54v4M44,54v4" stroke="#222" stroke-width="3"/>`};
+const tile=(k,j,n,o)=>`<div class="tile ${o?"out":""}"><svg viewBox="0 0 60 60" aria-hidden="true">${ART[k+j]}</svg>${n}</div>`;
 let out=new Set(),solved=Array(6).fill(false),started=false,debut=0,cur=0,nbInd=0;
-function carnet(){for(const k of "swl")$("#c-"+k).innerHTML=CARDS[k].map((n,j)=>`<span class="chip ${out.has(k+j)?"out":""}">${n}</span>`).join("");
+const digOf=i=>ROOMS[i].steps.find(x=>x.digit).ans;
+function carnet(){for(const k of "swl")$("#c-"+k).innerHTML=CARDS[k].map((n,j)=>tile(k,j,n,out.has(k+j))).join("");
+ $("#c-d").innerHTML=solved.map((d,i)=>`<span class="dg ${d?"":"e"}" title="Salle ${i+1}">${d?digOf(i):"?"}</span>`).join("");
  $("#nres").textContent=solved.filter(Boolean).length;$("#acc").disabled=solved.filter(Boolean).length<6;
  document.querySelectorAll(".rm").forEach(g=>{const d=solved[+g.dataset.i];g.classList.toggle("done",d);g.querySelector(".ck").textContent=d?"✔":""})}
-function addClue(i){const li=document.createElement("li");li.className="new";li.innerHTML=`<b>Salle ${i+1}.</b> ${ROOMS[i].clue}`;$("#clues").appendChild(li);ROOMS[i].out.forEach(c=>out.add(c))}
+function addClue(i){const li=document.createElement("li");li.className="new";li.innerHTML=`<b>Salle ${i+1}.</b> ${ROOMS[i].clue} <b style="color:#f4c95d">Chiffre du cadenas : ${digOf(i)}.</b>`;$("#clues").appendChild(li);ROOMS[i].out.forEach(c=>out.add(c))}
 
 /* --- film d'intro --- */
 let skipI=false;
@@ -290,8 +314,8 @@ const val=s=>{s=norm(s);return /^-?\d+(\.\d+)?$/.test(s)?Number(s):NaN};
 function ouvrir(i){if(!debut)return;cur=i;const R=ROOMS[i];fx.creak();
  $("#modal").style.setProperty("--rc",R.col);
  $("#rscene").style.setProperty("--rc",R.col);
- $("#rscene").innerHTML=`<div class="deco">${["π","√","x²","∑","%","☽","7","="].map((s,k)=>`<i style="left:${6+k*12}%;animation-delay:${k*.8}s">${s}</i>`).join("")}</div><div style="padding:10px 14px"><div style="color:${R.col};font:700 .75rem system-ui;letter-spacing:.1em;text-transform:uppercase">Salle ${i+1} · ${R.seq}</div><h2 style="margin:2px 0 6px;font:800 1.3rem Georgia;color:#fff">${R.titre}</h2><p style="margin:0 0 8px;color:#cdbfa9;font-style:italic">${R.intro}</p></div>${R.fig}`;
- $("#rpanel").innerHTML=`<button class="close" id="rx" type="button">✕ Sortir</button><h2>🔒 Cadenas de la salle</h2>${R.note?`<p style="margin:0 0 6px;font-size:.88rem;color:#a7f3d0">${R.note}</p>`:""}`+R.steps.map((s,k)=>`<div class="step ${k&&!solved[i]?"lock":""} ${solved[i]?"done":""}" id="st${k}"><label>${k+1}. ${s.q}</label><div class="ans"><input id="in${k}" inputmode="decimal" autocomplete="off" aria-label="Réponse ${k+1}" ${solved[i]?`value="${s.ans}" disabled`:""}><button type="button" data-k="${k}" ${solved[i]?"disabled":""}>Valider</button></div><div class="fb" id="fb${k}"></div>${solved[i]?"":`<div class="hint"><button type="button" data-h="${k}">💡 Indice (−1 min)</button><span id="hn${k}"></span></div>`}</div>`).join("");
+ $("#rscene").innerHTML=`<img src="img/porte${i+1}.jpg" alt="Porte de la salle ${i+1}" style="width:100%;height:190px;object-fit:cover;object-position:50% 35%;display:block;border-bottom:3px solid ${R.col}"><div class="deco">${["π","√","x²","∑","%","☽","7","="].map((s,k)=>`<i style="left:${6+k*12}%;animation-delay:${k*.8}s">${s}</i>`).join("")}</div><div style="padding:10px 14px"><div style="color:${R.col};font:700 .75rem system-ui;letter-spacing:.1em;text-transform:uppercase">Salle ${i+1} · ${R.seq}</div><h2 style="margin:2px 0 6px;font:800 1.3rem Georgia;color:#fff">${R.titre}</h2><p style="margin:0 0 8px;color:#cdbfa9;font-style:italic">${R.intro}</p></div>${R.fig}`;
+ $("#rpanel").innerHTML=`<button class="close" id="rx" type="button">✕ Sortir</button><img src="img/cadenas.jpg" alt="Cadenas ancien aux yeux lumineux" style="float:right;width:92px;height:100px;object-fit:cover;border-radius:8px;margin:0 0 6px 10px;border:1px solid #f4c95d66"><h2>🔒 Cadenas de la salle</h2>${R.note?`<p style="margin:0 0 6px;font-size:.88rem;color:#a7f3d0">${R.note}</p>`:""}`+R.steps.map((s,k)=>`<div class="step ${k&&!solved[i]?"lock":""} ${solved[i]?"done":""}" id="st${k}"><label>${k+1}. ${s.q}</label><div class="ans"><input id="in${k}" inputmode="decimal" autocomplete="off" aria-label="Réponse ${k+1}" ${solved[i]?`value="${s.ans}" disabled`:""}><button type="button" data-k="${k}" ${solved[i]?"disabled":""}>Valider</button></div><div class="fb" id="fb${k}"></div>${solved[i]?"":`<div class="hint"><button type="button" data-h="${k}">💡 Indice (−1 min)</button><span id="hn${k}"></span></div>`}</div>`).join("");
  $("#rprof").innerHTML="<b>Corrigé (professeur) :</b><br>"+R.steps.map((s,k)=>`${k+1}. ${s.sol}`).join("<br>");
  $("#modal").classList.add("on");dire("");
  $("#rx").onclick=fermer;
@@ -354,18 +378,26 @@ async function transition(big,sub){const t=$("#trans");t.innerHTML=`<div class="
  noise(.7,.25,1500);setTimeout(()=>{fx.click();tone(392,.9,"triangle",.07);tone(523,1.2,"triangle",.07,.25)},900);await wait(3400);t.classList.remove("on")}
 
 /* --- accusation et dénouement --- */
+
+function epreuve(){return new Promise(res=>{const M=$("#finm"),kp=$("#fkp");M.classList.add("on");
+ kp.innerHTML=Array.from({length:6},(_,i)=>`<input maxlength="1" inputmode="numeric" aria-label="Chiffre ${i+1}">`).join("");
+ const ins=[...kp.querySelectorAll("input")];ins[0].focus();
+ ins.forEach((el,i)=>{el.oninput=()=>{el.value=el.value.replace(/\D/g,"");if(el.value&&ins[i+1])ins[i+1].focus()};el.onkeydown=e=>{if(e.key==="Backspace"&&!el.value&&ins[i-1])ins[i-1].focus();if(e.key==="Enter")$("#fgo").click()}});
+ $("#fgo").onclick=async()=>{const v=ins.map(x=>x.value).join(""),fb=$("#ffb");
+  if(v==="745621"){fx.ok();fb.className="fb ok";fb.textContent="✔ Le coffre s'ouvre dans un grincement…";await wait(1800);M.classList.remove("on");res()}
+  else{fx.ko();fb.className="fb ko";fb.textContent="✘ Le coffre reste clos. Relis chaque message du carnet, un chiffre à la fois.";kp.classList.remove("shake");void kp.offsetWidth;kp.classList.add("shake")}}})}
 $("#acc").onclick=()=>{for(const k of "swl")$("#a-"+k).innerHTML=CARDS[k].map((n,j)=>`<option value="${j}">${n}</option>`).join("");$("#afb").textContent="";$("#accm").classList.add("on")};
 $("#acx").onclick=()=>$("#accm").classList.remove("on");
 $("#ago").onclick=async()=>{
  const g={s:+$("#a-s").value,w:+$("#a-w").value,l:+$("#a-l").value};
  const ok=["s","w","l"].filter(k=>g[k]===WHO[k]).length;
  if(ok<3){fx.ko();eclair();$("#afb").className="fb ko";$("#afb").textContent=`✘ ${ok} élément${ok>1?"s":""} sur 3 exact${ok>1?"s":""}. Relis ton carnet : il ne doit rester qu'une carte non barrée par catégorie.`;return}
- $("#accm").classList.remove("on");const s=((Date.now()-debut)/1000)|0,m=s/60|0;
+ $("#accm").classList.remove("on");await epreuve();const s=((Date.now()-debut)/1000)|0,m=s/60|0;
  const R=$("#reveal");R.classList.add("on");const T=$("#revtx");
  T.innerHTML="<p>Le silence tombe sur le manoir…</p>";fx.creak();await wait(3000);
  T.innerHTML="<p>Le <b style='color:#ff6b6b'>Colonel Gui</b> recule, le <b>casse-noisettes</b> tremble dans sa main.</p><p>Il s'est caché au <b>grenier</b>, avec le Père Noël ligoté sur sa chaise…</p>";eclair();await wait(6500);
  noel=true;R.classList.add("noel");fx.bell();
- T.innerHTML=`<h2>🎄 Joyeux Noël !</h2><p>Grâce à vous, le Père Noël est libre. Il rit, les cloches sonnent, et la neige se remet à briller.</p><p style="font-size:1rem;color:#cdbfa9">Enquête résolue en <b style="color:#f4c95d">${m} min ${String(s%60).padStart(2,"0")} s</b> (${nbInd} indice${nbInd>1?"s":""}, 1 min chacun).<br>Scénario, énigmes et réalisation : GiroMaths. Sons synthétisés dans le navigateur.</p><button class="btn g" onclick="location.reload()">↻ Rejouer</button>`;
+ T.innerHTML=`<h2>🎄 Joyeux Noël !</h2><p>Grâce à vous, le Père Noël est libre. Il rit, les cloches sonnent, et la neige se remet à briller.</p><p style="font-size:1rem;color:#cdbfa9">Enquête résolue en <b style="color:#f4c95d">${m} min ${String(s%60).padStart(2,"0")} s</b> (${nbInd} indice${nbInd>1?"s":""}, 1 min chacun).<br>Scénario, énigmes et réalisation : GiroMaths. Illustrations du manoir, des portes et du cadenas générées avec ChatGPT. Sons synthétisés dans le navigateur.</p><button class="btn g" onclick="location.reload()">↻ Rejouer</button>`;
 };
 if(/[?&]prof/.test(location.search)){document.body.classList.add("prof");$("#profall").innerHTML="<b>Corrigé (professeur) : coupable Colonel Gui, casse-noisettes, grenier.</b><br>"+ROOMS.map((r,i)=>`Salle ${i+1} : `+r.steps.map(s=>s.ans).join(" ; ")).join("<br>")}
 </script>
