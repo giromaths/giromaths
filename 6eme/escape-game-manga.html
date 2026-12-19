@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Escape game 6ème : Le Dojo des Nombres (manga) · GiroMaths</title>
+<style>
+:root{--ink:#111;--paper:#fffdf6;--red:#e11d48;--yel:#ffd60a;--blu:#2563eb}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--paper);color:var(--ink);font:16px/1.45 "Trebuchet MS",system-ui,sans-serif}
+body{background:var(--paper) radial-gradient(#0000001f 1.2px,transparent 1.7px) 0 0/9px 9px}
+.imp{font-family:Impact,"Arial Black","Haettenschweiler",sans-serif;letter-spacing:.02em}
+.outline{color:var(--yel);-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;text-shadow:4px 4px 0 var(--red)}
+.speed{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.speed:before{content:"";position:absolute;inset:-30%;background:repeating-conic-gradient(from 0deg at 50% 50%,var(--sc,#111) 0 .5deg,transparent .5deg 3.4deg);-webkit-mask:radial-gradient(circle,transparent 24%,#000 78%);mask:radial-gradient(circle,transparent 24%,#000 78%);opacity:var(--so,.2);animation:spin 70s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.screen{display:none;position:relative;min-height:100vh;padding:14px 12px 60px}.screen.on{display:block;animation:pop .5s}
+@keyframes pop{from{opacity:0;transform:scale(.97)}}
+#tfix{position:fixed;top:8px;left:10px;z-index:90;background:#fff;border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);padding:2px 12px;font:900 20px Impact,"Arial Black",sans-serif;transform:rotate(-2deg)}
+#tfix.late{background:var(--red);color:#fff}#tfix b{color:var(--red);margin-left:8px;font-size:15px;opacity:0;transition:opacity .3s}#tfix.late b{color:#fff}#tfix b.on{opacity:1}
+.top{position:fixed;top:8px;right:10px;z-index:90;display:flex;gap:6px}
+.top button,.top a{background:#fff;color:var(--ink);border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);padding:3px 10px;font:800 14px system-ui;cursor:pointer;text-decoration:none}
+/* titre */
+#s-titre{display:none;background:#fde047;overflow:hidden;text-align:center}#s-titre.on{display:flex;flex-direction:column;align-items:center;justify-content:center}
+#s-titre .speed{--so:.5}
+#s-titre .inner{position:relative;z-index:2;max-width:980px;width:100%}
+.kana{font:900 clamp(1rem,3vw,1.6rem) Impact,sans-serif;color:#fff;background:var(--ink);display:inline-block;padding:2px 14px;transform:skew(-8deg);letter-spacing:.3em}
+h1.tt{margin:.15em 0;font:900 clamp(2.6rem,10vw,6rem)/.95 Impact,"Arial Black",sans-serif;transform:skew(-6deg) rotate(-2deg)}
+.sub2{display:inline-block;background:#fff;border:4px solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:4px 16px;font:800 clamp(.95rem,2.6vw,1.3rem) system-ui;transform:rotate(1deg)}
+.cast{display:flex;justify-content:center;align-items:flex-end;gap:2vw;margin:6px 0}.cast svg{width:min(30vw,230px);height:auto;filter:drop-shadow(5px 5px 0 #0006)}
+.cast .dm{width:min(26vw,200px);opacity:.92}
+.btn{font:900 1.5rem Impact,"Arial Black",sans-serif;letter-spacing:.06em;background:var(--red);color:#fff;border:5px solid var(--ink);box-shadow:7px 7px 0 var(--ink);padding:10px 34px;cursor:pointer;transform:skew(-6deg);transition:transform .1s}
+.btn:hover{transform:skew(-6deg) translate(-2px,-2px)}.btn:active{transform:skew(-6deg) translate(4px,4px);box-shadow:2px 2px 0 var(--ink)}
+.btn.s{font-size:1rem;padding:5px 16px;box-shadow:4px 4px 0 var(--ink);background:#fff;color:var(--ink)}
+.rules{display:inline-block;text-align:left;background:#fff;border:3px solid var(--ink);padding:8px 16px;margin:10px 0;font-size:.95rem;box-shadow:4px 4px 0 var(--ink)}.rules li{margin:2px 0}
+#pform{display:none;margin:8px auto;font-size:.85rem}
+/* intro */
+#intro{position:fixed;inset:0;z-index:120;background:#fde047;display:none;align-items:center;justify-content:center;padding:12px}#intro.on{display:flex}
+#intro .pan{position:relative;width:min(900px,96vw);min-height:min(520px,84vh);background:#fff;border:6px solid var(--ink);box-shadow:10px 10px 0 var(--ink);overflow:hidden;display:flex;align-items:flex-end;justify-content:space-between;padding:10px 18px}
+#intro svg.ch{width:min(34vw,250px);height:auto;position:relative;z-index:2;filter:drop-shadow(4px 4px 0 #0005)}
+.bub{position:relative;z-index:3;align-self:center;flex:1;margin:0 14px;background:#fff;border:4px solid var(--ink);border-radius:50% / 40%;padding:22px 30px;font:700 clamp(1rem,2.4vw,1.35rem)/1.35 system-ui;text-align:center;box-shadow:4px 4px 0 var(--ink)}
+.bub.nar{border-radius:0;background:#fef9c3}.bub b{color:var(--red)}
+.onom{position:absolute;z-index:4;font:900 clamp(2rem,8vw,4.6rem) Impact,sans-serif;color:var(--yel);-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;text-shadow:4px 4px 0 var(--red);transform:rotate(-8deg);animation:shk .4s infinite alternate;pointer-events:none}
+@keyframes shk{to{transform:rotate(-5deg) scale(1.06)}}
+#intro .nx{position:absolute;right:16px;bottom:14px;z-index:5;display:flex;gap:8px}
+/* carte */
+.wrap{position:relative;z-index:2;max-width:1060px;margin:0 auto}
+.hd{text-align:center;margin:30px 0 10px}.hd h2{margin:0;font:900 clamp(1.8rem,6vw,3.2rem) Impact,sans-serif;transform:skew(-5deg)}
+.hd p{margin:4px 0;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin:14px 0}
+.pn{position:relative;grid-column:span 2;min-height:200px;background:#fff;border:5px solid var(--ink);box-shadow:7px 7px 0 var(--ink);cursor:pointer;overflow:hidden;text-align:left;padding:0;font:inherit;color:inherit;transition:transform .12s}
+.pn:nth-child(4),.pn:nth-child(5),.pn:nth-child(6),.pn:nth-child(7){grid-column:span 3}
+.pn:nth-child(odd){transform:rotate(-.6deg)}.pn:nth-child(even){transform:rotate(.6deg)}
+.pn:hover{transform:translate(-3px,-3px) rotate(0)}
+.pn .bg{position:absolute;inset:0;background:radial-gradient(var(--c) 35%,transparent 36%) 0 0/12px 12px,#fff;opacity:.5}
+.pn .kj{position:absolute;right:6px;bottom:-26px;font:900 130px/1 serif;color:var(--c);opacity:.35;-webkit-text-stroke:2px var(--ink)}
+.pn .in{position:relative;padding:12px 14px 84px;z-index:2}
+.pn .nb{display:inline-block;background:var(--c);color:#fff;border:3px solid var(--ink);padding:0 12px;font:900 1.4rem Impact,sans-serif;transform:skew(-8deg)}
+.pn h3{margin:6px 0 2px;font:900 1.2rem/1.1 Impact,sans-serif;letter-spacing:.02em;background:#fffc;display:inline;padding:0 4px}
+.pn small{display:block;margin-top:6px;font-weight:800}
+.pn svg.ic{position:absolute;left:12px;bottom:10px;width:64px;height:64px;z-index:2}
+.pn.done{filter:grayscale(.15)}.pn.done:after{content:"SCEAU BRISÉ";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-12deg);font:900 1.7rem Impact,sans-serif;color:var(--red);border:5px solid var(--red);padding:2px 12px;background:#fffd;z-index:3}
+.pn .dg{position:absolute;right:10px;top:8px;z-index:4;width:44px;height:44px;border-radius:50%;background:var(--yel);border:4px solid var(--ink);font:900 1.6rem/36px Impact,sans-serif;text-align:center}
+.carnet{background:#fff;border:5px solid var(--ink);box-shadow:7px 7px 0 var(--ink);padding:12px 16px;margin:18px 0;position:relative}
+.carnet h3{margin:0 0 6px;font:900 1.4rem Impact,sans-serif}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}.chip{min-width:40px;height:44px;border:4px solid var(--ink);background:#e5e7eb;text-align:center;font:900 1.7rem/38px Impact,sans-serif;color:#9ca3af}.chip.on{background:var(--yel);color:var(--ink);animation:chp .5s}
+@keyframes chp{from{transform:scale(0) rotate(-90deg)}}
+/* salle */
+#modal{position:fixed;inset:0;z-index:100;background:#000b;display:none;overflow:auto;padding:12px}#modal.on{display:block}
+.room{position:relative;max-width:880px;margin:20px auto;background:#fff;border:6px solid var(--ink);box-shadow:10px 10px 0 var(--ink);animation:pop .35s}
+.room .hdr{position:relative;background:var(--c);color:#fff;padding:10px 18px;border-bottom:6px solid var(--ink);overflow:hidden;min-height:110px}
+.room .hdr .speed{--sc:#fff;--so:.35}
+.room .hdr h2{position:relative;margin:0;font:900 clamp(1.5rem,5vw,2.4rem) Impact,sans-serif;-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;text-shadow:3px 3px 0 var(--ink)}
+.room .hdr small{position:relative;font-weight:800;text-transform:uppercase;letter-spacing:.1em;background:var(--ink);padding:1px 8px}
+.room .hdr .kj{position:absolute;right:10px;top:-14px;font:900 120px/1 serif;color:#fff;opacity:.45;-webkit-text-stroke:2px var(--ink)}
+.room .hdr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.6}
+.say{display:flex;gap:10px;align-items:center;padding:12px 16px;border-bottom:4px dashed var(--ink)}.say svg{width:92px;flex:none}.say .bub{margin:0;border-radius:18px;font-size:1rem;text-align:left;padding:10px 16px}
+.fig{padding:12px 16px;border-bottom:4px dashed var(--ink);background:#fffbe6;text-align:center}
+.scroll{display:inline-block;padding:14px 34px;background:#fde68a;border:4px solid var(--ink);box-shadow:4px 4px 0 var(--ink);border-radius:6px}.scroll .big{font:900 clamp(1.8rem,7vw,3.2rem) Impact,monospace;letter-spacing:.06em}
+.lst{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0}.lst span{background:#fff;border:3px solid var(--ink);padding:3px 12px;font:800 1.15rem system-ui;box-shadow:3px 3px 0 var(--ink)}
+.steps{padding:12px 16px}.step{margin:0 0 14px;padding:10px 12px;border:4px solid var(--ink);background:#fff;box-shadow:4px 4px 0 var(--ink)}.step.lock{opacity:.4;pointer-events:none;filter:blur(1px)}.step.done{background:#dcfce7}
+.step label{display:block;font-weight:800}.ans{display:flex;gap:8px;margin:8px 0 4px}.ans input{flex:1;min-width:0;font:800 1.3rem system-ui;padding:5px 10px;border:4px solid var(--ink);background:#fff}.ans button,.hint button{font:900 1rem Impact,sans-serif;letter-spacing:.05em;padding:4px 18px;background:var(--c);color:#fff;border:4px solid var(--ink);cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+.hint button{background:#fff;color:var(--ink);font-size:.85rem;padding:2px 10px}.hint p{margin:4px 0;padding:4px 10px;background:#fef9c3;border-left:6px solid var(--ink);font-size:.93rem}
+.fb{min-height:1.3em;font-weight:800}.fb.ok{color:#15803d}.fb.ko{color:var(--red)}
+.step.shake{animation:sh .4s}@keyframes sh{20%{transform:translateX(-9px)}40%{transform:translateX(9px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+.pr{display:none;margin:8px 16px;padding:8px 12px;background:#e0f2fe;border:3px dashed #0369a1;font-size:.9rem}body.prof .pr{display:block}
+.close{position:absolute;right:8px;top:8px;z-index:6}
+/* final */
+.slots{display:flex;gap:6px;justify-content:center;margin:10px 0}.slots b{width:44px;height:56px;border:4px solid var(--ink);background:#fff;font:900 2rem/48px Impact,sans-serif;text-align:center}
+.kp{display:grid;grid-template-columns:repeat(5,64px);gap:8px;justify-content:center;margin:8px 0}.kp button{height:50px;font:900 1.5rem Impact,sans-serif;background:#fff;border:4px solid var(--ink);box-shadow:3px 3px 0 var(--ink);cursor:pointer}.kp button:active{transform:translate(2px,2px);box-shadow:none}
+ul.cl{margin:6px 0;padding-left:20px}ul.cl li{margin:4px 0;font-weight:700}
+/* boum */
+.boum{position:fixed;left:50%;top:42%;z-index:300;font:900 clamp(3rem,14vw,8rem) Impact,sans-serif;color:var(--yel);-webkit-text-stroke:4px var(--ink);paint-order:stroke fill;text-shadow:6px 6px 0 var(--red);pointer-events:none;animation:bm .9s ease-out forwards;white-space:nowrap}
+@keyframes bm{0%{transform:translate(-50%,-50%) scale(.2) rotate(-14deg);opacity:0}25%{transform:translate(-50%,-50%) scale(1.15) rotate(-6deg);opacity:1}100%{transform:translate(-50%,-90%) scale(1) rotate(-6deg);opacity:0}}
+.boum.ko{color:#fff;background:none;text-shadow:5px 5px 0 var(--red)}
+.flash{position:fixed;inset:0;background:#fff;z-index:299;pointer-events:none;animation:fl .35s forwards}@keyframes fl{from{opacity:.9}to{opacity:0}}
+/* fin */
+#fin{position:fixed;inset:0;z-index:200;display:none;background:#fde047;overflow:auto;text-align:center;padding:14px}#fin.on{display:block}
+#fin .speed{--so:.55;position:fixed}
+#fin .hero{position:relative;width:min(300px,60vw);margin:0 auto}
+.cert{position:relative;max-width:580px;margin:12px auto;padding:16px 22px;background:#fff;border:6px double var(--ink);box-shadow:7px 7px 0 var(--ink)}.cert h3{margin:.1em 0;font:900 1.6rem Impact,sans-serif;color:var(--red);text-transform:uppercase}.cert input{background:transparent;border:0;border-bottom:3px dashed var(--ink);font:800 1.2rem system-ui;text-align:center;width:80%;outline:0}
+.rk{display:inline-block;padding:2px 16px;background:var(--yel);border:3px solid var(--ink);font:900 1.1rem Impact,sans-serif;letter-spacing:.08em}
+canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:210}
+.credit{margin-top:20px;font-size:.75rem;color:#444;text-align:center;position:relative;z-index:2}
+@media(max-width:720px){.grid{grid-template-columns:1fr}.pn,.pn:nth-child(n){grid-column:span 1}#intro .pan{flex-wrap:wrap}.bub{flex-basis:100%;order:-1}.kp{grid-template-columns:repeat(5,52px)}.say svg{width:64px}}
+@media print{body *{visibility:hidden!important}.cert,.cert *{visibility:visible!important}.cert{position:absolute;left:4%;top:4%;width:92%;box-shadow:none}}
+@media(prefers-reduced-motion:reduce){.speed:before,.onom,.boum{animation:none}}
+</style>
+</head>
+<body>
+<div id="tfix" hidden>⏱ <span id="tf">45:00</span><b id="tpen">−1 min</b></div>
+<div class="top"><button id="mute" type="button" aria-label="Couper ou remettre le son">🔊</button><a href="../6eme.html">← 6ème</a></div>
+<canvas id="fx"></canvas>
+
+<section class="screen on" id="s-titre">
+ <div class="speed"></div>
+ <div class="inner">
+  <span class="kana">数 字 道 場</span>
+  <h1 class="tt outline">LE DOJO<br>DES NOMBRES</h1>
+  <div><span class="sub2">Escape game 6ème · séquences 1 à 7 · individuel</span></div>
+  <div class="cast" id="cast"></div>
+  <ul class="rules"><li><b>7 sceaux</b> à briser, un par séquence : chaque sceau te donne <b>un chiffre</b>.</li><li>Tu as <b>45 minutes</b>. Chaque <b>erreur</b> ou chaque <b>indice</b> te coûte <b>1 minute</b>.</li><li>Avec tes 7 chiffres et les indices, forge le <b>code du sceau final</b>. Prends une feuille et une calculatrice si besoin !</li></ul>
+  <div><button class="btn" id="go" type="button">COMMENCER !</button></div>
+  <form id="pform"><b>Corrigé prof</b>, code élève : <input id="pin" size="6"> <button class="btn s">Voir</button></form>
+ </div>
+</section>
+
+<div id="intro"><div class="pan" id="pan"></div></div>
+
+<section class="screen" id="s-map">
+ <div class="speed" style="--so:.1"></div>
+ <div class="wrap">
+  <div class="hd"><h2 class="imp outline">LES 7 SCEAUX</h2><p>Clique sur un panneau pour affronter un sceau. Les salles peuvent se faire dans l'ordre que tu veux.</p></div>
+  <div class="grid" id="grid"></div>
+  <div class="carnet"><h3>📓 Carnet du disciple</h3><p style="margin:0">Chiffres obtenus (dans le désordre !) :</p><div class="chips" id="chips"></div><button class="btn" id="fbtn" type="button" disabled>SCEAU FINAL</button><p id="fnote" style="margin:6px 0 0;font-weight:700">Brise d'abord les 7 sceaux.</p></div>
+  <p class="credit">Illustrations : dessins SVG maison, personnages originaux. Musique : synthétisée en direct dans la page (aucun fichier audio, donc aucun crédit à citer). Un jeu GiroMaths.</p>
+ </div>
+</section>
+
+<div id="modal"><div class="room" id="room"></div></div>
+
+<section id="fin"><div class="speed"></div><div style="position:relative;z-index:2" id="finc"></div></section>
+
+<script src="../3eme/escape-common.js"></script>
+<script>
+"use strict";
+/*GENS*/
+const {ri,pick,shuf,fmt}=EG;
+const sp=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,"\u202f");
+const D=(n,d)=>(n/10**d).toFixed(d).replace(".",",");
+const dd=n=>n%100===0?D(n,0):n%10===0?D(n,1):D(n,2);
+const dt=n=>n%10===0?String(n/10):D(n,1);
+const AIRES=[];for(let x=12;x<=99;x++)for(let y=x;y<=99;y++)if(x%10&&y%10&&(x*y)%100===0&&x*y>=100&&x*y<=900)AIRES.push([x,y]);
+const gens=[
+/* S1 : nombres entiers */
+r=>{let N;do{N=ri(r,100000,999999)}while(Math.floor(N/100)%10===0);
+ const dg=Math.floor(N/100)%10,mil=Math.floor(N/1000),ar=Math.round(N/10000)*10000,dm=Math.floor(N/1000)%10;
+ return{dig:dg,seq:"Séquence 1 · Nombres entiers",titre:"Le Portail des Grands Nombres",col:"#ef4444",kj:"一",
+ intro:"Un portail de pierre, gravé d'un nombre colossal. Pour l'ouvrir, il faut prouver que tu sais lire et arrondir les grands nombres !",
+ fig:`<div class="scroll"><div class="big">${sp(N)}</div></div>`,
+ steps:[
+  {q:`Combien de <b>milliers</b> entiers contient le nombre gravé sur le portail ?`,ans:mil,h:["Un millier, c'est 1 000. Les milliers sont formés par les chiffres situés avant les centaines.",`Coupe le nombre : ${sp(N)} = ${sp(mil*1000)} + ${N%1000}.`],sol:`${sp(N)} = ${mil} × 1 000 + ${N%1000}, donc ${mil} milliers.`},
+  {q:`Arrondis ce nombre à la <b>dizaine de mille</b> la plus proche.`,ans:ar,h:["Regarde le chiffre juste à droite des dizaines de mille, c'est le chiffre des milliers.",`Le chiffre des milliers est ${dm} : s'il vaut 5 ou plus, on arrondit au-dessus, sinon en dessous.`],sol:`Le chiffre des milliers est ${dm}, ${dm>=5?"donc on arrondit à la dizaine de mille supérieure":"donc on arrondit à la dizaine de mille inférieure"} : ${sp(ar)}.`},
+  {q:`Quel est le <b>chiffre des centaines</b> du nombre gravé ? (c'est le chiffre du sceau)`,ans:dg,digit:true,h:["Les centaines sont le 3ᵉ chiffre en partant de la droite : unités, dizaines, centaines."],sol:`${sp(N)} : le chiffre des centaines est ${dg}.`}]}},
+/* S2 : droites et cercles */
+r=>{let r1=ri(r,4,18)/2,r2;do{r2=ri(r,5,19)/2}while(r2===r1);
+ const R=Math.round(r2*100),c=ri(r,1,5);
+ const pool=shuf(r,[R+50,R-50,R+100,R-100,R+5,R-5,R+10,R-10,2*R,Math.round(R/2)].filter(v=>v>0&&v!==R));
+ const L=shuf(r,[...Array(c).fill(R),...pool.slice(0,7-c)]).map(h=>{let k=h%100===0?0:h%10===0?1:2;if(k<2&&r()<.45)k=2;return{h,s:D(h,k)}});
+ const cnt=L.filter(x=>x.h===R).length;
+ return{dig:cnt,seq:"Séquence 2 · Droites et cercles",titre:"Le Cercle d'Entraînement",col:"#f97316",kj:"二",
+ intro:"Au centre de l'arène, deux cercles tracés à la craie de chaux. Les archers du Seigneur Néant se sont placés autour : à toi de savoir lesquels sont vraiment SUR le cercle !",
+ fig:`<svg viewBox="0 0 440 150" style="max-width:100%;width:440px"><circle cx="110" cy="75" r="55" fill="#fed7aa" stroke="#111" stroke-width="4"/><circle cx="110" cy="75" r="4" fill="#111"/><line x1="110" y1="75" x2="165" y2="75" stroke="#e11d48" stroke-width="4"/><text x="132" y="68" font-size="15" font-weight="800">${fmt(r1)} cm</text><text x="102" y="98" font-size="16" font-weight="900">O</text><text x="110" y="145" text-anchor="middle" font-weight="800">1er cercle : rayon ${fmt(r1)} cm</text><circle cx="330" cy="75" r="55" fill="#fef08a" stroke="#111" stroke-width="4"/><circle cx="330" cy="75" r="4" fill="#111"/><line x1="275" y1="75" x2="385" y2="75" stroke="#2563eb" stroke-width="4"/><text x="330" y="68" font-size="15" font-weight="800" text-anchor="middle">${fmt(2*r2)} cm</text><text x="322" y="98" font-size="16" font-weight="900">O'</text><text x="330" y="145" text-anchor="middle" font-weight="800">2ᵉ cercle : diamètre ${fmt(2*r2)} cm</text></svg>`,
+ steps:[
+  {q:`Le premier cercle a pour centre O et pour rayon <b>${fmt(r1)} cm</b>. Quel est son diamètre (en cm) ?`,ans:2*r1,h:["Le diamètre est le double du rayon."],sol:`2 × ${fmt(r1)} = ${fmt(2*r1)} cm.`},
+  {q:`Le second cercle a pour centre O' et pour diamètre <b>${fmt(2*r2)} cm</b>. Quel est son rayon (en cm) ?`,ans:r2,h:["Le rayon est la moitié du diamètre."],sol:`${fmt(2*r2)} ÷ 2 = ${fmt(r2)} cm.`},
+  {q:`Sept archers sont à ces distances de O' (en cm) :<div class="lst">${L.map(x=>`<span>${x.s}</span>`).join("")}</div>Combien sont <b>exactement sur le second cercle</b> ? (c'est le chiffre du sceau)`,ans:cnt,digit:true,h:[`Un point est sur le cercle quand sa distance au centre est égale au rayon : ici ${fmt(r2)} cm.`,"Attention : 3,5 et 3,50 sont le même nombre, mais 3,05 est différent !"],sol:`Il faut une distance égale à ${fmt(r2)} cm (donc ${D(R,2)}). On en compte ${cnt}.`}]}},
+/* S3 : nombres décimaux */
+r=>{const a=ri(r,1,9),b=ri(r,0,9),c=ri(r,0,9),d=ri(r,1,9),T=a*1000+b*100+c*10+d;
+ const lo=ri(r,2,8)*1000+ri(r,0,8)*100,k=ri(r,1,5),hi=lo+100;
+ const ins=shuf(r,[5,10,15,20,30,40,45,50,60,70,80,90,95]).slice(0,k).map(m=>lo+m);
+ const out=shuf(r,[lo,hi,lo-5,hi+5,lo-10,hi+10,lo-90,hi+90,lo-100,hi+100]).slice(0,6-k);
+ const L=shuf(r,ins.concat(out)).map(h=>{let n=h%100===0?(h%1000===0?0:1):h%10===0?2:3;if(n<3&&n>0&&r()<.35)n++;return{h,s:D(h,n)}});
+ const mx=Math.max(...L.map(x=>x.h)),cnt=L.filter(x=>x.h>lo&&x.h<hi).length;
+ return{dig:cnt,seq:"Séquence 3 · Nombres décimaux",titre:"La Salle des Parchemins Décimaux",col:"#eab308",kj:"三",
+ intro:"Des parchemins flottent dans l'air, couverts de nombres à virgule. Le sceau ne se brise que si tu les comprends et les compares sans te tromper !",
+ fig:`<div class="scroll"><div style="font-weight:800">Parchemins :</div><div class="lst">${L.map(x=>`<span>${x.s}</span>`).join("")}</div></div>`,
+ steps:[
+  {q:`Un sage écrit : ${a} + ${b}/10 + ${c}/100 + ${d}/1000. Écris ce nombre en écriture décimale.`,ans:T/1000,h:["Les dixièmes sont juste après la virgule, puis les centièmes, puis les millièmes.",`${a} unités, ${b} dixièmes, ${c} centièmes, ${d} millièmes.`],sol:`${a} + 0,${b} + 0,0${c} + 0,00${d} = ${D(T,3)}.`},
+  {q:`Parmi les parchemins, quel est le <b>plus grand</b> nombre ?`,ans:mx/1000,h:["Compare d'abord les parties entières, puis les dixièmes, puis les centièmes…","Ne te fie pas au nombre de chiffres après la virgule : 3,5 est plus grand que 3,45."],sol:`Le plus grand est ${D(mx,3).replace(/,?0+$/,"")}.`},
+  {q:`Combien de parchemins sont <b>strictement compris entre ${D(lo,1)} et ${D(hi,1)}</b> ? (c'est le chiffre du sceau)`,ans:cnt,digit:true,h:[`Un nombre est strictement compris entre ${D(lo,1)} et ${D(hi,1)} s'il est plus grand que ${D(lo,1)} ET plus petit que ${D(hi,1)} (les deux bords ne comptent pas).`,"Écris les nombres avec le même nombre de décimales (3,5 = 3,50 = 3,500) pour comparer."],sol:`On cherche les nombres x tels que ${D(lo,1)} < x < ${D(hi,1)} : il y en a ${cnt}.`}]}},
+/* S4 : angles */
+r=>{let a,b;do{a=ri(r,20,80);b=ri(r,20,80)}while((a+b)%2||a+b>170);
+ const s=a+b,c=ri(r,1,5),AC=shuf(r,Array.from({length:88},(_,i)=>i+1)).slice(0,c),oth=shuf(r,[90,180,91,89+0,...Array.from({length:89},(_,i)=>i+91)].filter(v=>v>=90)).slice(0,6-c);
+ const L=shuf(r,AC.concat(oth)),cnt=L.filter(v=>v>0&&v<90).length;
+ const O=[200,160],P=(deg,l)=>`${O[0]+l*Math.cos(deg*Math.PI/180)},${O[1]-l*Math.sin(deg*Math.PI/180)}`;
+ return{dig:cnt,seq:"Séquence 4 · Angles",titre:"La Porte de l'Éventail",col:"#22c55e",kj:"四",
+ intro:"Un immense éventail de bois ferme la porte : chaque lame forme un angle. Le Seigneur Néant les a déréglés. Remets-les en ordre !",
+ fig:`<svg viewBox="0 0 400 180" style="max-width:100%;width:420px"><g stroke="#111" stroke-width="4" stroke-linecap="round"><line x1="${O[0]}" y1="${O[1]}" x2="${P(0,170).split(",")[0]}" y2="${P(0,170).split(",")[1]}"/><line x1="${O[0]}" y1="${O[1]}" x2="${P(a,150).split(",")[0]}" y2="${P(a,150).split(",")[1]}"/><line x1="${O[0]}" y1="${O[1]}" x2="${P(s,150).split(",")[0]}" y2="${P(s,150).split(",")[1]}"/><line x1="${O[0]}" y1="${O[1]}" x2="${P(s/2,150).split(",")[0]}" y2="${P(s/2,150).split(",")[1]}" stroke="#e11d48" stroke-dasharray="8 6"/></g><g font-weight="900" font-size="17"><text x="${O[0]-18}" y="${O[1]+6}">O</text><text x="${O[0]+174}" y="${O[1]+6}">A</text><text x="${+P(a,150).split(",")[0]+4}" y="${+P(a,150).split(",")[1]-4}">B</text><text x="${+P(s,150).split(",")[0]+4}" y="${+P(s,150).split(",")[1]-4}">C</text><text x="${+P(s/2,150).split(",")[0]+4}" y="${+P(s/2,150).split(",")[1]-4}" fill="#e11d48">D</text></g></svg>`,
+ steps:[
+  {q:`Les angles <b>AÔB</b> et <b>BÔC</b> sont adjacents : AÔB = <b>${a}°</b> et BÔC = <b>${b}°</b>. Combien mesure l'angle <b>AÔC</b> (en °) ?`,ans:s,h:["Quand deux angles sont adjacents, on additionne leurs mesures."],sol:`AÔC = ${a} + ${b} = ${s}°.`},
+  {q:`La demi-droite [OD) est la <b>bissectrice</b> de l'angle AÔC. Combien mesure AÔD (en °) ?`,ans:s/2,h:["La bissectrice partage un angle en deux angles de même mesure : on divise par 2."],sol:`AÔD = ${s} ÷ 2 = ${s/2}°.`},
+  {q:`Voici six angles : <div class="lst">${L.map(v=>`<span>${v}°</span>`).join("")}</div>Combien sont des angles <b>aigus</b> ? (c'est le chiffre du sceau)`,ans:cnt,digit:true,h:["Un angle aigu mesure moins de 90° (strictement). 90° est un angle droit, 180° un angle plat.","Un angle obtus mesure plus de 90° et moins de 180°."],sol:`Les angles strictement inférieurs à 90° sont aigus : il y en a ${cnt}.`}]}},
+/* S5 : décimaux, comparer, additionner, soustraire */
+r=>{let A,B,C,T,M,Rr,ok=0;do{A=ri(r,105,699);B=ri(r,105,699);C=ri(r,105,699);T=A+B+C;M=ri(r,Math.ceil((T+110)/100),50);Rr=M*100-T;ok=Rr>=105&&Rr<=940&&![4,5,6].includes(Math.floor(Rr%100/10))}while(!ok||(A%10===0&&B%10===0&&C%10===0));
+ const dg=Math.round(Rr/100);
+ return{dig:dg,seq:"Séquence 5 · Additionner et soustraire des décimaux",titre:"La Forge du Trésor",col:"#14b8a6",kj:"五",
+ intro:"Le forgeron du dojo pèse trois sacs de poudre d'or. Sa charrette ne supporte qu'une charge limite : aide-le à calculer ce qu'il peut encore charger !",
+ fig:`<div class="scroll"><div class="lst"><span>Sac 1 : ${dd(A)} kg</span><span>Sac 2 : ${dd(B)} kg</span><span>Sac 3 : ${dd(C)} kg</span></div><div style="font-weight:800">Charge maximale de la charrette : ${M} kg</div></div>`,
+ steps:[
+  {q:`Quelle est la masse totale des trois sacs (en kg) ?`,ans:T/100,h:["Pose l'addition en alignant les virgules (unités sous unités, dixièmes sous dixièmes…).",`${dd(A)} + ${dd(B)} = ${dd(A+B)}, puis ajoute ${dd(C)}.`],sol:`${dd(A)} + ${dd(B)} + ${dd(C)} = ${dd(T)} kg.`},
+  {q:`Quelle masse peut-on encore charger sur la charrette (en kg) ?`,ans:Rr/100,h:[`On soustrait : ${M} − masse totale. Écris ${M} avec des zéros après la virgule pour poser.`],sol:`${M} − ${dd(T)} = ${dd(Rr)} kg.`},
+  {q:`Arrondis cette masse restante à l'<b>unité</b> (en kg). (c'est le chiffre du sceau)`,ans:dg,digit:true,h:[`Regarde le chiffre des dixièmes de ${dd(Rr)} : 5 ou plus, on arrondit au-dessus ; sinon en dessous.`],sol:`${dd(Rr)} est arrondi à l'unité à ${dg}.`}]}},
+/* S6 : triangles */
+r=>{const a=ri(r,3,9),b=ri(r,2,2*a-1),s10=ri(r,5,19)*5,P3=s10*3;
+ const T=[],c=ri(r,1,5),typ=shuf(r,[...Array(c).fill("v"),...Array(6-c).fill("x").map((_,i)=>i%2?"f":"i")]);
+ typ.forEach(t=>{const x=ri(r,20,90),y=ri(r,20,90);let z;if(t==="v")z=ri(r,Math.abs(x-y)+1,x+y-1);else if(t==="f")z=x+y;else z=x+y+ri(r,1,40);T.push(shuf(r,[x,y,z]))});
+ const ok=t=>{const u=t.slice().sort((p,q)=>p-q);return u[0]+u[1]>u[2]},cnt=T.filter(ok).length;
+ return{dig:cnt,seq:"Séquence 6 · Triangles",titre:"Le Temple des Triangles",col:"#3b82f6",kj:"六",
+ intro:"Dans le temple, des baguettes de bambou attendent d'être assemblées en triangles. Mais le Seigneur Néant a glissé des baguettes trop courtes !",
+ fig:`<div class="scroll"><div style="font-weight:800">Six assemblages de 3 baguettes (longueurs en cm) :</div><div class="lst">${T.map((t,i)=>`<span>${i+1}) ${t.map(dt).join(" ; ")}</span>`).join("")}</div></div>`,
+ steps:[
+  {q:`Le triangle ABC est <b>isocèle en A</b> avec AB = ${a} cm et BC = ${b} cm. Quel est son périmètre (en cm) ?`,ans:2*a+b,h:["Dans un triangle isocèle en A, les deux côtés issus de A ont la même longueur : AC = AB."],sol:`AC = AB = ${a} cm donc le périmètre est ${a} + ${a} + ${b} = ${2*a+b} cm.`},
+  {q:`Un triangle <b>équilatéral</b> a pour périmètre <b>${D(P3,1)} cm</b>. Combien mesure chaque côté (en cm) ?`,ans:s10/10,h:["Un triangle équilatéral a trois côtés de même longueur."],sol:`${D(P3,1)} ÷ 3 = ${D(s10,1)} cm.`},
+  {q:`Combien de ces six assemblages permettent de <b>construire un vrai triangle</b> ? (c'est le chiffre du sceau)`,ans:cnt,digit:true,h:["On peut construire un triangle si le plus grand côté est strictement plus petit que la somme des deux autres.","Si le plus grand côté est égal à la somme des deux autres, le triangle est aplati : on ne peut pas le construire."],sol:`On compare le plus grand côté à la somme des deux autres pour chaque assemblage : ${T.map((t,i)=>{const u=t.slice().sort((p,q)=>p-q);return `${i+1}) ${dt(u[2])} ${ok(t)?"<":"≥"} ${dt(u[0]+u[1])}`}).join(" ; ")}. Il y en a ${cnt}.`}]}},
+/* S7 : multiplication de décimaux */
+r=>{let x1,y1;do{x1=ri(r,12,89);y1=ri(r,12,89)}while(x1%10===0||y1%10===0);
+ let X,Y;do{X=ri(r,12,98);Y=ri(r,12,98)}while(X%10===0||Y%10===0);const p1=ri(r,1,2),p2=ri(r,1,2),Z=X*Y;
+ const [u,v]=pick(r,AIRES),sw=r()<.5,A=sw?u:v,B=sw?v:u,ar=u*v/100;
+ return{dig:ar,seq:"Séquence 7 · Multiplication de décimaux",titre:"La Forge des Produits",col:"#a855f7",kj:"七",
+ intro:"Dernière forge avant le sceau final ! Les marteaux ne frappent que si tu multiplies sans te tromper de virgule.",
+ fig:`<div class="scroll"><div style="font-weight:800">Un calcul pour s'aider :</div><div class="big" style="font-size:2rem">${X} × ${Y} = ${sp(Z)}</div></div>`,
+ steps:[
+  {q:`Un champ rectangulaire mesure <b>${D(x1,1)} m</b> sur <b>${D(y1,1)} m</b>. Quelle est son aire (en m²) ?`,ans:x1*y1/100,h:["Pose la multiplication sans les virgules : "+x1+" × "+y1+".","Le produit a autant de chiffres après la virgule que les deux facteurs réunis (1 + 1 = 2)."],sol:`${x1} × ${y1} = ${x1*y1}, puis on remet 2 décimales : ${D(x1*y1,2)} m².`},
+  {q:`Sachant que ${X} × ${Y} = ${sp(Z)}, calcule <b>${D(X,p1)} × ${D(Y,p2)}</b>.`,ans:Z/10**(p1+p2),h:[`${D(X,p1)} a ${p1} décimale${p1>1?"s":""}, ${D(Y,p2)} en a ${p2}.`,`Le résultat a ${p1+p2} décimales : on place la virgule en partant de la droite de ${sp(Z)}.`],sol:`${D(X,p1)} × ${D(Y,p2)} = ${D(Z,p1+p2)} (${p1+p2} décimales).`},
+  {q:`La salle du sceau est un rectangle de <b>${D(A*10,1)} m</b> sur <b>${D(B*10,1)} m</b>. Calcule son aire (en m²). (c'est le chiffre du sceau)`,ans:ar,digit:true,h:[`Calcule ${A} × ${B}, puis place la virgule : 2 décimales au total.`,"Le résultat est un nombre entier : les zéros inutiles disparaissent."],sol:`${A} × ${B} = ${A*B} donc ${D(A*B,2)} = ${ar} m².`}]}}
+];
+/*FIN GENS*/
+const ROOMS=EG.build(gens,"man6"),CL=EG.clues(ROOMS.map(R=>R.dig),"man6"),CODE=CL.code;
+
+/* ===== dessins ===== */
+const hero=(o={})=>{const hair=o.hair||"#1f2937",aura=o.aura?`<g class="aur"><polygon points="100,10 120,60 160,20 150,80 200,70 160,120 210,170 150,160 160,250 100,200 40,250 50,160 -10,170 40,120 0,70 50,80 40,20 80,60" fill="#fde047" stroke="#f59e0b" stroke-width="4" opacity=".85"><animateTransform attributeName="transform" type="scale" values="1;1.05;1" dur=".5s" repeatCount="indefinite" additive="sum"/></polygon></g>`:"";
+ return `<svg class="ch" viewBox="-10 0 220 270" role="img" aria-label="Le héros, un jeune apprenti">${aura}
+ <g stroke="#111" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+ <path d="M58,142 L142,142 L160,262 L40,262Z" fill="#fff"/><path d="M92,142 L100,176 L108,142" fill="#f1f5f9"/><rect x="48" y="196" width="104" height="16" fill="#f97316"/><path d="M58,148 L30,215 L48,222 L74,170" fill="#fff"/><path d="M142,148 L170,215 L152,222 L126,170" fill="#fff"/>
+ <circle cx="100" cy="98" r="46" fill="#fcd9b6"/><path d="M52,92 L36,58 L64,64 L58,26 L88,52 L100,12 L112,52 L142,26 L136,64 L164,58 L148,92 L132,70 L100,62 L68,70Z" fill="${hair}">${o.hair?`<animate attributeName="fill" values="#1f2937;#1f2937;#facc15" dur="2s" fill="freeze" begin="0s"/>`:""}</path>
+ <rect x="54" y="76" width="92" height="13" fill="#e11d48"/><path d="M146,80 L180,64 L172,92Z" fill="#e11d48"/><text x="100" y="87" font-size="12" font-weight="900" text-anchor="middle" fill="#fff" stroke="none">∑</text>
+ <ellipse cx="82" cy="108" rx="9" ry="12" fill="#fff"/><ellipse cx="118" cy="108" rx="9" ry="12" fill="#fff"/><circle cx="84" cy="110" r="5.5" fill="#2563eb"/><circle cx="120" cy="110" r="5.5" fill="#2563eb"/><circle cx="86" cy="107" r="2" fill="#fff" stroke="none"/><circle cx="122" cy="107" r="2" fill="#fff" stroke="none"/>
+ <path d="M70,94 L92,98 M130,94 L108,98" fill="none"/><path d="M88,130 Q100,142 112,130" fill="#7f1d1d"/></g></svg>`};
+const mentor=()=>`<svg class="ch" viewBox="0 0 220 270" role="img" aria-label="Maître Giro, le mentor"><g stroke="#111" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+ <line x1="190" y1="40" x2="190" y2="262" stroke="#92400e" stroke-width="7"/><circle cx="190" cy="34" r="20" fill="#fde047"/><text x="190" y="42" font-size="22" font-weight="900" text-anchor="middle" stroke="none">π</text>
+ <path d="M56,150 L144,150 L172,262 L28,262Z" fill="#6d28d9"/><path d="M92,150 L100,200 L108,150" fill="#ede9fe"/><rect x="42" y="214" width="116" height="14" fill="#111"/>
+ <circle cx="100" cy="94" r="42" fill="#fcd9b6"/><circle cx="100" cy="46" r="11" fill="#fff"/>
+ <path d="M60,108 Q56,176 100,206 Q144,176 140,108 Q122,140 100,136 Q78,140 60,108Z" fill="#fff"/>
+ <path d="M70,122 Q100,108 130,122 Q100,134 70,122Z" fill="#fff"/>
+ <path d="M64,82 Q80,64 94,80 M106,80 Q120,64 136,82" stroke-width="8" fill="none" stroke="#fff" /><path d="M64,82 Q80,64 94,80 M106,80 Q120,64 136,82" fill="none"/>
+ <circle cx="82" cy="94" r="14" fill="#e0f2fe" fill-opacity=".7"/><circle cx="118" cy="94" r="14" fill="#e0f2fe" fill-opacity=".7"/><line x1="96" y1="94" x2="104" y2="94"/><circle cx="82" cy="95" r="4" fill="#111"/><circle cx="118" cy="95" r="4" fill="#111"/></g></svg>`;
+const demon=()=>`<svg class="dm" viewBox="0 0 220 270" role="img" aria-label="Le Seigneur Néant"><g stroke="#111" stroke-width="4" stroke-linejoin="round"><path d="M20,262 L40,130 L100,110 L160,130 L200,262Z" fill="#3b0764"/><path d="M60,60 L40,6 L84,40 M140,60 L160,6 L116,40" fill="#6b21a8"/><ellipse cx="100" cy="86" rx="48" ry="46" fill="#581c87"/><path d="M66,80 L92,92 L70,98Z M134,80 L108,92 L130,98Z" fill="#ef4444"/><path d="M72,118 L84,106 L96,118 L108,106 L120,118 L130,108" fill="none" stroke="#fff"/><circle cx="100" cy="190" r="34" fill="#111" stroke="#a855f7"/><text x="100" y="206" font-size="46" font-weight="900" text-anchor="middle" fill="#a855f7" stroke="none">0</text></g></svg>`;
+const ICO={1:`<g font-weight="900" font-size="20"><text x="2" y="42">1 000</text></g>`,2:`<circle cx="30" cy="30" r="22" fill="none" stroke="#111" stroke-width="4"/><line x1="30" y1="30" x2="52" y2="30" stroke="#111" stroke-width="4"/>`,3:`<text x="2" y="42" font-size="26" font-weight="900">0,5</text>`,4:`<path d="M8,50 L52,50 M8,50 L44,16" stroke="#111" stroke-width="5" fill="none"/><path d="M26,50 A18,18 0 0 0 20,38" stroke="#e11d48" stroke-width="4" fill="none"/>`,5:`<text x="8" y="40" font-size="30" font-weight="900">+ −</text>`,6:`<polygon points="8,52 52,52 30,10" fill="none" stroke="#111" stroke-width="5"/>`,7:`<text x="14" y="46" font-size="44" font-weight="900">×</text>`};
+
+/* ===== audio ===== */
+let AC=null,muted=false;
+function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==="suspended")AC.resume();return AC}
+function tn(f,d,type,v,at){const a=AC;if(!a||muted)return;const o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(v,at+.01);g.gain.exponentialRampToValueAtTime(.0001,at+d);o.connect(g).connect(a.destination);o.start(at);o.stop(at+d+.05)}
+function tone(f,d,type="sine",v=.1,t0=0){if(ac())tn(f,d,type,v,AC.currentTime+t0)}
+function nz(d,v,fq,at){const a=AC;if(!a||muted)return;const b=a.createBuffer(1,Math.max(1,a.sampleRate*d|0),a.sampleRate),x=b.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=(Math.random()*2-1)*(1-i/x.length);const s=a.createBufferSource(),g=a.createGain(),f=a.createBiquadFilter();f.type="highpass";f.frequency.value=fq;g.gain.value=v;s.buffer=b;s.connect(f).connect(g).connect(a.destination);s.start(at)}
+const fx={ok(){tone(660,.1,"square",.07);tone(880,.1,"square",.07,.1);tone(1320,.3,"square",.07,.2)},ko(){tone(160,.25,"sawtooth",.12);tone(110,.35,"sawtooth",.12,.12)},click(){tone(1000,.05,"square",.05)},
+ hit(){nz(.3,.4,300,AC?AC.currentTime:0);tone(80,.5,"sine",.4)},win(){[523,659,784,1047,1319,1568].forEach((f,i)=>tone(f,.5,"triangle",.1,i*.12))}};
+const MUS={on:false,i:0,t:0};
+function mStart(){if(MUS.on||!ac())return;MUS.on=true;MUS.t=AC.currentTime+.1;setInterval(()=>{while(MUS.t<AC.currentTime+.3){m16(MUS.i++,MUS.t);MUS.t+=.105}},40)}
+function m16(i,t){const bar=(i>>4)%4,k=i%16,root=[110,87.31,130.81,98][bar],tri=bar===1||bar===2||bar===3?[0,4,7]:[0,3,7],q=s=>root*Math.pow(2,s/12);
+ if([0,3,6,8,11,14].includes(k))tn(root/2,.2,"square",.035,t);
+ if(k%4===0){tn(150,.15,"sine",.12,t);}if(k===4||k===12)nz(.12,.1,1500,t);if(k%2)nz(.04,.04,6000,t);
+ if(k%2===0||k===7||k===15){const n=[0,1,2,1,2,1,0,2][(k>>1)%8];tn(q(tri[n])*4,.16,"triangle",.045,t)}}
+const $=(s)=>document.querySelector(s);
+$("#mute").onclick=()=>{muted=!muted;$("#mute").textContent=muted?"🔇":"🔊"};
+
+/* ===== boum ===== */
+function boum(txt,ko){const e=document.createElement("div");e.className="boum"+(ko?" ko":"");e.textContent=txt;document.body.appendChild(e);if(!ko){const f=document.createElement("div");f.className="flash";document.body.appendChild(f);setTimeout(()=>f.remove(),400)}setTimeout(()=>e.remove(),950)}
+
+/* ===== horloge ===== */
+let debut=0,nbInd=0;const solved=ROOMS.map(()=>false),prog=ROOMS.map(()=>0);window.fini=false;
+function penalite(){debut-=60000;const b=$("#tpen");b.classList.add("on");clearTimeout(b._t);b._t=setTimeout(()=>b.classList.remove("on"),2500);tick()}
+function tick(){if(!debut)return;const s=45*60-(((Date.now()-debut)/1000)|0),a=Math.abs(s);$("#tf").textContent=(s<0?"+":"")+String(a/60|0).padStart(2,"0")+":"+String(a%60).padStart(2,"0");$("#tfix").classList.toggle("late",s<=0)}
+
+/* ===== écran titre / intro ===== */
+$("#cast").innerHTML=hero()+mentor()+demon();
+const INTRO=[
+ {w:"nar",t:"Au pied du <b>mont Pi</b>, le <b>Dojo des Nombres</b> forme les meilleurs mathématiciens du pays. Mais ce soir, un nuage violet avale la lune…",on:"ゴゴゴ… GRRRR !"},
+ {w:"mentor",t:"Apprenti ! Le <b>Seigneur Néant</b>, démon du Zéro, a scellé le dojo avec <b>7 sceaux</b>. Chaque sceau est un cadenas de nombres !",on:"BOUM !"},
+ {w:"hero",t:"Je n'ai pas peur des nombres, Maître ! Je vais les briser <b>un par un</b> !",on:"ZOOOM !"},
+ {w:"mentor",t:"Chaque sceau brisé te donne <b>un chiffre</b>. Avec les 7 chiffres et mes indices, tu forgeras le <b>code du sceau final</b>. Mais attention : chaque <b>erreur</b> ou <b>indice</b> te coûte <b>1 minute</b> sur tes <b>45 minutes</b> !",on:"TIC TAC !"},
+ {w:"hero",t:"Compris ! <b>Que le combat commence !</b>",on:"ドンッ !!"}];
+let ii=0,skipI=false;
+function showIntro(){const e=INTRO[ii],w=e.w,fig=w==="hero"?hero():w==="mentor"?mentor():demon();
+ $("#pan").innerHTML=`<div class="speed" style="--so:.15"></div><div class="onom" style="left:${w==="hero"?"6%":"58%"};top:6%">${e.on}</div>${w==="hero"?fig:""}<div class="bub ${w==="nar"?"nar":""}">${e.t}</div>${w==="nar"?demon():w==="mentor"?fig:hero()}<div class="nx"><button class="btn s" id="sk" type="button">Passer</button><button class="btn s" id="nx" type="button">Suivant ▶</button></div>`;
+ fx.hit();$("#nx").onclick=()=>{if(++ii<INTRO.length)showIntro();else debutJeu()};$("#sk").onclick=debutJeu}
+function debutJeu(){if(debut)return;$("#intro").classList.remove("on");$("#s-map").classList.add("on");debut=Date.now();$("#tfix").hidden=false;tick();setInterval(tick,1000);boum("ドン!")}
+$("#go").onclick=()=>{ac();mStart();$("#s-titre").classList.remove("on");$("#intro").classList.add("on");ii=0;showIntro()};
+
+/* ===== carte ===== */
+const grid=$("#grid");
+ROOMS.forEach((R,i)=>{const b=document.createElement("button");b.type="button";b.className="pn";b.style.setProperty("--c",R.col);b.dataset.i=i;
+ b.innerHTML=`<div class="bg"></div><div class="kj">${R.kj}</div><div class="in"><span class="nb">${i+1}</span><br><h3>${R.titre}</h3><small>${R.seq}</small></div><svg class="ic" viewBox="0 0 60 60" aria-hidden="true">${ICO[i+1]}</svg>`;
+ b.onclick=()=>{if(debut)ouvrir(i)};grid.appendChild(b)});
+function carnet(){const got=ROOMS.map((R,i)=>solved[i]?R.dig:null).filter(v=>v!==null).sort((a,b)=>a-b);
+ $("#chips").innerHTML=ROOMS.map((_,k)=>got[k]!==undefined?`<div class="chip on">${got[k]}</div>`:`<div class="chip">?</div>`).join("");
+ grid.querySelectorAll(".pn").forEach((b,i)=>{b.classList.toggle("done",solved[i]);if(solved[i]&&!b.querySelector(".dg")){const d=document.createElement("div");d.className="dg";d.textContent=ROOMS[i].dig;b.appendChild(d)}});
+ const all=solved.every(Boolean);$("#fbtn").disabled=!all;$("#fnote").textContent=all?"Les 7 sceaux sont brisés ! Affronte le sceau final.":solved.filter(Boolean).length+" sceau"+(solved.filter(Boolean).length>1?"x":"")+" brisé"+(solved.filter(Boolean).length>1?"s":"")+" sur 7. Les chiffres sont rangés du plus petit au plus grand : à toi de trouver leur place !"}
+carnet();
+
+/* ===== une salle ===== */
+const norm=s=>s.trim().toLowerCase().replace(/\s+/g,"").replace(",",".").replace("−","-").replace(/(cm²|m²|cm|m|kg|°|min)$/,"");
+const val=s=>{s=norm(s);return /^-?\d+(\.\d+)?$/.test(s)?Number(s):NaN};
+let cur=0;
+function ouvrir(i){cur=i;const R=ROOMS[i];$("#room").style.setProperty("--c",R.col);
+ $("#room").innerHTML=`<div class="hdr"><img src="img/manga-salle${i+1}.jpg" alt="" onerror="this.remove()"><div class="speed"></div><div class="kj">${R.kj}</div><small>Sceau ${i+1} · ${R.seq}</small><h2>${R.titre}</h2><button class="btn s close" id="rx" type="button">✕ Sortir</button></div>
+ <div class="say">${mentor()}<div class="bub">${R.intro}</div></div><div class="fig">${R.fig}</div>
+ <div class="steps">${R.steps.map((s,k)=>{const d=solved[i]||k<prog[i];return `<div class="step ${k>prog[i]&&!solved[i]?"lock":""} ${d?"done":""}" id="st${k}"><label>${k+1}. ${s.q}</label><div class="ans"><input id="in${k}" inputmode="decimal" autocomplete="off" aria-label="Réponse ${k+1}" ${d?`value="${fmt(s.ans)}" disabled`:""}><button type="button" data-k="${k}" ${d?"disabled":""}>VALIDER</button></div><div class="fb" id="fb${k}"></div>${d?"":`<div class="hint"><button type="button" data-h="${k}">💡 Indice (−1 min)</button><span id="hn${k}"></span></div>`}</div>`}).join("")}</div>
+ <div class="pr"><b>Corrigé (professeur) :</b><br>${R.steps.map((s,k)=>`${k+1}. ${s.sol}`).join("<br>")}</div>`;
+ $("#modal").classList.add("on");document.body.style.overflow="hidden";fx.click();
+ $("#rx").onclick=fermer;
+ $("#room").querySelectorAll("button[data-k]").forEach(b=>b.onclick=()=>verif(+b.dataset.k));
+ $("#room").querySelectorAll("input").forEach((el,k)=>el.addEventListener("keydown",e=>{if(e.key==="Enter")verif(k)}));
+ $("#room").querySelectorAll("button[data-h]").forEach(b=>b.onclick=()=>indice(+b.dataset.h,b));
+ const f=$("#in"+prog[i]);if(f&&!f.disabled)f.focus();}
+function fermer(){$("#modal").classList.remove("on");document.body.style.overflow=""}
+addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#modal").classList.contains("on"))fermer()});
+function indice(k,b){if(b.dataset.arm!=="1"){b.dataset.arm="1";b.dataset.lab=b.innerHTML;b.innerHTML="⚠ Confirmer (−1 min) ?";clearTimeout(b._t);b._t=setTimeout(()=>{b.dataset.arm="";b.innerHTML=b.dataset.lab},4000);return}
+ clearTimeout(b._t);b.dataset.arm="";b.innerHTML=b.dataset.lab;const S=ROOMS[cur].steps[k],n=b.dataset.n|0;if(n>=S.h.length){$("#hn"+k).insertAdjacentHTML("beforeend","<p>Plus d'indice pour cette question.</p>");return}
+ b.dataset.n=n+1;nbInd++;$("#hn"+k).insertAdjacentHTML("beforeend",`<p>💡 ${S.h[n]}</p>`);penalite();boum("PING !",true)}
+async function verif(k){const R=ROOMS[cur],S=R.steps[k],inp=$("#in"+k),fb=$("#fb"+k),v=val(inp.value);
+ if(Math.abs(v-S.ans)<1e-9){fx.ok();boum(["ZAP !","PAF !","BANG !"][k%3]);fb.className="fb ok";fb.textContent="✔ Touché !";inp.disabled=true;$("#st"+k).classList.add("done");$("#st"+k).querySelector("button[data-k]").disabled=true;prog[cur]=k+1;
+  const nx=$("#st"+(k+1));
+  if(nx){nx.classList.remove("lock");$("#in"+(k+1)).focus()}
+  else{solved[cur]=true;fx.win();fb.innerHTML=`🔓 SCEAU BRISÉ ! Ton chiffre : <b style="font-size:1.4em">${R.dig}</b>`;carnet();boum("ドーン!");setTimeout(fermer,2600)}
+ }else{fx.ko();fb.className="fb ko";if(isNaN(v))fb.textContent="Écris un nombre (ex. 12 ou 2,5).";else{penalite();boum("BZZT !",true);fb.textContent="✘ Raté… vérifie ton calcul. (−1 min)"}const p=inp.closest(".step");p.classList.remove("shake");void p.offsetWidth;p.classList.add("shake")}}
+
+/* ===== sceau final ===== */
+let sai="";
+$("#fbtn").onclick=()=>{sai="";$("#room").style.setProperty("--c","#e11d48");
+ $("#room").innerHTML=`<div class="hdr"><img src="img/manga-final.jpg" alt="" onerror="this.remove()"><div class="speed"></div><div class="kj">終</div><small>Combat final</small><h2>LE SCEAU DU SEIGNEUR NÉANT</h2><button class="btn s close" id="rx" type="button">✕ Sortir</button></div>
+ <div class="say">${demon()}<div class="bub">Ha ha ha ! Mes 7 chiffres sont mélangés. Si tu te trompes, ton temps fond comme neige au soleil !</div></div>
+ <div class="steps"><p style="margin:0 0 6px;font-weight:800">Voici tes 7 chiffres : ${ROOMS.map(R=>R.dig).sort((a,b)=>a-b).map(d=>`<span class="rk" style="padding:0 8px">${d}</span>`).join(" ")}. Chacun sert <b>une seule fois</b>. Le code a 7 chiffres ; le maître te donne ses indices sur les positions (millions, centaines de mille, …, unités) :</p><ul class="cl">${CL.list.map(t=>`<li>« ${t} »</li>`).join("")}</ul>
+ <div class="slots" id="slots"></div><div class="kp" id="kp"></div><div style="text-align:center"><button class="btn s" id="kc" type="button">Effacer</button> <button class="btn" id="kv" type="button">BRISER !</button></div><div class="fb" id="ffb" style="text-align:center"></div></div>
+ <div class="pr"><b>Corrigé (professeur) :</b> code = <b>${CODE}</b> (code élève ${EG.code}).</div>`;
+ $("#modal").classList.add("on");document.body.style.overflow="hidden";
+ $("#rx").onclick=fermer;
+ $("#kp").innerHTML=[1,2,3,4,5,6,7,8,9,0].map(d=>`<button type="button" data-d="${d}">${d}</button>`).join("");
+ const draw=()=>{$("#slots").innerHTML=Array.from({length:7},(_,k)=>`<b>${sai[k]||""}</b>`).join("")};draw();
+ $("#kp").querySelectorAll("button").forEach(b=>b.onclick=()=>{if(sai.length<7){sai+=b.dataset.d;fx.click();draw()}});
+ $("#kc").onclick=()=>{sai="";draw()};
+ $("#kv").onclick=()=>{if(sai.length<7){$("#ffb").className="fb ko";$("#ffb").textContent="Le code a 7 chiffres.";return}
+  if(sai===CODE)victoire();else{fx.ko();penalite();boum("BZZT !",true);$("#ffb").className="fb ko";$("#ffb").textContent="✘ Le sceau résiste ! (−1 min) Relis chaque indice, un chiffre à la fois.";sai="";draw()}}};
+
+/* ===== victoire : transformation + certificat ===== */
+function victoire(){window.fini=true;fermer();$("#tfix").hidden=true;const sec=((Date.now()-debut)/1000)|0,m=sec/60,rk=m<25?0:m<40?1:2,RK=["OR","ARGENT","BRONZE"][rk],NM=["GRAND MAÎTRE DES NOMBRES","MAÎTRE DES NOMBRES","DISCIPLE ÉPROUVÉ"][rk];
+ $("#fin").classList.add("on");document.body.style.overflow="hidden";
+ const F=$("#finc");F.innerHTML=`<h2 class="imp outline" style="font-size:clamp(2rem,8vw,4.5rem);margin:6px 0">TRANSFORMATION !</h2><div class="hero" id="hz">${hero()}</div><div class="onom" style="position:relative;display:inline-block">ドーーン !!</div>`;
+ fx.hit();setTimeout(()=>{$("#hz").innerHTML=hero({aura:1,hair:"#facc15"});fx.win();boum("PAAA !")},1500);
+ setTimeout(()=>{F.insertAdjacentHTML("beforeend",`<p style="font:800 1.2rem system-ui;max-width:640px;margin:8px auto">« Le Seigneur Néant s'évapore en un grand <b>zéro</b> ! Tu es désormais un vrai <b>maître des nombres</b>, apprenti. » — Maître Giro</p><div class="cert"><div style="letter-spacing:.3em;font-size:.68rem">GIROMATHS · ESCAPE GAME INDIVIDUEL 6ème</div><h3>Certificat de ${NM.split(" ")[0]==="DISCIPLE"?"disciple éprouvé":"maître des nombres"}</h3><p>décerné à<br><input id="egname" placeholder="écris ton prénom" maxlength="30" aria-label="Prénom"></p><p>qui a brisé les 7 sceaux du Dojo des Nombres et vaincu le Seigneur Néant.</p><p><span class="rk">${RK} · ${NM}</span></p><p>Temps : <b>${m|0} min ${String(sec%60).padStart(2,"0")} s</b> · Indices : <b>${nbInd}</b> · Code élève : <b>${EG.code}</b></p></div><div><button class="btn s" id="pr" type="button">🖨 Imprimer le certificat</button> <button class="btn s" onclick="location.reload()" type="button">↻ Recommencer</button></div>`);$("#pr").onclick=()=>window.print();fx.win()},3200);
+ /* pétales de cerisier + étincelles */
+ const cv=$("#fx"),g=cv.getContext("2d");let W,H;const rs=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight};rs();addEventListener("resize",rs);const P=[];
+ (function loop(){g.clearRect(0,0,W,H);if(P.length<90)P.push({x:Math.random()*W,y:-10,vx:-.5+Math.random()*1.5,vy:1+Math.random()*2,s:4+Math.random()*7,a:Math.random()*6,c:Math.random()<.7?"#fbcfe8":"#fde047"});P.forEach(p=>{p.x+=p.vx+Math.sin(p.a)*.8;p.y+=p.vy;p.a+=.05;if(p.y>H+10){p.y=-10;p.x=Math.random()*W}g.fillStyle=p.c;g.strokeStyle="#111";g.lineWidth=1;g.beginPath();g.ellipse(p.x,p.y,p.s,p.s*.6,p.a,0,7);g.fill();g.stroke()});requestAnimationFrame(loop)})()}
+
+/* ===== mode prof ===== */
+if(EG.prof){document.body.classList.add("prof");$("#pform").style.display="block";$("#pform").onsubmit=e=>{e.preventDefault();location.search="?prof&e="+encodeURIComponent($("#pin").value)}}
+</script>
+</body>
+</html>
