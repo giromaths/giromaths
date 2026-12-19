@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Escape game 6ème : Manga Noël · GiroMaths</title>
+<style>
+:root{--ink:#111;--paper:#fffdf6;--red:#c8102e;--grn:#166534;--gold:#fbbf24;--navy:#0b1230}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--navy);color:var(--ink);font:16px/1.45 "Trebuchet MS",system-ui,sans-serif}
+body{background:var(--navy) radial-gradient(#ffffff14 1.2px,transparent 1.7px) 0 0/10px 10px}
+.imp{font-family:Impact,"Arial Black","Haettenschweiler",sans-serif;letter-spacing:.02em}
+.outline{color:#fff;-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;text-shadow:4px 4px 0 var(--red)}
+.screen{display:none;position:relative;min-height:100vh;padding:14px 12px 60px}.screen.on{display:block;animation:pop .5s}
+@keyframes pop{from{opacity:0;transform:scale(.97)}}
+#tfix{position:fixed;top:8px;left:10px;z-index:160;background:#fff;border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);padding:2px 12px;font:900 20px Impact,"Arial Black",sans-serif;transform:rotate(-2deg)}
+#tfix.late{background:var(--red);color:#fff}#tfix b{color:var(--red);margin-left:8px;font-size:15px;opacity:0;transition:opacity .3s}#tfix.late b{color:#fff}#tfix b.on{opacity:1}
+.top{position:fixed;top:8px;right:10px;z-index:160;display:flex;gap:6px}
+.top button,.top a{background:#fff;color:var(--ink);border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);padding:3px 10px;font:800 14px system-ui;cursor:pointer;text-decoration:none}
+canvas#neige{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:150}
+/* titre */
+#s-titre{background:#0b0820;padding:0}#s-titre.on{display:flex;flex-direction:column;align-items:center;justify-content:center}
+.stage{position:relative;width:min(100vw,calc(100vh*1.8013));aspect-ratio:2720/1510}.stage .fond{position:absolute;inset:0;width:100%;height:100%;display:block}
+#go{position:absolute;left:42%;top:81%;width:36.4%;height:18%;background:none;border:0;border-radius:14px;cursor:pointer;padding:0}#go:hover,#go:focus-visible{outline:4px solid #fde047;box-shadow:0 0 30px #fde047aa}
+.btn{font:900 1.5rem Impact,"Arial Black",sans-serif;letter-spacing:.06em;background:var(--red);color:#fff;border:5px solid var(--ink);box-shadow:7px 7px 0 var(--ink);padding:10px 34px;cursor:pointer;transform:skew(-6deg);transition:transform .1s}
+.btn:hover{transform:skew(-6deg) translate(-2px,-2px)}.btn:active{transform:skew(-6deg) translate(4px,4px);box-shadow:2px 2px 0 var(--ink)}
+.btn.s{font-size:1rem;padding:5px 16px;box-shadow:4px 4px 0 var(--ink);background:#fff;color:var(--ink)}
+#go2{display:none;margin:12px auto}
+#pform{display:none;margin:8px auto;font-size:.85rem;color:#fff}
+@media(max-width:700px) and (orientation:portrait){#go2{display:block}#go{pointer-events:auto}}
+/* intro */
+#intro{position:fixed;inset:0;z-index:120;background:#0b1230 url(img/noel-manoir.jpg) center/cover;display:none;align-items:center;justify-content:center;padding:12px}#intro.on{display:flex}
+#intro:before{content:"";position:absolute;inset:0;background:#0b1230cc}
+#intro .pan{position:relative;width:min(920px,96vw);min-height:min(430px,80vh);background:#fffdf6;border:6px solid var(--ink);box-shadow:10px 10px 0 var(--ink);overflow:hidden;display:flex;align-items:center;gap:16px;padding:16px 18px 64px}
+.por{display:block;width:min(34vw,230px);aspect-ratio:1;object-fit:cover;object-position:top;border:5px solid var(--ink);box-shadow:5px 5px 0 var(--ink);background:#223}
+.por.sm{width:96px;flex:none}
+.bub{position:relative;z-index:3;flex:1;background:#fff;border:4px solid var(--ink);border-radius:26px;padding:18px 24px;font:700 clamp(1rem,2.4vw,1.3rem)/1.4 system-ui;box-shadow:4px 4px 0 var(--ink)}
+.bub:before{content:"";position:absolute;left:-18px;top:36px;border:12px solid transparent;border-right:18px solid var(--ink)}
+.bub.nar{border-radius:0;background:#fef9c3}.bub.nar:before{display:none}.bub b{color:var(--red)}
+.nom{position:absolute;right:16px;top:8px;z-index:4;font:900 clamp(1.6rem,6vw,3.2rem) Impact,sans-serif;color:var(--gold);-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;text-shadow:4px 4px 0 var(--red);transform:rotate(6deg);animation:shk .4s infinite alternate;pointer-events:none}
+@keyframes shk{to{transform:rotate(3deg) scale(1.06)}}
+#intro .nx{position:absolute;right:16px;bottom:14px;z-index:5;display:flex;gap:8px}
+/* carte */
+.wrap{position:relative;z-index:2;max-width:1060px;margin:0 auto}
+.hd{text-align:center;margin:30px 0 10px;color:#fff}.hd h2{margin:0;font:900 clamp(1.8rem,6vw,3.2rem) Impact,sans-serif;transform:skew(-5deg)}
+.hd p{margin:4px 0;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin:14px 0}
+.pn{position:relative;grid-column:span 2;min-height:190px;background:#fff;border:5px solid var(--ink);box-shadow:7px 7px 0 var(--ink);cursor:pointer;overflow:hidden;text-align:left;padding:0;font:inherit;color:inherit;transition:transform .12s}
+.pn:nth-child(4),.pn:nth-child(5),.pn:nth-child(6),.pn:nth-child(7){grid-column:span 3}
+.pn:nth-child(odd){transform:rotate(-.6deg)}.pn:nth-child(even){transform:rotate(.6deg)}.pn:hover{transform:translate(-3px,-3px) rotate(0)}
+.pn .bg{position:absolute;inset:0;background:radial-gradient(var(--c) 35%,transparent 36%) 0 0/12px 12px,#fff;opacity:.45}
+.pn .sy{position:absolute;right:6px;bottom:-20px;font:900 120px/1 serif;color:var(--c);opacity:.4;-webkit-text-stroke:2px var(--ink)}
+.pn .in{position:relative;padding:12px 14px 70px;z-index:2}
+.pn .nb{display:inline-block;background:var(--c);color:#fff;border:3px solid var(--ink);padding:0 12px;font:900 1.4rem Impact,sans-serif;transform:skew(-8deg)}
+.pn h3{margin:6px 0 2px;font:900 1.2rem/1.2 Impact,sans-serif;letter-spacing:.02em;background:#fffc;display:inline;padding:0 4px}
+.pn small{display:block;margin-top:6px;font-weight:800}
+.pn .pp{position:absolute;left:12px;bottom:10px;z-index:2}
+.pn.done{filter:grayscale(.15)}.pn.done:after{content:"DÉGELÉE !";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-12deg);font:900 1.7rem Impact,sans-serif;color:var(--red);border:5px solid var(--red);padding:2px 12px;background:#fffd;z-index:3}
+.pn .dg{position:absolute;right:10px;top:8px;z-index:4;width:44px;height:44px;border-radius:50%;background:var(--gold);border:4px solid var(--ink);font:900 1.6rem/36px Impact,sans-serif;text-align:center}
+.carnet{background:#fff;border:5px solid var(--ink);box-shadow:7px 7px 0 var(--ink);padding:12px 16px;margin:18px 0;position:relative}
+.carnet h3{margin:0 0 6px;font:900 1.4rem Impact,sans-serif}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}.chip{min-width:40px;height:44px;border:4px solid var(--ink);background:#e5e7eb;text-align:center;font:900 1.7rem/38px Impact,sans-serif;color:#9ca3af}.chip.on{background:var(--gold);color:var(--ink);animation:chp .5s}
+@keyframes chp{from{transform:scale(0) rotate(-90deg)}}
+/* salle */
+#modal{position:fixed;inset:0;z-index:100;background:#000b;display:none;overflow:auto;padding:12px}#modal.on{display:block}
+.room{position:relative;max-width:880px;margin:36px auto 20px;background:#fff;border:6px solid var(--ink);box-shadow:10px 10px 0 var(--ink);animation:pop .35s}
+.room .hdr{position:relative;background:var(--c);color:#fff;padding:12px 18px;border-bottom:6px solid var(--ink);overflow:hidden;min-height:110px}
+.room .hdr:before{content:"";position:absolute;inset:0;background:url(img/noel-manoir.jpg) center/cover;opacity:.28;mix-blend-mode:luminosity}
+.room .hdr h2{position:relative;margin:0;font:900 clamp(1.5rem,5vw,2.4rem) Impact,sans-serif;-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;text-shadow:3px 3px 0 var(--ink)}
+.room .hdr small{position:relative;font-weight:800;text-transform:uppercase;letter-spacing:.1em;background:var(--ink);padding:1px 8px}
+.room .hdr .sy{position:absolute;right:10px;top:-14px;font:900 120px/1 serif;color:#fff;opacity:.5;-webkit-text-stroke:2px var(--ink)}
+.say{display:flex;gap:12px;align-items:center;padding:12px 16px;border-bottom:4px dashed var(--ink)}.say .bub{margin:0;font-size:1rem;padding:10px 16px;border-radius:18px}
+.steps{padding:12px 16px}.step{margin:0 0 14px;padding:10px 12px;border:4px solid var(--ink);background:#fff;box-shadow:4px 4px 0 var(--ink)}.step.lock{opacity:.4;pointer-events:none;filter:blur(1px)}.step.done{background:#dcfce7}
+.step>label{display:block;font-weight:800}.sfig{margin:8px 0;text-align:center}.sfig svg{max-width:100%;height:auto}
+.ans{display:flex;gap:8px;margin:8px 0 4px}.ans input{flex:1;min-width:0;font:800 1.3rem system-ui;padding:5px 10px;border:4px solid var(--ink);background:#fff}
+.ans button,.hint button,.act{font:900 1rem Impact,sans-serif;letter-spacing:.05em;padding:4px 18px;background:var(--c);color:#fff;border:4px solid var(--ink);cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+.hint button{background:#fff;color:var(--ink);font-size:.85rem;padding:2px 10px}.hint p{margin:4px 0;padding:4px 10px;background:#fef9c3;border-left:6px solid var(--ink);font-size:.93rem}
+.fb{min-height:1.3em;font-weight:800}.fb.ok{color:#15803d}.fb.ko{color:var(--red)}
+.step.shake{animation:sh .4s}@keyframes sh{20%{transform:translateX(-9px)}40%{transform:translateX(9px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+.lst{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:6px 0}.lst span{background:#fde68a;border:3px solid var(--ink);padding:2px 10px;font-weight:800;box-shadow:2px 2px 0 var(--ink)}
+.cnt{padding:8px 14px;background:#fde68a;border:4px solid var(--ink);box-shadow:4px 4px 0 var(--ink);display:inline-block;text-align:left}
+/* cadeaux */
+.gifts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:8px 0}
+.gift{display:flex;flex-direction:column;align-items:center;gap:2px;background:#fff;border:4px solid var(--ink);box-shadow:3px 3px 0 var(--ink);padding:6px;font:800 .95rem system-ui;cursor:pointer;color:var(--ink)}.gift:hover{background:#fef9c3}.gift svg{width:54px;height:54px}.gift.vide{opacity:.4;pointer-events:none;text-decoration:line-through}
+/* vrai faux */
+.tfl{display:grid;gap:6px;margin:8px 0}.tfr{display:flex;gap:8px;align-items:center;padding:6px 8px;border:3px solid var(--ink);background:#fffbe6}.tfr span{flex:1}.tfr button{font:900 .95rem Impact,sans-serif;width:46px;height:36px;border:3px solid var(--ink);background:#fff;cursor:pointer}.tfr button.on{background:var(--c);color:#fff}
+/* couples */
+.pc{display:grid;grid-template-columns:1fr 1fr;gap:8px 28px;margin:8px 0}.pc button{text-align:left;font:800 .95rem system-ui;padding:6px 10px;border:3px solid var(--ink);background:#fff;cursor:pointer;color:var(--ink);min-height:40px}.pc button.sel{background:var(--gold);box-shadow:0 0 0 3px var(--ink)}
+.pc button.m0{background:#fecaca}.pc button.m1{background:#bbf7d0}.pc button.m2{background:#bfdbfe}.pc button.m3{background:#fde68a}.pc button.m4{background:#e9d5ff}.pc button:disabled{cursor:default;color:var(--ink)}
+/* guirlande */
+.gar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0}.til{min-width:74px;padding:8px 12px;border-radius:50%/42%;border:4px solid var(--ink);background:radial-gradient(circle at 30% 30%,#fff9,transparent 40%),var(--c);color:#fff;font:900 1.1rem Impact,sans-serif;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}.til:disabled{opacity:.3}
+.slot{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;min-height:46px;padding:6px;border:3px dashed var(--ink);background:#e0f2fe;margin:6px 0}.slot b{padding:2px 10px;background:#fff;border:3px solid var(--ink);font:900 1.1rem Impact,sans-serif}
+.pr{display:none;margin:8px 16px;padding:8px 12px;background:#e0f2fe;border:3px dashed #0369a1;font-size:.9rem}body.prof .pr{display:block}
+.close{position:absolute;right:8px;top:8px;z-index:6}
+/* final */
+.slots{display:flex;gap:6px;justify-content:center;margin:10px 0}.slots b{width:44px;height:56px;border:4px solid var(--ink);background:#fff;font:900 2rem/48px Impact,sans-serif;text-align:center}
+.kp{display:grid;grid-template-columns:repeat(5,64px);gap:8px;justify-content:center;margin:8px 0}.kp button{height:50px;font:900 1.5rem Impact,sans-serif;background:#fff;border:4px solid var(--ink);box-shadow:3px 3px 0 var(--ink);cursor:pointer}.kp button:active{transform:translate(2px,2px);box-shadow:none}
+ul.cl{margin:6px 0;padding-left:20px}ul.cl li{margin:4px 0;font-weight:700}
+.boum{position:fixed;left:50%;top:42%;z-index:300;font:900 clamp(3rem,14vw,8rem) Impact,sans-serif;color:var(--gold);-webkit-text-stroke:4px var(--ink);paint-order:stroke fill;text-shadow:6px 6px 0 var(--red);pointer-events:none;animation:bm .9s ease-out forwards;white-space:nowrap}
+@keyframes bm{0%{transform:translate(-50%,-50%) scale(.2) rotate(-14deg);opacity:0}25%{transform:translate(-50%,-50%) scale(1.15) rotate(-6deg);opacity:1}100%{transform:translate(-50%,-90%) scale(1) rotate(-6deg);opacity:0}}
+.boum.ko{color:#fff;text-shadow:5px 5px 0 var(--red)}
+.flash{position:fixed;inset:0;background:#fff;z-index:299;pointer-events:none;animation:fl .35s forwards}@keyframes fl{from{opacity:.9}to{opacity:0}}
+/* fin */
+#fin{position:fixed;inset:0;z-index:140;display:none;background:linear-gradient(#0b1230,#1e3a8a 70%,#e2e8f0);overflow:auto;text-align:center;padding:14px}#fin.on{display:block}
+.sky{position:relative;height:150px;overflow:hidden}.moon{position:absolute;right:8%;top:6px;width:110px;height:110px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#fde68a);box-shadow:0 0 60px #fde68a}
+.sled{position:absolute;top:40px;left:-200px;width:180px;animation:fly 7s ease-in-out infinite}@keyframes fly{0%{left:-200px;top:90px}50%{top:20px}100%{left:105%;top:60px}}
+.fam{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:8px 0}.fam .por{width:min(22vw,120px)}
+.cert{position:relative;max-width:580px;margin:12px auto;padding:16px 22px;background:#fff;border:6px double var(--ink);box-shadow:7px 7px 0 var(--ink)}.cert h3{margin:.1em 0;font:900 1.6rem Impact,sans-serif;color:var(--red);text-transform:uppercase}.cert input{background:transparent;border:0;border-bottom:3px dashed var(--ink);font:800 1.2rem system-ui;text-align:center;width:80%;outline:0}
+.rk{display:inline-block;padding:2px 16px;background:var(--gold);border:3px solid var(--ink);font:900 1.1rem Impact,sans-serif;letter-spacing:.08em}
+.credit{margin-top:20px;font-size:.75rem;color:#cbd5e1;text-align:center;position:relative;z-index:2}
+@media(max-width:720px){.grid{grid-template-columns:1fr}.pn,.pn:nth-child(n){grid-column:span 1}#intro .pan{flex-wrap:wrap;padding-bottom:70px}.por{width:90px}.bub:before{display:none}.kp{grid-template-columns:repeat(5,52px)}.pc{gap:8px 10px}.say .por.sm{width:64px}.top a{display:none}}
+@media print{body *{visibility:hidden!important}.cert,.cert *{visibility:visible!important}.cert{position:absolute;left:4%;top:4%;width:92%;box-shadow:none}}
+@media(prefers-reduced-motion:reduce){.nom,.boum,.sled{animation:none}}
+</style>
+</head>
+<body>
+<div id="tfix" hidden>⏱ <span id="tf">45:00</span><b id="tpen">−1 min</b></div>
+<div class="top"><button id="mute" type="button" aria-label="Couper ou remettre le son">🔊</button><a href="../6eme.html">← 6ème</a></div>
+<canvas id="neige"></canvas>
+
+<section class="screen on" id="s-titre">
+ <div class="stage"><img class="fond" src="img/noel-accueil-v1.jpg" alt="Escape game manga Noël, GiroMaths. Résolvez les énigmes, sauvez Noël ! Le Père Noël, deux jeunes en tenue de Noël et un renne devant un manoir enneigé. Réflexion, observation, esprit d'équipe. Bouton Commencer."><button id="go" type="button" aria-label="Commencer"></button></div>
+ <button class="btn" id="go2" type="button">COMMENCER !</button>
+ <form id="pform"><b>Corrigé prof</b>, code élève : <input id="pin" size="6"> <button class="btn s">Voir</button></form>
+</section>
+
+<div id="intro"><div class="pan" id="pan"></div></div>
+
+<section class="screen" id="s-map">
+ <div class="wrap">
+  <div class="hd"><h2 class="imp outline">LES 7 SALLES DU MANOIR</h2><p>Chaque salle est gelée par une énigme. Clique sur un panneau pour la dégeler ; l'ordre est libre.</p></div>
+  <div class="grid" id="grid"></div>
+  <div class="carnet"><h3>🎁 Carnet du Père Noël</h3><p style="margin:0">Chiffres obtenus (dans le désordre !) :</p><div class="chips" id="chips"></div><button class="btn" id="fbtn" type="button" disabled>CODE DU TRAÎNEAU</button><p id="fnote" style="margin:6px 0 0;font-weight:700">Dégèle d'abord les 7 salles.</p></div>
+  <p class="credit">Musique : « Jingle Bells » (J. Pierpont, 1857, domaine public), jouée par synthèse dans la page. Illustrations : écran titre et personnages fournis par sg ; dessins SVG maison. Un jeu GiroMaths.</p>
+ </div>
+</section>
+
+<div id="modal"><div class="room" id="room"></div></div>
+<section id="fin"><div id="finc"></div></section>
+
+<script src="../3eme/escape-common.js"></script>
+<script>
+"use strict";
+/*GENS*/
+const {ri,pick,shuf,fmt}=EG;
+const sp=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,"\u202f");
+const D=(n,d)=>d?(n/10**d).toFixed(d).replace(".",","):String(n);
+const tr=(n,d)=>{const s=D(n,d);return s.includes(",")?s.replace(/0+$/,"").replace(/,$/,""):s};
+const dd=n=>n%100===0?D(n/100,0):n%10===0?D(n/10,1):D(n,2);
+const tfLoop=b=>{let it;for(let g=0;g<80;g++){it=b();const t=it.filter(x=>x.v).length;if(t>=2&&t<=it.length-2)break}return it};
+const mkPairs=(r,L,V,X=[])=>{const A=[...V,...X],p=shuf(r,A.map((_,i)=>i));return{L,R:p.map(i=>A[i]),map:L.map((_,i)=>p.indexOf(i))}};
+const solPairs=P=>P.L.map((l,i)=>`${l.replace(/<[^>]*>/g,"")} ↔ ${P.R[P.map[i]]}`).join(" ; ")+(P.R.length>P.L.length?` ; intrus : ${P.R.filter((_,j)=>!P.map.includes(j)).join(", ")}`:"");
+const solTF=it=>it.map((x,i)=>`${i+1}. ${x.v?"VRAI":"FAUX"}`).join(", ");
+const SVGGIFT=`<svg viewBox="0 0 60 60" aria-hidden="true"><rect x="8" y="24" width="44" height="30" fill="#c8102e" stroke="#111" stroke-width="3"/><rect x="5" y="16" width="50" height="12" fill="#e11d48" stroke="#111" stroke-width="3"/><rect x="26" y="16" width="8" height="38" fill="#fbbf24" stroke="#111" stroke-width="2"/><path d="M30,16 C20,2 8,12 30,16 C52,12 40,2 30,16Z" fill="#fbbf24" stroke="#111" stroke-width="2.5"/></svg>`;
+const SYM=["❄","✦","★","❅","❆","✧","☃"];
+const gens=[
+/* S1 : nombres entiers */
+r=>{const PL=[[100000,"100 000"],[10000,"10 000"],[1000,"1 000"],[100,"100"],[10,"10"],[1,"1"]];
+ const PLs=shuf(r,[0,1,2,3,4,5]).slice(0,3).sort((a,b)=>a-b),dgs=shuf(r,[1,2,3,4,5,6,7,8,9]).slice(0,3),PM=[[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]],
+  NU=PM.map(pm=>pm.reduce((a,pi,k)=>a+dgs[pi]*PL[PLs[k]][0],0)),od=shuf(r,[0,1,2,3,4,5]),L=od.slice(0,4).map(i=>{let q=PM[i].map((pi,k)=>`${dgs[pi]} × ${PL[PLs[k]][1]}`);if(r()<.6)q=shuf(r,q);return q.join(" + ")});
+ const P=mkPairs(r,L,od.slice(0,4).map(i=>sp(NU[i])),od.slice(4).map(i=>sp(NU[i])));
+ const POSN=["unités","dizaines","centaines","milliers","dizaines de mille","centaines de mille","millions"],POW=[1,10,100,1000,10000,100000,1000000];
+ const N=ri(r,1000000,9999999),dig=p=>Math.floor(N/POW[p])%10;
+ const items=tfLoop(()=>[
+  (()=>{const p=ri(r,2,5);let c=dig(p);if(r()<.5)c=pick(r,[dig(p-1),dig(p+1),(dig(p)+1)%10].filter(x=>x!==dig(p)));return{s:`Dans ${sp(N)}, le chiffre des <b>${POSN[p]}</b> est ${c}.`,v:c===dig(p)}})(),
+  (()=>{const p=ri(r,2,4),tv=Math.floor(N/POW[p]),c=r()<.5?tv:dig(p);return{s:`Dans ${sp(N)}, le <b>nombre</b> de ${POSN[p]} est ${sp(c)}.`,v:c===tv}})(),
+  (()=>{const p=ri(r,3,5),ro=Math.round(N/POW[p])*POW[p],fl=Math.floor(N/POW[p])*POW[p];let c=r()<.5?ro:(fl!==ro?fl:ro+POW[p]);return{s:`${sp(N)} arrondi ${["au millier","à la dizaine de mille","à la centaine de mille"][p-3]} est ${sp(c)}.`,v:c===ro}})(),
+  (()=>{const N2=N+pick(r,[-1,1])*pick(r,[100,1000,10000,9000,900]),op=r()<.5?"<":">";return{s:`${sp(N)} ${op} ${sp(N2)}.`,v:op==="<"?N<N2:N>N2}})(),
+  (()=>{const q=Math.floor(N/1000),rm=N%1000,c=r()<.5?rm:(rm+ri(r,1,998))%1000;return{s:`${sp(N)} = ${sp(q)} × 1 000 + ${c}.`,v:q*1000+c===N}})()]);
+ const M=ri(r,1000000,9499999),c5=Math.floor(M/100000)%10,t4=Math.floor(M/10000)%10,dg=(c5+(t4>=5?1:0))%10,Mr=Math.round(M/100000)*100000;
+ return{dig:dg,seq:"Séquence 1 · Nombres entiers",titre:"Le Grand Hall",col:"#c8102e",sy:SYM[0],spk:"santa",
+ intro:"Ho ho ho ! Dans le Grand Hall, tous les cadeaux portent d'immenses numéros. Lis-les avec soin : un chiffre n'est pas un nombre !",
+ steps:[
+ {t:"pairs",q:"Relie chaque décomposition au nombre qu'elle écrit. <i>Attention : 2 nombres sont des intrus.</i>",...P,h:["Les nombres proposés utilisent les mêmes chiffres : seule leur place change.","Écris chaque nombre chiffre par chiffre : la place d'un chiffre se lit dans la puissance de 10 qui le multiplie (les places non citées valent 0)."],sol:solPairs(P)},
+ {t:"tf",q:"Vrai ou faux ? (une seule erreur dans ta réponse coûte 1 minute)",items,h:["Le <b>chiffre</b> des milliers est un seul chiffre ; le <b>nombre</b> de milliers est tout ce qui est avant les centaines.","Pour arrondir, regarde le chiffre juste à droite de la position demandée : 5 ou plus, on monte."],sol:solTF(items)},
+ {t:"num",digit:true,q:`Un lutin arrondit ${sp(M)} à la <b>centaine de mille</b> la plus proche. Quel est le <b>chiffre des centaines de mille</b> du nombre arrondi ? (chiffre du cadeau)`,ans:dg,h:["Le chiffre à regarder est celui des dizaines de mille.","S'il vaut 5 ou plus, le chiffre des centaines de mille augmente de 1 (et 9 + 1 devient 0 avec une retenue)."],sol:`${sp(M)} arrondi à la centaine de mille donne ${sp(Mr)} ; son chiffre des centaines de mille est ${dg}.`}]}},
+/* S2 : droites et cercles */
+r=>{const b10=ri(r,22,58),CD=shuf(r,[[`rayon`,b10,2*b10],[`diamètre`,b10,b10],[`rayon`,b10+5,2*b10+10],[`diamètre`,b10+5,b10+5],[`rayon`,b10-5,2*b10-10],[`diamètre`,b10-5,b10-5]]);
+ const P=mkPairs(r,CD.slice(0,4).map(c=>`Un cercle de <b>${c[0]}</b> ${tr(c[1],1)} cm`),CD.slice(0,4).map(c=>tr(c[2],1)+" cm"),CD.slice(4).map(c=>tr(c[2],1)+" cm"));
+ /* boule de Noël : diamètre, points à distance */
+ const Dm=ri(r,5,12),R100=Dm*50,cor=r()<.5?D(R100,2):tr(R100,2);
+ const pool=shuf(r,[Dm*100,R100+50,R100-50,R100+5,R100-5].filter((v,i,a)=>v!==R100&&a.indexOf(v)===i)).slice(0,3);
+ const ops=shuf(r,[{h:R100,s:cor},...pool.map(h=>({h,s:dd(h)}))]),okI=ops.findIndex(o=>o.h===R100),LT=["P","Q","R","S"];
+ const sc=135/Math.max(...ops.map(o=>o.h)),rp=R100*sc,ang=[-55,60,-130,125];
+ const fig=`<svg viewBox="0 0 300 300" width="300" role="img" aria-label="Une boule de Noël de centre O dont [EF] est un diamètre, et quatre points P, Q, R, S placés autour"><circle cx="150" cy="150" r="${rp}" fill="#e11d48" fill-opacity=".85" stroke="#111" stroke-width="4"/><ellipse cx="${150-rp*.4}" cy="${150-rp*.45}" rx="${rp*.22}" ry="${rp*.12}" fill="#fff" opacity=".5" transform="rotate(-35 ${150-rp*.4} ${150-rp*.45})"/><rect x="141" y="${150-rp-12}" width="18" height="12" fill="#fbbf24" stroke="#111" stroke-width="3"/><line x1="${150-rp}" y1="150" x2="${150+rp}" y2="150" stroke="#fff" stroke-width="3"/><circle cx="150" cy="150" r="3.5" fill="#111"/><text x="154" y="142" font-weight="900" font-size="14">O</text><text x="${150-rp-4}" y="168" font-weight="900" font-size="14" text-anchor="end">E</text><text x="${150+rp+4}" y="168" font-weight="900" font-size="14">F</text>${ops.map((o,i)=>{const a=ang[i]*Math.PI/180,x=150+o.h*sc*Math.cos(a),y=150-o.h*sc*Math.sin(a);return`<circle cx="${x}" cy="${y}" r="5" fill="#fbbf24" stroke="#111" stroke-width="2.5"/><text x="${x+8}" y="${y-6}" font-weight="900" font-size="15">${LT[i]}</text>`}).join("")}</svg>`;
+ /* huit points */
+ const R3=ri(r,5,12)*50;const kinds=[
+  ()=>{const f=r()<.5?D(R3,2):tr(R3,2);return[`OX = ${f} cm`,R3]},
+  ()=>[`X est une extrémité d'un diamètre de ${tr(2*R3,2)} cm`,R3],
+  ()=>[`OX = ${D(R3+5,2)} cm`,R3+5],()=>[`OX = ${D(R3-5,2)} cm`,R3-5],()=>[`OX = ${tr(2*R3,2)} cm`,2*R3],
+  ()=>[`X est le milieu d'un rayon`,R3/2],()=>[`X est une extrémité d'un diamètre de ${tr(R3,2)} cm`,R3/2],()=>[`OX = ${tr(R3+50,2)} cm`,R3+50]];
+ const non=ri(r,1,6),I=[],seen=new Set();const add=ks=>{for(let g=0;g<200;g++){const [s,h]=pick(r,ks)();if(!seen.has(s)){seen.add(s);I.push({s,h});return}}};
+ for(let i=0;i<non;i++)add([kinds[0],kinds[1]]);for(let i=0;i<8-non;i++)add(kinds.slice(2));
+ const J=shuf(r,I).map((x,i)=>({...x,s:x.s.replace(/X/g,"ABCDEFGH"[i])})),cnt=J.filter(x=>x.h===R3).length;
+ return{dig:cnt,seq:"Séquence 2 · Droites et cercles",titre:"La Salle du Sapin",col:"#166534",sy:SYM[1],spk:"garcon",
+ intro:"Wow, un sapin géant couvert de boules ! Le cercle, c'est notre affaire. Mais fais bien la différence entre rayon et diamètre !",
+ steps:[
+ {t:"pairs",q:"Relie chaque cercle à la longueur de son <b>diamètre</b>. <i>Attention : 2 longueurs sont des intrus.</i>",...P,h:["Le diamètre est le double du rayon (et le rayon est la moitié du diamètre).","Quand on te donne le diamètre, la réponse est ce même nombre."],sol:solPairs(P)},
+ {t:"qcm",q:`Cette boule de Noël a pour centre O et pour <b>diamètre [EF] = ${Dm} cm</b>. Ouvre le cadeau du <b>point situé sur la boule</b> (le cercle).`,fig,opts:ops.map((o,i)=>`${LT[i]} : OX = ${o.s} cm`.replace("X",LT[i])),ok:okI,h:["Un point est sur le cercle quand sa distance au centre est égale au rayon.","Le rayon est la moitié du diamètre."],sol:`Rayon = ${Dm} ÷ 2 = ${tr(R100,2)} cm ; le point ${LT[okI]} est à cette distance de O.`},
+ {t:"num",digit:true,q:`Le cercle de centre O a pour <b>rayon ${tr(R3,2)} cm</b>. Voici huit points :<div class="lst">${J.map(x=>`<span>${x.s}</span>`).join("")}</div>Combien sont <b>sur le cercle</b> ? (chiffre du cadeau)`,ans:cnt,h:["Convertis chaque information en distance OA, OB… puis compare avec le rayon (3,5 = 3,50 mais ≠ 3,05).","Un diamètre mesure le double du rayon ; le milieu d'un rayon est à la moitié du rayon."],sol:`Il faut OX = ${tr(R3,2)} cm. Distances : ${J.map((x,i)=>`${"ABCDEFGH"[i]} → ${tr(x.h,2)}`).join(" ; ")}. Il y en a ${cnt}.`}]}},
+/* S3 : décimaux */
+r=>{const a0=ri(r,2,8),FP=[5,50,500,45,450,405,54,540,4,40,400,9,90,900,95,950,100,10,1,0];
+ const dsp=(v,x)=>{let k=v%1000===0?0:v%100===0?1:v%10===0?2:3;k=Math.min(3,k+x);return k===0?String(v/1000):D(v/10**(3-k),k)};
+ let V;do{V=shuf(r,FP).slice(0,6).map(f=>(a0+(r()<.25?1:0))*1000+f)}while(new Set(V).size<6);
+ const O=V.map(v=>({s:dsp(v,r()<.3?1:0),v})),Os=[...V].sort((x,y)=>x-y);
+ const a3=ri(r,1,9),b3=ri(r,1,9),c3=ri(r,1,9),N3=a3*100+b3*10+c3,
+  P=mkPairs(r,[`${N3} ÷ 10`,`${N3} ÷ 100`,`${N3} ÷ 1 000`,`${a3} + ${b3*10+c3}/1 000`],[N3*100,N3*10,N3,a3*1000+b3*10+c3].map(v=>tr(v,3)),[D(N3,4),tr(a3*1000+b3*100+c3,3)]);
+ const lo=ri(r,15,45)*100,hi=lo+ri(r,3,8)*100,nin=ri(r,2,6);
+ /* on reconstruit proprement : nin valeurs dedans, le reste dehors */
+ const inV=new Set(),outV=new Set();for(let g=0;inV.size<nin&&g<999;g++)inV.add(lo+ri(r,1,hi-lo-1));
+ if(8-nin>=2){outV.add(lo);outV.add(hi)}for(let g=0;outV.size<8-nin&&g<999;g++){const v=pick(r,[lo-10,hi+10,lo-ri(r,20,300),hi+ri(r,20,300)]);if(!inV.has(v))outV.add(v)}
+ const ALL=shuf(r,[...inV,...outV]),form=v=>{const o=[tr(v,3),tr(v,3),D(v/10**(v%10?0:v%100?1:2),v%10?3:v%100?2:1)];if(v%100===0)o.push(`${v/100}/10`);if(v%10===0)o.push(`${v/10}/100`);o.push(`${sp(v)}/1 000`);return pick(r,o)};
+ const items=ALL.map(v=>({s:form(v),v})),cnt=ALL.filter(v=>v>lo&&v<hi).length;
+ return{dig:cnt,seq:"Séquence 3 · Nombres décimaux",titre:"La Bibliothèque des Lettres",col:"#b45309",sy:SYM[2],spk:"fille",
+ intro:"Des milliers de lettres au Père Noël, avec des nombres à virgule partout ! Compare-les bien : un nombre plus long n'est pas forcément plus grand.",
+ steps:[
+ {t:"order",q:"Guirlande à ordonner : touche les boules dans l'ordre <b>croissant</b> (du plus petit au plus grand).",items:O,h:["Compare d'abord les parties entières, puis les dixièmes, puis les centièmes…","3,5 = 3,50 : écris tous les nombres avec le même nombre de décimales pour comparer."],sol:Os.map(v=>tr(v,3)).join(" < ")},
+ {t:"pairs",q:"Relie chaque calcul à son résultat. <i>Attention : 2 résultats sont des intrus.</i>",...P,h:["Diviser par 10, par 100, par 1 000 : la virgule recule d'1, 2, 3 rangs (les zéros manquants se complètent).","Dans a + bc/1 000, la partie bc/1 000 est inférieure à 0,1 : elle commence au rang des centièmes."],sol:solPairs(P)},
+ {t:"num",digit:true,q:`Parmi ces huit nombres :<div class="lst">${items.map(x=>`<span>${x.s}</span>`).join("")}</div>combien sont <b>strictement compris entre ${tr(lo,3)} et ${tr(hi,3)}</b> ? (chiffre du cadeau)`,ans:cnt,h:["Transforme chaque écriture en nombre décimal (27/10 = 2,7 ; 305/100 = 3,05).","Strictement : un nombre égal à une borne ne compte pas."],sol:`Valeurs : ${ALL.map(v=>tr(v,3)).join(" ; ")}. Entre ${tr(lo,3)} et ${tr(hi,3)} (bornes exclues) : ${cnt}.`}]}},
+/* S4 : angles */
+r=>{const m=pick(r,[25,35,45,55,65,75,105,115,125,135,145,155]),fl=r()<.5,cx=170,cy=165,Rr=150,pt=(a,l)=>[cx+l*Math.cos(a*Math.PI/180),cy-l*Math.sin(a*Math.PI/180)].map(x=>x.toFixed(1)).join(",");
+ let tk="";for(let v=0;v<=180;v+=5){const big=v%10===0;tk+=`<line x1="${pt(v,Rr).split(",")[0]}" y1="${pt(v,Rr).split(",")[1]}" x2="${pt(v,Rr-(big?13:7)).split(",")[0]}" y2="${pt(v,Rr-(big?13:7)).split(",")[1]}" stroke="#111"/>`;tk+=`<line x1="${pt(180-v,Rr-60).split(",")[0]}" y1="${pt(180-v,Rr-60).split(",")[1]}" x2="${pt(180-v,Rr-60+(big?13:7)).split(",")[0]}" y2="${pt(180-v,Rr-60+(big?13:7)).split(",")[1]}" stroke="#111"/>`;
+  if(big){const [x1,y1]=pt(v,Rr-24).split(","),[x2,y2]=pt(180-v,Rr-78).split(",");tk+=`<text x="${x1}" y="${+y1+3}" font-size="9" text-anchor="middle" font-weight="700">${v}</text><text x="${x2}" y="${+y2+3}" font-size="9" text-anchor="middle" fill="#c8102e" font-weight="700">${v}</text>`}}
+ const t0=fl?180:0,t1=fl?180-m:m;let wedge=`${cx},${cy}`;for(let i=0;i<=16;i++)wedge+=" "+pt(t0+(t1-t0)*i/16,38);
+ const fig=`<svg viewBox="0 0 340 190" width="340" role="img" aria-label="Un rapporteur et un angle AÔB dessiné dessus"><path d="M${cx-Rr},${cy} A${Rr},${Rr} 0 0 1 ${cx+Rr},${cy}Z" fill="#bae6fd" fill-opacity=".75" stroke="#111" stroke-width="3"/>${tk}<polygon points="${wedge}" fill="#fbbf24" fill-opacity=".8" stroke="none"/><line x1="${cx}" y1="${cy}" x2="${pt(t0,Rr+14).split(",")[0]}" y2="${pt(t0,Rr+14).split(",")[1]}" stroke="#c8102e" stroke-width="4" stroke-linecap="round"/><line x1="${cx}" y1="${cy}" x2="${pt(t1,Rr+14).split(",")[0]}" y2="${pt(t1,Rr+14).split(",")[1]}" stroke="#c8102e" stroke-width="4" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="4" fill="#111"/><text x="${cx+8}" y="${cy+16}" font-weight="900" font-size="14">O</text><text x="${pt(t0,Rr+14).split(",")[0]-(fl?14:-4)}" y="${+pt(t0,Rr+14).split(",")[1]+16}" font-weight="900" font-size="14">A</text><text x="${+pt(t1,Rr+14).split(",")[0]+(t1>90?-14:5)}" y="${+pt(t1,Rr+14).split(",")[1]-4}" font-weight="900" font-size="14">B</text></svg>`;
+ const op=shuf(r,[m,180-m,m+10,m-10]),okI=op.indexOf(m);
+ const cls=x=>x<90?"aigu":x===90?"droit":x<180?"obtus":"plat",nm={aigu:"aigu",droit:"droit",obtus:"obtus",plat:"plat"},T=["aigu","droit","obtus","plat"];
+ const tri=pick(r,[["A","B","C"],["R","S","T"],["E","F","G"],["K","L","M"]]);
+ const items=tfLoop(()=>{const cl=()=>{const x=pick(r,[ri(r,5,85),90,ri(r,91,175),180,89,91,179]),c=cls(x),t=r()<.5?c:pick(r,T.filter(z=>z!==c));return{s:`Un angle de <b>${x}°</b> est un angle ${nm[t]}.`,v:t===c}};
+  const df=pick(r,[["Un angle obtus mesure plus de 90° et moins de 180°.",true],["Un angle aigu mesure moins de 90°.",true],["Un angle plat mesure 180°.",true],["Un angle aigu peut mesurer 90°.",false],["Un angle obtus mesure moins de 90°.",false],["Un angle plat mesure 90°.",false]]);
+  const cl_=tri[1],cl2=r()<.5?tri[1]:tri[0];return[cl(),cl(),{s:df[0],v:df[1]},{s:`Dans l'angle ${tri[0]}${tri[1]}\u0302${tri[2]}, le sommet est le point ${cl2}.`,v:cl2===cl_},cl()]});
+ let L,cv,qv;do{L=[];const S=new Set();while(L.length<8){const u=r(),x=u<.3?ri(r,1,89):u<.6?ri(r,91,179):u<.72?90:u<.8?180:pick(r,[89,91,179,1]);if(!S.has(x)){S.add(x);L.push(x)}}
+  qv=ri(r,0,2);const f=[x=>x<90,x=>x>90&&x<180,x=>x>=90][qv];cv=L.filter(f).length}while(cv<1||cv>7);
+ const qt=["aigus","obtus","<b>au moins égaux à un angle droit</b> (c'est-à-dire droits, obtus ou plats)"][qv];
+ return{dig:cv,seq:"Séquence 4 · Angles",titre:"Le Salon des Étoiles",col:"#1d4ed8",sy:SYM[3],spk:"santa",
+ intro:"Sous la verrière, des étoiles brillent sous tous les angles. Un bon rapporteur et l'œil vif : lis toujours depuis le 0 de ta demi-droite !",
+ steps:[
+ {t:"qcm",q:"Ouvre le cadeau qui indique la <b>mesure de l'angle AÔB</b> (zone dorée).",fig,opts:op.map(x=>x+"°"),ok:okI,h:["Place-toi sur la demi-droite qui passe par un 0, et lis l'autre demi-droite sur la même graduation.","Il y a deux graduations (noire et rouge) : choisis celle qui commence à 0 sur ta demi-droite de départ."],sol:`La graduation qui part de 0 sur la demi-droite [OA) donne ${m}° (l'autre graduation donne ${180-m}°).`},
+ {t:"tf",q:"Vrai ou faux ?",items,h:["Aigu : moins de 90° ; droit : 90° ; obtus : entre 90° et 180° ; plat : 180°.","Le sommet est la lettre du milieu."],sol:solTF(items)},
+ {t:"num",digit:true,q:`Huit étoiles ont ces angles à la pointe :<div class="lst">${L.map(x=>`<span>${x}°</span>`).join("")}</div>Combien sont des angles ${qt} ? (chiffre du cadeau)`,ans:cv,h:["90° est un angle droit, 180° un angle plat : ni aigus ni obtus.","Compare chaque mesure à 90° puis à 180°."],sol:`Il y en a ${cv} : ${L.filter([x=>x<90,x=>x>90&&x<180,x=>x>=90][qv]).map(x=>x+"°").join(", ")}.`}]}},
+/* S5 : additions et soustractions de décimaux */
+r=>{let A,B,C;do{A=ri(r,80,260);B=ri(r,20,150);C=ri(r,20,150)}while(A%10===0&&B%10===0&&C%10===0);const T=A+B+C;
+ const WS=["BOULE","LUTIN","SAPIN","GIVRE","RUBAN","NOEL"],W=pick(r,WS),AL="ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").filter(c=>!W.includes(c)),lets=[...W.split(""),...shuf(r,AL).slice(0,3)];
+ let VV;do{VV=lets.map(()=>ri(r,30,1400))}while(new Set(VV).size<lets.length);
+ const tab=lets.map((c,i)=>[c,VV[i]]).sort((a,b)=>a[0]<b[0]?-1:1),calc=W.split("").map(c=>{const v=VV[lets.indexOf(c)];let a,b,add;for(let g=0;g<99;g++){add=r()<.5;if(add){a=ri(r,10,v-10);b=v-a}else{b=ri(r,20,900);a=v+b}if(a%10||b%10)break}return add?`${dd(a)} + ${dd(b)}`:`${dd(a)} − ${dd(b)}`});
+ const fig=`<div class="lst">${tab.map(x=>`<span>${x[0]} = ${dd(x[1])}</span>`).join("")}</div><div class="cnt">${calc.map((c,i)=>`<b>${i+1})</b> ${c}`).join("<br>")}</div>`;
+ let a,b,c,Mn,Rest;do{a=ri(r,150,899);b=ri(r,150,899);c=ri(r,150,899)}while(a%10===0&&b%10===0&&c%10===0);const T3=a+b+c,lo=Math.ceil((T3+50)/100)*100,Ms=[];for(let m=lo;m<=T3+949;m+=100)Ms.push(m);Mn=pick(r,Ms);Rest=Mn-T3;const dg=Math.floor((Rest+50)/100);
+ return{dig:dg,seq:"Séquence 5 · Additionner et soustraire des décimaux",titre:"La Cuisine des Biscuits",col:"#0f766e",sy:SYM[4],spk:"fille",
+ intro:"Miam ! Les biscuits du Père Noël embaument toute la cuisine. Pose bien tes opérations, virgule sous virgule, et tu auras le code secret du four.",
+ steps:[
+ {t:"num",q:`Pour la fournée, on pèse ${dd(A)} kg de farine, ${dd(B)} kg de sucre et ${dd(C)} kg de beurre. Quelle est la <b>masse totale</b> (en kg) ?`,ans:T/100,h:["Pose l'addition en alignant les virgules (unités sous unités, dixièmes sous dixièmes…).",`${dd(A)} + ${dd(B)} = ${dd(A+B)}, puis ajoute ${dd(C)}.`],sol:`${dd(A)} + ${dd(B)} + ${dd(C)} = ${dd(T)} kg.`},
+ {t:"txt",q:"<b>Code du four</b> : fais les 5 calculs, retrouve la lettre qui correspond à chaque résultat dans la table, puis écris le <b>mot</b> (dans l'ordre des calculs, en lettres capitales).",fig,ans:W,h:["Un calcul = un résultat = une lettre de la table.","Pour soustraire, aligne les virgules et complète avec des zéros si besoin."],sol:`Résultats : ${W.split("").map((ch,i)=>`${i+1}) ${dd(VV[lets.indexOf(ch)])} → ${ch}`).join(" ; ")}. Mot : ${W}.`},
+ {t:"num",digit:true,q:`Yuki a un billet de <b>${dd(Mn)} €</b>. Elle achète un ruban à ${dd(a)} €, un bonnet à ${dd(b)} € et des bougies à ${dd(c)} €. Combien lui reste-t-il ? <b>Arrondis ce reste à l'euro près</b> : c'est le chiffre du cadeau.`,ans:dg,h:["Additionne d'abord les trois achats, puis soustrais du billet.",`Regarde le chiffre des dixièmes du reste : 5 ou plus, on arrondit à l'euro supérieur.`],sol:`Achats : ${dd(a)} + ${dd(b)} + ${dd(c)} = ${dd(T3)} € ; reste : ${dd(Mn)} − ${dd(T3)} = ${dd(Rest)} €, arrondi à l'euro : ${dg}.`}]}},
+/* S6 : triangles */
+r=>{const kind=pick(r,["A","B","C","Q"]);let AB,BC,CA;
+ const ok=(a,b,c)=>Math.max(a,b,c)<a+b+c-Math.max(a,b,c);
+ if(kind==="Q"){let x,y,z;do{x=ri(r,30,80);y=ri(r,30,80);z=ri(r,30,80)}while(x===y||y===z||x===z||!ok(x,y,z));[AB,BC,CA]=[x,y,z]}
+ else{const e=ri(r,30,80);let t;do{t=ri(r,25,2*e-10)}while(t===e);if(kind==="A"){AB=e;CA=e;BC=t}else if(kind==="B"){AB=e;BC=e;CA=t}else{BC=e;CA=e;AB=t}}
+ const cor=AB===CA?"isocèle en A":AB===BC?"isocèle en B":BC===CA?"isocèle en C":"quelconque";
+ const x=(AB*AB+CA*CA-BC*BC)/(2*AB),y=Math.sqrt(Math.max(0,CA*CA-x*x)),pts=[[0,0],[AB,0],[x,y]],bw=Math.max(AB,x)-Math.min(0,x),sc=Math.min(250/bw,120/y),ox=40-Math.min(0,x)*sc,P=pts.map(p=>[ox+p[0]*sc,150-p[1]*sc]),cg=[(P[0][0]+P[1][0]+P[2][0])/3,(P[0][1]+P[1][1]+P[2][1])/3];
+ const lab=(i,j,v)=>{const mx=(P[i][0]+P[j][0])/2,my=(P[i][1]+P[j][1])/2,dx=mx-cg[0],dy=my-cg[1],l=Math.hypot(dx,dy)||1;return`<text x="${mx+dx/l*16}" y="${my+dy/l*16+4}" text-anchor="middle" font-weight="800" font-size="13">${r()<.3?D(v*10,2):D(v,1)} cm</text>`};
+ const vl=(i,n)=>{const dx=P[i][0]-cg[0],dy=P[i][1]-cg[1],l=Math.hypot(dx,dy)||1;return`<text x="${P[i][0]+dx/l*14-4}" y="${P[i][1]+dy/l*14+5}" font-weight="900" font-size="16">${n}</text>`};
+ const fig=`<svg viewBox="0 0 330 190" width="330" role="img" aria-label="Un fanion triangulaire ABC avec ses trois longueurs"><polygon points="${P.map(p=>p.map(v=>v.toFixed(1)).join(",")).join(" ")}" fill="#fde68a" stroke="#111" stroke-width="4" stroke-linejoin="round"/>${lab(0,1,AB)}${lab(1,2,BC)}${lab(2,0,CA)}${vl(0,"A")}${vl(1,"B")}${vl(2,"C")}</svg>`;
+ const O=["isocèle en A","isocèle en B","isocèle en C","équilatéral","quelconque"],op=shuf(r,O),okI=op.indexOf(cor);
+ const ex=()=>{const a=ri(r,2,9),b=ri(r,2,9);const c=pick(r,[a+b,a+b+ri(r,1,3),Math.abs(a-b)+ri(r,1,a+b-Math.abs(a-b)-1)||1]);const v=Math.max(a,b,c)<a+b+c-Math.max(a,b,c);const s=shuf(r,[a,b,c]);return{s:`Un triangle dont les côtés mesurent <b>${s[0]} cm, ${s[1]} cm et ${s[2]} cm</b> existe.`,v}};
+ const ST=[["Un triangle équilatéral est aussi un triangle isocèle.",true],["Un triangle isocèle est toujours équilatéral.",false],["Un triangle ABC est isocèle en A lorsque AB = AC.",true],["Un triangle ABC est isocèle en A lorsque AB = BC.",false],["Un triangle équilatéral a ses trois côtés de même longueur.",true],["Un triangle qui a deux côtés de même longueur est équilatéral.",false]];
+ const items=tfLoop(()=>shuf(r,[ex(),ex(),...shuf(r,ST).slice(0,3).map(z=>({s:z[0],v:z[1]}))]));
+ let a1,b1,cn;do{a1=ri(r,20,90);b1=ri(r,20,90);cn=[];for(let c=1;c<=60;c++)if(Math.abs(a1-b1)<10*c&&10*c<a1+b1)cn.push(c)}while(cn.length<1||cn.length>9);
+ return{dig:cn.length,seq:"Séquence 6 · Triangles",titre:"L'Atelier des Jouets",col:"#7c3aed",sy:SYM[5],spk:"garcon",
+ intro:"L'atelier des jouets ! Des baguettes de bois et des guirlandes de fanions triangulaires. Mais attention : trois longueurs ne forment pas toujours un triangle.",
+ steps:[
+ {t:"qcm",q:"Ouvre le cadeau qui donne la <b>nature de ce fanion</b> ABC (sois précis).",fig,opts:op,ok:okI,h:["Un triangle isocèle a deux côtés de même longueur ; il est isocèle au sommet commun de ces deux côtés.","Équilatéral : trois côtés égaux. Compare bien 4,5 et 4,50 : ce sont les mêmes longueurs."],sol:`AB = ${D(AB,1)}, BC = ${D(BC,1)}, CA = ${D(CA,1)} : le triangle est ${cor}.`},
+ {t:"tf",q:"Vrai ou faux ?",items,h:["On peut construire un triangle si le plus grand côté est strictement plus petit que la somme des deux autres.","Si le plus grand côté est égal à la somme des deux autres, le triangle est aplati : on ne peut pas le tracer."],sol:solTF(items)},
+ {t:"num",digit:true,q:`Une baguette mesure <b>${D(a1,1)} cm</b>, une autre <b>${D(b1,1)} cm</b>. On choisit une troisième baguette dont la longueur est un <b>nombre entier de cm</b>, pour fabriquer un vrai triangle (non aplati). Combien de longueurs entières sont possibles ? (chiffre du cadeau)`,ans:cn.length,h:["Le 3ᵉ côté doit être plus petit que la somme des deux autres, et le plus grand côté doit rester plus petit que la somme des deux autres.","Cela donne : (écart entre les deux longueurs) < 3ᵉ côté < (somme des deux longueurs)."],sol:`${D(Math.abs(a1-b1),1)} < c < ${D(a1+b1,1)} : c ∈ {${cn.join(" ; ")}}, soit ${cn.length} valeurs.`}]}},
+/* S7 : multiplication de décimaux */
+r=>{let X,Y,Z;do{X=ri(r,12,98);Y=ri(r,12,98);Z=X*Y}while(X%10===0||Y%10===0||Z%10===0);
+ const ss=shuf(r,[0,1,2,3,4]),CP=ss.slice(0,4).map(s=>{const p=ri(r,Math.max(0,s-2),Math.min(2,s));return[`${D(X,p)} × ${D(Y,s-p)}`,tr(Z,s)]}),P=mkPairs(r,CP.map(x=>x[0]),CP.map(x=>x[1]),[tr(Z,ss[4]),tr(Z+X,ri(r,0,4))]);
+ const a=ri(r,3,9),Pc=ri(r,30,179)*5,b10=ri(r,12,48),Qc=ri(r,30,95)*10,tot=a*Pc+b10*Qc/10,Mn=pick(r,[50,100,150,200].filter(m=>m*100>tot)),rd=Mn*100-tot;
+ const it=[],seen=new Set();let g=0;while(it.length<6&&g++<999){let x,y;if(r()<.2){x=pick(r,[20,25,40,50]);y=1000/x}else{x=ri(r,12,99);y=Math.floor(1000/x)+pick(r,[0,1,2,-1]);if(y<10)y=10+1}
+  if(seen.has(x+"x"+y)||seen.has(y+"x"+x))continue;seen.add(x+"x"+y);const sw=r()<.5;it.push({s:`${tr(sw?x:y,1)} × ${tr(sw?y:x,1)}`,p:x*y})}
+ const cv=it.filter(z=>z.p>1000).length;
+ return{dig:cv,seq:"Séquence 7 · Multiplication de décimaux",titre:"Le Marché de Noël",col:"#be185d",sy:SYM[6],spk:"renne",
+ intro:"Ho ho ! Les chalets du marché de Noël sont ouverts. Les prix se multiplient plus vite que les rennes : à toi de placer la virgule au bon endroit !",
+ steps:[
+ {t:"pairs",q:`Sachant que <b>${X} × ${Y} = ${sp(Z)}</b>, relie chaque produit à sa valeur. <i>Attention : 2 valeurs sont des intrus.</i>`,...P,h:["Compte le nombre total de chiffres après la virgule dans les deux facteurs.","Le résultat a autant de décimales : place la virgule en partant de la droite de "+sp(Z)+"."],sol:solPairs(P)},
+ {t:"num",q:`Kenji achète <b>${a} guirlandes</b> à ${D(Pc,2)} € l'une et <b>${D(b10,1)} kg</b> de marrons chauds à ${D(Qc,2)} € le kilo. Il paie avec un billet de <b>${Mn} €</b>. Combien d'euros lui rend-on ?`,ans:rd/100,h:["Calcule séparément le prix des guirlandes et celui des marrons (multiplication), additionne, puis soustrais du billet.",`${D(b10,1)} × ${D(Qc,2)} : pose ${b10} × ${Qc} puis place la virgule (3 décimales).`],sol:`${a} × ${D(Pc,2)} = ${D(a*Pc,2)} ; ${D(b10,1)} × ${D(Qc,2)} = ${D(b10*Qc/10,2)} ; total ${D(tot,2)} € ; ${Mn} − ${D(tot,2)} = ${D(rd,2)} €.`},
+ {t:"num",digit:true,q:`Rudy teste six produits, <b>sans calculatrice</b> :<div class="lst">${it.map(z=>`<span>${z.s}</span>`).join("")}</div>Combien valent <b>strictement plus de 10</b> ? (chiffre du cadeau)`,ans:cv,h:["Calcule chaque produit en entiers (3,7 × 2,8 → 37 × 28), puis compte les décimales.","Un produit égal à 10 n'est pas strictement supérieur à 10."],sol:`Produits : ${it.map(z=>tr(z.p,2)).join(" ; ")}. Plus grands que 10 : ${cv}.`}]}}
+];
+/*FIN GENS*/
+const ROOMS=EG.build(gens,"noel6"),CL=EG.clues(ROOMS.map(R=>R.dig),"noel6"),CODE=CL.code;
+if(typeof window!=="undefined"&&window.__TEST)window.__ROOMS=ROOMS;
+</script>
+<script>
+"use strict";
+const $=s=>document.querySelector(s),NOMS={santa:"Le Père Noël",garcon:"Kenji",fille:"Yuki",renne:"Rudy le renne"},PO=w=>`<img class="por" src="img/noel-${w}.jpg" alt="${NOMS[w]}">`;
+const ICO=[`<text x="2" y="42" font-size="24" font-weight="900">1 000</text>`,`<circle cx="30" cy="30" r="22" fill="#e11d48" stroke="#111" stroke-width="4"/><line x1="8" y1="30" x2="52" y2="30" stroke="#fff" stroke-width="3"/>`,`<text x="2" y="42" font-size="26" font-weight="900">0,5</text>`,`<path d="M8,50 L52,50 M8,50 L44,16" stroke="#111" stroke-width="5" fill="none"/><path d="M26,50 A18,18 0 0 0 20,38" stroke="#e11d48" stroke-width="4" fill="none"/>`,`<text x="4" y="42" font-size="30" font-weight="900">+ −</text>`,`<polygon points="30,8 54,50 6,50" fill="#fde68a" stroke="#111" stroke-width="4"/>`,`<text x="14" y="44" font-size="40" font-weight="900">×</text>`];
+/* ===== audio : Jingle Bells (domaine public), synthèse ===== */
+let AC=null,muted=false;
+function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==="suspended")AC.resume();return AC}
+function tn(f,d,type,v,at){const a=AC;if(!a||muted)return;const o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(v,at+.01);g.gain.exponentialRampToValueAtTime(.0001,at+d);o.connect(g).connect(a.destination);o.start(at);o.stop(at+d+.05)}
+function tone(f,d,type="sine",v=.1,t0=0){if(ac())tn(f,d,type,v,AC.currentTime+t0)}
+function nz(d,v,fq,at){const a=AC;if(!a||muted)return;const b=a.createBuffer(1,Math.max(1,a.sampleRate*d|0),a.sampleRate),x=b.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=(Math.random()*2-1)*(1-i/x.length);const s=a.createBufferSource(),g=a.createGain(),f=a.createBiquadFilter();f.type="highpass";f.frequency.value=fq;g.gain.value=v;s.buffer=b;s.connect(f).connect(g).connect(a.destination);s.start(at)}
+const fx={ok(){tone(784,.1,"triangle",.09);tone(1047,.1,"triangle",.09,.1);tone(1568,.3,"triangle",.09,.2)},ko(){tone(190,.25,"sawtooth",.1);tone(130,.35,"sawtooth",.1,.12)},click(){tone(1300,.05,"triangle",.05)},hit(){nz(.4,.25,5000,AC?AC.currentTime:0);[1318,1568,2093].forEach((f,i)=>tone(f,.4,"sine",.06,i*.07))},win(){[523,659,784,1047,1319,1568].forEach((f,i)=>tone(f,.5,"triangle",.1,i*.12))}};
+const E4=329.63,F4=349.23,G4=392,C4=261.63,D4=293.66,MEL=[[E4,2],[E4,2],[E4,4],[E4,2],[E4,2],[E4,4],[E4,2],[G4,2],[C4,3],[D4,1],[E4,8],[F4,2],[F4,2],[F4,3],[F4,1],[F4,2],[E4,2],[E4,2],[E4,1],[E4,1],[E4,2],[D4,2],[D4,2],[E4,2],[D4,4],[G4,4]],MUS={on:false,i:0,t:0};
+function mStart(){if(MUS.on||!ac())return;MUS.on=true;MUS.t=AC.currentTime+.1;setInterval(()=>{if(!AC)return;while(MUS.t<AC.currentTime+.3){const [f,u]=MEL[MUS.i++%MEL.length],d=u*.17;tn(f*2,d*1.1,"triangle",.03,MUS.t);tn(f*4,d*.7,"sine",.012,MUS.t);if(u>=3)tn(f,d,"sine",.02,MUS.t);nz(.05,.03,7000,MUS.t);if(u>=4)nz(.05,.03,7000,MUS.t+d/2);MUS.t+=d}},40)}
+$("#mute").onclick=()=>{muted=!muted;$("#mute").textContent=muted?"🔇":"🔊"};
+function boum(txt,ko){const e=document.createElement("div");e.className="boum"+(ko?" ko":"");e.textContent=txt;document.body.appendChild(e);if(!ko){const f=document.createElement("div");f.className="flash";document.body.appendChild(f);setTimeout(()=>f.remove(),400)}setTimeout(()=>e.remove(),950)}
+/* neige */
+(()=>{const cv=$("#neige"),g=cv.getContext("2d");let W,H;const rs=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight};rs();addEventListener("resize",rs);const N=Math.min(120,Math.round(innerWidth/12)),P=Array.from({length:N},()=>({x:Math.random()*W,y:Math.random()*H,s:1+Math.random()*3.5,v:.6+Math.random()*1.6,a:Math.random()*6}));
+ (function loop(){g.clearRect(0,0,W,H);g.fillStyle="#fff";P.forEach(p=>{p.y+=p.v;p.a+=.02;p.x+=Math.sin(p.a)*.6;if(p.y>H+5){p.y=-5;p.x=Math.random()*W}g.globalAlpha=.55+p.s/10;g.beginPath();g.arc(p.x,p.y,p.s,0,7);g.fill()});if(!matchMedia("(prefers-reduced-motion:reduce)").matches)requestAnimationFrame(loop)})()})();
+/* ===== horloge ===== */
+let debut=0,nbInd=0;const solved=ROOMS.map(()=>false),prog=ROOMS.map(()=>0);window.fini=false;
+function penalite(){debut-=60000;const b=$("#tpen");b.classList.add("on");clearTimeout(b._t);b._t=setTimeout(()=>b.classList.remove("on"),2500);tick()}
+function tick(){if(!debut)return;const s=45*60-(((Date.now()-debut)/1000)|0),a=Math.abs(s);$("#tf").textContent=(s<0?"+":"")+String(a/60|0).padStart(2,"0")+":"+String(a%60).padStart(2,"0");$("#tfix").classList.toggle("late",s<=0)}
+/* ===== intro ===== */
+const INTRO=[
+ {w:"nar",t:"La veille de Noël, le manoir du Père Noël dort sous la neige. Mais ce soir, le <b>traîneau</b> refuse de démarrer : une glace magique, lancée par le <b>Roi Glaçon</b>, a verrouillé <b>7 salles</b> du manoir…",on:"BRRR !"},
+ {w:"santa",t:"Chut… Kenji, Yuki, j'ai besoin de vous. Dans chaque salle, une énigme de maths garde un <b>chiffre</b>. Dégelez-les toutes : les enfants du monde comptent sur nous !",on:"CHUT !"},
+ {w:"garcon",t:"Compris, Père Noël ! On va tout décongeler, une salle après l'autre !",on:"ZOOM !"},
+ {w:"fille",t:"Avec les 7 chiffres et les indices du Père Noël, on retrouvera le <b>code du traîneau</b>. Mais attention : on a <b>45 minutes</b>, et chaque <b>erreur</b> ou <b>indice</b> coûte <b>1 minute</b> !",on:"TIC TAC !"},
+ {w:"renne",t:"Hop hop hop ! (Rudy tape du sabot : « Allez, on y va ! ») <b>Que l'aventure commence !</b>",on:"HO HO HO !"}];
+let ii=0,begun=false;
+function showIntro(){const e=INTRO[ii],img=e.w==="nar"?`<img class="por" src="img/noel-manoir.jpg" alt="Le manoir sous la neige" style="object-position:center">`:PO(e.w);
+ $("#pan").innerHTML=`<div class="nom">${e.on}</div>${img}<div class="bub ${e.w==="nar"?"nar":""}">${e.t}</div><div class="nx"><button class="btn s" id="sk" type="button">Passer</button><button class="btn s" id="nx" type="button">Suivant ▶</button></div>`;
+ fx.hit();$("#nx").onclick=()=>{if(++ii<INTRO.length)showIntro();else debutJeu()};$("#sk").onclick=debutJeu}
+function debutJeu(){if(debut)return;$("#intro").classList.remove("on");$("#s-map").classList.add("on");debut=Date.now();$("#tfix").hidden=false;tick();setInterval(tick,1000);boum("ドン!")}
+function go(){if(begun)return;begun=true;ac();mStart();$("#s-titre").classList.remove("on");$("#intro").classList.add("on");ii=0;showIntro()}
+$("#go").onclick=go;$("#go2").onclick=go;
+/* ===== carte ===== */
+const grid=$("#grid");
+ROOMS.forEach((R,i)=>{const b=document.createElement("button");b.type="button";b.className="pn";b.style.setProperty("--c",R.col);
+ b.innerHTML=`<div class="bg"></div><div class="sy">${R.sy}</div><div class="in"><span class="nb">${i+1}</span><br><h3>${R.titre}</h3><small>${R.seq}</small></div><div class="pp"><img class="por sm" src="img/noel-${R.spk}.jpg" alt="" style="width:62px"></div>`;
+ b.onclick=()=>{if(debut)ouvrir(i)};grid.appendChild(b)});
+function carnet(){const got=ROOMS.map((R,i)=>solved[i]?R.dig:null).filter(v=>v!==null).sort((a,b)=>a-b);
+ $("#chips").innerHTML=ROOMS.map((_,k)=>got[k]!==undefined?`<div class="chip on">${got[k]}</div>`:`<div class="chip">?</div>`).join("");
+ grid.querySelectorAll(".pn").forEach((b,i)=>{b.classList.toggle("done",solved[i]);if(solved[i]&&!b.querySelector(".dg")){const d=document.createElement("div");d.className="dg";d.textContent=ROOMS[i].dig;b.appendChild(d)}});
+ const n=solved.filter(Boolean).length,all=n===7;$("#fbtn").disabled=!all;$("#fnote").textContent=all?"Les 7 salles sont dégelées ! Retrouve le code du traîneau.":n+" salle"+(n>1?"s":"")+" dégelée"+(n>1?"s":"")+" sur 7. Les chiffres sont rangés du plus petit au plus grand : à toi de trouver leur place !"}
+carnet();
+/* ===== une salle ===== */
+const norm=s=>s.trim().toLowerCase().replace(/\s+/g,"").replace(",",".").replace("−","-").replace(/(cm²|m²|cm|m|kg|°|min|€|euros?)$/,"");
+const val=s=>{s=norm(s);return /^-?\d+(\.\d+)?$/.test(s)?Number(s):NaN};
+const nz2=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toUpperCase().replace(/[^A-Z]/g,"");
+let cur=0;const ST={};
+function body(S,k){switch(S.t){
+ case "num":case "txt":return `<div class="ans"><input id="in${k}" ${S.t==="num"?'inputmode="decimal"':'autocapitalize="characters"'} autocomplete="off" aria-label="Réponse ${k+1}"><button type="button" data-v="${k}">VALIDER</button></div>`;
+ case "qcm":return `<div class="gifts">${S.opts.map((o,j)=>`<button type="button" class="gift" data-q="${k}" data-j="${j}">${SVGGIFT}<span>${o}</span></button>`).join("")}</div>`;
+ case "tf":return `<div class="tfl">${S.items.map((x,j)=>`<div class="tfr"><span>${j+1}. ${x.s}</span><button type="button" data-t="${k}" data-j="${j}" data-b="1" aria-label="Vrai">V</button><button type="button" data-t="${k}" data-j="${j}" data-b="0" aria-label="Faux">F</button></div>`).join("")}</div><button class="act" type="button" data-tv="${k}">VÉRIFIER</button>`;
+ case "pairs":return `<div class="pc"><div>${S.L.map((l,i)=>`<button type="button" data-l="${i}" style="width:100%;margin-bottom:6px">${l}</button>`).join("")}</div><div>${S.R.map((l,j)=>`<button type="button" data-r="${j}" style="width:100%;margin-bottom:6px">${l}</button>`).join("")}</div></div>`;
+ case "order":return `<div class="slot" id="sl${k}" aria-live="polite"></div><div class="gar">${S.items.map((x,j)=>`<button type="button" class="til" data-o="${k}" data-j="${j}">${x.s}</button>`).join("")}</div><button class="act" type="button" data-ov="${k}">VÉRIFIER</button> <button class="act" type="button" data-oc="${k}" style="background:#fff;color:#111">Effacer</button>`}}
+function ouvrir(i){cur=i;const R=ROOMS[i];$("#room").style.setProperty("--c",R.col);
+ $("#room").innerHTML=`<div class="hdr"><div class="sy">${R.sy}</div><small>Salle ${i+1} · ${R.seq}</small><h2>${R.titre}</h2><button class="btn s close" id="rx" type="button">✕ Sortir</button></div>
+ <div class="say"><img class="por sm" src="img/noel-${R.spk}.jpg" alt="${NOMS[R.spk]}"><div class="bub">${R.intro}</div></div>
+ <div class="steps">${R.steps.map((S,k)=>{const d=solved[i]||k<prog[i];return `<div class="step ${k>prog[i]&&!solved[i]?"lock":""} ${d?"done":""}" id="st${k}"><label>${k+1}. ${S.q}</label>${S.fig&&!d?`<div class="sfig">${S.fig}</div>`:""}<div id="bd${k}">${d?`<div class="fb ok">✔ ${S.sol}</div>`:body(S,k)}</div><div class="fb" id="fb${k}"></div>${d?"":`<div class="hint"><button type="button" data-h="${k}">✦ Indice (−1 min)</button><span id="hn${k}"></span></div>`}</div>`}).join("")}</div>
+ <div class="pr"><b>Corrigé (professeur) :</b><br>${R.steps.map((s,k)=>`${k+1}. ${s.sol}`).join("<br>")}</div>`;
+ $("#modal").classList.add("on");document.body.style.overflow="hidden";fx.click();$("#modal").scrollTop=0;
+ $("#rx").onclick=fermer;
+ R.steps.forEach((S,k)=>{if(solved[i]||k<prog[i])return;wire(S,k)});
+ $("#room").querySelectorAll("button[data-h]").forEach(b=>b.onclick=()=>indice(+b.dataset.h,b));
+ const f=$("#in"+prog[i]);if(f)f.focus()}
+function fermer(){$("#modal").classList.remove("on");document.body.style.overflow=""}
+addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#modal").classList.contains("on"))fermer()});
+function indice(k,b){if(b.dataset.arm!=="1"){b.dataset.arm="1";b.dataset.lab=b.innerHTML;b.innerHTML="⚠ Confirmer (−1 min) ?";clearTimeout(b._t);b._t=setTimeout(()=>{b.dataset.arm="";b.innerHTML=b.dataset.lab},4000);return}
+ clearTimeout(b._t);b.dataset.arm="";b.innerHTML=b.dataset.lab;const S=ROOMS[cur].steps[k],n=b.dataset.n|0;if(n>=S.h.length){$("#hn"+k).insertAdjacentHTML("beforeend","<p>Plus d'indice pour cette question.</p>");return}
+ b.dataset.n=n+1;nbInd++;$("#hn"+k).insertAdjacentHTML("beforeend",`<p>✦ ${S.h[n]}</p>`);penalite();boum("PING !",true)}
+function mal(k,msg){fx.ko();penalite();boum("BZZT !",true);const fb=$("#fb"+k);fb.className="fb ko";fb.textContent=msg+" (−1 min)";const p=$("#st"+k);p.classList.remove("shake");void p.offsetWidth;p.classList.add("shake")}
+function bien(k){const R=ROOMS[cur],S=R.steps[k];fx.ok();boum(["ZAP !","PAF !","BANG !"][k%3]);const st=$("#st"+k);st.classList.add("done");$("#bd"+k).innerHTML=`<div class="fb ok">✔ ${S.sol}</div>`;$("#fb"+k).textContent="";const h=st.querySelector(".hint");if(h)h.remove();const sf=st.querySelector(".sfig");if(sf)sf.remove();prog[cur]=k+1;
+ const nx=$("#st"+(k+1));
+ if(nx){nx.classList.remove("lock");const f=$("#in"+(k+1));if(f)f.focus()}
+ else{solved[cur]=true;fx.win();$("#fb"+k).className="fb ok";$("#fb"+k).innerHTML=`🔓 SALLE DÉGELÉE ! Ton chiffre : <b style="font-size:1.4em">${R.dig}</b>`;carnet();boum("キラキラ!");setTimeout(fermer,2800)}}
+function wire(S,k){const q=s=>$("#st"+k).querySelectorAll(s);
+ if(S.t==="num"||S.t==="txt"){const go=()=>{const v=$("#in"+k).value;if(S.t==="num"){const n=val(v);if(isNaN(n)){$("#fb"+k).className="fb ko";$("#fb"+k).textContent="Écris un nombre (ex. 12 ou 2,5).";return}if(Math.abs(n-S.ans)<1e-9)bien(k);else mal(k,"✘ Raté… vérifie ton calcul.")}else{if(nz2(v)===nz2(S.ans))bien(k);else mal(k,"✘ Ce n'est pas le bon mot.")}};q("button[data-v]")[0].onclick=go;$("#in"+k).addEventListener("keydown",e=>{if(e.key==="Enter")go()})}
+ if(S.t==="qcm")q("button[data-q]").forEach(b=>b.onclick=()=>{const j=+b.dataset.j;if(j===S.ok)bien(k);else{b.classList.add("vide");mal(k,"✘ Ce cadeau est vide…")}});
+ if(S.t==="tf"){const A=S.items.map(()=>null);q("button[data-t]").forEach(b=>b.onclick=()=>{const j=+b.dataset.j;A[j]=b.dataset.b==="1";b.parentNode.querySelectorAll("button").forEach(x=>x.classList.remove("on"));b.classList.add("on");fx.click()});
+  q("button[data-tv]")[0].onclick=()=>{if(A.some(x=>x===null)){$("#fb"+k).className="fb ko";$("#fb"+k).textContent="Réponds à toutes les affirmations (V ou F).";return}if(S.items.every((x,j)=>x.v===A[j]))bien(k);else mal(k,"✘ Au moins une réponse est fausse.")}}
+ if(S.t==="pairs"){let sel=null,done=0;const Lb=[...q("button[data-l]")],Rb=[...q("button[data-r]")];Lb.forEach(b=>b.onclick=()=>{Lb.forEach(x=>x.classList.remove("sel"));sel=+b.dataset.l;b.classList.add("sel");fx.click()});
+  Rb.forEach(b=>b.onclick=()=>{if(sel===null)return;const j=+b.dataset.r;if(S.map[sel]===j){Lb[sel].classList.remove("sel");Lb[sel].classList.add("m"+done%5);b.classList.add("m"+done%5);Lb[sel].disabled=true;b.disabled=true;sel=null;done++;fx.click();if(done===S.L.length)bien(k)}else{Lb[sel].classList.remove("sel");sel=null;mal(k,"✘ Ces deux-là ne vont pas ensemble.")}})}
+ if(S.t==="order"){let seq=[];const dr=()=>{$("#sl"+k).innerHTML=seq.map(j=>`<b>${S.items[j].s}</b>`).join("")||"<i>Touche les boules dans l'ordre…</i>"};dr();const tl=[...q("button[data-o]")];
+  tl.forEach(b=>b.onclick=()=>{seq.push(+b.dataset.j);b.disabled=true;fx.click();dr()});
+  q("button[data-oc]")[0].onclick=()=>{seq=[];tl.forEach(b=>b.disabled=false);dr()};
+  q("button[data-ov]")[0].onclick=()=>{if(seq.length<S.items.length){$("#fb"+k).className="fb ko";$("#fb"+k).textContent="Place toutes les boules.";return}const v=seq.map(j=>S.items[j].v);if(v.every((x,i)=>i===0||v[i-1]<x))bien(k);else{seq=[];tl.forEach(b=>b.disabled=false);dr();mal(k,"✘ L'ordre n'est pas bon.")}}}}
+/* ===== code du traîneau ===== */
+let sai="";
+$("#fbtn").onclick=()=>{sai="";$("#room").style.setProperty("--c","#c8102e");
+ $("#room").innerHTML=`<div class="hdr"><div class="sy">✦</div><small>Dernière épreuve</small><h2>LE CODE DU TRAÎNEAU</h2><button class="btn s close" id="rx" type="button">✕ Sortir</button></div>
+ <div class="say"><img class="por sm" src="img/noel-santa.jpg" alt="Le Père Noël"><div class="bub">Ho ho ho ! Voici le tableau de commande du traîneau. Les 7 chiffres sont mélangés : chacun sert <b>une seule fois</b>. Si tu te trompes, ton temps fond comme neige au soleil !</div></div>
+ <div class="steps"><p style="margin:0 0 6px;font-weight:800">Tes 7 chiffres : ${ROOMS.map(R=>R.dig).sort((a,b)=>a-b).map(d=>`<span class="rk" style="padding:0 8px">${d}</span>`).join(" ")}. Le code a 7 chiffres ; Kenji et Yuki te donnent ses indices sur les positions (millions, centaines de mille, …, unités) :</p><ul class="cl">${CL.list.map(t=>`<li>« ${t} »</li>`).join("")}</ul>
+ <div class="slots" id="slots"></div><div class="kp" id="kp"></div><div style="text-align:center"><button class="btn s" id="kc" type="button">Effacer</button> <button class="btn" id="kv" type="button">DÉMARRER !</button></div><div class="fb" id="ffb" style="text-align:center"></div></div>
+ <div class="pr"><b>Corrigé (professeur) :</b> code = <b>${CODE}</b> (code élève ${EG.code}).</div>`;
+ $("#modal").classList.add("on");document.body.style.overflow="hidden";$("#rx").onclick=fermer;
+ $("#kp").innerHTML=[1,2,3,4,5,6,7,8,9,0].map(d=>`<button type="button" data-d="${d}">${d}</button>`).join("");
+ const draw=()=>{$("#slots").innerHTML=Array.from({length:7},(_,k)=>`<b>${sai[k]||""}</b>`).join("")};draw();
+ $("#kp").querySelectorAll("button").forEach(b=>b.onclick=()=>{if(sai.length<7){sai+=b.dataset.d;fx.click();draw()}});
+ $("#kc").onclick=()=>{sai="";draw()};
+ $("#kv").onclick=()=>{if(sai.length<7){$("#ffb").className="fb ko";$("#ffb").textContent="Le code a 7 chiffres.";return}
+  if(sai===CODE)victoire();else{fx.ko();penalite();boum("BZZT !",true);$("#ffb").className="fb ko";$("#ffb").textContent="✘ Le traîneau ne démarre pas ! (−1 min) Relis chaque indice, un chiffre à la fois.";sai="";draw()}}};
+/* ===== victoire ===== */
+function victoire(){window.fini=true;fermer();$("#tfix").hidden=true;const sec=((Date.now()-debut)/1000)|0,m=sec/60,rk=m<25?0:m<40?1:2,RK=["OR","ARGENT","BRONZE"][rk],NM=["GRAND SAUVEUR DE NOËL","SAUVEUR DE NOËL","AIDE DU PÈRE NOËL"][rk];
+ $("#fin").classList.add("on");document.body.style.overflow="hidden";
+ const sled=`<svg class="sled" viewBox="0 0 180 80" aria-hidden="true"><path d="M30,50 L120,50 L135,30 L150,30 L150,38 L140,38 L128,58 L22,58 Q14,58 18,48Z" fill="#c8102e" stroke="#111" stroke-width="3"/><path d="M14,66 L140,66 Q150,66 150,58" fill="none" stroke="#fbbf24" stroke-width="4"/><circle cx="80" cy="36" r="14" fill="#7c1d1d" stroke="#111" stroke-width="3"/><path d="M170,40 l-20,0 M150,40 q10,-10 18,-4" stroke="#111" stroke-width="3" fill="none"/></svg>`;
+ $("#finc").innerHTML=`<div class="sky"><div class="moon"></div>${sled}</div><h2 class="imp outline" style="font-size:clamp(2rem,8vw,4.5rem);margin:0 0 6px">LE TRAÎNEAU DÉCOLLE !</h2><div class="fam">${["santa","garcon","fille","renne"].map(PO).join("")}</div>`;
+ fx.hit();setTimeout(()=>{fx.win();boum("HO HO HO !")},700);
+ setTimeout(()=>{$("#finc").insertAdjacentHTML("beforeend",`<p style="font:800 1.2rem system-ui;max-width:640px;margin:8px auto;color:#fff">« Ho ho ho ! Le traîneau est reparti, les cadeaux seront livrés à temps. Merci, Kenji et Yuki ! » — le Père Noël</p><div class="cert"><div style="letter-spacing:.3em;font-size:.68rem">GIROMATHS · ESCAPE GAME INDIVIDUEL 6ème · MANGA NOËL</div><h3>Certificat de sauveur de Noël</h3><p>décerné à<br><input id="egname" placeholder="écris ton prénom" maxlength="30" aria-label="Prénom"></p><p>qui a dégelé les 7 salles du manoir et remis le traîneau du Père Noël en route.</p><p><span class="rk">${RK} · ${NM}</span></p><p>Temps : <b>${m|0} min ${String(sec%60).padStart(2,"0")} s</b> · Indices : <b>${nbInd}</b> · Code élève : <b>${EG.code}</b></p></div><div><button class="btn s" id="pr" type="button">🖨 Imprimer le certificat</button> <button class="btn s" onclick="location.reload()" type="button">↻ Recommencer</button></div>`);$("#pr").onclick=()=>window.print();fx.win()},2600)}
+/* ===== mode prof ===== */
+if(EG.prof){document.body.classList.add("prof");$("#pform").style.display="block";$("#pform").onsubmit=e=>{e.preventDefault();location.search="?prof&e="+encodeURIComponent($("#pin").value)}}
+</script>
+</body>
+</html>
