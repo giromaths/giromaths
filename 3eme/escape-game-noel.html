@@ -8,7 +8,7 @@
 :root{--red:#c1121f;--gold:#f4c95d;--ink:#efe6d8;--mut:#a89a86;--bg:#050308;--card:#120c10ee;--ok:#6ee7a0;--bad:#ff6b6b;color-scheme:dark}
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:16px/1.5 Georgia,"Times New Roman",serif}
-canvas#snow{position:fixed;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+canvas#snow{position:fixed;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}body.tt canvas#snow{z-index:6}
 #flash{position:fixed;inset:0;background:#cfe0ff;opacity:0;z-index:50;pointer-events:none}
 .vig{position:fixed;inset:0;z-index:4;pointer-events:none;background:radial-gradient(ellipse at center,transparent 40%,#000d 100%)}
 .bar{position:fixed;left:0;right:0;height:0;background:#000;z-index:60;transition:height 1s}.bar.t{top:0}.bar.b{bottom:0}body.cine .bar{height:11vh}
@@ -359,12 +359,12 @@ function addClue(i){const li=document.createElement("li");li.className="new";li.
 
 /* --- film d'intro --- */
 let skipI=false;
-async function lancer(){ac();mxUnlock();mxIntro();started=true;$("#s-titre").classList.remove("on");$("#s-map").classList.add("on");buildMap();carnet();
+async function lancer(){document.body.classList.remove("tt");ac();mxUnlock();mxIntro();started=true;$("#s-titre").classList.remove("on");$("#s-map").classList.add("on");buildMap();carnet();
  document.body.classList.add("cine");$("#skip").hidden=false;await wait(1500);eclair();await wait(1800);
  for(let i=0;i<INTRO.length&&!skipI;i++){dire(INTRO[i][1]);if(i==1)fx.creak();for(let t=0;t<INTRO[i][0]&&!skipI;t+=100)await wait(100)}
  if(window.speechSynthesis)speechSynthesis.cancel();dire("");$("#skip").hidden=true;document.body.classList.remove("cine");debut=Date.now();setInterval(tickClock,1000);if(drone)drone.gain.value=0;mxJeu();peurPlan();
 }
-$("#go").onclick=lancer;$("#skip").onclick=()=>{skipI=true};
+document.body.classList.add("tt");$("#go").onclick=lancer;$("#skip").onclick=()=>{skipI=true};
 function peur(){const e=$("#scare");if(!e||window.fini)return;e.classList.remove("on");void e.offsetWidth;e.classList.add("on");noise(.35,.5,900);tone(70,.4,"sawtooth",.12);tone(61,.5,"sawtooth",.08,.05);setTimeout(()=>e.classList.remove("on"),480)}
 function peurPlan(){setTimeout(()=>{if(debut&&!window.fini&&!document.hidden)peur();peurPlan()},60e3+Math.random()*90e3)}
 function penalite(){debut-=60000;const b=$("#tpen");b.classList.add("on");clearTimeout(b._t);b._t=setTimeout(()=>b.classList.remove("on"),2500);tickClock()}
