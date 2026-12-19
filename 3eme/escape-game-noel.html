@@ -9,7 +9,7 @@
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:16px/1.5 Georgia,"Times New Roman",serif}
 canvas#snow{position:fixed;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}body.tt canvas#snow{z-index:6}
-#flash{position:fixed;inset:0;background:#cfe0ff;opacity:0;z-index:50;pointer-events:none}
+#flash{position:fixed;inset:0;background:#e8f0ff;opacity:0;z-index:50;pointer-events:none}
 .vig{position:fixed;inset:0;z-index:4;pointer-events:none;background:radial-gradient(ellipse at center,transparent 40%,#000d 100%)}
 .bar{position:fixed;left:0;right:0;height:0;background:#000;z-index:60;transition:height 1s}.bar.t{top:0}.bar.b{bottom:0}body.cine .bar{height:11vh}
 .sub:not(:empty){background:#0b0707eb;padding:14px 22px;border-radius:14px;box-shadow:0 6px 30px #000b}.sub b{color:#f4c95d!important}body.cine .sub{bottom:auto;top:45%;transform:translate(-50%,-50%)}body.cine #s-map{opacity:.3;filter:blur(3px)}
@@ -48,14 +48,11 @@ h1.t span i{background:linear-gradient(#e0323d 0 40%,#a3121b 75%,#4a050a 100%);-
 @media (prefers-reduced-motion:reduce){#go{animation:goin .1s forwards}#go:hover{animation:none}}
 @keyframes goin{to{opacity:1}}@keyframes gotr{0%{transform:translate(0,0)}25%{transform:translate(1px,-1px)}50%{transform:translate(-1px,1px)}75%{transform:translate(1px,1px)}100%{transform:translate(0,0)}}
 @media (prefers-reduced-motion:reduce){#go{animation:goin .1s forwards}#go:hover{animation:none}}
-#s-titre{padding:0;background:#000;min-height:100vh}.stage{position:relative;container-type:inline-size;width:min(100%,calc(100vh*1.55),1600px);margin:0 auto}.stage .fond{display:block;width:100%;height:auto}
-.o-t{position:absolute;left:25.4%;top:47.6%;width:49.4%;height:30%;display:flex;flex-direction:column;justify-content:center;text-align:center}
-.o1{font-style:italic;color:#f1e6d0;font-size:1.75cqw;margin:0 0 .8cqw;line-height:1.35}.o2{color:var(--gold);font-weight:700;font-size:1.45cqw;margin:.4cqw 0 .3cqw}.o3{color:#cdbfa9;font-size:1.3cqw;margin:0;line-height:1.45}
-#go{position:absolute;left:25%;top:79%;width:51.5%;height:19%;background:none;border:0;padding:0;cursor:pointer;border-radius:12px;transition:box-shadow .2s,background .2s}
-#go:hover,#go:focus-visible{background:#ef444422;box-shadow:0 0 26px #ef4444aa;animation:gotr .22s infinite;outline:none}
+#s-titre{padding:0;background:#000;min-height:100vh}.stage{position:relative;width:min(100%,calc(100vh*1.55),1600px);margin:0 auto}.stage .fond{display:block;width:100%;height:auto}
+#go{position:absolute;left:30.8%;top:78.6%;width:38.8%;height:13%;background:none;border:0;padding:0;cursor:pointer;border-radius:14px;transition:box-shadow .2s,background .2s}
+#go:hover,#go:focus-visible{background:#ef444422;box-shadow:0 0 28px #ef4444aa;animation:gotr .22s infinite;outline:none}
 @keyframes gotr{0%{transform:translate(0,0)}25%{transform:translate(1px,-1px)}50%{transform:translate(-1px,1px)}75%{transform:translate(1px,1px)}100%{transform:translate(0,0)}}
 @media (prefers-reduced-motion:reduce){#go:hover{animation:none}}
-@media (max-width:700px){.stage{width:100%}.o-t{position:static;width:auto;height:auto;padding:14px 16px;background:#000}.o1{font-size:1rem}.o2{font-size:.95rem}.o3{font-size:.85rem}}
 .btn.g{background:linear-gradient(#a37d1c,#6b4f0d);box-shadow:0 0 22px #f4c95d44}
 .wrap{max-width:1100px;margin:0 auto;display:grid;gap:12px;grid-template-columns:1fr}
 @media(min-width:900px){.wrap{grid-template-columns:1.7fr 1fr}}
@@ -142,10 +139,10 @@ h1.t span i{background:linear-gradient(#e0323d 0 40%,#a3121b 75%,#4a050a 100%);-
 <div class="top"><a href="../3eme.html">← 3ème</a><button id="mute" type="button">🔊 Son</button><button id="skip" type="button" hidden>⏭ Passer</button></div>
 
 <section class="screen on" id="s-titre"><div class="stage">
- <img class="fond" src="img/manoir-ouverture.jpg" alt="Meurtre au manoir Giro. GiroMaths présente, escape game 3ème. Une nuit de Noël. Une disparition. Six salles. Un seul coupable.">
- <div class="o-t"><p class="o1"><b>Réveillon de Noël, minuit moins le quart.</b> Le manoir Giro est coupé du monde par la neige, et le Père Noël a disparu…</p><p class="o2">ESCAPE GAME INDIVIDUEL</p><p class="o3">Chaque élève a ses propres nombres, et même son propre coupable : inutile de se passer les réponses ! Brouillon et calculatrice autorisés, son conseillé, lumières tamisées. Les maths des séquences 1 à 6 te donneront les indices.</p><span id="ecode" hidden></span><form id="pform" style="display:none;margin-top:8px;font-size:.8rem;color:var(--mut)">Corrigé prof, code élève : <input id="pin" size="6"> <button class="btn" style="padding:3px 10px;font-size:.8rem">Voir</button></form></div>
- <button id="go" type="button" aria-label="Oser entrer ?"></button>
-</div></section>
+ <img class="fond" src="img/manoir-ouverture.jpg" alt="Meurtre au manoir Giro. Une nuit de Noël. Une disparition. Six suspects. Un seul coupable. Réveillon de Noël, minuit moins le quart. Le manoir Giro est coupé du monde par la neige, et le Père Noël a disparu. Escape game individuel : chaque élève a ses propres nombres, et même son propre coupable. Brouillon et calculatrice autorisés, son conseillé, lumières tamisées. Les maths des séquences 1 à 6 te donneront les indices.">
+ <span id="ecode" hidden></span>
+ <button id="go" type="button" aria-label="Entrer dans le manoir"></button>
+</div><form id="pform" style="display:none;margin:8px auto;text-align:center;font-size:.8rem;color:var(--mut)">Corrigé prof, code élève : <input id="pin" size="6"> <button class="btn" style="padding:3px 10px;font-size:.8rem">Voir</button></form></section>
 
 <section class="screen" id="s-map">
  <div class="wrap">
@@ -312,7 +309,8 @@ $("#mute").onclick=()=>{muted=!muted;$("#mute").textContent=muted?"🔇 Son":"�
 let noel=false;
 (function(){const c=$("#snow"),x=c.getContext("2d");let F=[];function fit(){c.width=innerWidth;c.height=innerHeight;F=Array.from({length:160},()=>({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*2.2+.5,v:Math.random()*.9+.3,d:Math.random()*6}))}fit();addEventListener("resize",fit);
  (function loop(t){x.clearRect(0,0,c.width,c.height);x.fillStyle=noel?"#ffe9a8":"#fff";F.forEach(f=>{f.y+=f.v;f.x+=Math.sin(t/1500+f.d)*.4;if(f.y>c.height){f.y=-5;f.x=Math.random()*c.width}x.globalAlpha=.35+f.r/5;x.beginPath();x.arc(f.x,f.y,f.r,0,7);x.fill()});requestAnimationFrame(loop)})(0)})();
-async function eclair(){const f=$("#flash");for(const o of [.7,0,.5,0]){f.style.opacity=o;await wait(70)}fx.thunder()}
+async function eclair(){const f=$("#flash");f.style.transition="none";f.style.opacity=.75;void f.offsetWidth;f.style.transition="opacity .5s ease-out";f.style.opacity=0;await wait(500+Math.random()*900);fx.thunder()}
+(function orage(first){setTimeout(()=>{if(!document.hidden&&!window.fini&&!document.body.classList.contains("cine")&&(document.body.classList.contains("tt")||started))eclair();orage()},first?7e3+Math.random()*6e3:(document.body.classList.contains("tt")?9e3+Math.random()*12e3:45e3+Math.random()*5e4))})(true);
 setInterval(()=>{if(!noel&&started&&Math.random()<.35)eclair()},14000);
 setInterval(()=>{if(!noel&&started&&Math.random()<.3)fx.creak()},9000);
 
