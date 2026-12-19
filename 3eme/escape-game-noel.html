@@ -15,6 +15,7 @@ canvas#snow{position:fixed;inset:0;width:100%;height:100%;z-index:3;pointer-even
 .sub:not(:empty){background:#0b0707eb;padding:14px 22px;border-radius:14px;box-shadow:0 6px 30px #000b}.sub b{color:#f4c95d!important}body.cine .sub{bottom:auto;top:45%;transform:translate(-50%,-50%)}body.cine #s-map{opacity:.3;filter:blur(3px)}
 .sub{position:fixed;left:50%;bottom:13vh;transform:translateX(-50%);z-index:61;max-width:min(840px,92vw);text-align:center;font:italic 600 clamp(1rem,2.5vw,1.4rem)/1.35 Georgia,serif;text-shadow:0 2px 8px #000;pointer-events:none}
 .sub b{color:var(--red);font-style:normal}
+#tfix{position:fixed;top:8px;left:10px;z-index:80;background:#0b0707e6;border:1px solid #c9a24d77;border-radius:4px;padding:3px 10px;font:700 15px ui-monospace,monospace;color:#f3e6c4}#tfix.late{color:#f87171}#tfix b{color:#f87171;margin-left:8px;opacity:0;transition:opacity .4s}#tfix b.on{opacity:1}@media print{#tfix{display:none}}
 .top{position:fixed;top:8px;right:10px;z-index:70;display:flex;gap:6px}
 .top button,.top a{background:#000a;color:#fff;border:1px solid #fff5;border-radius:10px;padding:4px 10px;font:600 13px system-ui;cursor:pointer;text-decoration:none}
 .screen{display:none;position:relative;z-index:5;min-height:100vh;padding:14px 12px 50px}.screen.on{display:block;animation:fade 1s}
@@ -111,6 +112,7 @@ h1.t span{color:var(--red)}
 <body>
 <canvas id="snow"></canvas><div id="flash"></div><div class="vig"></div>
 <div class="bar t"></div><div class="bar b"></div><div class="sub" id="sub" aria-live="polite"></div>
+<div id="tfix" hidden>🕯 <span id="tf">45:00</span><b id="tpen">−1 min</b></div>
 <div class="top"><a href="../3eme.html">← 3ème</a><button id="mute" type="button">🔊 Son</button><button id="skip" type="button" hidden>⏭ Passer</button></div>
 
 <section class="screen on" id="s-titre"><div class="center">
@@ -329,8 +331,9 @@ async function lancer(){ac();startAmbience();started=true;$("#s-titre").classLis
  if(window.speechSynthesis)speechSynthesis.cancel();dire("");$("#skip").hidden=true;document.body.classList.remove("cine");debut=Date.now();setInterval(tickClock,1000);
 }
 $("#go").onclick=lancer;$("#skip").onclick=()=>{skipI=true};
+function penalite(){debut-=60000;const b=$("#tpen");b.classList.add("on");clearTimeout(b._t);b._t=setTimeout(()=>b.classList.remove("on"),2500);tickClock()}
 function tickClock(){const s=45*60-(((Date.now()-debut)/1000)|0),a=Math.abs(s),c=$("#clock");
- c.textContent=(s<0?"+":"")+String(a/60|0).padStart(2,"0")+":"+String(a%60).padStart(2,"0");if(s<=0&&!c.classList.contains("late")){c.classList.add("late");dire("<b>Minuit a sonné.</b> Le Père Noël compte sur vous, continuez…");fx.bell();eclair();setTimeout(()=>dire(""),6000)}}
+ c.textContent=(s<0?"+":"")+String(a/60|0).padStart(2,"0")+":"+String(a%60).padStart(2,"0");$("#tf").textContent=c.textContent;$("#tfix").classList.toggle("late",s<=0);$("#tfix").hidden=!!window.fini;if(s<=0&&!c.classList.contains("late")){c.classList.add("late");dire("<b>Minuit a sonné.</b> Le Père Noël compte sur vous, continuez…");fx.bell();eclair();setTimeout(()=>dire(""),6000)}}
 
 /* --- une salle --- */
 const norm=s=>s.trim().toLowerCase().replace(/\s+/g,"").replace(",",".").replace("−","-").replace(/(cm|min)$/,"");
@@ -351,7 +354,7 @@ function ouvrir(i){if(!debut)return;cur=i;const R=ROOMS[i];fx.creak();
 let closing=false;
 $("#mback").onclick=()=>fermer();addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#finm").classList.contains("on"))fermer()});
 function fermer(){if(closing||!$("#modal").classList.contains("on"))return;closing=true;const d=$("#drw");if(d){d.classList.add("c");d.classList.remove("o");fx.creakDoor(true)}setTimeout(()=>{$("#modal").classList.remove("on");closing=false},d?950:0)}
-function indice(k,b){if(b.dataset.arm!=="1"){b.dataset.arm="1";b.dataset.lab=b.innerHTML;b.innerHTML="⚠ Confirmer (−1 min) ?";clearTimeout(b._t);b._t=setTimeout(()=>{b.dataset.arm="";b.innerHTML=b.dataset.lab},4000);return}clearTimeout(b._t);b.dataset.arm="";b.innerHTML=b.dataset.lab;const S=ROOMS[cur].steps[k],n=b.dataset.n|0;if(n>=S.h.length)return;b.dataset.n=n+1;nbInd++;debut-=60000;$("#hn"+k).innerHTML+=`<p>💡 ${S.h[n]}</p>`}
+function indice(k,b){if(b.dataset.arm!=="1"){b.dataset.arm="1";b.dataset.lab=b.innerHTML;b.innerHTML="⚠ Confirmer (−1 min) ?";clearTimeout(b._t);b._t=setTimeout(()=>{b.dataset.arm="";b.innerHTML=b.dataset.lab},4000);return}clearTimeout(b._t);b.dataset.arm="";b.innerHTML=b.dataset.lab;const S=ROOMS[cur].steps[k],n=b.dataset.n|0;if(n>=S.h.length)return;b.dataset.n=n+1;nbInd++;$("#hn"+k).innerHTML+=`<p>💡 ${S.h[n]}</p>`;penalite()}
 async function verif(k){
  const R=ROOMS[cur],S=R.steps[k],inp=$("#in"+k),fb=$("#fb"+k),v=val(inp.value);
  if(Math.abs(v-S.ans)<1e-9){fx.ok();fb.className="fb ok";fb.textContent="✔ Le cadenas cède.";inp.disabled=true;$("#st"+k).classList.add("done");
@@ -359,7 +362,7 @@ async function verif(k){
   if(nx){nx.classList.remove("lock");$("#in"+(k+1)).focus()}
   else{solved[cur]=true;fx.click();addClue(cur);carnet();fb.innerHTML="🔓 Un indice est ajouté à ton carnet !";await wait(1800);fermer();await transition("Salle "+(cur+1)+" résolue","Indice : "+ROOMS[cur].clue);
    if(cur==5||solved.every(Boolean))dire("<b>Tout est dans le carnet.</b> Il est temps de désigner le coupable.");else dire("Un indice de plus… <b>mais la nuit n'est pas finie.</b>");setTimeout(()=>dire(""),5000)}
- }else{fx.ko();fb.className="fb ko";fb.textContent=isNaN(v)?"Écris un nombre (ex. 12 ou 2,5).":"✘ Rien ne bouge… vérifie ton calcul.";const p=inp.closest(".step");p.classList.remove("shake");void p.offsetWidth;p.classList.add("shake")}
+ }else{fx.ko();fb.className="fb ko";if(isNaN(v))fb.textContent="Écris un nombre (ex. 12 ou 2,5).";else{penalite();fb.textContent="✘ Rien ne bouge… vérifie ton calcul. (−1 min)"}const p=inp.closest(".step");p.classList.remove("shake");void p.offsetWidth;p.classList.add("shake")}
 }
 
 
@@ -395,14 +398,14 @@ function epreuve(){return new Promise(res=>{const M=$("#finm"),kp=$("#fkp");$("#
  ins.forEach((el,i)=>{el.oninput=()=>{el.value=el.value.replace(/\D/g,"");if(el.value&&ins[i+1])ins[i+1].focus()};el.onkeydown=e=>{if(e.key==="Backspace"&&!el.value&&ins[i-1])ins[i-1].focus();if(e.key==="Enter")$("#fgo").click()}});
  $("#fgo").onclick=async()=>{const v=ins.map(x=>x.value).join(""),fb=$("#ffb");
   if(v===CODE){fx.ok();fb.className="fb ok";fb.textContent="✔ Le coffre s'ouvre dans un grincement…";await wait(1800);M.classList.remove("on");res()}
-  else{fx.ko();fb.className="fb ko";fb.textContent="✘ Le coffre reste clos. Relis chaque message du carnet, un chiffre à la fois.";kp.classList.remove("shake");void kp.offsetWidth;kp.classList.add("shake")}}})}
+  else{fx.ko();penalite();fb.className="fb ko";fb.textContent="✘ Le coffre reste clos (−1 min). Relis chaque message du carnet, un chiffre à la fois.";kp.classList.remove("shake");void kp.offsetWidth;kp.classList.add("shake")}}})}
 $("#acc").onclick=()=>{for(const k of "swl")$("#a-"+k).innerHTML=CARDS[k].map((n,j)=>`<option value="${j}">${n}</option>`).join("");$("#afb").textContent="";$("#accm").classList.add("on")};
 $("#acx").onclick=()=>$("#accm").classList.remove("on");
 $("#ago").onclick=async()=>{
  const g={s:+$("#a-s").value,w:+$("#a-w").value,l:+$("#a-l").value};
  const ok=["s","w","l"].filter(k=>g[k]===WHO[k]).length;
- if(ok<3){fx.ko();eclair();$("#afb").className="fb ko";$("#afb").textContent=`✘ ${ok} élément${ok>1?"s":""} sur 3 exact${ok>1?"s":""}. Relis ton carnet : il ne doit rester qu'une carte non barrée par catégorie.`;return}
- $("#accm").classList.remove("on");await epreuve();const s=((Date.now()-debut)/1000)|0,m=s/60|0;
+ if(ok<3){fx.ko();penalite();eclair();$("#afb").className="fb ko";$("#afb").textContent=`✘ ${ok} élément${ok>1?"s":""} sur 3 exact${ok>1?"s":""}. Relis ton carnet : il ne doit rester qu'une carte non barrée par catégorie.`;return}
+ $("#accm").classList.remove("on");await epreuve();window.fini=true;$("#tfix").hidden=true;const s=((Date.now()-debut)/1000)|0,m=s/60|0;
  const R=$("#reveal");R.classList.add("on");const T=$("#revtx");
  T.innerHTML="<p>Le silence tombe sur le manoir…</p>";fx.creak();await wait(3000);
  const WN=["la guirlande électrique","le casse-noisettes","la canne en sucre d'orge","le pique de houx"],PL=["à la cave","au grenier","à l'orangerie","au grand salon"],PR=["Elle","Il","Il","Elle"];

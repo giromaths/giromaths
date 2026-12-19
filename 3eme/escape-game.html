@@ -15,6 +15,7 @@ canvas#rain{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.55}
 .bar{position:fixed;left:0;right:0;height:0;background:#000;z-index:60;transition:height 1s}.bar.t{top:0}.bar.b{bottom:0}body.cine .bar{height:11vh}
 .sub{position:fixed;left:50%;bottom:13vh;transform:translateX(-50%);z-index:61;max-width:min(840px,92vw);text-align:center;font:600 clamp(.95rem,2.4vw,1.25rem)/1.4 ui-monospace,Menlo,monospace;color:#e6fdff;text-shadow:0 0 10px #22d3ee88;pointer-events:none}
 .sub b{color:var(--lime)}
+#tfix{position:fixed;top:8px;left:10px;z-index:80;background:#031a22e6;border:1px solid #22d3ee77;border-radius:4px;padding:3px 10px;font:700 15px ui-monospace,monospace;color:#e6fdff}#tfix b{color:#f87171;margin-left:8px;opacity:0;transition:opacity .4s}#tfix b.on{opacity:1}@media print{#tfix{display:none}}
 .topbtns{position:fixed;top:8px;right:10px;z-index:70;display:flex;gap:6px}
 .topbtns button,.topbtns a{background:#031a22cc;color:var(--c);border:1px solid #22d3ee77;border-radius:4px;padding:4px 10px;font:600 12px ui-monospace,monospace;cursor:pointer;text-decoration:none}
 .screen{display:none;position:relative;z-index:5;min-height:100vh;padding:14px 12px 50px}.screen.on{display:block;animation:fade 1s}
@@ -100,6 +101,7 @@ table.t{border-collapse:collapse;margin:8px auto}table.t th,table.t td{border:1p
 <body>
 <canvas id="rain"></canvas><div class="scan"></div>
 <div class="bar t"></div><div class="bar b"></div><div class="sub" id="sub" aria-live="polite"></div>
+<div id="tfix" hidden>⏱ <span id="tf">00:00</span><b id="tpen">−1 min</b></div>
 <div class="topbtns"><a href="../3eme.html">← 3ème</a><button id="planb" type="button">▦ Plan</button><button id="mute" type="button">🔊 Son</button><button id="skip" type="button" hidden>⏭ Passer</button></div>
 
 <section class="screen on" id="s-titre"><div class="center">
@@ -293,7 +295,8 @@ const val=s=>{s=norm(s);return /^-?\d+(\.\d+)?$/.test(s)?Number(s):NaN};
 function drawCode(){$("#code").innerHTML=Array.from({length:6},(_,i)=>`<div class="dg ${i<order.length?"on":i===order.length?"cur":""}">${i<order.length?order[i]:"▮"}</div>`).join("")}
 let clkA=0,clkT=0,clkOn=false;
 function clkLoop(t){if(!clkOn)return;const e=(Date.now()-debut)/1000,dt=Math.min(.1,(t-clkT)/1000||0);clkT=t;clkA+=dt*6*(1+e/240);$("#mh").setAttribute("transform","rotate("+clkA+" 32 32)");$("#hh").setAttribute("transform","rotate("+clkA/12+" 32 32)");$("#clk").style.filter=e>300?"drop-shadow(0 0 "+Math.min(8,(e-300)/60)+"px #ff4d6d)":"";requestAnimationFrame(clkLoop)}
-function tick(){const s=((Date.now()-debut)/1000)|0;const af=$("#airf");if(af){const q=Math.min(97,8+s/30);af.style.width=q+"%";af.style.backgroundPosition=(q>70?"-120px":q>40?"-60px":"0")+" 0";$("#airt").textContent="CO₂ "+(0.04+q*.06).toFixed(2).replace(".",",")+" %"}$("#timer").textContent=String(s/60|0).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
+function tick(){const s=((Date.now()-debut)/1000)|0;const af=$("#airf");if(af){const q=Math.min(97,8+s/30);af.style.width=q+"%";af.style.backgroundPosition=(q>70?"-120px":q>40?"-60px":"0")+" 0";$("#airt").textContent="CO₂ "+(0.04+q*.06).toFixed(2).replace(".",",")+" %"}const hms=String(s/60|0).padStart(2,"0")+":"+String(s%60).padStart(2,"0");$("#timer").textContent=hms;$("#tf").textContent=hms;$("#tfix").hidden=false}
+function penalite(){debut-=60000;const b=$("#tpen");b.classList.add("on");clearTimeout(b._t);b._t=setTimeout(()=>b.classList.remove("on"),2500);tick()}
 function motif(i,c){
  const M=[
   `<g fill="none" stroke="${c}" stroke-width="1.5"><circle cx="200" cy="75" r="60"/><circle cx="200" cy="75" r="40" stroke-dasharray="4 5"/><path d="M200,75L260,75A60,60 0 0 0 242,32Z" fill="${c}" fill-opacity=".35" stroke="none"><animateTransform attributeName="transform" type="rotate" values="0 200 75;360 200 75" dur="4s" repeatCount="indefinite"/></path><circle cx="226" cy="55" r="4" fill="#ff4d6d" stroke="none"><animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/></circle></g><text x="40" y="70" fill="${c}" font-size="12" font-family="monospace">SAS 1 · DÉCONTAMINATION</text><text x="40" y="90" fill="${c}" opacity=".6" font-size="11" font-family="monospace">AB² + BC² = AC²</text>`,
@@ -323,7 +326,7 @@ async function ouvrirSalle(i){
  $("#panel").querySelectorAll("input").forEach((inp,k)=>inp.addEventListener("keydown",e=>{if(e.key==="Enter")verifier(k)}));
  $("#panel").querySelectorAll("button[data-h]").forEach(b=>b.onclick=()=>indice(+b.dataset.h,b));
  clearInterval(tm);tm=setInterval(tick,1000);if(!clkOn){clkOn=true;clkT=performance.now();requestAnimationFrame(clkLoop)}window.scrollTo(0,0)}
-function indice(k,b){if(b.dataset.arm!=="1"){b.dataset.arm="1";b.dataset.lab=b.innerHTML;b.innerHTML="⚠ Confirmer (−1 min) ?";clearTimeout(b._t);b._t=setTimeout(()=>{b.dataset.arm="";b.innerHTML=b.dataset.lab},4000);return}clearTimeout(b._t);b.dataset.arm="";b.innerHTML=b.dataset.lab;const R=ROOMS[salle].steps[k],n=b.dataset.n|0;if(n>=R.h.length)return;b.dataset.n=n+1;nbIndices++;debut-=60000;$("#hn"+k).innerHTML+=`<p>▸ ${R.h[n]}</p>`;tick()}
+function indice(k,b){if(b.dataset.arm!=="1"){b.dataset.arm="1";b.dataset.lab=b.innerHTML;b.innerHTML="⚠ Confirmer (−1 min) ?";clearTimeout(b._t);b._t=setTimeout(()=>{b.dataset.arm="";b.innerHTML=b.dataset.lab},4000);return}clearTimeout(b._t);b.dataset.arm="";b.innerHTML=b.dataset.lab;const R=ROOMS[salle].steps[k],n=b.dataset.n|0;if(n>=R.h.length)return;b.dataset.n=n+1;nbIndices++;$("#hn"+k).innerHTML+=`<p>▸ ${R.h[n]}</p>`;penalite()}
 function verifier(k){
  const R=ROOMS[salle].steps[k],inp=$("#in"+k),fb=$("#fb"+k),v=val(inp.value);
  if(Math.abs(v-R.ans)<1e-9){fx.ok();fb.className="fb ok";fb.textContent="✔ Verrou libéré.";inp.disabled=true;$("#st"+k).classList.add("done");
@@ -331,7 +334,7 @@ function verifier(k){
   if(nx){nx.classList.remove("lock");$("#in"+(k+1)).focus()}
   else{digits[salle]=R.ans;order.push(R.ans);drawCode();fb.innerHTML=`✔ Cadenas ouvert : chiffre <b style="color:var(--lime);font-size:1.3em">${R.ans}</b>. Note-le !`;
    setTimeout(async()=>{await transition("Sas "+(salle+1)+" validé · chiffre "+R.ans,salle<5?"Ouverture du sas suivant…":"Dernier sas : le code principal.");salle<5?ouvrirSalle(salle+1):finale()},2200)}
- }else{fx.ko();fb.className="fb ko";fb.textContent=isNaN(v)?"Entrée invalide : écris un nombre (ex. 12 ou 2,5).":"✘ Accès refusé. Vérifie ton calcul.";const p=inp.closest(".step");p.classList.remove("shake");void p.offsetWidth;p.classList.add("shake")}}
+ }else{fx.ko();fb.className="fb ko";if(isNaN(v))fb.textContent="Entrée invalide : écris un nombre (ex. 12 ou 2,5).";else{penalite();fb.textContent="✘ Accès refusé. Vérifie ton calcul. (−1 min)"}const p=inp.closest(".step");p.classList.remove("shake");void p.offsetWidth;p.classList.add("shake")}}
 
 /* ---- transition : sas qui s'ouvre + radar ---- */
 async function transition(big,sub){const t=$("#trans");t.innerHTML=`<svg viewBox="0 0 150 150"><circle cx="75" cy="75" r="68" fill="none" stroke="#22d3ee" stroke-width="3"/><circle cx="75" cy="75" r="44" fill="none" stroke="#22d3ee" stroke-opacity=".5"/><g class="sw"><path d="M75,75L143,75A68,68 0 0 0 123,27Z" fill="#22d3ee" fill-opacity=".4"/></g><path class="ck" d="M48 78l20 20 36-44" fill="none" stroke="#a3e635" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="big">${big}</div><div class="tt">${sub}</div>`;t.classList.remove("on");void t.offsetWidth;t.classList.add("on");fx.door();fx.door(1.2);await wait(3300);t.classList.remove("on")}
@@ -346,7 +349,7 @@ function buildPlan(){const R=[[28,112,165,116],[200,112,150,116],[358,112,150,11
 $("#planb").onclick=()=>{ac();buildPlan();$("#planm").classList.add("on")};$("#plx").onclick=()=>$("#planm").classList.remove("on");
 
 /* ---- épreuve finale : le code à partir des six chiffres ---- */
-function finale(){clearInterval(tm);clkOn=false;$("#s-salle").classList.remove("on");$("#s-final").classList.add("on");dire("");
+function finale(){clearInterval(tm);$("#tfix").hidden=true;clkOn=false;$("#s-salle").classList.remove("on");$("#s-final").classList.add("on");dire("");
  $("#fdig").textContent=order.join(" · ");$("#cl").innerHTML=CL.list.map(t=>`<li>${t}</li>`).join("");
  $("#kp").innerHTML=Array.from({length:6},(_,i)=>`<input maxlength="1" inputmode="numeric" aria-label="Chiffre ${i+1}">`).join("");
  const ins=[...document.querySelectorAll("#kp input")];
@@ -356,7 +359,7 @@ function finale(){clearInterval(tm);clkOn=false;$("#s-salle").classList.remove("
   if(v===CODE){$("#kgo").disabled=true;fx.win();$("#kfb").className="fb ok";$("#kfb").textContent="✔ Code accepté. Ouverture du sas principal…";$("#sas").classList.add("open");dire("<b>Accès autorisé.</b> Le sas principal s'ouvre.");await wait(3800);
    const s=((Date.now()-debut)/1000)|0;$("#s-final").classList.remove("on");$("#s-fin").classList.add("on");dire("");
    EG.recompense($("#cred"),{lab:true,sec:s,hints:nbIndices,tone});$("#cred").insertAdjacentHTML("beforeend",`<p style="font-size:.8rem;margin-top:26px">Un jeu GiroMaths · Énigmes et réalisation : GiroMaths · Images du sas, du laboratoire et du plan générées avec ChatGPT · Bruitages synthétisés dans ton navigateur · Musique : « The Backrooms Music » Vol. 14, Vol. 9 et Vol. 26 by Sascha Ende — ende.app, License: CC BY 4.0 (ende.app/standard-license)</p>`)}
-  else{fx.ko();$("#kfb").className="fb ko";$("#kfb").textContent="✘ Code incorrect. Relis les indices un par un.";const k=$("#kp");k.classList.remove("shake");void k.offsetWidth;k.classList.add("shake")}}}
+  else{fx.ko();penalite();$("#kfb").className="fb ko";$("#kfb").textContent="✘ Code incorrect (−1 min). Relis les indices un par un.";const k=$("#kp");k.classList.remove("shake");void k.offsetWidth;k.classList.add("shake")}}}
 $("#ecode").textContent=EG.code;if(EG.prof){document.body.classList.add("prof");$("#pform").style.display="block";$("#pform").onsubmit=e=>{e.preventDefault();location.search="?prof&e="+encodeURIComponent($("#pin").value)}}
 </script>
 </body>
