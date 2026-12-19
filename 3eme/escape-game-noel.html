@@ -32,6 +32,12 @@ h1.t span{color:var(--red)}
 .cta{margin-top:26px;opacity:0;animation:fade 1.5s 4.5s forwards}
 .btn{background:linear-gradient(#8f0d18,#5a0910);color:#fff;border:1px solid #ff6b6b66;border-radius:10px;padding:11px 24px;font:700 1.05rem Georgia,serif;cursor:pointer;box-shadow:0 0 22px #c1121f55}
 .btn:hover{filter:brightness(1.2)}.btn:disabled{opacity:.4;cursor:default}
+#go{background:#0000;border:1px solid #9b1c1ccc;border-radius:2px;padding:14px 38px;color:#c9b8a6;font:400 1.5rem "Chiller","Papyrus","Luminari","Palatino Linotype",Georgia,serif;letter-spacing:.22em;text-transform:uppercase;text-shadow:0 0 10px #b91c1c,0 0 26px #7f1d1d;box-shadow:0 0 26px #7f1d1d66,inset 0 0 22px #7f1d1d55;opacity:0;animation:goin 4s 1.2s ease-out forwards,gofl 5.3s 5.2s infinite}
+#go:hover{color:#fff;text-shadow:0 0 12px #ef4444,0 0 34px #b91c1c;animation:goin 0s forwards,gotr .22s infinite;filter:none}
+@keyframes goin{to{opacity:1}}
+@keyframes gofl{0%,100%{opacity:1}44%{opacity:1}46%{opacity:.55}48%{opacity:1}71%{opacity:.8}73%{opacity:1}}
+@keyframes gotr{0%{transform:translate(0,0)}25%{transform:translate(1px,-1px)}50%{transform:translate(-1px,1px)}75%{transform:translate(1px,1px)}100%{transform:translate(0,0)}}
+@media (prefers-reduced-motion:reduce){#go{animation:goin .1s forwards}#go:hover{animation:none}}
 .btn.g{background:linear-gradient(#a37d1c,#6b4f0d);box-shadow:0 0 22px #f4c95d44}
 .wrap{max-width:1100px;margin:0 auto;display:grid;gap:12px;grid-template-columns:1fr}
 @media(min-width:900px){.wrap{grid-template-columns:1.7fr 1fr}}
@@ -122,7 +128,7 @@ h1.t span{color:var(--red)}
  <h1 class="t">Meurtre<br>au manoir <span>Giro</span></h1>
  <div class="tag">Une nuit de Noël. Une disparition. Six salles. Un seul coupable.</div>
  <div class="cta"><div class="consigne"><p style="font-style:italic;color:#f1e6d0;font-size:1.05rem;margin:0 0 10px"><b>Réveillon de Noël, minuit moins le quart.</b> Le manoir Giro est coupé du monde par la neige, et le Père Noël a disparu…</p><p style="color:var(--gold);font-weight:700;margin:14px 0 2px">ESCAPE GAME INDIVIDUEL</p><p style="color:var(--mut);font-size:.85rem;max-width:480px;margin:0">Chaque élève a ses propres nombres, et même son propre coupable : inutile de se passer les réponses ! Brouillon et calculatrice autorisés, son conseillé, lumières tamisées. Les maths des séquences 1 à 6 te donneront les indices.</p><p style="font:700 .9rem Georgia,serif;color:var(--gold)">Code élève : <span id="ecode"></span></p><form id="pform" style="display:none;margin-top:6px;font-size:.8rem;color:var(--mut)">Corrigé prof, code élève : <input id="pin" size="6"> <button class="btn" style="padding:3px 10px;font-size:.8rem">Voir</button></form></div>
-</div><button class="btn" id="go" type="button">🕯 Entrer dans le manoir</button></div></section>
+</div><button class="btn" id="go" type="button">Entrer dans le manoir…</button></div></section>
 
 <section class="screen" id="s-map">
  <div class="wrap">
