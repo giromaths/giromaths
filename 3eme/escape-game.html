@@ -100,7 +100,7 @@ table.t{border-collapse:collapse;margin:8px auto}table.t th,table.t td{border:1p
 <body>
 <canvas id="rain"></canvas><div class="scan"></div>
 <div class="bar t"></div><div class="bar b"></div><div class="sub" id="sub" aria-live="polite"></div>
-<div class="topbtns"><a href="../3eme.html">← 3ème</a><button id="planb" type="button">▦ Plan</button><button id="mute" type="button">🔊 Son</button><button id="voix" type="button">🗣 Voix</button><button id="skip" type="button" hidden>⏭ Passer</button></div>
+<div class="topbtns"><a href="../3eme.html">← 3ème</a><button id="planb" type="button">▦ Plan</button><button id="mute" type="button">🔊 Son</button><button id="skip" type="button" hidden>⏭ Passer</button></div>
 
 <section class="screen on" id="s-titre"><div class="center">
  <div class="logo">GiroMaths · base de recherche · niveau 3ème</div>
@@ -255,7 +255,6 @@ function startTracks(){if(tracksOn)return;tracksOn=true;musicOn=false;playTrack(
 function startMusic(){if(musicOn||!ac())return;musicOn=true;musicTick()}
 function dire(h){$("#sub").innerHTML=h;if(voix&&window.speechSynthesis){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(h.replace(/<[^>]+>/g,""));u.lang="fr-FR";u.rate=1;u.pitch=.7;speechSynthesis.speak(u)}}
 $("#mute").onclick=()=>{muted=!muted;if(mus)mus.muted=muted;$("#mute").textContent=muted?"🔇 Son":"🔊 Son"};
-$("#voix").onclick=()=>{voix=!voix;$("#voix").style.borderColor=voix?"#a3e635":"";if(!voix&&window.speechSynthesis)speechSynthesis.cancel()};
 
 /* ---- pluie de chiffres ---- */
 (function(){const c=$("#rain"),x=c.getContext("2d");let cols=[];const G="0123456789π∑√x²=+−%";function fit(){c.width=innerWidth;c.height=innerHeight;cols=Array.from({length:Math.ceil(c.width/18)},()=>Math.random()*c.height/16)}fit();addEventListener("resize",fit);
