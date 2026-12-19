@@ -244,11 +244,13 @@ function musicTick(){if(!musicOn)return;const e=debut?(Date.now()-debut)/1000:0,
  step++;setTimeout(musicTick,dur*1000)}
 /* musique : film d'intro = musique synthétisée ; à partir du sas 1, trois morceaux de Sascha Ende (CC BY 4.0) en alternance avec fondus.
    Le Vol. 14 démarre à 47,4 s, sur le début du passage rythmé (100 bpm). */
-const TRACKS=[["audio/backrooms-14.mp3",47.4],["audio/backrooms-9.mp3",0],["audio/backrooms-26.mp3",0]];let mus=null,mi=0,tracksOn=false;
-function playTrack(){const [src,t0]=TRACKS[mi%TRACKS.length],a=new Audio(src),fin=mi===0?1:3;mus=a;a.volume=0;a.muted=muted;
+const TRACKS=[["audio/backrooms-14.mp3",47.4],["audio/backrooms-9.mp3",0],["audio/backrooms-26.mp3",0]];let mus=null,mi=0,tracksOn=false,AU=null;
+/* un seul élément audio, « débloqué » par le clic de départ (iOS/Safari refusent un play() lancé plus tard sans geste) */
+function unlockAudio(){if(AU)return;AU=new Audio();AU.muted=true;AU.src=TRACKS[0][0];AU.play().then(()=>AU.pause()).catch(()=>{})}
+function playTrack(){const [src,t0]=TRACKS[mi%TRACKS.length],a=AU||(AU=new Audio()),fin=mi===0?1:3;a.onerror=a.onloadedmetadata=a.ontimeupdate=a.onended=null;a.src=src;mus=a;a.volume=0;a.muted=muted;
  a.onloadedmetadata=()=>{if(mi===0&&t0)a.currentTime=t0};
  a.ontimeupdate=()=>{const d=a.duration||0,t=a.currentTime-(mi===0?t0:0);a.volume=Math.max(0,Math.min(1,t/fin,d?(d-a.currentTime)/3:1))*.6};
- a.onended=()=>{mi++;playTrack()};a.onerror=()=>{mus=null;musicOn=true;musicTick()};a.play().catch(()=>{})}
+ a.onended=()=>{mi++;playTrack()};a.onerror=()=>{mus=null;musicOn=true;musicTick()};a.play().catch(()=>{addEventListener("pointerdown",()=>a.play().catch(()=>{}),{once:true})})}
 function startTracks(){if(tracksOn)return;tracksOn=true;musicOn=false;playTrack()}
 function startMusic(){if(musicOn||!ac())return;musicOn=true;musicTick()}
 function dire(h){$("#sub").innerHTML=h;if(voix&&window.speechSynthesis){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(h.replace(/<[^>]+>/g,""));u.lang="fr-FR";u.rate=1;u.pitch=.7;speechSynthesis.speak(u)}}
@@ -278,7 +280,7 @@ function filmScene(i){
   `<circle cx="400" cy="225" r="260" fill="url(#fr)"><animate attributeName="opacity" values=".3;.8;.3" dur="2s" repeatCount="indefinite"/></circle>${Array.from({length:10},(_,k)=>`<circle cx="${60+k*76}" cy="440" r="${6+k%3*4}" fill="${C}" fill-opacity=".25"><animate attributeName="cy" values="450;-20" dur="${4+k%4}s" begin="${k*.3}s" repeatCount="indefinite"/></circle>`).join("")}<text x="400" y="250" fill="${R}" font-size="130" text-anchor="middle" font-family="monospace">45:00<animate attributeName="opacity" values="1;.4;1" dur="1s" repeatCount="indefinite"/></text><text x="400" y="120" fill="${C}" font-size="28" text-anchor="middle" font-family="monospace">SATURATION DE L'AIR</text><rect x="200" y="300" width="400" height="14" fill="#04202a" stroke="${C}"/><rect x="200" y="300" width="40" height="14" fill="${R}"><animate attributeName="width" values="40;400" dur="${fm/1000}s" fill="freeze"/></rect>`];
  return base+`<g transform="translate(48,42) scale(.88)">${scenes[i]}</g>`+`<rect width="800" height="450" fill="#000"><animate attributeName="opacity" values="1;0;0;1" keyTimes="0;.1;.92;1" dur="${fm}ms" fill="freeze"/></rect>`}
 let skipFilm=false;
-async function lancerFilm(){ac();startMusic();document.body.classList.add("cine");$("#s-titre").classList.remove("on");$("#film").classList.add("on");$("#skip").hidden=false;fx.alarm();await wait(900);
+async function lancerFilm(){ac();unlockAudio();startMusic();document.body.classList.add("cine");$("#s-titre").classList.remove("on");$("#film").classList.add("on");$("#skip").hidden=false;fx.alarm();await wait(900);
  for(let i=0;i<FILM.length&&!skipFilm;i++){$("#film").innerHTML=`<svg class="pan" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid meet">${filmScene(i)}</svg>`;dire(FILM[i][1]);if(i===2){for(let k=0;k<6;k++)setTimeout(()=>fx.door(),(k*1.1+.2)*1000);fx.alarm()}for(let t=0;t<FILM[i][0]&&!skipFilm;t+=100)await wait(100)}
  if(window.speechSynthesis)speechSynthesis.cancel();dire("");$("#skip").hidden=true;$("#film").classList.remove("on");
  await chapitre("Initialisation","Sas 1 sur 6","Le chronomètre démarre.",2400);document.body.classList.remove("cine");debut=Date.now();ouvrirSalle(0)}
