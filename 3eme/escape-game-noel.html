@@ -15,6 +15,8 @@ canvas#snow{position:fixed;inset:0;width:100%;height:100%;z-index:3;pointer-even
 .sub:not(:empty){background:#0b0707eb;padding:14px 22px;border-radius:14px;box-shadow:0 6px 30px #000b}.sub b{color:#f4c95d!important}body.cine .sub{bottom:auto;top:45%;transform:translate(-50%,-50%)}body.cine #s-map{opacity:.3;filter:blur(3px)}
 .sub{position:fixed;left:50%;bottom:13vh;transform:translateX(-50%);z-index:61;max-width:min(840px,92vw);text-align:center;font:italic 600 clamp(1rem,2.5vw,1.4rem)/1.35 Georgia,serif;text-shadow:0 2px 8px #000;pointer-events:none}
 .sub b{color:var(--red);font-style:normal}
+#scare{position:fixed;inset:0;z-index:75;pointer-events:none;display:none;background:radial-gradient(ellipse at center,#1a0a0acc 0%,#000 75%);align-items:center;justify-content:center}#scare.on{display:flex;animation:scare .45s ease-out}#scare svg{width:min(70vw,60vh);filter:blur(.6px) contrast(1.3)}#scare:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,#0000 0 3px,#0006 3px 4px)}@keyframes scare{0%{opacity:0;transform:scale(.9) translateX(-12px)}18%{opacity:.95;transform:scale(1.04) translateX(8px)}60%{opacity:.8;transform:scale(1.08)}100%{opacity:0;transform:scale(1.12)}}@media (prefers-reduced-motion:reduce){#scare{display:none!important}}
+#tfix{position:fixed;top:8px;left:10px;z-index:80;background:#0b0707e6;border:1px solid #c9a24d77;border-radius:4px;padding:3px 10px;font:700 15px ui-monospace,monospace;color:#f3e6c4}#tfix.late{color:#f87171}#tfix b{color:#f87171;margin-left:8px;opacity:0;transition:opacity .4s}#tfix b.on{opacity:1}@media print{#tfix{display:none}}
 .top{position:fixed;top:8px;right:10px;z-index:70;display:flex;gap:6px}
 .top button,.top a{background:#000a;color:#fff;border:1px solid #fff5;border-radius:10px;padding:4px 10px;font:600 13px system-ui;cursor:pointer;text-decoration:none}
 .screen{display:none;position:relative;z-index:5;min-height:100vh;padding:14px 12px 50px}.screen.on{display:block;animation:fade 1s}
@@ -30,6 +32,12 @@ h1.t span{color:var(--red)}
 .cta{margin-top:26px;opacity:0;animation:fade 1.5s 4.5s forwards}
 .btn{background:linear-gradient(#8f0d18,#5a0910);color:#fff;border:1px solid #ff6b6b66;border-radius:10px;padding:11px 24px;font:700 1.05rem Georgia,serif;cursor:pointer;box-shadow:0 0 22px #c1121f55}
 .btn:hover{filter:brightness(1.2)}.btn:disabled{opacity:.4;cursor:default}
+#go{background:#0000;border:1px solid #9b1c1ccc;border-radius:2px;padding:14px 38px;color:#c9b8a6;font:400 1.5rem "Chiller","Papyrus","Luminari","Palatino Linotype",Georgia,serif;letter-spacing:.22em;text-transform:uppercase;text-shadow:0 0 10px #b91c1c,0 0 26px #7f1d1d;box-shadow:0 0 26px #7f1d1d66,inset 0 0 22px #7f1d1d55;opacity:0;animation:goin 4s 1.2s ease-out forwards,gofl 5.3s 5.2s infinite}
+#go:hover{color:#fff;text-shadow:0 0 12px #ef4444,0 0 34px #b91c1c;animation:goin 0s forwards,gotr .22s infinite;filter:none}
+@keyframes goin{to{opacity:1}}
+@keyframes gofl{0%,100%{opacity:1}44%{opacity:1}46%{opacity:.55}48%{opacity:1}71%{opacity:.8}73%{opacity:1}}
+@keyframes gotr{0%{transform:translate(0,0)}25%{transform:translate(1px,-1px)}50%{transform:translate(-1px,1px)}75%{transform:translate(1px,1px)}100%{transform:translate(0,0)}}
+@media (prefers-reduced-motion:reduce){#go{animation:goin .1s forwards}#go:hover{animation:none}}
 .btn.g{background:linear-gradient(#a37d1c,#6b4f0d);box-shadow:0 0 22px #f4c95d44}
 .wrap{max-width:1100px;margin:0 auto;display:grid;gap:12px;grid-template-columns:1fr}
 @media(min-width:900px){.wrap{grid-template-columns:1.7fr 1fr}}
@@ -111,6 +119,8 @@ h1.t span{color:var(--red)}
 <body>
 <canvas id="snow"></canvas><div id="flash"></div><div class="vig"></div>
 <div class="bar t"></div><div class="bar b"></div><div class="sub" id="sub" aria-live="polite"></div>
+<div id="scare" aria-hidden="true"><svg viewBox="0 0 200 240"><path d="M100 10c-48 0-78 36-78 90v120l20-14 19 14 19-14 20 14 20-14 19 14 19-14 20 14V100c0-54-30-90-78-90z" fill="#e9e4da"/><ellipse cx="68" cy="95" rx="17" ry="26" fill="#000"/><ellipse cx="132" cy="95" rx="17" ry="26" fill="#000"/><ellipse cx="100" cy="165" rx="20" ry="34" fill="#000"/></svg></div>
+<div id="tfix" hidden>🕯 <span id="tf">45:00</span><b id="tpen">−1 min</b></div>
 <div class="top"><a href="../3eme.html">← 3ème</a><button id="mute" type="button">🔊 Son</button><button id="skip" type="button" hidden>⏭ Passer</button></div>
 
 <section class="screen on" id="s-titre"><div class="center">
@@ -118,7 +128,7 @@ h1.t span{color:var(--red)}
  <h1 class="t">Meurtre<br>au manoir <span>Giro</span></h1>
  <div class="tag">Une nuit de Noël. Une disparition. Six salles. Un seul coupable.</div>
  <div class="cta"><div class="consigne"><p style="font-style:italic;color:#f1e6d0;font-size:1.05rem;margin:0 0 10px"><b>Réveillon de Noël, minuit moins le quart.</b> Le manoir Giro est coupé du monde par la neige, et le Père Noël a disparu…</p><p style="color:var(--gold);font-weight:700;margin:14px 0 2px">ESCAPE GAME INDIVIDUEL</p><p style="color:var(--mut);font-size:.85rem;max-width:480px;margin:0">Chaque élève a ses propres nombres, et même son propre coupable : inutile de se passer les réponses ! Brouillon et calculatrice autorisés, son conseillé, lumières tamisées. Les maths des séquences 1 à 6 te donneront les indices.</p><p style="font:700 .9rem Georgia,serif;color:var(--gold)">Code élève : <span id="ecode"></span></p><form id="pform" style="display:none;margin-top:6px;font-size:.8rem;color:var(--mut)">Corrigé prof, code élève : <input id="pin" size="6"> <button class="btn" style="padding:3px 10px;font-size:.8rem">Voir</button></form></div>
-</div><button class="btn" id="go" type="button">🕯 Entrer dans le manoir</button></div></section>
+</div><button class="btn" id="go" type="button">Entrer dans le manoir…</button></div></section>
 
 <section class="screen" id="s-map">
  <div class="wrap">
@@ -266,11 +276,20 @@ const fx={ok(){noise(.05,.5,5000);tone(2300,.07,"square",.05);noise(.05,.5,5000)
  bell(){[1318,1760,1568,1046].forEach((f,i)=>tone(f,1.4,"sine",.1,i*.3))},click(){noise(.04,.5,4000);tone(1900,.04,"square",.04)}};
 function startAmbience(){const a=ac();if(!a||drone)return;const g=a.createGain();g.gain.value=muted?0:.05;const f=a.createBiquadFilter();f.type="lowpass";f.frequency.value=300;[49,49.5,73.4,98.6].forEach(fr=>{const o=a.createOscillator();o.type="sawtooth";o.frequency.value=fr;o.connect(f);o.start()});f.connect(g).connect(a.destination);drone=g;
  let mi=0;const MEL=[587,698,880,784,698,659,587,523,466,523,587,0,587,698,880,1047,988,880,784,0,698,659,587,0];
- setInterval(()=>{if(muted||!debut)return;const f=MEL[mi++%MEL.length];if(!f)return;const prog=Math.min(1,(Date.now()-debut)/(45*60e3)),d=1.006;
+ setInterval(()=>{if(muted||!debut||AU)return;const f=MEL[mi++%MEL.length];if(!f)return;const prog=Math.min(1,(Date.now()-debut)/(45*60e3)),d=1.006;
   tone(f,1.3,"triangle",.045);tone(f*2*d,.7,"sine",.016);tone(f,1.3,"triangle",.018,.42);tone(f*d,.9,"sine",.01,.84);if(prog>.66&&mi%6===0)tone(f*1.0595,1.2,"triangle",.02,.1)},520);
- let n=0;beat=setInterval(()=>{if(muted||!debut)return;const prog=Math.min(1,(Date.now()-debut)/(45*60e3));const p=Math.max(500,1100-600*prog);tone(55,.18,"sine",.09+.1*prog);tone(50,.2,"sine",.06+.08*prog,.22)},1100)}
+ let n=0;beat=setInterval(()=>{if(muted||!debut||AU)return;const prog=Math.min(1,(Date.now()-debut)/(45*60e3));const p=Math.max(500,1100-600*prog);tone(55,.18,"sine",.09+.1*prog);tone(50,.2,"sine",.06+.08*prog,.22)},1100)}
+/* musique : intro = « Halloween Horror », jeu = « Horror Music » puis « Horror Suspense Tune » en alternance, révélation = « Crimson Sleigh » ; un seul élément audio débloqué par le clic de départ */
+const MX={intro:"audio/manoir-intro.mp3",jeu:["audio/manoir-horreur.mp3","audio/manoir-ambiance.mp3","audio/manoir-suspense.mp3"],fin:"audio/manoir-traineau.mp3"};let AU=null,mxi=0,mxMode="";
+function mxUnlock(){if(AU)return;AU=new Audio();AU.muted=true;AU.src=MX.intro;AU.play().then(()=>AU.pause()).catch(()=>{})}
+function mxPlay(src,loop,next){const a=AU||(AU=new Audio());a.onerror=a.ontimeupdate=a.onended=null;a.src=src;a.loop=!!loop;a.volume=0;a.muted=muted;
+ a.ontimeupdate=()=>{const d=a.duration||0,t=a.currentTime;a.volume=Math.max(0,Math.min(1,t/2,loop||!d?1:(d-t)/3))*.6};
+ a.onended=()=>{if(next)next()};a.play().catch(()=>{addEventListener("pointerdown",()=>a.play().catch(()=>{}),{once:true})})}
+function mxIntro(){mxMode="intro";mxPlay(MX.intro)}
+function mxJeu(){mxMode="jeu";const f=()=>{if(mxMode==="jeu")mxPlay(MX.jeu[mxi++%MX.jeu.length],false,f)};f()}
+function mxFin(){mxMode="fin";mxPlay(MX.fin,true)}
 function dire(h){$("#sub").innerHTML=h;if(voix&&window.speechSynthesis){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(h.replace(/<[^>]+>/g,""));u.lang="fr-FR";u.rate=.9;u.pitch=.8;speechSynthesis.speak(u)}}
-$("#mute").onclick=()=>{muted=!muted;$("#mute").textContent=muted?"🔇 Son":"🔊 Son";if(drone)drone.gain.value=muted?0:.05};
+$("#mute").onclick=()=>{muted=!muted;$("#mute").textContent=muted?"🔇 Son":"🔊 Son";if(drone)drone.gain.value=muted?0:.05;if(AU)AU.muted=muted};
 
 /* --- neige + éclairs --- */
 let noel=false;
@@ -323,14 +342,17 @@ function addClue(i){const li=document.createElement("li");li.className="new";li.
 
 /* --- film d'intro --- */
 let skipI=false;
-async function lancer(){ac();startAmbience();started=true;$("#s-titre").classList.remove("on");$("#s-map").classList.add("on");buildMap();carnet();
+async function lancer(){ac();mxUnlock();mxIntro();started=true;$("#s-titre").classList.remove("on");$("#s-map").classList.add("on");buildMap();carnet();
  document.body.classList.add("cine");$("#skip").hidden=false;await wait(1500);eclair();await wait(1800);
  for(let i=0;i<INTRO.length&&!skipI;i++){dire(INTRO[i][1]);if(i==1)fx.creak();for(let t=0;t<INTRO[i][0]&&!skipI;t+=100)await wait(100)}
- if(window.speechSynthesis)speechSynthesis.cancel();dire("");$("#skip").hidden=true;document.body.classList.remove("cine");debut=Date.now();setInterval(tickClock,1000);
+ if(window.speechSynthesis)speechSynthesis.cancel();dire("");$("#skip").hidden=true;document.body.classList.remove("cine");debut=Date.now();setInterval(tickClock,1000);if(drone)drone.gain.value=0;mxJeu();peurPlan();
 }
 $("#go").onclick=lancer;$("#skip").onclick=()=>{skipI=true};
+function peur(){const e=$("#scare");if(!e||window.fini)return;e.classList.remove("on");void e.offsetWidth;e.classList.add("on");noise(.35,.5,900);tone(70,.4,"sawtooth",.12);tone(61,.5,"sawtooth",.08,.05);setTimeout(()=>e.classList.remove("on"),480)}
+function peurPlan(){setTimeout(()=>{if(debut&&!window.fini&&!document.hidden)peur();peurPlan()},60e3+Math.random()*90e3)}
+function penalite(){debut-=60000;const b=$("#tpen");b.classList.add("on");clearTimeout(b._t);b._t=setTimeout(()=>b.classList.remove("on"),2500);tickClock()}
 function tickClock(){const s=45*60-(((Date.now()-debut)/1000)|0),a=Math.abs(s),c=$("#clock");
- c.textContent=(s<0?"+":"")+String(a/60|0).padStart(2,"0")+":"+String(a%60).padStart(2,"0");if(s<=0&&!c.classList.contains("late")){c.classList.add("late");dire("<b>Minuit a sonné.</b> Le Père Noël compte sur vous, continuez…");fx.bell();eclair();setTimeout(()=>dire(""),6000)}}
+ c.textContent=(s<0?"+":"")+String(a/60|0).padStart(2,"0")+":"+String(a%60).padStart(2,"0");$("#tf").textContent=c.textContent;$("#tfix").classList.toggle("late",s<=0);$("#tfix").hidden=!!window.fini;if(s<=0&&!c.classList.contains("late")){c.classList.add("late");dire("<b>Minuit a sonné.</b> Le Père Noël compte sur vous, continuez…");fx.bell();eclair();setTimeout(()=>dire(""),6000)}}
 
 /* --- une salle --- */
 const norm=s=>s.trim().toLowerCase().replace(/\s+/g,"").replace(",",".").replace("−","-").replace(/(cm|min)$/,"");
@@ -351,7 +373,7 @@ function ouvrir(i){if(!debut)return;cur=i;const R=ROOMS[i];fx.creak();
 let closing=false;
 $("#mback").onclick=()=>fermer();addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#finm").classList.contains("on"))fermer()});
 function fermer(){if(closing||!$("#modal").classList.contains("on"))return;closing=true;const d=$("#drw");if(d){d.classList.add("c");d.classList.remove("o");fx.creakDoor(true)}setTimeout(()=>{$("#modal").classList.remove("on");closing=false},d?950:0)}
-function indice(k,b){if(b.dataset.arm!=="1"){b.dataset.arm="1";b.dataset.lab=b.innerHTML;b.innerHTML="⚠ Confirmer (−1 min) ?";clearTimeout(b._t);b._t=setTimeout(()=>{b.dataset.arm="";b.innerHTML=b.dataset.lab},4000);return}clearTimeout(b._t);b.dataset.arm="";b.innerHTML=b.dataset.lab;const S=ROOMS[cur].steps[k],n=b.dataset.n|0;if(n>=S.h.length)return;b.dataset.n=n+1;nbInd++;debut-=60000;$("#hn"+k).innerHTML+=`<p>💡 ${S.h[n]}</p>`}
+function indice(k,b){if(b.dataset.arm!=="1"){b.dataset.arm="1";b.dataset.lab=b.innerHTML;b.innerHTML="⚠ Confirmer (−1 min) ?";clearTimeout(b._t);b._t=setTimeout(()=>{b.dataset.arm="";b.innerHTML=b.dataset.lab},4000);return}clearTimeout(b._t);b.dataset.arm="";b.innerHTML=b.dataset.lab;const S=ROOMS[cur].steps[k],n=b.dataset.n|0;if(n>=S.h.length)return;b.dataset.n=n+1;nbInd++;$("#hn"+k).innerHTML+=`<p>💡 ${S.h[n]}</p>`;penalite()}
 async function verif(k){
  const R=ROOMS[cur],S=R.steps[k],inp=$("#in"+k),fb=$("#fb"+k),v=val(inp.value);
  if(Math.abs(v-S.ans)<1e-9){fx.ok();fb.className="fb ok";fb.textContent="✔ Le cadenas cède.";inp.disabled=true;$("#st"+k).classList.add("done");
@@ -359,7 +381,7 @@ async function verif(k){
   if(nx){nx.classList.remove("lock");$("#in"+(k+1)).focus()}
   else{solved[cur]=true;fx.click();addClue(cur);carnet();fb.innerHTML="🔓 Un indice est ajouté à ton carnet !";await wait(1800);fermer();await transition("Salle "+(cur+1)+" résolue","Indice : "+ROOMS[cur].clue);
    if(cur==5||solved.every(Boolean))dire("<b>Tout est dans le carnet.</b> Il est temps de désigner le coupable.");else dire("Un indice de plus… <b>mais la nuit n'est pas finie.</b>");setTimeout(()=>dire(""),5000)}
- }else{fx.ko();fb.className="fb ko";fb.textContent=isNaN(v)?"Écris un nombre (ex. 12 ou 2,5).":"✘ Rien ne bouge… vérifie ton calcul.";const p=inp.closest(".step");p.classList.remove("shake");void p.offsetWidth;p.classList.add("shake")}
+ }else{fx.ko();fb.className="fb ko";if(isNaN(v))fb.textContent="Écris un nombre (ex. 12 ou 2,5).";else{penalite();fb.textContent="✘ Rien ne bouge… vérifie ton calcul. (−1 min)"}const p=inp.closest(".step");p.classList.remove("shake");void p.offsetWidth;p.classList.add("shake")}
 }
 
 
@@ -395,20 +417,20 @@ function epreuve(){return new Promise(res=>{const M=$("#finm"),kp=$("#fkp");$("#
  ins.forEach((el,i)=>{el.oninput=()=>{el.value=el.value.replace(/\D/g,"");if(el.value&&ins[i+1])ins[i+1].focus()};el.onkeydown=e=>{if(e.key==="Backspace"&&!el.value&&ins[i-1])ins[i-1].focus();if(e.key==="Enter")$("#fgo").click()}});
  $("#fgo").onclick=async()=>{const v=ins.map(x=>x.value).join(""),fb=$("#ffb");
   if(v===CODE){fx.ok();fb.className="fb ok";fb.textContent="✔ Le coffre s'ouvre dans un grincement…";await wait(1800);M.classList.remove("on");res()}
-  else{fx.ko();fb.className="fb ko";fb.textContent="✘ Le coffre reste clos. Relis chaque message du carnet, un chiffre à la fois.";kp.classList.remove("shake");void kp.offsetWidth;kp.classList.add("shake")}}})}
+  else{fx.ko();penalite();fb.className="fb ko";fb.textContent="✘ Le coffre reste clos (−1 min). Relis chaque message du carnet, un chiffre à la fois.";kp.classList.remove("shake");void kp.offsetWidth;kp.classList.add("shake")}}})}
 $("#acc").onclick=()=>{for(const k of "swl")$("#a-"+k).innerHTML=CARDS[k].map((n,j)=>`<option value="${j}">${n}</option>`).join("");$("#afb").textContent="";$("#accm").classList.add("on")};
 $("#acx").onclick=()=>$("#accm").classList.remove("on");
 $("#ago").onclick=async()=>{
  const g={s:+$("#a-s").value,w:+$("#a-w").value,l:+$("#a-l").value};
  const ok=["s","w","l"].filter(k=>g[k]===WHO[k]).length;
- if(ok<3){fx.ko();eclair();$("#afb").className="fb ko";$("#afb").textContent=`✘ ${ok} élément${ok>1?"s":""} sur 3 exact${ok>1?"s":""}. Relis ton carnet : il ne doit rester qu'une carte non barrée par catégorie.`;return}
- $("#accm").classList.remove("on");await epreuve();const s=((Date.now()-debut)/1000)|0,m=s/60|0;
+ if(ok<3){fx.ko();penalite();eclair();$("#afb").className="fb ko";$("#afb").textContent=`✘ ${ok} élément${ok>1?"s":""} sur 3 exact${ok>1?"s":""}. Relis ton carnet : il ne doit rester qu'une carte non barrée par catégorie.`;return}
+ $("#accm").classList.remove("on");await epreuve();mxFin();window.fini=true;$("#tfix").hidden=true;const s=((Date.now()-debut)/1000)|0,m=s/60|0;
  const R=$("#reveal");R.classList.add("on");const T=$("#revtx");
  T.innerHTML="<p>Le silence tombe sur le manoir…</p>";fx.creak();await wait(3000);
  const WN=["la guirlande électrique","le casse-noisettes","la canne en sucre d'orge","le pique de houx"],PL=["à la cave","au grenier","à l'orangerie","au grand salon"],PR=["Elle","Il","Il","Elle"];
  T.innerHTML=`<p><b style='color:#ff6b6b'>${CARDS.s[WHO.s]}</b> recule, ${WN[WHO.w]} tremble à la main.</p><p>${PR[WHO.s]} s'est caché${WHO.s%3===0?"e":""} ${PL[WHO.l]}, avec le Père Noël ligoté sur sa chaise…</p>`;eclair();await wait(6500);
  noel=true;R.classList.add("noel");fx.bell();
- T.innerHTML=`<h2>🎄 Joyeux Noël !</h2><p style="font-size:1.05rem">Grâce à vous, le Père Noël est libre. Il rit, les cloches sonnent, et la neige se remet à briller.</p><div id="egbox"></div><p style="font-size:.8rem;color:#cdbfa9">Scénario, énigmes et réalisation : GiroMaths. Illustrations du manoir, des portes et du cadenas générées avec ChatGPT. Sons synthétisés dans le navigateur.</p>`;
+ T.innerHTML=`<h2>🎄 Joyeux Noël !</h2><p style="font-size:1.05rem">Grâce à vous, le Père Noël est libre. Il rit, les cloches sonnent, et la neige se remet à briller.</p><div id="egbox"></div><p style="font-size:.8rem;color:#cdbfa9">Musiques : « Halloween Horror » et « Horror Suspense Tune » (NastelBom), « Horror Music » (yevhenastafiev), « Ambient Horror Creepy Atmosphere Dark » (Alex Morgan), « Crimson Sleigh – Horror Christmas Trailer » (AudioAtlant), via Pixabay. Scénario, énigmes et réalisation : GiroMaths. Illustrations du manoir, des portes et du cadenas générées avec ChatGPT. Sons synthétisés dans le navigateur.</p>`;
  R.style.overflow="auto";R.style.alignItems="flex-start";EG.recompense($("#egbox"),{lab:false,sec:s,hints:nbInd,tone});
 };
 $("#ecode").textContent=EG.code;if(EG.prof){document.body.classList.add("prof");$("#pform").style.display="block";$("#pform").onsubmit=e=>{e.preventDefault();location.search="?prof&e="+encodeURIComponent($("#pin").value)};$("#profall").innerHTML=`<b>Corrigé (professeur), code élève ${EG.code} : coupable ${CARDS.s[WHO.s]}, ${CARDS.w[WHO.w]}, ${CARDS.l[WHO.l]}.</b><br>`+ROOMS.map((r,i)=>`Salle ${i+1} : `+r.steps.map(s=>s.ans).join(" ; ")).join("<br>")}
