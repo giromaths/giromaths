@@ -111,7 +111,7 @@ h1.t span{color:var(--red)}
 <body>
 <canvas id="snow"></canvas><div id="flash"></div><div class="vig"></div>
 <div class="bar t"></div><div class="bar b"></div><div class="sub" id="sub" aria-live="polite"></div>
-<div class="top"><a href="../3eme.html">← 3ème</a><button id="mute" type="button">🔊 Son</button><button id="voix" type="button">🗣 Voix off</button><button id="skip" type="button" hidden>⏭ Passer</button></div>
+<div class="top"><a href="../3eme.html">← 3ème</a><button id="mute" type="button">🔊 Son</button><button id="skip" type="button" hidden>⏭ Passer</button></div>
 
 <section class="screen on" id="s-titre"><div class="center">
  <div class="eye">GiroMaths présente · escape game 3ème</div>
@@ -271,7 +271,6 @@ function startAmbience(){const a=ac();if(!a||drone)return;const g=a.createGain()
  let n=0;beat=setInterval(()=>{if(muted||!debut)return;const prog=Math.min(1,(Date.now()-debut)/(45*60e3));const p=Math.max(500,1100-600*prog);tone(55,.18,"sine",.09+.1*prog);tone(50,.2,"sine",.06+.08*prog,.22)},1100)}
 function dire(h){$("#sub").innerHTML=h;if(voix&&window.speechSynthesis){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(h.replace(/<[^>]+>/g,""));u.lang="fr-FR";u.rate=.9;u.pitch=.8;speechSynthesis.speak(u)}}
 $("#mute").onclick=()=>{muted=!muted;$("#mute").textContent=muted?"🔇 Son":"🔊 Son";if(drone)drone.gain.value=muted?0:.05};
-$("#voix").onclick=()=>{voix=!voix;$("#voix").style.borderColor=voix?"#f4c95d":"";if(!voix&&window.speechSynthesis)speechSynthesis.cancel()};
 
 /* --- neige + éclairs --- */
 let noel=false;
