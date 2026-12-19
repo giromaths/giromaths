@@ -76,6 +76,11 @@ body{background:var(--paper) radial-gradient(#0000001f 1.2px,transparent 1.7px) 
 .step label{display:block;font-weight:800}.ans{display:flex;gap:8px;margin:8px 0 4px}.ans input{flex:1;min-width:0;font:800 1.3rem system-ui;padding:5px 10px;border:4px solid var(--ink);background:#fff}.ans button,.hint button{font:900 1rem Impact,sans-serif;letter-spacing:.05em;padding:4px 18px;background:var(--c);color:#fff;border:4px solid var(--ink);cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
 .hint button{background:#fff;color:var(--ink);font-size:.85rem;padding:2px 10px}.hint p{margin:4px 0;padding:4px 10px;background:#fef9c3;border-left:6px solid var(--ink);font-size:.93rem}
 .fb{min-height:1.3em;font-weight:800}.fb.ok{color:#15803d}.fb.ko{color:var(--red)}
+.mt{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:8px 0}.mt>div{display:flex;flex-direction:column;gap:8px}.mt button{font:800 1rem system-ui;padding:8px 10px;background:#fffaf0;border:4px solid var(--brown,#4a2410);color:#2a1608;cursor:pointer;box-shadow:3px 3px 0 #000}.mt button.sel{outline:4px solid #fde047}
+.tfr{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:6px 0;border-bottom:2px dashed #4a2410}.tfr span{flex:1;font-weight:700}.tfr b{display:flex;gap:6px}.tfr button{font:900 .9rem Impact,sans-serif;padding:4px 12px;border:3px solid #4a2410;background:#fffaf0;cursor:pointer;box-shadow:2px 2px 0 #000}.tfr button.on{background:#16a34a;color:#fff}.tfr button.on.f{background:#dc2626}
+.fig:empty{display:none}
+.ill{position:relative;display:flex;justify-content:center;margin:8px 0;padding:8px;border:4px solid #000;background:#fffbe6;overflow:hidden}.ill:before{content:"";position:absolute;inset:0;background:repeating-conic-gradient(from 0deg,#0000001a 0 .6deg,transparent .6deg 4deg)}.ill>div{position:relative;display:flex;align-items:center;gap:10px}.ill svg.ch{width:70px;flex:none}.ill>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.9}
+.qo{display:block;width:100%;text-align:left;margin:6px 0;font:800 1rem system-ui;padding:8px 12px;background:#fffaf0;border:4px solid #4a2410;color:#2a1608;cursor:pointer;box-shadow:3px 3px 0 #000}.qo.on{background:#fde047}
 .step.shake{animation:sh .4s}@keyframes sh{20%{transform:translateX(-9px)}40%{transform:translateX(9px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
 .pr{display:none;margin:8px 16px;padding:8px 12px;background:#e0f2fe;border:3px dashed #0369a1;font-size:.9rem}body.prof .pr{display:block}
 .close{position:absolute;right:8px;top:8px;z-index:6}
@@ -99,6 +104,58 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
 @media(max-width:720px){.grid{grid-template-columns:1fr}.pn,.pn:nth-child(n){grid-column:span 1}#intro .pan{flex-wrap:wrap}.bub{flex-basis:100%;order:-1}.kp{grid-template-columns:repeat(5,52px)}.say svg{width:64px}}
 @media print{body *{visibility:hidden!important}.cert,.cert *{visibility:visible!important}.cert{position:absolute;left:4%;top:4%;width:92%;box-shadow:none}}
 @media(prefers-reduced-motion:reduce){.speed:before,.onom,.boum{animation:none}}
+#s-map.on{display:flex;flex-direction:column;align-items:center;justify-content:center;background:#0b0820;padding:0}
+.mst .hs{position:absolute;background:none;border:0;padding:0;cursor:pointer;border-radius:10px}.mst .hs:hover,.mst .hs:focus-visible{outline:4px solid #fde047;box-shadow:0 0 24px #fde047aa}
+.hs span{display:none;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-8deg);font:900 clamp(.8rem,2.4vw,1.9rem) Impact,sans-serif;color:#e11d48;border:.2em solid #e11d48;padding:.05em .4em;background:#fffd;white-space:nowrap}
+.hs.done{background:#000a}.hs.done span{display:block}
+.cc{position:absolute;border-radius:50%;background:radial-gradient(#fde047,#f59e0b);color:#111;font:900 clamp(.8rem,2.6vw,2rem) Impact,sans-serif;text-align:center;display:none;align-items:center;justify-content:center;border:.18em solid #111}.cc.on{display:flex;animation:chp .5s}
+#fgo{position:absolute;left:61.4%;top:90.7%;width:38%;height:7.6%;background:none;border:0;border-radius:12px;cursor:pointer;padding:0}#fgo:hover,#fgo:focus-visible{outline:4px solid #fde047;box-shadow:0 0 30px #fde047aa}
+#fgo span{display:none;position:absolute;inset:0;background:linear-gradient(#b91c1c,#7f1d1d);border:.25em solid #111;border-radius:12px;color:#fff;font:900 clamp(.9rem,2.8vw,2.2rem)/1 Impact,sans-serif;align-items:center;justify-content:center;animation:pulse 1s infinite alternate}#fgo.final span{display:flex}@keyframes pulse{to{box-shadow:0 0 30px 8px #fde047}}
+.legacy{display:none}
+@media(max-width:700px) and (orientation:portrait){#s-map.on{display:block;padding:14px 12px 60px}.mst{display:none}.legacy{display:block}}
+
+/* ===== habillage « nuit des cerisiers » : même esprit que l'accueil et la carte ===== */
+:root{--parch:#f4e1b4;--brown:#4a2410;--gold:#f5c451}
+html,body{background:#0b0820;color:#2a1608}
+body{background:#0b0820}
+body:before{content:"";position:fixed;inset:0;z-index:0;background:url(img/manga-carte-v1.jpg) center/cover;filter:blur(5px) brightness(.38) saturate(1.2)}
+.screen,#modal,#fin{z-index:1}.screen{position:relative}
+.hd h2,.hd p,.credit{color:#fff5dc}.hd p{text-shadow:0 2px 4px #000}.credit{color:#d8c9a8}
+.outline,.imp.outline{color:#fff5dc;-webkit-text-stroke:3px #000;paint-order:stroke fill;text-shadow:4px 4px 0 #b91c1c}
+.btn,.ans button,.kp button#kv{background:linear-gradient(#c81e1e,#7f1d1d);color:#fff5dc;border:4px solid var(--gold);box-shadow:0 0 0 3px #000,6px 6px 0 #000;text-shadow:2px 2px 0 #000}
+.btn.s,.hint button,.kp button,.close{background:var(--parch);color:#2a1608;border:3px solid var(--brown);box-shadow:3px 3px 0 #000;text-shadow:none}
+.btn.s{background:linear-gradient(#c81e1e,#7f1d1d);color:#fff5dc;border:3px solid var(--gold)}
+#tfix{background:linear-gradient(#111,#000);color:#fff5dc;border:3px solid var(--gold);box-shadow:3px 3px 0 #b91c1c;font-size:22px}#tfix.late{background:#b91c1c}
+.top button,.top a{background:var(--parch);border-color:var(--brown)}
+.room,.carnet,.step,.cert,.scroll,.pn,.rules{background:var(--parch) radial-gradient(#0000000d 1px,transparent 1.6px) 0 0/7px 7px;color:#2a1608;border-color:var(--brown)}
+.room{border:6px solid #000;box-shadow:0 0 0 4px var(--gold),12px 12px 0 #000}
+.room .hdr{background:#0b0820;border-bottom:6px solid var(--gold);overflow:hidden}
+.room .hdr:before{content:"";position:absolute;inset:0;background:url(img/manga-carte-v1.jpg) center 30%/cover;opacity:.5;filter:blur(4px) brightness(.6)}
+.room .hdr:after{content:"🏮";position:absolute;left:46%;top:-4px;font-size:46px;filter:drop-shadow(0 0 12px #f59e0b);animation:sw 3s ease-in-out infinite alternate;transform-origin:top}@keyframes sw{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+.room .hdr h2{color:#fff5dc;-webkit-text-stroke:3px #000;text-shadow:4px 4px 0 var(--c);font-style:italic;transform:skew(-6deg)}
+.room .hdr small{background:linear-gradient(90deg,#000,#7f1d1d);color:#fff5dc}
+.room .hdr .kj{color:var(--gold);opacity:.55}
+.say,.fig{border-color:var(--brown);background:none}
+.bub{background:#fffaf0;border:4px solid #000;color:#2a1608}.bub.nar{background:var(--parch)}
+.step.done{background:#d7f0c8}
+.ans input{background:#fffaf0;border-color:var(--brown);color:#2a1608}
+.hint p{background:#fff1b8;border-left-color:#b91c1c}
+.lst span{background:#fffaf0;border-color:var(--brown);box-shadow:3px 3px 0 #000}
+.scroll{border:4px solid var(--brown);border-radius:10px}
+.step label,.step{color:#2a1608}
+.slots b{background:#fffaf0;border-color:var(--brown)}
+#intro{background:#0b0820}#intro:before{content:"";position:absolute;inset:0;background:url(img/manga-accueil-v1.jpg) center/cover;filter:blur(4px) brightness(.5)}
+#intro .pan{background:#1b1030cc;border:6px solid #000;box-shadow:0 0 0 4px var(--gold),10px 10px 0 #000}
+.onom{color:#fff5dc;-webkit-text-stroke:3px #000;text-shadow:4px 4px 0 #b91c1c}
+.boum{color:#fff5dc;-webkit-text-stroke:5px #000;text-shadow:6px 6px 0 #b91c1c}.boum.ko{color:#fff;text-shadow:5px 5px 0 #b91c1c}
+#fin{background:#0b0820}#fin:before{content:"";position:fixed;inset:0;background:url(img/manga-accueil-v1.jpg) center/cover;filter:blur(3px) brightness(.55)}
+#fin h2,#fin>div>p{color:#fff5dc!important}.cert p{color:#2a1608!important}.cert p,.cert h3,.cert div{color:#2a1608}.cert h3{color:#b91c1c}.cert{border:6px double #000;outline:4px solid var(--gold)}
+.rk{background:var(--gold);border-color:#000;color:#000}
+.pn .bg{opacity:.2}.pn h3{background:none;color:#2a1608}.pn small{color:#7f1d1d}
+.pn.done:after,.hs span{color:#b91c1c;border-color:#b91c1c}
+.rot{color:var(--gold)}
+#intro svg.dm{width:min(34vw,250px);height:auto;position:relative;z-index:2}.say svg.dm{width:92px}
+@media print{body:before{display:none}.cert,.cert *{color:#000!important}}
 </style>
 </head>
 <body>
@@ -115,8 +172,8 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
 <div id="intro"><div class="pan" id="pan"></div></div>
 
 <section class="screen" id="s-map">
- <div class="speed" style="--so:.1"></div>
- <div class="wrap">
+ <div class="stage mst"><img class="fond" src="img/manga-carte-v1.jpg" alt="Les 7 sceaux. Escape game 6ème, séquences 1 à 7. Clique sur un panneau pour affronter un sceau. Carnet du disciple : chiffres obtenus, dans le désordre."><button type="button" class="hs" data-i="0" style="left:24.42%;top:37.37%;width:20.31%;height:16.90%" aria-label="Sceau 1"><span>SCEAU BRISÉ</span><b></b></button><button type="button" class="hs" data-i="1" style="left:46.02%;top:37.37%;width:20.57%;height:16.90%" aria-label="Sceau 2"><span>SCEAU BRISÉ</span><b></b></button><button type="button" class="hs" data-i="2" style="left:67.61%;top:37.37%;width:20.31%;height:16.90%" aria-label="Sceau 3"><span>SCEAU BRISÉ</span><b></b></button><button type="button" class="hs" data-i="3" style="left:24.42%;top:56.49%;width:28.79%;height:15.57%" aria-label="Sceau 4"><span>SCEAU BRISÉ</span><b></b></button><button type="button" class="hs" data-i="4" style="left:54.24%;top:56.49%;width:32.13%;height:15.57%" aria-label="Sceau 5"><span>SCEAU BRISÉ</span><b></b></button><button type="button" class="hs" data-i="5" style="left:25.96%;top:73.84%;width:28.79%;height:13.79%" aria-label="Sceau 6"><span>SCEAU BRISÉ</span><b></b></button><button type="button" class="hs" data-i="6" style="left:55.78%;top:73.84%;width:31.36%;height:13.79%" aria-label="Sceau 7"><span>SCEAU BRISÉ</span><b></b></button><div class="cc" style="left:20.31%;top:93.42%;width:2.37%;height:4.09%"></div><div class="cc" style="left:23.19%;top:93.42%;width:2.37%;height:4.09%"></div><div class="cc" style="left:26.07%;top:93.42%;width:2.37%;height:4.09%"></div><div class="cc" style="left:28.89%;top:93.42%;width:2.37%;height:4.09%"></div><div class="cc" style="left:31.72%;top:93.42%;width:2.37%;height:4.09%"></div><div class="cc" style="left:34.60%;top:93.42%;width:2.37%;height:4.09%"></div><div class="cc" style="left:37.48%;top:93.42%;width:2.37%;height:4.09%"></div><button type="button" id="fgo" aria-label="Commencer l'aventure"><span>⚔ SCEAU FINAL !</span></button></div>
+ <div class="legacy wrap">
   <div class="hd"><h2 class="imp outline">LES 7 SCEAUX</h2><p>Clique sur un panneau pour affronter un sceau. Les salles peuvent se faire dans l'ordre que tu veux.</p></div>
   <div class="grid" id="grid"></div>
   <div class="carnet"><h3>📓 Carnet du disciple</h3><p style="margin:0">Chiffres obtenus (dans le désordre !) :</p><div class="chips" id="chips"></div><button class="btn" id="fbtn" type="button" disabled>SCEAU FINAL</button><p id="fnote" style="margin:6px 0 0;font-weight:700">Brise d'abord les 7 sceaux.</p></div>
@@ -138,89 +195,180 @@ const D=(n,d)=>(n/10**d).toFixed(d).replace(".",",");
 const dd=n=>n%100===0?D(n,0):n%10===0?D(n,1):D(n,2);
 const dt=n=>n%10===0?String(n/10):D(n,1);
 const AIRES=[];for(let x=12;x<=99;x++)for(let y=x;y<=99;y++)if(x%10&&y%10&&(x*y)%100===0&&x*y>=100&&x*y<=900)AIRES.push([x,y]);
+const T0=x=>x.includes(",")?x.replace(/0+$/,"").replace(/,$/,""):x;
+const LET="ABCDEFGHIJKLMNPQRST";
+const MT=(r,q,pairs,h,sol)=>{const ord=shuf(r,pairs.map((_,i)=>i));return{type:"match",q,L:pairs.map(p=>p[0]),R:ord.map(i=>pairs[i][1]),key:pairs.map((_,i)=>ord.indexOf(i)),h,sol:sol||pairs.map(p=>p[0]+" ↔ "+p[1]).join(" ; ")}};
+const TF=(r,q,bank,h)=>{let tr;do{tr=bank.map(()=>r()<.5)}while(tr.every(x=>x)||tr.every(x=>!x));const it=shuf(r,bank.map((f,i)=>({t:f(tr[i]),v:tr[i]})));return{type:"tf",q,items:it,h,sol:it.map((x,i)=>`${i+1}) ${x.v?"VRAI":"FAUX"}`).join(" ; ")}};
+const QC=(r,q,fig,good,wr,h,sol)=>{const o=shuf(r,[good,...wr]);return{type:"qcm",q,fig,opts:o,good:o.indexOf(good),h,sol:sol||good}};
+const SV=(w,h,b)=>`<svg viewBox="0 0 ${w} ${h}" style="max-width:100%;width:${w}px" role="img">${b}</svg>`;
+const ordre=(r,n)=>shuf(r,Array.from({length:n},(_,i)=>i));
 const gens=[
 /* S1 : nombres entiers */
-r=>{let N;do{N=ri(r,100000,999999)}while(Math.floor(N/100)%10===0);
- const dg=Math.floor(N/100)%10,mil=Math.floor(N/1000),ar=Math.round(N/10000)*10000,dm=Math.floor(N/1000)%10;
+r=>{let A=[];while(A.length<4){const n=ri(r,1000,99999);if(n%100!==50&&!A.some(m=>Math.round(m/100)===Math.round(n/100)))A.push(n)}
+ const N=ri(r,100000,999999),M=ri(r,50000,99999),hu=Math.floor(N/100)%10,mi=Math.floor(N/1000),ar=Math.round(N/10000)*10000,dm=Math.floor(N/10000)%10;
+ const wrong=(v,l)=>{let w;do{w=pick(r,l)}while(w===v);return w};
+ const bank=[
+  t=>`Le chiffre des centaines de ${sp(N)} est ${t?hu:wrong(hu,[0,1,2,3,4,5,6,7,8,9])}.`,
+  t=>`${sp(N)} contient ${t?mi:mi+pick(r,[-10,-1,1,10])} milliers.`,
+  t=>`Arrondi à la dizaine de mille, ${sp(N)} devient ${sp(t?ar:ar+pick(r,[-10000,10000]))}.`,
+  t=>`Le chiffre des dizaines de mille de ${sp(N)} est ${t?dm:wrong(dm,[1,2,3,4,5,6,7,8,9])}.`,
+  t=>t?`${sp(N)} est plus grand que ${sp(N-ri(r,1000,90000))}.`:`${sp(N)} est plus grand que ${sp(N+ri(r,1000,90000))}.`];
+ let L5;do{L5=[ri(r,1000,9999),ri(r,10000,99999),ri(r,100000,999999),ri(r,10000,99999),ri(r,1000,9999)];L5=[...new Set(L5)]}while(L5.length<5||Math.floor(L5.slice().sort((a,b)=>a-b)[2]/100)%10===0);
+ const srt=L5.slice().sort((a,b)=>a-b),mid=srt[2],dg=Math.floor(mid/100)%10;
  return{dig:dg,seq:"Séquence 1 · Nombres entiers",titre:"Le Portail des Grands Nombres",col:"#ef4444",kj:"一",
- intro:"Un portail de pierre, gravé d'un nombre colossal. Pour l'ouvrir, il faut prouver que tu sais lire et arrondir les grands nombres !",
- fig:`<div class="scroll"><div class="big">${sp(N)}</div></div>`,
+ intro:"Un portail de pierre couvert de nombres. Trois épreuves : des couples à relier, du vrai ou faux, puis une énigme !",
+ fig:"",
  steps:[
-  {q:`Combien de <b>milliers</b> entiers contient le nombre gravé sur le portail ?`,ans:mil,h:["Un millier, c'est 1 000. Les milliers sont formés par les chiffres situés avant les centaines.",`Coupe le nombre : ${sp(N)} = ${sp(mil*1000)} + ${N%1000}.`],sol:`${sp(N)} = ${mil} × 1 000 + ${N%1000}, donc ${mil} milliers.`},
-  {q:`Arrondis ce nombre à la <b>dizaine de mille</b> la plus proche.`,ans:ar,h:["Regarde le chiffre juste à droite des dizaines de mille, c'est le chiffre des milliers.",`Le chiffre des milliers est ${dm} : s'il vaut 5 ou plus, on arrondit au-dessus, sinon en dessous.`],sol:`Le chiffre des milliers est ${dm}, ${dm>=5?"donc on arrondit à la dizaine de mille supérieure":"donc on arrondit à la dizaine de mille inférieure"} : ${sp(ar)}.`},
-  {q:`Quel est le <b>chiffre des centaines</b> du nombre gravé ? (c'est le chiffre du sceau)`,ans:dg,digit:true,h:["Les centaines sont le 3ᵉ chiffre en partant de la droite : unités, dizaines, centaines."],sol:`${sp(N)} : le chiffre des centaines est ${dg}.`}]}},
+  MT(r,"Relie chaque nombre à son <b>arrondi à la centaine</b> la plus proche.",A.map(n=>[sp(n),sp(Math.round(n/100)*100)]),["Regarde le chiffre des dizaines : 5 ou plus, on arrondit à la centaine supérieure ; moins de 5, à la centaine inférieure."]),
+  TF(r,`Voici le nombre <b>${sp(N)}</b>. Pour chaque phrase, dis si elle est vraie ou fausse.`,bank,["Les milliers sont formés par les chiffres avant les centaines. Un millier = 1 000.","Pour arrondir, regarde le chiffre juste à droite de la position demandée."]),
+  (()=>{const n=ri(r,10000,99999),ds=String(n).split(""),pi=ri(r,0,4),nm=["des dizaines de mille","des milliers","des centaines","des dizaines","des unités"],cell=ds.map((d,j)=>`<rect x="${20+j*52}" y="40" width="48" height="56" fill="${j===pi?"#fde047":"#fff"}" stroke="#111" stroke-width="4"/><text x="${44+j*52}" y="80" text-anchor="middle" font-size="34" font-weight="900">${d}</text>`).join("");
+   return QC(r,`<b>Question de cours.</b> Dans le nombre ${sp(n)}, le chiffre ${ds[pi]} (case jaune) est le chiffre…`,SV(280,120,`<text x="140" y="26" text-anchor="middle" font-weight="900" font-size="15">TABLEAU DE NUMÉRATION</text>${cell}<path d="M${44+pi*52},110 l-8,-10 h16z" fill="#e11d48"/>`),nm[pi],nm.filter((_,j)=>j!==pi).slice(0,2).concat([nm[(pi+2)%5]===nm[pi]?nm[(pi+3)%5]:nm[(pi+2)%5]]).filter((v,j,a)=>a.indexOf(v)===j).slice(0,2),["Le chiffre le plus à droite est celui des unités, puis les dizaines, les centaines, les milliers, les dizaines de mille."],`Le chiffre ${ds[pi]} est à la position « ${nm[pi]} ».`)})(),
+  {q:`Range ces cinq nombres du plus petit au plus grand : <div class="lst">${L5.map(n=>`<span>${sp(n)}</span>`).join("")}</div>Le <b>chiffre des centaines</b> du nombre du milieu (le 3ᵉ) est le chiffre du sceau.`,ans:dg,digit:true,h:["Un nombre qui a plus de chiffres est plus grand. À nombre de chiffres égal, on compare chiffre par chiffre depuis la gauche.","Le nombre du milieu est le 3ᵉ une fois les cinq nombres rangés."],sol:`Rangés : ${srt.map(sp).join(" < ")}. Le 3ᵉ est ${sp(mid)}, son chiffre des centaines est ${dg}.`}]}},
 /* S2 : droites et cercles */
-r=>{let r1=ri(r,4,18)/2,r2;do{r2=ri(r,5,19)/2}while(r2===r1);
- const R=Math.round(r2*100),c=ri(r,1,5);
+r=>{const [X,Y]=shuf(r,LET.split("")).slice(0,2),[I,J]=shuf(r,LET.split("")).slice(0,2);
+ let r2;r2=ri(r,5,19)/2;const R=Math.round(r2*100),c=ri(r,1,5);
  const pool=shuf(r,[R+50,R-50,R+100,R-100,R+5,R-5,R+10,R-10,2*R,Math.round(R/2)].filter(v=>v>0&&v!==R));
  const L=shuf(r,[...Array(c).fill(R),...pool.slice(0,7-c)]).map(h=>{let k=h%100===0?0:h%10===0?1:2;if(k<2&&r()<.45)k=2;return{h,s:D(h,k)}});
- const cnt=L.filter(x=>x.h===R).length;
+ const cnt=L.filter(x=>x.h===R).length,rr=ri(r,2,9),DD=ri(r,3,19),o1=ri(r,3,6),o2=o1+ri(r,1,3);
+ const bank=[
+  t=>`Un cercle de rayon ${rr} cm a un diamètre de ${fmt(t?2*rr:rr/2)} cm.`,
+  t=>`Un cercle de diamètre ${DD} cm a un rayon de ${fmt(t?DD/2:2*DD)} cm.`,
+  t=>t?"Le diamètre est la plus longue corde d'un cercle.":"Un rayon est une corde du cercle.",
+  t=>t?`Si OA = OB = ${o1} cm, alors A et B sont sur un même cercle de centre O.`:`Si OA = ${o1} cm et OB = ${o2} cm, alors A et B sont sur un même cercle de centre O.`,
+  t=>t?"Deux droites perpendiculaires se coupent en formant quatre angles droits.":"Deux droites parallèles se coupent en un point.",
+  t=>t?`Une demi-droite a une origine et se prolonge à l'infini d'un seul côté.`:`Une demi-droite a deux extrémités.`,
+  t=>t?`Si M est le milieu de [${I}${J}], alors M${I} = M${J}.`:`Si M est le milieu de [${I}${J}], alors M${I} = ${I}${J}.`];
+ const b5=shuf(r,bank).slice(0,5);
  return{dig:cnt,seq:"Séquence 2 · Droites et cercles",titre:"Le Cercle d'Entraînement",col:"#f97316",kj:"二",
- intro:"Au centre de l'arène, deux cercles tracés à la craie de chaux. Les archers du Seigneur Néant se sont placés autour : à toi de savoir lesquels sont vraiment SUR le cercle !",
- fig:`<svg viewBox="0 0 440 150" style="max-width:100%;width:440px"><circle cx="110" cy="75" r="55" fill="#fed7aa" stroke="#111" stroke-width="4"/><circle cx="110" cy="75" r="4" fill="#111"/><line x1="110" y1="75" x2="165" y2="75" stroke="#e11d48" stroke-width="4"/><text x="132" y="68" font-size="15" font-weight="800">${fmt(r1)} cm</text><text x="102" y="98" font-size="16" font-weight="900">O</text><text x="110" y="145" text-anchor="middle" font-weight="800">1er cercle : rayon ${fmt(r1)} cm</text><circle cx="330" cy="75" r="55" fill="#fef08a" stroke="#111" stroke-width="4"/><circle cx="330" cy="75" r="4" fill="#111"/><line x1="275" y1="75" x2="385" y2="75" stroke="#2563eb" stroke-width="4"/><text x="330" y="68" font-size="15" font-weight="800" text-anchor="middle">${fmt(2*r2)} cm</text><text x="322" y="98" font-size="16" font-weight="900">O'</text><text x="330" y="145" text-anchor="middle" font-weight="800">2ᵉ cercle : diamètre ${fmt(2*r2)} cm</text></svg>`,
+ intro:"Au centre de l'arène, un cercle tracé à la craie de chaux. Les archers du Seigneur Néant se sont placés autour : trois épreuves t'attendent !",
+ fig:`<svg viewBox="0 0 240 150" style="max-width:100%;width:240px"><circle cx="120" cy="72" r="55" fill="#fed7aa" stroke="#111" stroke-width="4"/><circle cx="120" cy="72" r="4" fill="#111"/><line x1="65" y1="72" x2="175" y2="72" stroke="#2563eb" stroke-width="4"/><text x="120" y="65" font-size="15" font-weight="800" text-anchor="middle">${fmt(2*r2)} cm</text><text x="112" y="95" font-size="16" font-weight="900">O'</text></svg>`,
  steps:[
-  {q:`Le premier cercle a pour centre O et pour rayon <b>${fmt(r1)} cm</b>. Quel est son diamètre (en cm) ?`,ans:2*r1,h:["Le diamètre est le double du rayon."],sol:`2 × ${fmt(r1)} = ${fmt(2*r1)} cm.`},
-  {q:`Le second cercle a pour centre O' et pour diamètre <b>${fmt(2*r2)} cm</b>. Quel est son rayon (en cm) ?`,ans:r2,h:["Le rayon est la moitié du diamètre."],sol:`${fmt(2*r2)} ÷ 2 = ${fmt(r2)} cm.`},
-  {q:`Sept archers sont à ces distances de O' (en cm) :<div class="lst">${L.map(x=>`<span>${x.s}</span>`).join("")}</div>Combien sont <b>exactement sur le second cercle</b> ? (c'est le chiffre du sceau)`,ans:cnt,digit:true,h:[`Un point est sur le cercle quand sa distance au centre est égale au rayon : ici ${fmt(r2)} cm.`,"Attention : 3,5 et 3,50 sont le même nombre, mais 3,05 est différent !"],sol:`Il faut une distance égale à ${fmt(r2)} cm (donc ${D(R,2)}). On en compte ${cnt}.`}]}},
+  MT(r,"Relie chaque <b>notation</b> à ce qu'elle désigne.",[[`(${X}${Y})`,`la droite passant par ${X} et ${Y}`],[`[${X}${Y}]`,`le segment d'extrémités ${X} et ${Y}`],[`[${X}${Y})`,`la demi-droite d'origine ${X} passant par ${Y}`],[`${X}${Y}`,`la longueur du segment [${X}${Y}]`]],["Les parenthèses indiquent une droite (sans fin), les crochets fermés une extrémité.","Une demi-droite a un crochet d'un seul côté : le crochet est du côté de l'origine."]),
+  TF(r,"Vrai ou faux ?",b5.map(f=>f),["Le diamètre est le double du rayon.","Un point est sur le cercle quand sa distance au centre est égale au rayon."]),
+  (()=>{const k=ri(r,0,2),nm=["rayon","diamètre","corde"],[A,B,C,D2,E]=shuf(r,LET.split("")).slice(0,5),segs=[`<line x1="120" y1="75" x2="${120+55*Math.cos(.6)}" y2="${75-55*Math.sin(.6)}"/>`,`<line x1="65" y1="75" x2="175" y2="75"/>`,`<line x1="${120+55*Math.cos(2.2)}" y1="${75-55*Math.sin(2.2)}" x2="${120+55*Math.cos(4.3)}" y2="${75-55*Math.sin(4.3)}"/>`];
+   const lb=[[`${A}`,176,40],[`${B}`,50,80],[`${D2}`,62,32]];const dis=[A+"O",B+C,D2+E];
+   return QC(r,`<b>Question de cours.</b> Sur le dessin, le segment rouge s'appelle…`,SV(240,150,`<circle cx="120" cy="75" r="55" fill="#fed7aa" stroke="#111" stroke-width="4"/><circle cx="120" cy="75" r="4"/><g stroke="#e11d48" stroke-width="6" stroke-linecap="round">${segs[k]}</g><text x="112" y="95" font-weight="900">O</text>`),nm[k],nm.filter((_,j)=>j!==k),["Rayon : du centre à un point du cercle. Diamètre : passe par le centre, d'un point du cercle à l'autre. Corde : relie deux points du cercle.","Regarde si le segment passe par le centre O."],`Le segment rouge est un ${nm[k]}.`)})(),
+  {q:`Le cercle de centre O' a pour diamètre <b>${fmt(2*r2)} cm</b>. Sept archers sont à ces distances de O' (en cm) :<div class="lst">${L.map(x=>`<span>${x.s}</span>`).join("")}</div>Combien sont <b>exactement sur le cercle</b> ? (c'est le chiffre du sceau)`,ans:cnt,digit:true,h:[`Le rayon est la moitié du diamètre : ${fmt(r2)} cm.`,"Un point est sur le cercle quand sa distance au centre est égale au rayon. Attention : 3,5 et 3,50 sont le même nombre, mais 3,05 est différent !"],sol:`Rayon = ${fmt(2*r2)} ÷ 2 = ${fmt(r2)} cm. Il faut une distance égale à ${fmt(r2)} cm : ${cnt} archer${cnt>1?"s":""}.`}]}},
 /* S3 : nombres décimaux */
-r=>{const a=ri(r,1,9),b=ri(r,0,9),c=ri(r,0,9),d=ri(r,1,9),T=a*1000+b*100+c*10+d;
+r=>{const fr=[];while(fr.length<4){const e=pick(r,[1,2,3]),den=10**e;let num;do{num=ri(r,1,e===1?99:999)}while(num%10===0);const v=D(num,e);if(!fr.some(f=>f[1]===v))fr.push([`${num}/${den}`,v])}
  const lo=ri(r,2,8)*1000+ri(r,0,8)*100,k=ri(r,1,5),hi=lo+100;
  const ins=shuf(r,[5,10,15,20,30,40,45,50,60,70,80,90,95]).slice(0,k).map(m=>lo+m);
  const out=shuf(r,[lo,hi,lo-5,hi+5,lo-10,hi+10,lo-90,hi+90,lo-100,hi+100]).slice(0,6-k);
  const L=shuf(r,ins.concat(out)).map(h=>{let n=h%100===0?(h%1000===0?0:1):h%10===0?2:3;if(n<3&&n>0&&r()<.35)n++;return{h,s:D(h,n)}});
- const mx=Math.max(...L.map(x=>x.h)),cnt=L.filter(x=>x.h>lo&&x.h<hi).length;
+ const cnt=L.filter(x=>x.h>lo&&x.h<hi).length;
+ const cmp=()=>{const u=ri(r,2,9),a=u*100+ri(r,1,9)*10,b=u*100+ri(r,10,99),sy=r()<.5?">":"<";return[`${D(a,2).replace(/0$/,"")} ${sy} ${D(b,2)}`,sy===">"?a>b:a<b,a,b,sy]};
+ const mk=t=>{let q;do{q=cmp()}while(q[1]!==t);return q[0]};
+ const u=ri(r,2,9),dx=ri(r,1,9),cx=ri(r,1,9),xv=u*100+dx*10+cx,xs=D(xv,2);
+ const bank=[
+  t=>mk(t),t=>mk(t),
+  t=>t?`${D(u*10+dx,1)} = ${D((u*10+dx)*10,2)}.`:`${D(u*10+dx,1)} = ${D(u*100+dx,2)}.`,
+  t=>`Le chiffre des centièmes de ${xs} est ${t?cx:(cx%9)+1}.`,
+  t=>t?`${xs} est compris entre ${u} et ${u+1}.`:`${xs} est compris entre ${u+1} et ${u+2}.`];
  return{dig:cnt,seq:"Séquence 3 · Nombres décimaux",titre:"La Salle des Parchemins Décimaux",col:"#eab308",kj:"三",
  intro:"Des parchemins flottent dans l'air, couverts de nombres à virgule. Le sceau ne se brise que si tu les comprends et les compares sans te tromper !",
- fig:`<div class="scroll"><div style="font-weight:800">Parchemins :</div><div class="lst">${L.map(x=>`<span>${x.s}</span>`).join("")}</div></div>`,
+ fig:"",
  steps:[
-  {q:`Un sage écrit : ${a} + ${b}/10 + ${c}/100 + ${d}/1000. Écris ce nombre en écriture décimale.`,ans:T/1000,h:["Les dixièmes sont juste après la virgule, puis les centièmes, puis les millièmes.",`${a} unités, ${b} dixièmes, ${c} centièmes, ${d} millièmes.`],sol:`${a} + 0,${b} + 0,0${c} + 0,00${d} = ${D(T,3)}.`},
-  {q:`Parmi les parchemins, quel est le <b>plus grand</b> nombre ?`,ans:mx/1000,h:["Compare d'abord les parties entières, puis les dixièmes, puis les centièmes…","Ne te fie pas au nombre de chiffres après la virgule : 3,5 est plus grand que 3,45."],sol:`Le plus grand est ${D(mx,3).replace(/,?0+$/,"")}.`},
-  {q:`Combien de parchemins sont <b>strictement compris entre ${D(lo,1)} et ${D(hi,1)}</b> ? (c'est le chiffre du sceau)`,ans:cnt,digit:true,h:[`Un nombre est strictement compris entre ${D(lo,1)} et ${D(hi,1)} s'il est plus grand que ${D(lo,1)} ET plus petit que ${D(hi,1)} (les deux bords ne comptent pas).`,"Écris les nombres avec le même nombre de décimales (3,5 = 3,50 = 3,500) pour comparer."],sol:`On cherche les nombres x tels que ${D(lo,1)} < x < ${D(hi,1)} : il y en a ${cnt}.`}]}},
+  MT(r,"Relie chaque <b>fraction décimale</b> à son <b>écriture décimale</b>.",fr,["Dixièmes : un chiffre après la virgule. Centièmes : deux. Millièmes : trois.","Par exemple 7/10 = 0,7 et 35/100 = 0,35."]),
+  TF(r,"Vrai ou faux ?",bank,["Pour comparer, compare d'abord les parties entières, puis les dixièmes, puis les centièmes.","3,5 = 3,50 : ajouter un zéro à la fin de la partie décimale ne change pas le nombre."]),
+  (()=>{const a=ri(r,1,8),k=ri(r,1,9),tk=Array.from({length:11},(_,j)=>`<line x1="${20+j*24}" y1="50" x2="${20+j*24}" y2="${j%5===0?72:64}" stroke="#111" stroke-width="3"/>`).join(""),lab=`<text x="20" y="92" text-anchor="middle" font-weight="900">${a}</text><text x="260" y="92" text-anchor="middle" font-weight="900">${a+1}</text>`;
+   return QC(r,`<b>Question de cours.</b> Quel nombre est repéré par la flèche rouge sur cette demi-droite graduée (une graduation = un dixième) ?`,SV(280,110,`<line x1="12" y1="50" x2="268" y2="50" stroke="#111" stroke-width="4"/>${tk}${lab}<path d="M${20+k*24},20 v22" stroke="#e11d48" stroke-width="5"/><path d="M${20+k*24},46 l-8,-12 h16z" fill="#e11d48"/>`),`${a},${k}`,[`${a},0${k}`,`${a},${k===9?1:k+1}`].concat([`${a}${k}`]).filter((v,j,arr)=>arr.indexOf(v)===j).slice(0,2),["Entre deux nombres entiers, il y a 10 graduations : chacune vaut 1 dixième = 0,1.",`Compte les graduations après ${a}.`],`${k} graduations après ${a} : ${a},${k}.`)})(),
+  {q:`Voici des parchemins : <div class="lst">${L.map(x=>`<span>${x.s}</span>`).join("")}</div>Combien sont <b>strictement compris entre ${D(lo,1)} et ${D(hi,1)}</b> ? (c'est le chiffre du sceau)`,ans:cnt,digit:true,h:[`Un nombre est strictement compris entre ${D(lo,1)} et ${D(hi,1)} s'il est plus grand que ${D(lo,1)} ET plus petit que ${D(hi,1)} (les deux bords ne comptent pas).`,"Écris les nombres avec le même nombre de décimales (3,5 = 3,50 = 3,500) pour comparer."],sol:`On cherche les nombres x tels que ${D(lo,1)} < x < ${D(hi,1)} : il y en a ${cnt}.`}]}},
 /* S4 : angles */
-r=>{let a,b;do{a=ri(r,20,80);b=ri(r,20,80)}while((a+b)%2||a+b>170);
- const s=a+b,c=ri(r,1,5),AC=shuf(r,Array.from({length:88},(_,i)=>i+1)).slice(0,c),oth=shuf(r,[90,180,91,89+0,...Array.from({length:89},(_,i)=>i+91)].filter(v=>v>=90)).slice(0,6-c);
+r=>{const v1=ri(r,5,85),v2=ri(r,95,175),c=ri(r,1,5),AC=shuf(r,Array.from({length:88},(_,i)=>i+1)).slice(0,c),oth=shuf(r,[90,180,...Array.from({length:89},(_,i)=>i+91)]).slice(0,6-c);
  const L=shuf(r,AC.concat(oth)),cnt=L.filter(v=>v>0&&v<90).length;
- const O=[200,160],P=(deg,l)=>`${O[0]+l*Math.cos(deg*Math.PI/180)},${O[1]-l*Math.sin(deg*Math.PI/180)}`;
+ const [P,Q,Ob]=shuf(r,LET.split("")).slice(0,3);
+ const vv=(t,wantAigu)=>{let v;do{v=ri(r,10,170)}while(v===90);const ac=v<90;return v};
+ const ang=t=>{const v=ri(r,10,170),w=v===90?100:v,ac=w<90;return`Un angle de ${w}° est un angle ${(t?ac:!ac)?"aigu":"obtus"}.`};
+ const pl=t=>{const w=ri(r,10,170),w2=w===90?100:w,ac=w2<90;return`Un angle de ${w2}° est plus petit qu'un angle droit${t?(ac?".":" ").trim():""}`};
+ const bank=[
+  t=>ang(t),
+  t=>t?"Un angle plat mesure 180°.":"Un angle droit mesure 180°.",
+  t=>t?"Un angle obtus mesure plus de 90° et moins de 180°.":"Un angle aigu mesure plus de 90°.",
+  t=>t?`Le point ${Q} est le sommet de l'angle ${P}${Q}${Ob}.`:`Le point ${P} est le sommet de l'angle ${P}${Q}${Ob}.`,
+  t=>t?"On mesure un angle en degrés.":"On mesure un angle en centimètres.",
+  t=>t?`Les angles ${P}${Q}${Ob} et ${Ob}${Q}${P} ont la même mesure.`:`L'angle ${P}${Q}${Ob} mesure toujours 90°.`];
+ const bank5=shuf(r,bank).slice(0,5);
  return{dig:cnt,seq:"Séquence 4 · Angles",titre:"La Porte de l'Éventail",col:"#22c55e",kj:"四",
  intro:"Un immense éventail de bois ferme la porte : chaque lame forme un angle. Le Seigneur Néant les a déréglés. Remets-les en ordre !",
- fig:`<svg viewBox="0 0 400 180" style="max-width:100%;width:420px"><g stroke="#111" stroke-width="4" stroke-linecap="round"><line x1="${O[0]}" y1="${O[1]}" x2="${P(0,170).split(",")[0]}" y2="${P(0,170).split(",")[1]}"/><line x1="${O[0]}" y1="${O[1]}" x2="${P(a,150).split(",")[0]}" y2="${P(a,150).split(",")[1]}"/><line x1="${O[0]}" y1="${O[1]}" x2="${P(s,150).split(",")[0]}" y2="${P(s,150).split(",")[1]}"/><line x1="${O[0]}" y1="${O[1]}" x2="${P(s/2,150).split(",")[0]}" y2="${P(s/2,150).split(",")[1]}" stroke="#e11d48" stroke-dasharray="8 6"/></g><g font-weight="900" font-size="17"><text x="${O[0]-18}" y="${O[1]+6}">O</text><text x="${O[0]+174}" y="${O[1]+6}">A</text><text x="${+P(a,150).split(",")[0]+4}" y="${+P(a,150).split(",")[1]-4}">B</text><text x="${+P(s,150).split(",")[0]+4}" y="${+P(s,150).split(",")[1]-4}">C</text><text x="${+P(s/2,150).split(",")[0]+4}" y="${+P(s/2,150).split(",")[1]-4}" fill="#e11d48">D</text></g></svg>`,
+ fig:"",
  steps:[
-  {q:`Les angles <b>AÔB</b> et <b>BÔC</b> sont adjacents : AÔB = <b>${a}°</b> et BÔC = <b>${b}°</b>. Combien mesure l'angle <b>AÔC</b> (en °) ?`,ans:s,h:["Quand deux angles sont adjacents, on additionne leurs mesures."],sol:`AÔC = ${a} + ${b} = ${s}°.`},
-  {q:`La demi-droite [OD) est la <b>bissectrice</b> de l'angle AÔC. Combien mesure AÔD (en °) ?`,ans:s/2,h:["La bissectrice partage un angle en deux angles de même mesure : on divise par 2."],sol:`AÔD = ${s} ÷ 2 = ${s/2}°.`},
+  MT(r,"Relie chaque <b>mesure d'angle</b> à son <b>type</b>.",[[v1+"°","aigu"],["90°","droit"],[v2+"°","obtus"],["180°","plat"]],["Aigu : moins de 90°. Droit : exactement 90°. Obtus : entre 90° et 180°. Plat : exactement 180°."]),
+  (()=>{const st=TF(r,"Vrai ou faux ?",bank5.map(f=>f),["Le sommet d'un angle est le point où se rejoignent ses deux côtés : c'est la lettre du milieu dans le nom AÔB.","Un angle aigu mesure moins de 90°, un angle obtus plus de 90° (et moins de 180°)."]);
+   return st})(),
+  (()=>{const v=pick(r,[ri(r,15,80),90,ri(r,100,170),180]),nm=v<90?"aigu":v===90?"droit":v<180?"obtus":"plat",[P,Q,Ob]=shuf(r,LET.split("")).slice(0,3),rad=a=>a*Math.PI/180,O=[70,110],e1=[200,110],e2=[70+130*Math.cos(rad(v)),110-130*Math.sin(rad(v))];
+   return QC(r,`<b>Question de cours.</b> Cet angle ${P}${Q}${Ob} mesure ${v}°. C'est un angle…`,SV(260,130,`<g stroke="#111" stroke-width="4" stroke-linecap="round"><line x1="${O[0]}" y1="${O[1]}" x2="${e1[0]}" y2="${e1[1]}"/><line x1="${O[0]}" y1="${O[1]}" x2="${e2[0]}" y2="${e2[1]}"/></g><path d="M${O[0]+34},${O[1]} A34,34 0 0 0 ${O[0]+34*Math.cos(rad(v))},${O[1]-34*Math.sin(rad(v))}" fill="none" stroke="#e11d48" stroke-width="4"/><text x="${O[0]-18}" y="${O[1]+16}" font-weight="900">${Q}</text><text x="${e1[0]+4}" y="${e1[1]+4}" font-weight="900">${P}</text><text x="${e2[0]+4}" y="${e2[1]-6}" font-weight="900">${Ob}</text>`),nm,["aigu","droit","obtus","plat"].filter(x=>x!==nm).slice(0,3).slice(0,2),["Aigu : moins de 90°. Droit : 90°. Obtus : entre 90° et 180°. Plat : 180°."],`${v}° : angle ${nm}.`)})(),
   {q:`Voici six angles : <div class="lst">${L.map(v=>`<span>${v}°</span>`).join("")}</div>Combien sont des angles <b>aigus</b> ? (c'est le chiffre du sceau)`,ans:cnt,digit:true,h:["Un angle aigu mesure moins de 90° (strictement). 90° est un angle droit, 180° un angle plat.","Un angle obtus mesure plus de 90° et moins de 180°."],sol:`Les angles strictement inférieurs à 90° sont aigus : il y en a ${cnt}.`}]}},
 /* S5 : décimaux, comparer, additionner, soustraire */
-r=>{let A,B,C,T,M,Rr,ok=0;do{A=ri(r,105,699);B=ri(r,105,699);C=ri(r,105,699);T=A+B+C;M=ri(r,Math.ceil((T+110)/100),50);Rr=M*100-T;ok=Rr>=105&&Rr<=940&&![4,5,6].includes(Math.floor(Rr%100/10))}while(!ok||(A%10===0&&B%10===0&&C%10===0));
+r=>{const op=()=>{const a=ri(r,105,999),b=ri(r,105,999);return r()<.5?{l:`${dd(a)} + ${dd(b)}`,v:a+b,a,b,k:"+"}:{l:`${dd(Math.max(a,b))} − ${dd(Math.min(a,b))}`,v:Math.abs(a-b),a:Math.max(a,b),b:Math.min(a,b),k:"−"}};
+ let O;do{O=[op(),op(),op(),op()]}while(new Set(O.map(o=>o.v)).size<4||O.filter(o=>o.k==="+").length!==2);
+ const f=(k)=>{let o;do{o=op()}while(o.k!==k||o.v===0);return o};
+ const bad=v=>v+pick(r,[10,-10,100,-100,1]);
+ const tfc=t=>{const a=ri(r,100,999),b=a+(r()<.5?ri(r,1,9):ri(r,10,90));return t?`${dd(a)} < ${dd(b)}`:`${dd(b)} < ${dd(a)}`};
+ const eq=(k)=>t=>{const o=f(k),res=t?o.v:bad(o.v);return`${dd(o.a)} ${k} ${dd(o.b)} = ${dd(res)}`};
+ const bank=[eq("+"),eq("+"),eq("−"),eq("−"),tfc];
+ let A,B,C,T,M,Rr,ok=0;do{A=ri(r,105,699);B=ri(r,105,699);C=ri(r,105,699);T=A+B+C;M=ri(r,Math.ceil((T+110)/100),50);Rr=M*100-T;ok=Rr>=105&&Rr<=940&&![4,5,6].includes(Math.floor(Rr%100/10))}while(!ok||(A%10===0&&B%10===0&&C%10===0));
  const dg=Math.round(Rr/100);
  return{dig:dg,seq:"Séquence 5 · Additionner et soustraire des décimaux",titre:"La Forge du Trésor",col:"#14b8a6",kj:"五",
- intro:"Le forgeron du dojo pèse trois sacs de poudre d'or. Sa charrette ne supporte qu'une charge limite : aide-le à calculer ce qu'il peut encore charger !",
- fig:`<div class="scroll"><div class="lst"><span>Sac 1 : ${dd(A)} kg</span><span>Sac 2 : ${dd(B)} kg</span><span>Sac 3 : ${dd(C)} kg</span></div><div style="font-weight:800">Charge maximale de la charrette : ${M} kg</div></div>`,
+ intro:"Le forgeron du dojo a besoin de toi : calculs à relier, affirmations à vérifier, puis une énigme sur sa charrette chargée d'or !",
+ fig:"",
  steps:[
-  {q:`Quelle est la masse totale des trois sacs (en kg) ?`,ans:T/100,h:["Pose l'addition en alignant les virgules (unités sous unités, dixièmes sous dixièmes…).",`${dd(A)} + ${dd(B)} = ${dd(A+B)}, puis ajoute ${dd(C)}.`],sol:`${dd(A)} + ${dd(B)} + ${dd(C)} = ${dd(T)} kg.`},
-  {q:`Quelle masse peut-on encore charger sur la charrette (en kg) ?`,ans:Rr/100,h:[`On soustrait : ${M} − masse totale. Écris ${M} avec des zéros après la virgule pour poser.`],sol:`${M} − ${dd(T)} = ${dd(Rr)} kg.`},
-  {q:`Arrondis cette masse restante à l'<b>unité</b> (en kg). (c'est le chiffre du sceau)`,ans:dg,digit:true,h:[`Regarde le chiffre des dixièmes de ${dd(Rr)} : 5 ou plus, on arrondit au-dessus ; sinon en dessous.`],sol:`${dd(Rr)} est arrondi à l'unité à ${dg}.`}]}},
+  MT(r,"Relie chaque <b>calcul</b> à son <b>résultat</b>.",O.map(o=>[o.l,dd(o.v)]),["Pose l'opération en alignant les virgules.","Vérifie avec un ordre de grandeur : arrondis les nombres à l'unité."]),
+  TF(r,"Vrai ou faux ?",bank,["Refais chaque calcul en posant l'opération, ou vérifie l'ordre de grandeur.","Pour comparer, regarde d'abord les unités, puis les dixièmes, puis les centièmes."]),
+  (()=>{const a=ri(r,10,99)*10+ri(r,1,9),b=ri(r,1,99)*10+ri(r,1,9),A=D(a,2),B=D(b,1),dec=ri(r,1,1);const sa=D(a,2),sb=D(b*10,2).replace(/0$/,"");const S1=D(a,2),S2=D(b,1);const w=Math.max(S1.length,S2.length)*18;
+   return QC(r,`<b>Question de cours.</b> Pour poser l'addition ${S1} + ${S2}, que faut-il bien aligner ?`,SV(240,130,`<text x="190" y="40" text-anchor="end" font-size="34" font-weight="900" font-family="monospace">${S1}</text><text x="190" y="82" text-anchor="end" font-size="34" font-weight="900" font-family="monospace">+ ${S2}</text><line x1="40" y1="92" x2="200" y2="92" stroke="#111" stroke-width="4"/><rect x="${190-18*(S1.length-S1.indexOf(","))-2}" y="6" width="22" height="82" fill="#e11d4833" stroke="#e11d48" stroke-width="3" stroke-dasharray="6 4"/>`),"les virgules (unités sous unités)",["les derniers chiffres à droite","les premiers chiffres à gauche"],["On additionne les unités avec les unités, les dixièmes avec les dixièmes… donc les virgules sont alignées.","Si besoin, complète avec des zéros pour avoir le même nombre de décimales."],"On aligne les virgules.")})(),
+  {q:`Trois sacs d'or pèsent <b>${dd(A)} kg</b>, <b>${dd(B)} kg</b> et <b>${dd(C)} kg</b>. La charrette ne peut porter que <b>${M} kg</b>. Quelle masse peut-on encore charger, <b>arrondie à l'unité</b> (en kg) ? (c'est le chiffre du sceau)`,ans:dg,digit:true,h:[`Additionne d'abord les trois sacs : ${dd(A)} + ${dd(B)} + ${dd(C)}.`,`Soustrais le total à ${M} (écris ${M} avec des zéros après la virgule), puis arrondis : regarde le chiffre des dixièmes.`],sol:`Total : ${dd(T)} kg. Reste : ${M} − ${dd(T)} = ${dd(Rr)} kg, arrondi à l'unité : ${dg}.`}]}},
 /* S6 : triangles */
-r=>{const a=ri(r,3,9),b=ri(r,2,2*a-1),s10=ri(r,5,19)*5,P3=s10*3;
+r=>{const ints=()=>ri(r,3,9);const eqT=()=>{const s=ints();return[s,s,s]},isoT=()=>{const a=ints();let b;do{b=ri(r,2,2*a-1)}while(b===a);return[a,a,b]},flatT=()=>{let x,y;do{x=ints();y=ints()}while(x===y);return[x,y,x+y]},scT=()=>{let x,y,z;do{x=ints();y=ints();z=ints()}while(new Set([x,y,z]).size<3||Math.max(x,y,z)>=x+y+z-Math.max(x,y,z));return[x,y,z]};
+ const fmtT=t=>shuf(r,t).map(v=>v+" cm").join(" ; ");
+ const okT=t=>{const u=t.slice().sort((p,q)=>p-q);return u[0]+u[1]>u[2]};
+ const gt=t=>{if(t){const x=ints(),y=ints();return[x,y,ri(r,Math.abs(x-y)+1,x+y-1)]}const x=ints(),y=ints();return r()<.5?[x,y,x+y]:[x,y,x+y+ri(r,1,3)]};
+ const cons=t=>{const T=gt(t);return`On peut construire un triangle dont les côtés mesurent ${fmtT(T)}.`};
+ const bank=[
+  t=>t?"Un triangle équilatéral est aussi un triangle isocèle.":"Un triangle isocèle est toujours équilatéral.",
+  t=>t?"Un triangle rectangle a un angle droit.":"Un triangle rectangle a trois angles droits.",
+  cons,cons,
+  t=>t?"Un triangle qui a trois côtés de même longueur est équilatéral.":"Un triangle qui a deux côtés de même longueur est forcément équilatéral.",
+  t=>t?"Dans un triangle, le plus grand côté est plus petit que la somme des deux autres.":"Dans un triangle, le plus grand côté peut être égal à la somme des deux autres.",
+  t=>t?"Dans un triangle isocèle en A, on a AB = AC.":"Dans un triangle isocèle en A, on a toujours BC = AB."];
  const T=[],c=ri(r,1,5),typ=shuf(r,[...Array(c).fill("v"),...Array(6-c).fill("x").map((_,i)=>i%2?"f":"i")]);
- typ.forEach(t=>{const x=ri(r,20,90),y=ri(r,20,90);let z;if(t==="v")z=ri(r,Math.abs(x-y)+1,x+y-1);else if(t==="f")z=x+y;else z=x+y+ri(r,1,40);T.push(shuf(r,[x,y,z]))});
- const ok=t=>{const u=t.slice().sort((p,q)=>p-q);return u[0]+u[1]>u[2]},cnt=T.filter(ok).length;
+ typ.forEach(t=>T.push(shuf(r,gt(t==="v"))));
+ const cnt=T.filter(okT).length;
+ const nat=[[eqT(),"triangle équilatéral"],[isoT(),"triangle isocèle (non équilatéral)"],[flatT(),"triangle aplati : impossible à construire"],[scT(),"triangle quelconque, constructible"]];
  return{dig:cnt,seq:"Séquence 6 · Triangles",titre:"Le Temple des Triangles",col:"#3b82f6",kj:"六",
  intro:"Dans le temple, des baguettes de bambou attendent d'être assemblées en triangles. Mais le Seigneur Néant a glissé des baguettes trop courtes !",
- fig:`<div class="scroll"><div style="font-weight:800">Six assemblages de 3 baguettes (longueurs en cm) :</div><div class="lst">${T.map((t,i)=>`<span>${i+1}) ${t.map(dt).join(" ; ")}</span>`).join("")}</div></div>`,
+ fig:"",
  steps:[
-  {q:`Le triangle ABC est <b>isocèle en A</b> avec AB = ${a} cm et BC = ${b} cm. Quel est son périmètre (en cm) ?`,ans:2*a+b,h:["Dans un triangle isocèle en A, les deux côtés issus de A ont la même longueur : AC = AB."],sol:`AC = AB = ${a} cm donc le périmètre est ${a} + ${a} + ${b} = ${2*a+b} cm.`},
-  {q:`Un triangle <b>équilatéral</b> a pour périmètre <b>${D(P3,1)} cm</b>. Combien mesure chaque côté (en cm) ?`,ans:s10/10,h:["Un triangle équilatéral a trois côtés de même longueur."],sol:`${D(P3,1)} ÷ 3 = ${D(s10,1)} cm.`},
-  {q:`Combien de ces six assemblages permettent de <b>construire un vrai triangle</b> ? (c'est le chiffre du sceau)`,ans:cnt,digit:true,h:["On peut construire un triangle si le plus grand côté est strictement plus petit que la somme des deux autres.","Si le plus grand côté est égal à la somme des deux autres, le triangle est aplati : on ne peut pas le construire."],sol:`On compare le plus grand côté à la somme des deux autres pour chaque assemblage : ${T.map((t,i)=>{const u=t.slice().sort((p,q)=>p-q);return `${i+1}) ${dt(u[2])} ${ok(t)?"<":"≥"} ${dt(u[0]+u[1])}`}).join(" ; ")}. Il y en a ${cnt}.`}]}},
+  MT(r,"Relie chaque assemblage de baguettes à sa <b>nature</b>.",nat.map(([t,l])=>[fmtT(t),l]),["Équilatéral : 3 côtés égaux. Isocèle : au moins 2 côtés égaux.","Si le plus grand côté est égal à la somme des deux autres, le triangle est aplati : on ne peut pas le construire."]),
+  TF(r,"Vrai ou faux ?",shuf(r,bank).slice(0,5),["Un triangle équilatéral a trois côtés égaux : il en a donc deux égaux, il est aussi isocèle.","On construit un triangle si le plus grand côté est strictement plus petit que la somme des deux autres."]),
+  (()=>{const k=ri(r,0,2),nm=["isocèle","équilatéral","rectangle"],tk=(x1,y1,x2,y2,n)=>{const mx=(x1+x2)/2,my=(y1+y2)/2,dx=y2-y1,dy=x1-x2,l=Math.hypot(dx,dy);return Array.from({length:n},(_,j)=>{const o=(j-(n-1)/2)*7;const ux=(x2-x1)/Math.hypot(x2-x1,y2-y1)*o,uy=(y2-y1)/Math.hypot(x2-x1,y2-y1)*o;return`<line x1="${mx+ux+dx/l*8}" y1="${my+uy+dy/l*8}" x2="${mx+ux-dx/l*8}" y2="${my+uy-dy/l*8}" stroke="#e11d48" stroke-width="3"/>`}).join("")};
+   const [A,B,C]=[[[50,120],[190,120],[120,20]],[[60,128],[180,128],[120,24.1]],[[50,120],[190,120],[50,30]]][k];
+   const cod=k===0?tk(...A,...C,2)+tk(...B,...C,2):k===1?tk(...A,...B,3)+tk(...B,...C,3)+tk(...C,...A,3):`<path d="M${A[0]},${A[1]-18} h18 v18" fill="none" stroke="#e11d48" stroke-width="3"/>`;
+   return QC(r,`<b>Question de cours.</b> Les petits traits (codage) indiquent des côtés de même longueur. Quelle est la nature de ce triangle ?`,SV(240,140,`<polygon points="${A} ${B} ${C}" fill="#bfdbfe" stroke="#111" stroke-width="4" stroke-linejoin="round"/>${cod}`),nm[k],nm.filter((_,j)=>j!==k),["Isocèle : deux côtés de même longueur. Équilatéral : trois côtés de même longueur. Rectangle : un angle droit (petit carré)."],`Le triangle est ${nm[k]}.`)})(),
+  {q:`Voici six assemblages de 3 baguettes (longueurs en cm) : <div class="lst">${T.map((t,i)=>`<span>${i+1}) ${t.join(" ; ")}</span>`).join("")}</div>Combien permettent de <b>construire un vrai triangle</b> ? (c'est le chiffre du sceau)`,ans:cnt,digit:true,h:["On peut construire un triangle si le plus grand côté est strictement plus petit que la somme des deux autres.","Si le plus grand côté est égal à la somme des deux autres, le triangle est aplati : on ne peut pas le construire."],sol:`On compare le plus grand côté à la somme des deux autres : ${T.map((t,i)=>{const u=t.slice().sort((p,q)=>p-q);return `${i+1}) ${u[2]} ${okT(t)?"<":"≥"} ${u[0]+u[1]}`}).join(" ; ")}. Il y en a ${cnt}.`}]}},
 /* S7 : multiplication de décimaux */
-r=>{let x1,y1;do{x1=ri(r,12,89);y1=ri(r,12,89)}while(x1%10===0||y1%10===0);
+r=>{const M=[[1,"10"],[2,"100"],[3,"1 000"],[-1,"0,1"],[-2,"0,01"],[-3,"0,001"]];
+ const prod=(xi,dx,e)=>{let sc=dx-e,n=xi;if(sc<0){n=xi*10**(-sc);sc=0}return T0(D(n,sc))};
+ let P;do{const ms=shuf(r,M).slice(0,4);P=ms.map(([e,t])=>{let xi,dx=ri(r,0,2);do{xi=ri(r,2,dx===0?99:999)}while(xi%10===0);return[`${T0(D(xi,dx))} × ${t}`,prod(xi,dx,e)]})}while(new Set(P.map(p=>p[1])).size<4);
  let X,Y;do{X=ri(r,12,98);Y=ri(r,12,98)}while(X%10===0||Y%10===0);const p1=ri(r,1,2),p2=ri(r,1,2),Z=X*Y;
- const [u,v]=pick(r,AIRES),sw=r()<.5,A=sw?u:v,B=sw?v:u,ar=u*v/100;
+ const u=ri(r,2,9),a1=ri(r,31,99),b1=ri(r,31,99);
+ const oa=Math.round(a1/10),ob=Math.round(b1/10);
+ const bank=[
+  t=>`${D(X,p1)} × ${D(Y,p2)} = ${D(Z,t?p1+p2:p1+p2+pick(r,[-1,1]))}.`,
+  t=>t?"Multiplier un nombre par 0,1 revient à le diviser par 10.":"Multiplier un nombre par 0,1 revient à le multiplier par 10.",
+  t=>t?`${D(u,1)} × ${D(u,1)} = ${D(u*u,2)}.`:`${D(u,1)} × ${D(u,1)} = ${D(u*u,1)}.`,
+  t=>t?`Pour calculer ${D(a1,1)} × ${D(b1,2)}, on calcule ${a1} × ${b1} puis on place la virgule pour avoir 3 décimales.`:`Pour calculer ${D(a1,1)} × ${D(b1,2)}, on calcule ${a1} × ${b1} puis on place la virgule pour avoir 2 décimales.`,
+  t=>t?`${D(a1,1)} × ${D(b1,1)} est proche de ${oa*ob}.`:`${D(a1,1)} × ${D(b1,1)} est proche de ${oa*ob*10}.`];
+ const [uu,vv]=pick(r,AIRES),sw=r()<.5,A=sw?uu:vv,B=sw?vv:uu,ar=uu*vv/100;/* prix × quantité */
  return{dig:ar,seq:"Séquence 7 · Multiplication de décimaux",titre:"La Forge des Produits",col:"#a855f7",kj:"七",
  intro:"Dernière forge avant le sceau final ! Les marteaux ne frappent que si tu multiplies sans te tromper de virgule.",
- fig:`<div class="scroll"><div style="font-weight:800">Un calcul pour s'aider :</div><div class="big" style="font-size:2rem">${X} × ${Y} = ${sp(Z)}</div></div>`,
+ fig:"",
  steps:[
-  {q:`Un champ rectangulaire mesure <b>${D(x1,1)} m</b> sur <b>${D(y1,1)} m</b>. Quelle est son aire (en m²) ?`,ans:x1*y1/100,h:["Pose la multiplication sans les virgules : "+x1+" × "+y1+".","Le produit a autant de chiffres après la virgule que les deux facteurs réunis (1 + 1 = 2)."],sol:`${x1} × ${y1} = ${x1*y1}, puis on remet 2 décimales : ${D(x1*y1,2)} m².`},
-  {q:`Sachant que ${X} × ${Y} = ${sp(Z)}, calcule <b>${D(X,p1)} × ${D(Y,p2)}</b>.`,ans:Z/10**(p1+p2),h:[`${D(X,p1)} a ${p1} décimale${p1>1?"s":""}, ${D(Y,p2)} en a ${p2}.`,`Le résultat a ${p1+p2} décimales : on place la virgule en partant de la droite de ${sp(Z)}.`],sol:`${D(X,p1)} × ${D(Y,p2)} = ${D(Z,p1+p2)} (${p1+p2} décimales).`},
-  {q:`La salle du sceau est un rectangle de <b>${D(A*10,1)} m</b> sur <b>${D(B*10,1)} m</b>. Calcule son aire (en m²). (c'est le chiffre du sceau)`,ans:ar,digit:true,h:[`Calcule ${A} × ${B}, puis place la virgule : 2 décimales au total.`,"Le résultat est un nombre entier : les zéros inutiles disparaissent."],sol:`${A} × ${B} = ${A*B} donc ${D(A*B,2)} = ${ar} m².`}]}}
+  MT(r,"Relie chaque <b>produit</b> à son <b>résultat</b>.",P,["Multiplier par 10, 100, 1 000 : la virgule se décale vers la droite (de 1, 2, 3 rangs).","Multiplier par 0,1, 0,01, 0,001 : la virgule se décale vers la gauche (de 1, 2, 3 rangs)."]),
+  TF(r,"Vrai ou faux ?",bank,["Le produit a autant de décimales que les deux facteurs réunis.","Vérifie avec un ordre de grandeur : arrondis les facteurs à l'unité."]),
+  (()=>{const E=pick(r,[[10,1,"droite"],[100,2,"droite"],[1000,3,"droite"],[.1,1,"gauche"],[.01,2,"gauche"]]),[m,n,dir]=E,ot=dir==="droite"?"gauche":"droite",pl=x=>x>1?"rangs":"rang";
+   const good=`se décale de ${n} ${pl(n)} vers la ${dir}`,wr=[`se décale de ${n} ${pl(n)} vers la ${ot}`,`se décale de ${n===1?2:1} ${pl(n===1?2:1)} vers la ${dir}`];
+   return QC(r,`<b>Question de cours.</b> Quand on multiplie un nombre par <b>${String(m).replace(".",",").replace("1000","1 000")}</b>, sa virgule…`,SV(280,120,`<text x="140" y="48" text-anchor="middle" font-size="40" font-weight="900" font-family="monospace">3 , 4 5</text><path d="M${dir==="droite"?150:130},62 q${dir==="droite"?40:-40},40 ${dir==="droite"?80:-80},0" fill="none" stroke="#e11d48" stroke-width="5"/><text x="140" y="108" text-anchor="middle" font-weight="900" fill="#e11d48">× ${String(m).replace(".",",")}</text>`),good,wr,["Multiplier par 10, 100, 1 000 rend le nombre plus grand : la virgule va vers la droite.","Multiplier par 0,1 ou 0,01 rend le nombre plus petit : la virgule va vers la gauche."],good)})(),
+  {q:`Le riz du dojo coûte <b>${D(A,1)} €</b> le kilo. Kenji en achète <b>${D(B,1)} kg</b>. Combien paie-t-il (en €) ? (c'est le chiffre du sceau)`,ans:ar,digit:true,h:[`Calcule ${A} × ${B} (sans les virgules), puis place la virgule : 2 décimales au total (1 + 1).`,"Le résultat est un nombre entier : les zéros inutiles disparaissent."],sol:`${D(A,1)} × ${D(B,1)} : ${A} × ${B} = ${A*B}, puis 2 décimales : ${D(A*B,2)} = ${ar} €.`}]}}
 ];
 /*FIN GENS*/
 const ROOMS=EG.build(gens,"man6"),CL=EG.clues(ROOMS.map(R=>R.dig),"man6"),CODE=CL.code;
@@ -242,7 +390,7 @@ const mentor=()=>`<svg class="ch" viewBox="0 0 220 270" role="img" aria-label="M
  <path d="M70,122 Q100,108 130,122 Q100,134 70,122Z" fill="#fff"/>
  <path d="M64,82 Q80,64 94,80 M106,80 Q120,64 136,82" stroke-width="8" fill="none" stroke="#fff" /><path d="M64,82 Q80,64 94,80 M106,80 Q120,64 136,82" fill="none"/>
  <circle cx="82" cy="94" r="14" fill="#e0f2fe" fill-opacity=".7"/><circle cx="118" cy="94" r="14" fill="#e0f2fe" fill-opacity=".7"/><line x1="96" y1="94" x2="104" y2="94"/><circle cx="82" cy="95" r="4" fill="#111"/><circle cx="118" cy="95" r="4" fill="#111"/></g></svg>`;
-const demon=()=>`<svg class="dm" viewBox="0 0 220 270" role="img" aria-label="Le Seigneur Néant"><g stroke="#111" stroke-width="4" stroke-linejoin="round"><path d="M20,262 L40,130 L100,110 L160,130 L200,262Z" fill="#3b0764"/><path d="M60,60 L40,6 L84,40 M140,60 L160,6 L116,40" fill="#6b21a8"/><ellipse cx="100" cy="86" rx="48" ry="46" fill="#581c87"/><path d="M66,80 L92,92 L70,98Z M134,80 L108,92 L130,98Z" fill="#ef4444"/><path d="M72,118 L84,106 L96,118 L108,106 L120,118 L130,108" fill="none" stroke="#fff"/><circle cx="100" cy="190" r="34" fill="#111" stroke="#a855f7"/><text x="100" y="206" font-size="46" font-weight="900" text-anchor="middle" fill="#a855f7" stroke="none">0</text></g></svg>`;
+const demon=()=>`<svg class="dm" viewBox="0 0 220 270" role="img" aria-label="L'ombre du Seigneur Néant"><g stroke="#000" stroke-width="4" stroke-linejoin="round"><path d="M10,262 L36,140 L100,118 L164,140 L210,262Z" fill="#1e1b4b"/><path d="M100,0 L196,84 L4,84Z" fill="#a8a29e"/><path d="M20,76 Q100,108 180,76 L196,84 L4,84Z" fill="#78716c"/><path d="M52,92 Q100,76 148,92 L148,128 Q100,146 52,128Z" fill="#0f0a1f"/><ellipse cx="78" cy="110" rx="12" ry="5" fill="#fde047"/><ellipse cx="122" cy="110" rx="12" ry="5" fill="#fde047"/><circle cx="100" cy="200" r="30" fill="#000" stroke="#b91c1c"/><text x="100" y="214" font-size="40" font-weight="900" text-anchor="middle" fill="#b91c1c" stroke="none">0</text></g></svg>`;
 const ICO={1:`<g font-weight="900" font-size="20"><text x="2" y="42">1 000</text></g>`,2:`<circle cx="30" cy="30" r="22" fill="none" stroke="#111" stroke-width="4"/><line x1="30" y1="30" x2="52" y2="30" stroke="#111" stroke-width="4"/>`,3:`<text x="2" y="42" font-size="26" font-weight="900">0,5</text>`,4:`<path d="M8,50 L52,50 M8,50 L44,16" stroke="#111" stroke-width="5" fill="none"/><path d="M26,50 A18,18 0 0 0 20,38" stroke="#e11d48" stroke-width="4" fill="none"/>`,5:`<text x="8" y="40" font-size="30" font-weight="900">+ −</text>`,6:`<polygon points="8,52 52,52 30,10" fill="none" stroke="#111" stroke-width="5"/>`,7:`<text x="14" y="46" font-size="44" font-weight="900">×</text>`};
 
 /* ===== audio ===== */
@@ -292,7 +440,12 @@ ROOMS.forEach((R,i)=>{const b=document.createElement("button");b.type="button";b
 function carnet(){const got=ROOMS.map((R,i)=>solved[i]?R.dig:null).filter(v=>v!==null).sort((a,b)=>a-b);
  $("#chips").innerHTML=ROOMS.map((_,k)=>got[k]!==undefined?`<div class="chip on">${got[k]}</div>`:`<div class="chip">?</div>`).join("");
  grid.querySelectorAll(".pn").forEach((b,i)=>{b.classList.toggle("done",solved[i]);if(solved[i]&&!b.querySelector(".dg")){const d=document.createElement("div");d.className="dg";d.textContent=ROOMS[i].dig;b.appendChild(d)}});
+ document.querySelectorAll(".mst .hs").forEach((b,i)=>b.classList.toggle("done",solved[i]));
+ document.querySelectorAll(".cc").forEach((c,k)=>{c.classList.toggle("on",got[k]!==undefined);c.textContent=got[k]===undefined?"":got[k]});
+ $("#fgo").classList.toggle("final",solved.every(Boolean));
  const all=solved.every(Boolean);$("#fbtn").disabled=!all;$("#fnote").textContent=all?"Les 7 sceaux sont brisés ! Affronte le sceau final.":solved.filter(Boolean).length+" sceau"+(solved.filter(Boolean).length>1?"x":"")+" brisé"+(solved.filter(Boolean).length>1?"s":"")+" sur 7. Les chiffres sont rangés du plus petit au plus grand : à toi de trouver leur place !"}
+document.querySelectorAll(".mst .hs").forEach(b=>b.onclick=()=>{if(debut)ouvrir(+b.dataset.i)});
+$("#fgo").onclick=()=>{if(!debut)return;const i=solved.indexOf(false);if(i<0)$("#fbtn").click();else ouvrir(i)};
 carnet();
 
 /* ===== une salle ===== */
@@ -302,25 +455,39 @@ let cur=0;
 function ouvrir(i){cur=i;const R=ROOMS[i];$("#room").style.setProperty("--c",R.col);
  $("#room").innerHTML=`<div class="hdr"><img src="img/manga-salle${i+1}.jpg" alt="" onerror="this.remove()"><div class="speed"></div><div class="kj">${R.kj}</div><small>Sceau ${i+1} · ${R.seq}</small><h2>${R.titre}</h2><button class="btn s close" id="rx" type="button">✕ Sortir</button></div>
  <div class="say">${mentor()}<div class="bub">${R.intro}</div></div><div class="fig">${R.fig}</div>
- <div class="steps">${R.steps.map((s,k)=>{const d=solved[i]||k<prog[i];return `<div class="step ${k>prog[i]&&!solved[i]?"lock":""} ${d?"done":""}" id="st${k}"><label>${k+1}. ${s.q}</label><div class="ans"><input id="in${k}" inputmode="decimal" autocomplete="off" aria-label="Réponse ${k+1}" ${d?`value="${fmt(s.ans)}" disabled`:""}><button type="button" data-k="${k}" ${d?"disabled":""}>VALIDER</button></div><div class="fb" id="fb${k}"></div>${d?"":`<div class="hint"><button type="button" data-h="${k}">💡 Indice (−1 min)</button><span id="hn${k}"></span></div>`}</div>`}).join("")}</div>
+ <div class="steps">${R.steps.map((s,k)=>{const d=solved[i]||k<prog[i];return `<div class="step ${k>prog[i]&&!solved[i]?"lock":""} ${d?"done":""}" id="st${k}"><label>${k+1}. ${s.q}</label>${s.type?`${s.fig?`<div class="ill"><img src="img/manga-cours-${i+1}.jpg" alt="" onerror="this.remove()"><div>${mentor()}${s.fig}</div></div>`:""}<div class="mg" id="mg${k}"></div><div class="ans"><button type="button" data-k="${k}" ${d?"disabled":""}>VALIDER</button></div>`:`<div class="ans"><input id="in${k}" inputmode="decimal" autocomplete="off" aria-label="Réponse ${k+1}" ${d?`value="${fmt(s.ans)}" disabled`:""}><button type="button" data-k="${k}" ${d?"disabled":""}>VALIDER</button></div>`}<div class="fb" id="fb${k}"></div>${d?"":`<div class="hint"><button type="button" data-h="${k}">💡 Indice (−1 min)</button><span id="hn${k}"></span></div>`}</div>`}).join("")}</div>
  <div class="pr"><b>Corrigé (professeur) :</b><br>${R.steps.map((s,k)=>`${k+1}. ${s.sol}`).join("<br>")}</div>`;
  $("#modal").classList.add("on");document.body.style.overflow="hidden";fx.click();
  $("#rx").onclick=fermer;
+ R.steps.forEach((S,k)=>{if(S.type){ST[i+"/"+k]=ST[i+"/"+k]||{map:{},sel:null,tf:S.items?S.items.map(()=>null):null,pick:null};draw(i,k,solved[i]||k<prog[i])}});
  $("#room").querySelectorAll("button[data-k]").forEach(b=>b.onclick=()=>verif(+b.dataset.k));
  $("#room").querySelectorAll("input").forEach((el,k)=>el.addEventListener("keydown",e=>{if(e.key==="Enter")verif(k)}));
  $("#room").querySelectorAll("button[data-h]").forEach(b=>b.onclick=()=>indice(+b.dataset.h,b));
  const f=$("#in"+prog[i]);if(f&&!f.disabled)f.focus();}
+const ST={};const CO=["#ef4444","#2563eb","#16a34a","#f59e0b"];
+function draw(i,k,done){const S=ROOMS[i].steps[k],st=ST[i+"/"+k],el=$("#mg"+k);if(!el)return;
+ if(S.type==="match"){const used=Object.entries(st.map);const colL=l=>done?CO[l]:(st.map[l]!==undefined?CO[l]:null);const rOwner=j=>done?S.key.indexOf(j):used.find(([l,v])=>v===j)?.[0];
+  el.innerHTML=`<div class="mt"><div>${S.L.map((t,l)=>`<button type="button" data-l="${l}" class="${st.sel===l?"sel":""}" style="${colL(l)!==null?`border-color:${colL(l)};background:${colL(l)}33`:""}" ${done?"disabled":""}>${t}</button>`).join("")}</div><div>${S.R.map((t,j)=>{const o=rOwner(j);return `<button type="button" data-r="${j}" style="${o!==undefined&&o!==null?`border-color:${CO[+o]};background:${CO[+o]}33`:""}" ${done?"disabled":""}>${t}</button>`}).join("")}</div></div>`;
+  if(!done){el.querySelectorAll("button[data-l]").forEach(b=>b.onclick=()=>{st.sel=+b.dataset.l;fx.click();draw(i,k)});el.querySelectorAll("button[data-r]").forEach(b=>b.onclick=()=>{if(st.sel===null)return;const j=+b.dataset.r;Object.keys(st.map).forEach(l=>{if(st.map[l]===j)delete st.map[l]});st.map[st.sel]=j;st.sel=null;fx.click();draw(i,k)})}}
+else if(S.type==="qcm"){el.innerHTML=S.opts.map((t,n)=>`<button type="button" data-o="${n}" class="qo ${(done?S.good===n:st.pick===n)?"on":""}" ${done?"disabled":""}>${t}</button>`).join("");if(!done)el.querySelectorAll("button[data-o]").forEach(b=>b.onclick=()=>{st.pick=+b.dataset.o;fx.click();draw(i,k)})}
+ else{el.innerHTML=S.items.map((it,n)=>`<div class="tfr"><span>${it.t}</span><b><button type="button" data-n="${n}" data-v="1" class="${(done?it.v:st.tf[n])===true?"on":""}" ${done?"disabled":""}>VRAI</button><button type="button" data-n="${n}" data-v="0" class="${(done?!it.v:st.tf[n]===false)?"on f":""}" ${done?"disabled":""}>FAUX</button></b></div>`).join("");
+  if(!done)el.querySelectorAll("button[data-n]").forEach(b=>b.onclick=()=>{st.tf[+b.dataset.n]=b.dataset.v==="1";fx.click();draw(i,k)})}}
 function fermer(){$("#modal").classList.remove("on");document.body.style.overflow=""}
 addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#modal").classList.contains("on"))fermer()});
 function indice(k,b){if(b.dataset.arm!=="1"){b.dataset.arm="1";b.dataset.lab=b.innerHTML;b.innerHTML="⚠ Confirmer (−1 min) ?";clearTimeout(b._t);b._t=setTimeout(()=>{b.dataset.arm="";b.innerHTML=b.dataset.lab},4000);return}
  clearTimeout(b._t);b.dataset.arm="";b.innerHTML=b.dataset.lab;const S=ROOMS[cur].steps[k],n=b.dataset.n|0;if(n>=S.h.length){$("#hn"+k).insertAdjacentHTML("beforeend","<p>Plus d'indice pour cette question.</p>");return}
  b.dataset.n=n+1;nbInd++;$("#hn"+k).insertAdjacentHTML("beforeend",`<p>💡 ${S.h[n]}</p>`);penalite();boum("PING !",true)}
-async function verif(k){const R=ROOMS[cur],S=R.steps[k],inp=$("#in"+k),fb=$("#fb"+k),v=val(inp.value);
- if(Math.abs(v-S.ans)<1e-9){fx.ok();boum(["ZAP !","PAF !","BANG !"][k%3]);fb.className="fb ok";fb.textContent="✔ Touché !";inp.disabled=true;$("#st"+k).classList.add("done");$("#st"+k).querySelector("button[data-k]").disabled=true;prog[cur]=k+1;
+async function verif(k){const R=ROOMS[cur],S=R.steps[k],fb=$("#fb"+k);let good,msg="";
+ if(S.type==="match"){const st=ST[cur+"/"+k];const bad=S.L.filter((_,l)=>st.map[l]!==S.key[l]);if(Object.keys(st.map).length<S.L.length){fb.className="fb ko";fb.textContent="Relie tous les couples avant de valider.";return}good=!bad.length;if(!good){Object.keys(st.map).forEach(l=>{if(st.map[l]!==S.key[l])delete st.map[l]});msg=`✘ ${bad.length} couple${bad.length>1?"s":""} faux (retirés). (−1 min)`;draw(cur,k)}}
+ else if(S.type==="qcm"){const st=ST[cur+"/"+k];if(st.pick===null){fb.className="fb ko";fb.textContent="Choisis une réponse.";return}good=st.pick===S.good;if(!good){msg="✘ Ce n'est pas la bonne réponse. (−1 min)";st.pick=null;draw(cur,k)}}
+ else if(S.type==="tf"){const st=ST[cur+"/"+k];if(st.tf.some(v=>v===null)){fb.className="fb ko";fb.textContent="Réponds à chaque phrase (vrai ou faux).";return}const nb=S.items.filter((it,n)=>st.tf[n]!==it.v).length;good=!nb;if(!good)msg=`✘ ${nb} réponse${nb>1?"s":""} fausse${nb>1?"s":""}. Relis chaque phrase. (−1 min)`}
+ else{const inp=$("#in"+k),v=val(inp.value);good=Math.abs(v-S.ans)<1e-9;if(!good){if(isNaN(v)){fb.className="fb ko";fb.textContent="Écris un nombre (ex. 12 ou 2,5).";fx.ko();return}msg="✘ Raté… vérifie ton calcul. (−1 min)"}}
+ const stp=$("#st"+k);
+ if(good){fx.ok();boum(["ZAP !","PAF !","BANG !"][k%3]);fb.className="fb ok";fb.textContent="✔ Touché !";stp.classList.add("done");stp.querySelector("button[data-k]").disabled=true;if(S.type)draw(cur,k,true);else $("#in"+k).disabled=true;prog[cur]=k+1;
   const nx=$("#st"+(k+1));
-  if(nx){nx.classList.remove("lock");$("#in"+(k+1)).focus()}
+  if(nx){nx.classList.remove("lock");const f=$("#in"+(k+1));if(f)f.focus()}
   else{solved[cur]=true;fx.win();fb.innerHTML=`🔓 SCEAU BRISÉ ! Ton chiffre : <b style="font-size:1.4em">${R.dig}</b>`;carnet();boum("ドーン!");setTimeout(fermer,2600)}
- }else{fx.ko();fb.className="fb ko";if(isNaN(v))fb.textContent="Écris un nombre (ex. 12 ou 2,5).";else{penalite();boum("BZZT !",true);fb.textContent="✘ Raté… vérifie ton calcul. (−1 min)"}const p=inp.closest(".step");p.classList.remove("shake");void p.offsetWidth;p.classList.add("shake")}}
+ }else{fx.ko();penalite();boum("BZZT !",true);fb.className="fb ko";fb.textContent=msg;stp.classList.remove("shake");void stp.offsetWidth;stp.classList.add("shake")}}
 
 /* ===== sceau final ===== */
 let sai="";
