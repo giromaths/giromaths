@@ -242,9 +242,14 @@ const BASS=[73.4,0,73.4,87.3,0,73.4,0,110,73.4,0,87.3,0,98,0,110,130.8],LEAD=[0,
 function musicTick(){if(!musicOn)return;const e=debut?(Date.now()-debut)/1000:0,bpm=98+Math.min(52,e/40),dur=60/bpm/4;
  const s=step%16;if(!muted){if(s%4===0){tone(150,.18,"sine",.2,0,45)}if(s%4===2)noise(.05,.07,7000,"highpass");if(BASS[s])tone(BASS[s],dur*1.8,"sawtooth",.035);if(LEAD[s]&&e>20)tone(LEAD[s],dur*.8,"square",.012);if(s===0&&step%64===0)tone(36,dur*8,"sine",.12)}
  step++;setTimeout(musicTick,dur*1000)}
-function startMusic(){if(musicOn||!ac())return;musicOn=true;musicTick()}
+/* musique : trois morceaux de Sascha Ende (CC BY 4.0) joués en alternance, avec fondus ; musique synthétisée en secours si un fichier manque */
+const TRACKS=["audio/backrooms-14.mp3","audio/backrooms-9.mp3","audio/backrooms-26.mp3"];let mus=null,mi=0;
+function playTrack(){const a=new Audio(TRACKS[mi%TRACKS.length]);mus=a;a.volume=0;a.muted=muted;
+ a.ontimeupdate=()=>{const d=a.duration||0,t=a.currentTime;a.volume=Math.max(0,Math.min(1,t/3,d?(d-t)/3:1))*.6};
+ a.onended=()=>{mi++;playTrack()};a.onerror=()=>{mus=null;musicTick()};a.play().catch(()=>{})}
+function startMusic(){if(musicOn||!ac())return;musicOn=true;playTrack()}
 function dire(h){$("#sub").innerHTML=h;if(voix&&window.speechSynthesis){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(h.replace(/<[^>]+>/g,""));u.lang="fr-FR";u.rate=1;u.pitch=.7;speechSynthesis.speak(u)}}
-$("#mute").onclick=()=>{muted=!muted;$("#mute").textContent=muted?"🔇 Son":"🔊 Son"};
+$("#mute").onclick=()=>{muted=!muted;if(mus)mus.muted=muted;$("#mute").textContent=muted?"🔇 Son":"🔊 Son"};
 $("#voix").onclick=()=>{voix=!voix;$("#voix").style.borderColor=voix?"#a3e635":"";if(!voix&&window.speechSynthesis)speechSynthesis.cancel()};
 
 /* ---- pluie de chiffres ---- */
@@ -346,7 +351,7 @@ function finale(){clearInterval(tm);clkOn=false;$("#s-salle").classList.remove("
  $("#kgo").onclick=async()=>{const v=ins.map(x=>x.value).join("");
   if(v===CODE){$("#kgo").disabled=true;fx.win();$("#kfb").className="fb ok";$("#kfb").textContent="✔ Code accepté. Ouverture du sas principal…";$("#sas").classList.add("open");dire("<b>Accès autorisé.</b> Le sas principal s'ouvre.");await wait(3800);
    const s=((Date.now()-debut)/1000)|0;$("#s-final").classList.remove("on");$("#s-fin").classList.add("on");dire("");
-   EG.recompense($("#cred"),{lab:true,sec:s,hints:nbIndices,tone});$("#cred").insertAdjacentHTML("beforeend",`<p style="font-size:.8rem;margin-top:26px">Un jeu GiroMaths · Énigmes et réalisation : GiroMaths · Images du sas, du laboratoire et du plan générées avec ChatGPT · Musique et bruitages synthétisés dans ton navigateur</p>`)}
+   EG.recompense($("#cred"),{lab:true,sec:s,hints:nbIndices,tone});$("#cred").insertAdjacentHTML("beforeend",`<p style="font-size:.8rem;margin-top:26px">Un jeu GiroMaths · Énigmes et réalisation : GiroMaths · Images du sas, du laboratoire et du plan générées avec ChatGPT · Bruitages synthétisés dans ton navigateur · Musique : « The Backrooms Music » Vol. 14, Vol. 9 et Vol. 26 by Sascha Ende — ende.app, License: CC BY 4.0 (ende.app/standard-license)</p>`)}
   else{fx.ko();$("#kfb").className="fb ko";$("#kfb").textContent="✘ Code incorrect. Relis les indices un par un.";const k=$("#kp");k.classList.remove("shake");void k.offsetWidth;k.classList.add("shake")}}}
 $("#ecode").textContent=EG.code;if(EG.prof){document.body.classList.add("prof");$("#pform").style.display="block";$("#pform").onsubmit=e=>{e.preventDefault();location.search="?prof&e="+encodeURIComponent($("#pin").value)}}
 </script>
