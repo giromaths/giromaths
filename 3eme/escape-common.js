@@ -17,21 +17,21 @@ const fmt=n=>String(Math.round(n*1e6)/1e6).replace(".",",").replace("-","−");
 /* Construit six salles : g[i](r) renvoie une salle dont le chiffre (dernière étape) est la propriété dig ; on cherche des chiffres tous différents. */
 function build(gens,salt){let out;for(let a=0;a<30;a++){const used=[];out=[];let ok=true;gens.forEach((g,i)=>{const r=rng(salt+i+"/"+a);let R,k=0;do{R=g(r)}while(used.includes(R.dig)&&++k<200);if(used.includes(R.dig))ok=false;used.push(R.dig);out.push(R)});if(ok)break}return out}
 /* Indices du code final : permutation aléatoire des chiffres, puis indices vrais jusqu'à ce qu'un seul code reste. */
-const POS=["unités","dizaines","centaines","milliers","dizaines de mille","centaines de mille"];
+const POS=["unités","dizaines","centaines","milliers","dizaines de mille","centaines de mille","millions"];
 function perms(a){if(a.length<2)return[a];const o=[];a.forEach((x,i)=>perms(a.slice(0,i).concat(a.slice(i+1))).forEach(p=>o.push([x].concat(p))));return o}
-function clues(digits,salt){const r=rng(salt+"code"),all=perms(digits),C=shuf(r,digits);// C[p] = chiffre de la position p
+function clues(digits,salt){const r=rng(salt+"code"),all=perms(digits),C=shuf(r,digits),n=digits.length;// C[p] = chiffre de la position p
  const sq=[1,4,9],pr=[2,3,5,7],cand=[];const P=n=>`mon chiffre des <b>${POS[n]}</b>`;
- for(let p=0;p<6;p++){const d=C[p],a=n=>(x=>x[p]===n);
+ for(let p=0;p<n;p++){const d=C[p],a=n=>(x=>x[p]===n);
   const props=[["est pair",x=>x%2===0],["est impair",x=>x%2===1],["est un carré parfait",x=>sq.includes(x)],["est un nombre premier",x=>pr.includes(x)],["est un multiple de 3",x=>x%3===0],["est supérieur à 5",x=>x>5],["est inférieur à 5",x=>x<5]];
   props.forEach(([t,f])=>{if(f(d))cand.push([`Mon chiffre des <b>${POS[p]}</b> ${t}.`,x=>f(x[p])])});
-  if(d===Math.max(...digits))cand.push([`Mon chiffre des <b>${POS[p]}</b> est le plus grand de tes six chiffres.`,x=>x[p]===Math.max(...digits)]);
-  if(d===Math.min(...digits))cand.push([`Mon chiffre des <b>${POS[p]}</b> est le plus petit de tes six chiffres.`,x=>x[p]===Math.min(...digits)]);
-  for(let s=0;s<6;s++)if(s!==p){const e=C[s];
+  if(d===Math.max(...digits))cand.push([`Mon chiffre des <b>${POS[p]}</b> est le plus grand de tes ${n==6?"six":n} chiffres.`,x=>x[p]===Math.max(...digits)]);
+  if(d===Math.min(...digits))cand.push([`Mon chiffre des <b>${POS[p]}</b> est le plus petit de tes ${n==6?"six":n} chiffres.`,x=>x[p]===Math.min(...digits)]);
+  for(let s=0;s<n;s++)if(s!==p){const e=C[s];
    if(d<e)cand.push([`Mon chiffre des <b>${POS[p]}</b> est plus petit que mon chiffre des <b>${POS[s]}</b>.`,x=>x[p]<x[s]]);
    if(d===2*e)cand.push([`Mon chiffre des <b>${POS[p]}</b> est le double de mon chiffre des <b>${POS[s]}</b>.`,x=>x[p]===2*x[s]]);
    if(s>p&&d+e<=12)cand.push([`La somme de mon chiffre des <b>${POS[p]}</b> et de mon chiffre des <b>${POS[s]}</b> vaut <b>${d+e}</b>.`,x=>x[p]+x[s]===d+e]);}}
  let left=all,out=[];shuf(r,cand).forEach(([t,f])=>{if(left.length>1){const n=left.filter(f);if(n.length<left.length){left=n;out.push(t)}}});
- if(left.length>1){/* secours : on donne directement des positions */for(let p=0;p<6&&left.length>1;p++){out.push(`Mon chiffre des <b>${POS[p]}</b> est <b>${C[p]}</b>.`);left=left.filter(x=>x[p]===C[p])}}
+ if(left.length>1){/* secours : on donne directement des positions */for(let p=0;p<n&&left.length>1;p++){out.push(`Mon chiffre des <b>${POS[p]}</b> est <b>${C[p]}</b>.`);left=left.filter(x=>x[p]===C[p])}}
  return{code:C.slice().reverse().join(""),list:shuf(r,out)}}
 /* ---- récompense : décontamination (labo) ou exorcisme (manoir hanté) ---- */
 function recompense(box,o){// o:{lab:bool,sec,hints,tone(f,d,type,v,t0)}
