@@ -362,7 +362,6 @@ const sp=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,"\u202f");
 const D=(n,d)=>(n/10**d).toFixed(d).replace(".",",");
 const dd=n=>n%100===0?String(n/100):n%10===0?D(n/10,1):D(n,2);
 const dt=n=>n%10===0?String(n/10):D(n,1);
-const AIRES=[];for(let x=12;x<=99;x++)for(let y=x;y<=99;y++)if(x%10&&y%10&&(x*y)%100===0&&x*y>=100&&x*y<=900)AIRES.push([x,y]);
 const T0=x=>x.includes(",")?x.replace(/0+$/,"").replace(/,$/,""):x;
 const LET="ABCDEFGHIJKLMNPQRST";
 const MT=(r,q,pairs,h,sol,extra=[])=>{const all=shuf(r,pairs.map(p=>p[1]).concat(extra));return{type:"match",q:q+(extra.length?" <i>(il y a des intrus : toutes les cases de droite ne servent pas)</i>":""),L:pairs.map(p=>p[0]),R:all,key:pairs.map(p=>all.indexOf(p[1])),h,sol:sol||pairs.map(p=>p[0]+" ↔ "+p[1]).join(" ; ")}};
@@ -480,17 +479,18 @@ r=>{const op=()=>{if(r()<.5){const a=ri(r,105,5999),b=ri(r,105,5999);return{l:`$
  const tfc=t=>{const a=ri(r,100,999),b=a+(r()<.5?ri(r,1,9):ri(r,10,90));return t?`${dd(a)} < ${dd(b)}`:`${dd(b)} < ${dd(a)}`};
  const eq=(k)=>t=>{const o=f(k),res=t?o.v:bad(o.v);return`${dd(o.a)} ${k} ${dd(o.b)} = ${dd(res)}`};
  const bank=[eq("+"),eq("+"),eq("−"),eq("−"),tfc];
- let A,B,C,Dd,T,M,Rr,ok=0;do{A=ri(r,105,699);B=ri(r,105,699);C=ri(r,105,699);Dd=ri(r,105,699);T=A+B+C+Dd;M=ri(r,Math.ceil((T+110)/100),70);Rr=M*100-T;ok=Rr>=105&&Rr<=940&&![4,5,6].includes(Math.floor(Rr%100/10))}while(!ok||(A%10===0&&B%10===0&&C%10===0&&Dd%10===0));
- const dg=Math.round(Rr/100);
+ const tc=()=>{let t;do{t=ri(r,11,99)}while(t%10===0);return[t/10,(100-t)/10]};/* couple idéal : somme 10 */
+ const cp=[tc(),tc()];let hh;do{hh=ri(r,101,999)}while(hh%10===0);cp.push([hh/100,(1000-hh)/100]);
+ let e1,e2;do{e1=ri(r,5,25);e2=ri(r,5,25)}while(e1+e2===10);const AT=30+e1+e2,dg=Math.floor(AT/10),nums5=shuf(r,cp.flat().concat([e1,e2]));
  return{dig:dg,seq:"Séquence 5 · Additionner et soustraire des décimaux",titre:"La Forge du Trésor",col:"#14b8a6",kj:"五",
- intro:"Le forgeron du dojo a besoin de toi : calculs à associer, affirmations à vérifier, question de cours, puis une énigme sur sa charrette chargée d'or !",
+ intro:"Le forgeron du dojo a besoin de toi : calculs à associer, affirmations à vérifier, question de cours, puis un calcul astucieux avec des couples idéaux !",
  fig:"",
  steps:[
   MT(r,"Relie chaque <b>calcul</b> à son <b>résultat</b>.",O.map(o=>[o.l,dd(o.v)]),["Pose l'opération en alignant les virgules.","Vérifie avec un ordre de grandeur : arrondis les nombres à l'unité."],null,[dd(SC[0].v+10),dd(SC[1].v+100)]),
   TF(r,"Vrai ou faux ?",bank,["Refais chaque calcul en posant l'opération, ou vérifie l'ordre de grandeur.","Pour comparer, regarde d'abord les unités, puis les dixièmes, puis les centièmes."]),
   (()=>{const a=ri(r,10,99)*10+ri(r,1,9),b=ri(r,1,99)*10+ri(r,1,9),A=D(a,2),B=D(b,1),dec=ri(r,1,1);const sa=D(a,2),sb=D(b*10,2).replace(/0$/,"");const S1=D(a,2),S2=D(b,1);const w=Math.max(S1.length,S2.length)*18;
    return QC(r,`<b>Question de cours.</b> Pour poser l'addition ${S1} + ${S2}, que faut-il bien aligner ?`,SV(240,130,`<text x="190" y="40" text-anchor="end" font-size="34" font-weight="900" font-family="monospace">${S1}</text><text x="190" y="82" text-anchor="end" font-size="34" font-weight="900" font-family="monospace">+ ${S2}</text><line x1="40" y1="92" x2="200" y2="92" stroke="#111" stroke-width="4"/><rect x="${190-18*(S1.length-S1.indexOf(","))-2}" y="6" width="22" height="82" fill="#e11d4833" stroke="#e11d48" stroke-width="3" stroke-dasharray="6 4"/>`),"les virgules (unités sous unités)",["les derniers chiffres à droite","les premiers chiffres à gauche"],["On additionne les unités avec les unités, les dixièmes avec les dixièmes… donc les virgules sont alignées.","Si besoin, complète avec des zéros pour avoir le même nombre de décimales."],"On aligne les virgules.")})(),
-  {q:`Quatre sacs d'or pèsent <b>${dd(A)} kg</b>, <b>${dd(B)} kg</b>, <b>${dd(C)} kg</b> et <b>${dd(Dd)} kg</b>. La charrette ne peut porter que <b>${M} kg</b>. Quelle masse peut-on encore charger, <b>arrondie à l'unité</b> (en kg) ? (c'est le chiffre du sceau)`,ans:dg,digit:true,h:[`Additionne d'abord les quatre sacs : ${dd(A)} + ${dd(B)} + ${dd(C)} + ${dd(Dd)}.`,`Soustrais le total à ${M} (écris ${M} avec des zéros après la virgule), puis arrondis : regarde le chiffre des dixièmes.`],sol:`Total : ${dd(A)} + ${dd(B)} + ${dd(C)} + ${dd(Dd)} = ${dd(T)} kg. Reste : ${M} − ${dd(T)} = ${dd(Rr)} kg, arrondi à l'unité : ${dg}.`}]}},
+  {q:`<b>Calcul astucieux.</b> Voici <b>A = ${nums5.map(x=>fmt(x)).join(" + ")}</b>.<br>Repère les <b>couples idéaux</b> (deux nombres dont la somme fait 10) pour calculer A facilement. Quel est le <b>chiffre des dizaines</b> de A ? (c'est le chiffre du sceau)`,ans:dg,digit:true,h:[`Cherche des nombres qui se complètent à 10 : par exemple ${fmt(cp[0][0])} et ${fmt(cp[0][1])}.`,"Regroupe les couples idéaux : chacun fait 10. Combien y en a-t-il ? Ajoute ensuite les nombres qui restent.","A = (somme des couples idéaux) + les deux nombres qui restent. Regarde le chiffre des dizaines du résultat."],sol:`Couples idéaux : ${cp.map(c=>`${fmt(c[0])} + ${fmt(c[1])} = 10`).join(" ; ")}. A = 30 + ${e1} + ${e2} = ${AT}. Chiffre des dizaines : ${dg}.`}]}},
 /* S6 : triangles */
 r=>{const ints=()=>ri(r,4,12);const eqT=()=>{const s=ints();return[s,s,s]},isoT=()=>{const a=ints();let b;do{b=ri(r,2,2*a-1)}while(b===a);return[a,a,b]},flatT=()=>{let x,y;do{x=ints();y=ints()}while(x===y);return[x,y,x+y]},scT=()=>{let x,y,z;do{x=ints();y=ints();z=ints()}while(new Set([x,y,z]).size<3||Math.max(x,y,z)>=x+y+z-Math.max(x,y,z));return[x,y,z]};
  const fmtT=t=>shuf(r,t).map(v=>v+" cm").join(" ; ");
@@ -533,9 +533,10 @@ r=>{const M=[[1,"10"],[2,"100"],[3,"1 000"],[-1,"0,1"],[-2,"0,01"],[-3,"0,001"]]
   t=>t?`Pour calculer ${D(a1,1)} × ${D(b1,2)}, on calcule ${a1} × ${b1} puis on place la virgule pour avoir 3 décimales.`:`Pour calculer ${D(a1,1)} × ${D(b1,2)}, on calcule ${a1} × ${b1} puis on place la virgule pour avoir 2 décimales.`,
   t=>t?`${D(a1,1)} × ${D(b1,1)} est proche de ${oa*ob}.`:`${D(a1,1)} × ${D(b1,1)} est proche de ${oa*ob*10}.`,
   t=>`${D(ti,1)} × ${D(tj,1)} = ${T0(D(ti*tj,t?2:1))}.`];
- const [uu,vv]=pick(r,AIRES),sw=r()<.5,A=sw?uu:vv,B=sw?vv:uu,ar=uu*vv/100;/* prix × quantité */
- return{dig:10-ar,seq:"Séquence 7 · Multiplication de décimaux",titre:"La Forge des Produits",col:"#a855f7",kj:"七",
- intro:"Dernière forge avant le sceau final ! Les marteaux ne frappent que si tu multiplies sans te tromper de virgule.",
+ const C10=[[2.5,4],[1.25,8],[5,2],[0.5,20],[12.5,0.8]],C1=[[0.25,4],[0.5,2],[0.2,5],[0.1,10],[0.125,8]],q1=pick(r,C10),q2=pick(r,C1);let kk;do{kk=ri(r,11,99)}while(kk%10===0);
+ const dg7=kk%10,nums7=shuf(r,[kk/10,q1[0],q1[1],q2[0],q2[1]]);
+ return{dig:dg7,seq:"Séquence 7 · Multiplication de décimaux",titre:"La Forge des Produits",col:"#a855f7",kj:"七",
+ intro:"Dernière forge avant le sceau final ! Les marteaux ne frappent que si tu multiplies sans te tromper de virgule, et si tu repères les couples idéaux !",
  fig:"",
  steps:[
   MT(r,"Relie chaque <b>produit</b> à son <b>résultat</b>.",P,["Multiplier par 10, 100, 1 000 : la virgule se décale vers la droite (de 1, 2, 3 rangs).","Multiplier par 0,1, 0,01, 0,001 : la virgule se décale vers la gauche (de 1, 2, 3 rangs).","Pour a × b avec deux décimaux, calcule sans les virgules puis compte les décimales."],null,PIN),
@@ -543,7 +544,7 @@ r=>{const M=[[1,"10"],[2,"100"],[3,"1 000"],[-1,"0,1"],[-2,"0,01"],[-3,"0,001"]]
   (()=>{const E=pick(r,[[10,1,"droite"],[100,2,"droite"],[1000,3,"droite"],[.1,1,"gauche"],[.01,2,"gauche"]]),[m,n,dir]=E,ot=dir==="droite"?"gauche":"droite",pl=x=>x>1?"rangs":"rang";
    const good=`se décale de ${n} ${pl(n)} vers la ${dir}`,wr=[`se décale de ${n} ${pl(n)} vers la ${ot}`,`se décale de ${n===1?2:1} ${pl(n===1?2:1)} vers la ${dir}`];
    return QC(r,`<b>Question de cours.</b> Quand on multiplie un nombre par <b>${String(m).replace(".",",").replace("1000","1 000")}</b>, sa virgule…`,SV(280,120,`<text x="140" y="48" text-anchor="middle" font-size="40" font-weight="900" font-family="monospace">3 , 4 5</text><path d="M${dir==="droite"?150:130},62 q${dir==="droite"?40:-40},40 ${dir==="droite"?80:-80},0" fill="none" stroke="#e11d48" stroke-width="5"/><text x="140" y="108" text-anchor="middle" font-weight="900" fill="#e11d48">× ${String(m).replace(".",",")}</text>`),good,wr,["Multiplier par 10, 100, 1 000 rend le nombre plus grand : la virgule va vers la droite.","Multiplier par 0,1 ou 0,01 rend le nombre plus petit : la virgule va vers la gauche."],good)})(),
-  {q:`Le riz du dojo coûte <b>${D(A,1)} €</b> le kilo. Kenji en achète <b>${D(B,1)} kg</b> et paie avec un billet de <b>10 €</b>. Combien la marchande lui rend-elle (en €) ? (c'est le chiffre du sceau)`,ans:10-ar,digit:true,h:[`Calcule d'abord le prix : ${A} × ${B} (sans les virgules), puis place la virgule : 2 décimales au total (1 + 1).`,"Ensuite, soustrais ce prix à 10 €.","Le résultat est un nombre entier : les zéros inutiles disparaissent."],sol:`Prix : ${D(A,1)} × ${D(B,1)} : ${A} × ${B} = ${A*B}, puis 2 décimales : ${D(A*B,2)} = ${ar} €. Rendu : 10 − ${ar} = ${10-ar} €.`}]}}
+  {q:`<b>Calcul astucieux.</b> Voici <b>B = ${nums7.map(x=>fmt(x)).join(" × ")}</b>.<br>Repère les <b>couples idéaux</b> (deux nombres dont le produit fait 1 ou 10) pour calculer B facilement. Quel est le <b>chiffre des unités</b> de B ? (c'est le chiffre du sceau)`,ans:dg7,digit:true,h:["Cherche deux nombres dont le produit est 10 ou 1, par exemple 2,5 × 4 = 10 ou 0,25 × 4 = 1.","Multiplie d'abord les couples idéaux entre eux (ça donne 10 ou 1, 10…), puis multiplie par le nombre qui reste.",`Le nombre qui reste est ${fmt(kk/10)} : multiplie-le par le produit des couples.`],sol:`Couples idéaux : ${fmt(q1[0])} × ${fmt(q1[1])} = 10 ; ${fmt(q2[0])} × ${fmt(q2[1])} = 1. B = ${fmt(kk/10)} × 10 × 1 = ${kk}. Chiffre des unités : ${dg7}.`}]}}
 ];
 /*FIN GENS*/
 const ROOMS=EG.build(gens,"man6"),CL=EG.clues(ROOMS.map(R=>R.dig),"man6",false,true),CODE=CL.code;
@@ -632,17 +633,6 @@ function drift(f,els,sp){const P=els.map(e=>({e,x:Math.random()*Math.max(1,f.cli
  (function st(){if(!f.isConnected)return;const W=f.clientWidth,H=f.clientHeight;P.forEach(p=>{const e=p.e;if(e.dataset.off||e.matches(":hover"))return;const w=e.offsetWidth,h=e.offsetHeight;p.x+=p.vx;p.y+=p.vy;if(p.x<0){p.x=0;p.vx=Math.abs(p.vx)}if(p.x>W-w){p.x=Math.max(0,W-w);p.vx=-Math.abs(p.vx)}if(p.y<0){p.y=0;p.vy=Math.abs(p.vy)}if(p.y>H-h){p.y=Math.max(0,H-h);p.vy=-Math.abs(p.vy)}e.style.transform=`translate(${p.x}px,${p.y}px)`});requestAnimationFrame(st)})()}
 
 const PH={};
-/* couples, variante 1 : mémoire du dojo */
-PH.memory=(S,h,win)=>{const T=rnd([...S.L.map((t,id)=>({t,s:"l",id})),...S.R.map((t,id)=>({t,s:"r",id}))]);
- h.innerHTML=`<p class="rule"><b>Mémoire du dojo.</b> Retourne deux tuiles qui forment un couple (une tuile à bord rouge et sa partenaire à bord bleu). Les tuiles sans partenaire sont des intrus. Tu as le temps de les mémoriser, puis clique sur « C'est parti ». Seulement −1 min toutes les 6 erreurs.</p><div style="text-align:center;margin-bottom:8px"><button type="button" class="btn s" id="mgo">C'est parti !</button></div><div class="mem">${T.map((x,n)=>`<button type="button" class="tile ${x.s}" data-n="${n}"><b>${x.t}</b></button>`).join("")}</div>`;
- const tiles=[...h.querySelectorAll(".tile")];let open=[],lock=true,bad=0,found=0;
- tiles.forEach(t=>t.classList.add("up"));fbk("👀 Mémorise les tuiles, puis clique sur « C'est parti ! » (elles se retournent seules dans 15 secondes).","");
- let started=false;const begin=()=>{if(started)return;started=true;tiles.forEach(t=>t.classList.remove("up"));lock=false;$("#mgo").hidden=true;fbk("À toi !","")};$("#mgo").onclick=begin;setTimeout(begin,15000);
- tiles.forEach((t,n)=>t.onclick=()=>{if(lock||t.classList.contains("up")||t.classList.contains("ok"))return;t.classList.add("up");fx.click();open.push(n);if(open.length<2)return;
-  lock=true;const [a,b]=open.map(k=>T[k]),A=tiles[open[0]],B=tiles[open[1]];open=[];
-  const L=a.s==="l"?a:b.s==="l"?b:null,R_=a.s==="r"?a:b.s==="r"?b:null,ok=L&&R_&&S.key[L.id]===R_.id;
-  if(ok){setTimeout(()=>{A.classList.add("ok");B.classList.add("ok");fx.ok();lock=false;if(++found===S.L.length)win()},350)}
-  else{bad++;setTimeout(()=>{A.classList.add("no");B.classList.add("no")},250);setTimeout(()=>{A.classList.remove("up","no");B.classList.remove("up","no");lock=false;if(bad%6===0)fail("Trop d'erreurs de mémoire !");else soft("Pas un couple, essaie encore ! ("+bad%6+"/6 avant la pénalité)")},1000)}})};
 /* couples, variante 2 : tir sur cibles mobiles */
 PH.cibles=(S,h,win,fail)=>{let n=0;
  h.innerHTML=`<p class="rule"><b>Tir au shuriken.</b> Clique sur la cible qui va avec la phrase du haut. Les cibles bougent, certaines sont des intrus !</p><div class="ban" id="ban"></div><div class="field" id="fld">${S.R.map((t,j)=>`<button type="button" class="tg" data-j="${j}"><img src="img/pj-piece.jpg" alt=""><span>${t}</span></button>`).join("")}</div>`;
@@ -742,12 +732,12 @@ function ouvrir(i){cur=i;const R=ROOMS[i],rm=$("#room"),g=GARD[i][1],gi=GARD[i][
  if(solved[i]){$("#hb").hidden=true;$(".sav").hidden=true;$("#ph").innerHTML=`<div class="parch" style="text-align:center">🔓 Sceau déjà brisé. Ton chiffre : <b style="font-size:2em">${R.dig}</b></div>`;return}
  phase(prog[i])}
 /* une combinaison différente de mini-jeux par épreuve : couples, vrai/faux, cours, énigme */
-const VAR=[[0,0,0,0],[1,1,1,1],[2,2,2,2],[3,0,1,3],[0,1,2,3],[1,2,0,2],[2,0,2,1]];
+const VAR=[[2,0,0,0],[0,1,1,1],[1,2,2,2],[2,0,1,3],[0,1,2,3],[1,2,0,2],[2,0,2,1]];
 function phase(k){const R=ROOMS[cur],S=R.steps[k],ph=$("#ph"),c=cur;fbk("");$("#hn").innerHTML="";const hb=$("#hb");hb.dataset.n=0;hb.dataset.k=k;hpUpdate();
  const q=S.type==="match"?S.q.replace(/^Relie/,"Associe"):S.q;
  ph.innerHTML=`<div class="qb"><span class="mn">Manche ${k+1}/4</span>${q}</div><div class="game" id="gm"></div>`;
  let done=false;const win=()=>{if(done)return;done=true;gagne(k)};
- const V=VAR[c],G=S.type==="match"?[PH.memory,PH.cibles,PH.drop,PH.pluie][V[0]]:S.type==="tf"?[PH.tranche,PH.porte,PH.tampon][V[1]]:S.type==="qcm"?[PH.lanternes,PH.tiroirs,PH.gong][V[2]]:[PH.num,PH.glisse,PH.anneau,PH.volants][V[3]];
+ const V=VAR[c],G=S.type==="match"?[PH.cibles,PH.drop,PH.pluie][V[0]]:S.type==="tf"?[PH.tranche,PH.porte,PH.tampon][V[1]]:S.type==="qcm"?[PH.lanternes,PH.tiroirs,PH.gong][V[2]]:[PH.num,PH.glisse,PH.anneau,PH.volants][V[3]];
  G(S,$("#gm"),win,fail,R)}
 function gagne(k){const c=cur,R=ROOMS[c];fx.ok();slash();react(true);boum(["ZAP !","PAF !","BANG !","DON !"][k]);prog[c]=k+1;hpUpdate();
  const gd=$("#gd");gd.classList.remove("hit");void gd.offsetWidth;gd.classList.add("hit");
