@@ -29,9 +29,12 @@ function clues(digits,salt,noPrime,easy){const r=rng(salt+"code"),all=perms(digi
   for(let s=0;s<n;s++)if(s!==p){const e=C[s];
    if(d<e)cand.push([`Mon chiffre des <b>${POS[p]}</b> est plus petit que mon chiffre des <b>${POS[s]}</b>.`,x=>x[p]<x[s]]);
    if(d===2*e)cand.push([`Mon chiffre des <b>${POS[p]}</b> est le double de mon chiffre des <b>${POS[s]}</b>.`,x=>x[p]===2*x[s]]);
+   if(easy&&d===3*e)cand.push([`Mon chiffre des <b>${POS[p]}</b> est le triple de mon chiffre des <b>${POS[s]}</b>.`,x=>x[p]===3*x[s]]);
+   if(easy&&2*d===e)cand.push([`Mon chiffre des <b>${POS[p]}</b> est la moitié de mon chiffre des <b>${POS[s]}</b>.`,x=>2*x[p]===x[s]]);
+   if(easy&&4*d===e)cand.push([`Mon chiffre des <b>${POS[p]}</b> est le quart de mon chiffre des <b>${POS[s]}</b>.`,x=>4*x[p]===x[s]]);
    if(s>p&&d+e<=12)cand.push([`La somme de mon chiffre des <b>${POS[p]}</b> et de mon chiffre des <b>${POS[s]}</b> vaut <b>${d+e}</b>.`,x=>x[p]+x[s]===d+e]);}}
  let left=all,out=[];if(easy)shuf(r,Array.from({length:n},(_,k)=>k)).slice(0,4).forEach(p=>{out.push(`Mon chiffre des <b>${POS[p]}</b> est <b>${C[p]}</b>.`);left=left.filter(x=>x[p]===C[p])});
- shuf(r,easy?cand.filter(c=>!/somme|double/.test(c[0])):cand).forEach(([t,f])=>{if(left.length>1){const n=left.filter(f);if(n.length<left.length){left=n;out.push(t)}}});
+ (easy?shuf(r,cand.filter(c=>/double|triple|moitié|quart/.test(c[0]))).concat(shuf(r,cand.filter(c=>!/somme|double|triple|moitié|quart/.test(c[0])))):shuf(r,cand)).forEach(([t,f])=>{if(left.length>1){const n=left.filter(f);if(n.length<left.length){left=n;out.push(t)}}});
  if(left.length>1){/* secours : on donne directement des positions */for(let p=0;p<n&&left.length>1;p++){out.push(`Mon chiffre des <b>${POS[p]}</b> est <b>${C[p]}</b>.`);left=left.filter(x=>x[p]===C[p])}}
  return{code:C.slice().reverse().join(""),list:shuf(r,out)}}
 /* ---- récompense : décontamination (labo) ou exorcisme (manoir hanté) ---- */

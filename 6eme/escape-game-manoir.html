@@ -335,7 +335,12 @@ function mxPlay(src,loop,next){const a=AU||(AU=new Audio());a.onerror=a.ontimeup
  a.ontimeupdate=()=>{const d=a.duration||0,t=a.currentTime;a.volume=Math.max(0,Math.min(1,t/2,loop||!d?1:(d-t)/3))*.6};
  a.onended=()=>{if(next)next()};a.play().catch(()=>{addEventListener("pointerdown",()=>a.play().catch(()=>{}),{once:true})})}
 function mxIntro(){mxMode="intro";mxPlay(MX.intro)}
-function mxJeu(){mxMode="jeu";const f=()=>{if(mxMode==="jeu")mxPlay(MX.jeu[mxi++%MX.jeu.length],false,f)};f()}
+/* jeu : on change de morceau toutes les 30 s (fondu 2 s) ; chaque morceau reprend là où il s'était arrêté */
+const MXPOS={};
+function mxJeu(){mxMode="jeu";const f=()=>{if(mxMode!=="jeu")return;const src=MX.jeu[mxi++%MX.jeu.length],a=AU||(AU=new Audio());a.onerror=a.ontimeupdate=a.onended=null;a.src=src;a.loop=true;a.volume=0;a.muted=muted;
+ let t0=null;a.onloadedmetadata=()=>{if(MXPOS[src]&&a.duration)try{a.currentTime=MXPOS[src]%a.duration}catch(e){}};
+ a.ontimeupdate=()=>{if(t0===null)t0=Date.now();const e=(Date.now()-t0)/1000;MXPOS[src]=a.currentTime;a.volume=Math.max(0,Math.min(1,e/2,(30-e)/2))*.6;if(e>=30)f()};
+ a.play().catch(()=>{addEventListener("pointerdown",()=>a.play().catch(()=>{}),{once:true})})};f()}
 function mxFin(){mxMode="fin";mxPlay(MX.fin,true)}
 function dire(h){$("#sub").innerHTML=h;if(voix&&window.speechSynthesis){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(h.replace(/<[^>]+>/g,""));u.lang="fr-FR";u.rate=.9;u.pitch=.8;speechSynthesis.speak(u)}}
 $("#mute").onclick=()=>{muted=!muted;$("#mute").textContent=muted?"🔇 Son":"🔊 Son";if(drone)drone.gain.value=muted?0:.05;if(AU)AU.muted=muted};
