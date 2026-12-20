@@ -114,7 +114,7 @@ ul.cl{margin:6px 0;padding-left:20px}ul.cl li{margin:4px 0;font-weight:700}
 </style>
 </head>
 <body>
-<div id="tfix" hidden>⏱ <span id="tf">45:00</span><b id="tpen">−1 min</b></div>
+<div id="tfix" hidden>⏱ <span id="tf">60:00</span><b id="tpen">−1 min</b></div>
 <div class="top"><button id="mute" type="button" aria-label="Couper ou remettre le son">🔊</button><a href="../6eme.html">← 6ème</a></div>
 <canvas id="neige"></canvas>
 
@@ -287,7 +287,7 @@ r=>{let X,Y,Z;do{X=ri(r,12,98);Y=ri(r,12,98);Z=X*Y}while(X%10===0||Y%10===0||Z%1
  {t:"num",digit:true,q:`Rudy teste six produits, <b>sans calculatrice</b> :<div class="lst">${it.map(z=>`<span>${z.s}</span>`).join("")}</div>Combien valent <b>strictement plus de 10</b> ? (chiffre du cadeau)`,ans:cv,h:["Calcule chaque produit en entiers (3,7 × 2,8 → 37 × 28), puis compte les décimales.","Un produit égal à 10 n'est pas strictement supérieur à 10."],sol:`Produits : ${it.map(z=>tr(z.p,2)).join(" ; ")}. Plus grands que 10 : ${cv}.`}]}}
 ];
 /*FIN GENS*/
-const ROOMS=EG.build(gens,"noel6"),CL=EG.clues(ROOMS.map(R=>R.dig),"noel6"),CODE=CL.code;
+const ROOMS=EG.build(gens,"noel6"),CL=EG.clues(ROOMS.map(R=>R.dig),"noel6",true),CODE=CL.code;
 if(typeof window!=="undefined"&&window.__TEST)window.__ROOMS=ROOMS;
 </script>
 <script>
@@ -311,13 +311,13 @@ function boum(txt,ko){const e=document.createElement("div");e.className="boum"+(
 /* ===== horloge ===== */
 let debut=0,nbInd=0;const solved=ROOMS.map(()=>false),prog=ROOMS.map(()=>0);window.fini=false;
 function penalite(){debut-=60000;const b=$("#tpen");b.classList.add("on");clearTimeout(b._t);b._t=setTimeout(()=>b.classList.remove("on"),2500);tick()}
-function tick(){if(!debut)return;const s=45*60-(((Date.now()-debut)/1000)|0),a=Math.abs(s);$("#tf").textContent=(s<0?"+":"")+String(a/60|0).padStart(2,"0")+":"+String(a%60).padStart(2,"0");$("#tfix").classList.toggle("late",s<=0)}
+function tick(){if(!debut)return;const s=60*60-(((Date.now()-debut)/1000)|0),a=Math.abs(s);$("#tf").textContent=(s<0?"+":"")+String(a/60|0).padStart(2,"0")+":"+String(a%60).padStart(2,"0");$("#tfix").classList.toggle("late",s<=0)}
 /* ===== intro ===== */
 const INTRO=[
  {w:"nar",t:"La veille de Noël, le manoir du Père Noël dort sous la neige. Mais ce soir, le <b>traîneau</b> refuse de démarrer : une glace magique, lancée par le <b>Roi Glaçon</b>, a verrouillé <b>7 salles</b> du manoir…",on:"BRRR !"},
  {w:"santa",t:"Chut… Kenji, Yuki, j'ai besoin de vous. Dans chaque salle, une énigme de maths garde un <b>chiffre</b>. Dégelez-les toutes : les enfants du monde comptent sur nous !",on:"CHUT !"},
  {w:"garcon",t:"Compris, Père Noël ! On va tout décongeler, une salle après l'autre !",on:"ZOOM !"},
- {w:"fille",t:"Avec les 7 chiffres et les indices du Père Noël, on retrouvera le <b>code du traîneau</b>. Mais attention : on a <b>45 minutes</b>, et chaque <b>erreur</b> ou <b>indice</b> coûte <b>1 minute</b> !",on:"TIC TAC !"},
+ {w:"fille",t:"Avec les 7 chiffres et les indices du Père Noël, on retrouvera le <b>code du traîneau</b>. Mais attention : on a <b>60 minutes</b>, et chaque <b>erreur</b> ou <b>indice</b> coûte <b>1 minute</b> !",on:"TIC TAC !"},
  {w:"renne",t:"Hop hop hop ! (Rudy tape du sabot : « Allez, on y va ! ») <b>Que l'aventure commence !</b>",on:"HO HO HO !"}];
 let ii=0,begun=false;
 function showIntro(){const e=INTRO[ii],img=e.w==="nar"?`<img class="por" src="img/noel-manoir.jpg" alt="Le manoir sous la neige" style="object-position:center">`:PO(e.w);
@@ -394,7 +394,7 @@ $("#fbtn").onclick=()=>{sai="";$("#room").style.setProperty("--c","#c8102e");
  $("#kv").onclick=()=>{if(sai.length<7){$("#ffb").className="fb ko";$("#ffb").textContent="Le code a 7 chiffres.";return}
   if(sai===CODE)victoire();else{fx.ko();penalite();boum("BZZT !",true);$("#ffb").className="fb ko";$("#ffb").textContent="✘ Le traîneau ne démarre pas ! (−1 min) Relis chaque indice, un chiffre à la fois.";sai="";draw()}}};
 /* ===== victoire ===== */
-function victoire(){window.fini=true;fermer();$("#tfix").hidden=true;const sec=((Date.now()-debut)/1000)|0,m=sec/60,rk=m<25?0:m<40?1:2,RK=["OR","ARGENT","BRONZE"][rk],NM=["GRAND SAUVEUR DE NOËL","SAUVEUR DE NOËL","AIDE DU PÈRE NOËL"][rk];
+function victoire(){window.fini=true;fermer();$("#tfix").hidden=true;const sec=((Date.now()-debut)/1000)|0,m=sec/60,rk=m<30?0:m<45?1:2,RK=["OR","ARGENT","BRONZE"][rk],NM=["GRAND SAUVEUR DE NOËL","SAUVEUR DE NOËL","AIDE DU PÈRE NOËL"][rk];
  $("#fin").classList.add("on");document.body.style.overflow="hidden";
  const sled=`<svg class="sled" viewBox="0 0 180 80" aria-hidden="true"><path d="M30,50 L120,50 L135,30 L150,30 L150,38 L140,38 L128,58 L22,58 Q14,58 18,48Z" fill="#c8102e" stroke="#111" stroke-width="3"/><path d="M14,66 L140,66 Q150,66 150,58" fill="none" stroke="#fbbf24" stroke-width="4"/><circle cx="80" cy="36" r="14" fill="#7c1d1d" stroke="#111" stroke-width="3"/><path d="M170,40 l-20,0 M150,40 q10,-10 18,-4" stroke="#111" stroke-width="3" fill="none"/></svg>`;
  $("#finc").innerHTML=`<div class="sky"><div class="moon"></div>${sled}</div><h2 class="imp outline" style="font-size:clamp(2rem,8vw,4.5rem);margin:0 0 6px">LE TRAÎNEAU DÉCOLLE !</h2><div class="fam">${["santa","garcon","fille","renne"].map(PO).join("")}</div>`;
