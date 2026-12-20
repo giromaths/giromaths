@@ -225,22 +225,21 @@ function(){ var T=P([[0.2,0.5,0.3],[0.1,0.6,0.3],[0.25,0.25,0.5],[0.4,0.4,0.2]])
   var E=T[0]*x[0]+T[1]*x[1]+T[2]*x[2],E2=T[0]*x[0]*x[0]+T[1]*x[1]*x[1]+T[2]*x[2]*x[2],V=E2-E*E;
   return mk('X prend les valeurs '+x.map(function(v){return N(v,0);}).join(' ; ')+' avec les probabilités '+T.map(function(v){return N(v,2);}).join(' ; ')+'. Que vaut V(X) ?',N(V,4),
    [N(E2,4),N(E*E,4),N(Math.sqrt(V),4)],'V(X) = E(X²) − E(X)² = '+N(E2,4)+' − '+N(E*E,4)+' = <b>'+N(V,4)+'</b>.',false);},
-function(){ var e=P([1,2,2.5,3,4]),v=P([1,2,3,4]),a=P([2,3,4,-2,-3]),b=R(1,6);
-  var w=R(0,1);
-  if(w==0)return mk('E(X) = '+N(e,1)+'. Que vaut E('+a+'X + '+b+') ?',N(a*e+b,2),[N(a*a*e+b,2),N(a*e,2),N((a+b)*e,2)],'E(aX + b) = aE(X) + b = '+a+' × '+N(e,1)+' + '+b+' = <b>'+N(a*e+b,2)+'</b>.',false);
-  return mk('V(X) = '+v+'. Que vaut V('+a+'X + '+b+') ?',String(a*a*v),[String(a*v),String(a*a*v+b),String(a*v+b)],'V(aX + b) = a²V(X) = '+(a*a)+' × '+v+' = <b>'+(a*a*v)+'</b> (le +b ne change pas la dispersion).',false);},
+function(){ var cf=P([[25,0.2,2],[100,0.5,5],[36,0.5,3],[100,0.2,4],[16,0.5,2],[64,0.5,4]]),n=cf[0],p=cf[1],sg=cf[2];
+  return mk('X suit la loi B('+n+' ; '+N(p,2)+'). Écart-type σ(X) ?',String(sg),[N(n*p,0),N(n*p*(1-p),0),String(sg+1)].filter(function(x){return x!==String(sg);}),
+   'V(X) = np(1 − p) = '+n+' × '+N(p,2)+' × '+N(1-p,2)+' = '+N(n*p*(1-p),0)+', donc σ(X) = <b>'+sg+'</b>.',false);},
 function(){ var n=R(5,10),k=R(2,n-2);
   var ok=C(n,k);
   return mk('Que vaut le coefficient binomial C('+n+', '+k+') (nombre de chemins avec '+k+' succès parmi '+n+') ?',String(ok),[String(n*k),String(C(n,k+1)),String(Math.pow(n,k))],
    'C('+n+','+k+') = '+n+'! / ('+k+'!×'+(n-k)+'!) = <b>'+ok+'</b>.',false);},
 function(){ var n=R(3,6),k=R(1,n-1),ok=cum(n,0.5,k);
   return mk('X suit B('+n+' ; 0,5). Que vaut P(X ≤ '+k+') (arrondi à 10<sup>−3</sup>) ?',fr(ok),[fr(bp(n,0.5,k)),fr(cum(n,0.5,k-1)),fr(1-ok)],
-   'P(X ≤ '+k+') = '+Array.apply(null,Array(k+1)).map(function(_,i){return 'P(X = '+i+')';}).join(' + ')+' ≈ <b>'+fr(ok)+'</b>. (Calculatrice : binomFRép('+n+', 0,5, '+k+').)',false);},
-function(){ var p=P([0.1,0.2,0.3,0.05]),al=P([0.9,0.95,0.99]);
-  var n=1;while(1-Math.pow(1-p,n)<al)n++; var x1=1-Math.pow(1-p,n),x0=1-Math.pow(1-p,n-1);
-  if(Math.abs(x1-al)<1e-9||Math.abs(x0-al)<1e-9)throw 0;
-  return mk('Chaque épreuve réussit avec la probabilité '+N(p,2)+'. Plus petit nombre n d\'épreuves pour que P(au moins un succès) ≥ '+N(al,2)+' ?',String(n),[String(n-1),String(n+1),String(Math.round(al/p))],
-   'P(au moins un succès) = 1 − '+N(1-p,2)+'<sup>n</sup>. Pour n = '+(n-1)+' : '+N(x0,4)+' &lt; '+N(al,2)+' ; pour n = '+n+' : '+N(x1,4)+' ≥ '+N(al,2)+'.',false);},
+   'P(X ≤ '+k+') = '+Array.apply(null,Array(k+1)).map(function(_,i){return 'P(X = '+i+')';}).join(' + ')+' ≈ <b>'+fr(ok)+'</b>. (À la calculatrice : loi binomiale, P(X ≤ '+k+') avec n = '+n+' et p = 0,5.)',false);},
+function(){ var cf=P([[10,0.3],[12,0.5],[20,0.1],[15,0.4],[8,0.5]]),n=cf[0],p=cf[1],al=P([0.9,0.95]);
+  var cum=0,k,pc=0;for(k=0;k<=n;k++){pc=cum;cum+=C(n,k)*Math.pow(p,k)*Math.pow(1-p,n-k);if(cum>=al)break;}
+  if(Math.abs(cum-al)<1e-9||Math.abs(pc-al)<1e-9||k<1)throw 0;
+  return mk('X suit la loi B('+n+' ; '+N(p,2)+'). Plus petit entier k tel que P(X ≤ k) ≥ '+N(al,2)+' ? (calculatrice)',String(k),[String(k-1),String(k+1),String(Math.round(n*p))],
+   'On dresse le tableau de P(X ≤ k) : P(X ≤ '+(k-1)+') ≈ '+N(pc,3)+' &lt; '+N(al,2)+' et P(X ≤ '+k+') ≈ '+N(cum,3)+' ≥ '+N(al,2)+'. Donc k = <b>'+k+'</b>.',false);},
 function(){ var n=R(8,30),p=P([0.1,0.2,0.3,0.4,0.6]);
   var m=(n+1)*p; if(Math.abs(m-Math.round(m))<1e-9)throw 0; var k=Math.floor(m);
   var best=0,bi=0;for(var i=0;i<=n;i++){var v=bp(n,p,i);if(v>best){best=v;bi=i;}}
@@ -270,10 +269,10 @@ function(){ var L=[
  ['La somme P(X = 0) + … + P(X = n) vaut 1.',1,'La somme des probabilités d\'une loi vaut toujours 1.'],
  ['E(X) n\'est pas forcément une valeur prise par X.',1,'Par exemple, E(X) = 1,5 pour B(5 ; 0,3).'],
  ['Pour X ~ B(n ; p), P(X ≥ k) = 1 − P(X ≤ k).',0,'P(X ≥ k) = 1 − P(X ≤ <b>k − 1</b>).'],
- ['Si X ~ B(10 ; 0,3), alors V(aX + b) = a²V(X).',1,'Propriété de la variance : V(aX + b) = a² V(X).']];
+ ['Si X ~ B(10 ; 0,3), alors V(X) = np(1 − p) = 2,1.',1,'V(X) = 10 × 0,3 × 0,7 = 2,1.']];
   var e=P(L);return vf(e[0],e[1],e[2]);},
-function(){ return mk('Sur la calculatrice, pour calculer P(X ≤ k) avec X ~ B(n ; p), on utilise :','binomFRép(n, p, k)',['binomFdp(n, p, k)','binomFRép(n, k, p)','nCr(n, k)'],
-   'binomFdp donne P(X = k) ; binomFRép donne P(X ≤ k) (probabilité <i>cumulée</i>).',false);},
+function(){ return mk('Sur la calculatrice, pour avoir P(X ≤ k) avec X ~ B(n ; p), on choisit dans le menu de la loi binomiale :','la probabilité cumulée (P(X ≤ k))',['la probabilité ponctuelle (P(X = k))','le coefficient binomial C(n, k)','l\'espérance np'],
+   'La probabilité ponctuelle donne P(X = k) ; la probabilité <i>cumulée</i> donne P(X ≤ k).',false);},
 function(){ return mk('Que signifie E(X) = 2,4 pour le nombre de succès X de 6 épreuves ?','En moyenne, sur de nombreuses séries de 6 épreuves, on obtient 2,4 succès par série',
    ['On obtient toujours 2,4 succès','Il y a une probabilité 2,4 d\'avoir un succès','Le plus probable est d\'obtenir 2,4 succès'],'E(X) est une <b>moyenne</b> à long terme, pas une valeur prise par X.',false);},
 function(){ var L=loiTab(),a=L.ps[3],i=R(0,3),ps=L.ps.slice(),m=ps[i];
