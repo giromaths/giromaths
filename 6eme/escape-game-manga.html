@@ -414,9 +414,9 @@ r=>{const PS=[[100,"à la centaine"],[1000,"au millier"],[10000,"à la dizaine d
 /* S2 : droites et cercles */
 r=>{const [X,Y]=shuf(r,LET.split("")).slice(0,2),[I,J]=shuf(r,LET.split("")).slice(0,2);
  let r2;r2=ri(r,5,19)/2;const R=Math.round(r2*100),c=ri(r,1,6);
- const pool=shuf(r,[R+50,R-50,R+100,R-100,R+5,R-5,R+10,R-10,2*R,Math.round(R/2)].filter(v=>v>0&&v!==R));
- const L=shuf(r,[...Array(c).fill(R),...pool.slice(0,8-c)]).map(h=>{let k=h%100===0?0:h%10===0?1:2;if(k<2&&r()<.45)k=2;return{h,s:(h/100).toFixed(k).replace(".",",")}});
- const cnt=L.filter(x=>x.h===R).length,rr=ri(r,2,9),DD=ri(r,3,19),o1=ri(r,3,6),o2=o1+ri(r,1,3);
+ const inn=shuf(r,[...new Set([R-5,R-10,R-50,R-100,R-150,R-200,Math.round(R/2)])].filter(v=>v>0)),out=shuf(r,[...new Set([R+5,R+10,R+50,R+100,R+150,2*R])]);/* 7 distances distinctes + 1 sur le cercle */
+ const L=shuf(r,[R,...inn.slice(0,c),...out.slice(0,7-c)]).map(h=>{let k=h%100===0?0:h%10===0?1:2;if(k<2&&r()<.45)k=2;return{h,s:(h/100).toFixed(k).replace(".",",")}});
+ const cnt=L.filter(x=>x.h<R).length,rr=ri(r,2,9),DD=ri(r,3,19),o1=ri(r,3,6),o2=o1+ri(r,1,3);
  const bank=[
   t=>`Un cercle de rayon ${rr} cm a un diamètre de ${fmt(t?2*rr:rr/2)} cm.`,
   t=>`Un cercle de diamètre ${DD} cm a un rayon de ${fmt(t?DD/2:2*DD)} cm.`,
@@ -437,7 +437,7 @@ r=>{const [X,Y]=shuf(r,LET.split("")).slice(0,2),[I,J]=shuf(r,LET.split("")).sli
   (()=>{const k=ri(r,0,2),nm=["rayon","diamètre","corde"],[A,B,C,D2,E]=shuf(r,LET.split("")).slice(0,5),segs=[`<line x1="120" y1="75" x2="${120+55*Math.cos(.6)}" y2="${75-55*Math.sin(.6)}"/>`,`<line x1="65" y1="75" x2="175" y2="75"/>`,`<line x1="${120+55*Math.cos(2.2)}" y1="${75-55*Math.sin(2.2)}" x2="${120+55*Math.cos(4.3)}" y2="${75-55*Math.sin(4.3)}"/>`];
    const lb=[[`${A}`,176,40],[`${B}`,50,80],[`${D2}`,62,32]];const dis=[A+"O",B+C,D2+E];
    return QC(r,`<b>Question de cours.</b> Sur le dessin, le segment rouge s'appelle…`,SV(240,150,`<circle cx="120" cy="75" r="55" fill="#fed7aa" stroke="#111" stroke-width="4"/><circle cx="120" cy="75" r="4"/><g stroke="#e11d48" stroke-width="6" stroke-linecap="round">${segs[k]}</g><text x="112" y="95" font-weight="900">O</text>`),nm[k],nm.filter((_,j)=>j!==k),["Rayon : du centre à un point du cercle. Diamètre : passe par le centre, d'un point du cercle à l'autre. Corde : relie deux points du cercle.","Regarde si le segment passe par le centre O."],`Le segment rouge est un ${nm[k]}.`)})(),
-  {q:`Le cercle de centre O' a pour diamètre <b>${fmt(2*r2)} cm</b>. Huit archers sont à ces distances de O' (en cm) :<div class="arch">${L.map((x,n)=>`<div style="animation-delay:${n*.25}s"><svg viewBox="0 0 40 50"><circle cx="20" cy="14" r="9" fill="#1e1b4b" stroke="#000" stroke-width="2"/><path d="M6,48 Q20,16 34,48Z" fill="#312e81" stroke="#000" stroke-width="2"/><path d="M8,12 h24 l-12,-10z" fill="#a8a29e" stroke="#000" stroke-width="2"/><ellipse cx="16" cy="15" rx="2.4" ry="1.2" fill="#fde047"/><ellipse cx="24" cy="15" rx="2.4" ry="1.2" fill="#fde047"/></svg><b>${x.s}</b></div>`).join("")}</div>Combien sont <b>exactement sur le cercle</b> ? (c'est le chiffre du sceau)`,ans:cnt,digit:true,h:[`Le rayon est la moitié du diamètre : ${fmt(r2)} cm.`,"Un point est sur le cercle quand sa distance au centre est égale au rayon. Attention : 3,5 et 3,50 sont le même nombre, mais 3,05 est différent !"],sol:`Rayon = ${fmt(2*r2)} ÷ 2 = ${fmt(r2)} cm. Il faut une distance égale à ${fmt(r2)} cm : ${cnt} archer${cnt>1?"s":""}.`}]}},
+  {q:`Le cercle de centre O' a pour diamètre <b>${fmt(2*r2)} cm</b>. Huit archers sont à ces distances de O' (en cm) :<div class="arch">${L.map((x,n)=>`<div style="animation-delay:${n*.25}s"><svg viewBox="0 0 40 50"><circle cx="20" cy="14" r="9" fill="#1e1b4b" stroke="#000" stroke-width="2"/><path d="M6,48 Q20,16 34,48Z" fill="#312e81" stroke="#000" stroke-width="2"/><path d="M8,12 h24 l-12,-10z" fill="#a8a29e" stroke="#000" stroke-width="2"/><ellipse cx="16" cy="15" rx="2.4" ry="1.2" fill="#fde047"/><ellipse cx="24" cy="15" rx="2.4" ry="1.2" fill="#fde047"/></svg><b>${x.s}</b></div>`).join("")}</div>Combien sont <b>à l'intérieur du cercle</b> (strictement, pas sur le cercle) ? (c'est le chiffre du sceau)`,ans:cnt,digit:true,h:[`Le rayon est la moitié du diamètre : ${fmt(r2)} cm.`,"Un point est à l'intérieur du cercle quand sa distance au centre est plus petite que le rayon. Un archer à une distance égale au rayon est sur le cercle : il ne compte pas."],sol:`Rayon = ${fmt(2*r2)} ÷ 2 = ${fmt(r2)} cm. On compte les distances strictement inférieures à ${fmt(r2)} cm : ${cnt} archer${cnt>1?"s":""}.`}]}},
 /* S3 : nombres décimaux */
 r=>{let n0,n1;do{n0=ri(r,101,999)}while(n0%10===0);do{n1=ri(r,101,999)}while(n1%10===0||n1===n0);const fr=[[`${n0}/10`,D(n0,1)],[`${n0}/100`,D(n0,2)],[`${n0}/1000`,D(n0,3)],[`${n1}/100`,D(n1,2)],[`${n1}/1000`,D(n1,3)]],frIn=[D(n0,4),String(n0)];
  const lo=ri(r,2,8)*1000+ri(r,0,8)*100,k=ri(r,1,5),hi=lo+100;
@@ -497,8 +497,8 @@ r=>{const op=()=>{if(r()<.5){const a=ri(r,105,5999),b=ri(r,105,5999);return{l:`$
  const eq=(k)=>t=>{const o=f(k),res=t?o.v:bad(o.v);return`${dd(o.a)} ${k} ${dd(o.b)} = ${dd(res)}`};
  const bank=[eq("+"),eq("+"),eq("−"),eq("−"),tfc];
  const tc=()=>{let t;do{t=ri(r,11,99)}while(t%10===0);return[t/10,(100-t)/10]};/* couple idéal : somme 10 */
- const cp=[tc(),tc()];let hh;do{hh=ri(r,101,999)}while(hh%10===0);cp.push([hh/100,(1000-hh)/100]);
- let e1,e2;do{e1=ri(r,5,25);e2=ri(r,5,25)}while(e1+e2===10);const AT=30+e1+e2,dg=Math.floor(AT/10),nums5=shuf(r,cp.flat().concat([e1,e2]));
+ let cp,hh,e1,e2;do{cp=[tc(),tc()];do{hh=ri(r,101,999)}while(hh%10===0);cp.push([hh/100,(1000-hh)/100]);e1=ri(r,5,25);e2=ri(r,5,25)}while(e1+e2===10||new Set(cp.flat().concat([e1,e2])).size<8);/* valeurs toutes distinctes */
+const AT=30+e1+e2,dg=Math.floor(AT/10),nums5=shuf(r,cp.flat().concat([e1,e2]));
  return{dig:dg,seq:"Séquence 5 · Additionner et soustraire des décimaux",titre:"La Forge du Trésor",col:"#14b8a6",kj:"五",
  intro:"Le forgeron du dojo a besoin de toi : calculs à associer, affirmations à vérifier, question de cours, puis un calcul astucieux avec des couples idéaux !",
  fig:"",
@@ -521,8 +521,8 @@ r=>{const ints=()=>ri(r,4,12);const eqT=()=>{const s=ints();return[s,s,s]},isoT=
   t=>t?"Un triangle qui a trois côtés de même longueur est équilatéral.":"Un triangle qui a deux côtés de même longueur est forcément équilatéral.",
   t=>t?"Dans un triangle, le plus grand côté est plus petit que la somme des deux autres.":"Dans un triangle, le plus grand côté peut être égal à la somme des deux autres.",
   t=>t?"Dans un triangle isocèle en A, on a AB = AC.":"Dans un triangle isocèle en A, on a toujours BC = AB."];
- const T=[],c=ri(r,1,6),typ=shuf(r,[...Array(c).fill("v"),...Array(8-c).fill("x").map((_,i)=>i%2?"f":"i")]);
- typ.forEach(t=>T.push(shuf(r,gt(t==="v"))));
+ let T,c;do{T=[];c=ri(r,1,6);const typ=shuf(r,[...Array(c).fill("v"),...Array(8-c).fill("x").map((_,i)=>i%2?"f":"i")]);
+ typ.forEach(t=>T.push(shuf(r,gt(t==="v"))))}while(new Set(T.map(t=>t.slice().sort((p,q)=>p-q).join())).size<8);/* 8 assemblages tous différents */
  const cnt=T.filter(okT).length;
  const impT=()=>{let x,y;do{x=ints();y=ints()}while(x===y);return[x,y,x+y+ri(r,1,3)]};const nat=[[eqT(),"triangle équilatéral"],[isoT(),"triangle isocèle (non équilatéral)"],[scT(),"triangle quelconque : on peut le construire"],[flatT(),"aplati : le plus grand côté est égal à la somme des deux autres"],[impT(),"impossible : le plus grand côté dépasse la somme des deux autres"]];
  return{dig:cnt,seq:"Séquence 6 · Triangles",titre:"Le Temple des Triangles",col:"#3b82f6",kj:"六",
@@ -550,7 +550,7 @@ r=>{const M=[[1,"10"],[2,"100"],[3,"1 000"],[-1,"0,1"],[-2,"0,01"],[-3,"0,001"]]
   t=>t?`Pour calculer ${D(a1,1)} × ${D(b1,2)}, on calcule ${a1} × ${b1} puis on place la virgule pour avoir 3 décimales.`:`Pour calculer ${D(a1,1)} × ${D(b1,2)}, on calcule ${a1} × ${b1} puis on place la virgule pour avoir 2 décimales.`,
   t=>t?`${D(a1,1)} × ${D(b1,1)} est proche de ${oa*ob}.`:`${D(a1,1)} × ${D(b1,1)} est proche de ${oa*ob*10}.`,
   t=>`${D(ti,1)} × ${D(tj,1)} = ${T0(D(ti*tj,t?2:1))}.`];
- const C10=[[2.5,4],[1.25,8],[5,2],[0.5,20],[12.5,0.8]],C1=[[0.25,4],[0.5,2],[0.2,5],[0.1,10],[0.125,8]],q1=pick(r,C10),q2=pick(r,C1);let kk;do{kk=ri(r,11,99)}while(kk%10===0);
+ const C10=[[2.5,4],[1.25,8],[5,2],[0.5,20],[12.5,0.8]],C1=[[0.25,4],[0.5,2],[0.2,5],[0.1,10],[0.125,8]];let q1,q2,kk;do{q1=pick(r,C10);q2=pick(r,C1);kk=ri(r,11,99)}while(kk%10===0||new Set([kk/10,q1[0],q1[1],q2[0],q2[1]]).size<5);/* valeurs toutes distinctes */
  const dg7=kk%10,nums7=shuf(r,[kk/10,q1[0],q1[1],q2[0],q2[1]]);
  return{dig:dg7,seq:"Séquence 7 · Multiplication de décimaux",titre:"La Forge des Produits",col:"#a855f7",kj:"七",
  intro:"Dernière forge avant le sceau final ! Les marteaux ne frappent que si tu multiplies sans te tromper de virgule, et si tu repères les couples idéaux !",
