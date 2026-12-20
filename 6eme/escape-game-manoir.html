@@ -329,21 +329,18 @@ function startAmbience(){const a=ac();if(!a||drone)return;const g=a.createGain()
   tone(f,1.3,"triangle",.045);tone(f*2*d,.7,"sine",.016);tone(f,1.3,"triangle",.018,.42);tone(f*d,.9,"sine",.01,.84);if(prog>.66&&mi%6===0)tone(f*1.0595,1.2,"triangle",.02,.1)},520);
  let n=0;beat=setInterval(()=>{if(muted||!debut||AU)return;const prog=Math.min(1,(Date.now()-debut)/(60*60e3));const p=Math.max(500,1100-600*prog);tone(55,.18,"sine",.09+.1*prog);tone(50,.2,"sine",.06+.08*prog,.22)},1100)}
 /* musique : intro = « Halloween Horror », jeu = « Horror Music » puis « Horror Suspense Tune » en alternance, révélation = « Crimson Sleigh » ; un seul élément audio débloqué par le clic de départ */
-const MX={intro:"../3eme/audio/manoir-intro.mp3",jeu:["../3eme/audio/manoir-horreur.mp3","../3eme/audio/manoir-ambiance.mp3","../3eme/audio/manoir-suspense.mp3"],fin:"../3eme/audio/manoir-traineau.mp3"};let AU=null,mxi=0,mxMode="";
-function mxUnlock(){if(AU)return;AU=new Audio();AU.muted=true;AU.src=MX.intro;AU.play().then(()=>AU.pause()).catch(()=>{})}
+const MX={intro:"../3eme/audio/manoir-intro.mp3",jeu:["../3eme/audio/manoir-horreur.mp3","../3eme/audio/manoir-ambiance.mp3","../3eme/audio/manoir-suspense.mp3"],fin:"../3eme/audio/manoir-traineau.mp3"};let AU=null,mxMode="";
+/* jeu : mélangeur du moteur (2 lecteurs, fondu 2 s, changement toutes les 30 s) ; « horreur » (0) moins souvent : 1 morceau sur 5 */
+const MIXM=EG.mix([1,2,1,0,2].map(k=>[MX.jeu[k],0]),{seg:30,fade:2,vol:.6});
+function mxUnlock(){MIXM.unlock();if(AU)return;AU=new Audio();AU.muted=true;AU.src=MX.intro;AU.play().then(()=>AU.pause()).catch(()=>{})}
 function mxPlay(src,loop,next){const a=AU||(AU=new Audio());a.onerror=a.ontimeupdate=a.onended=null;a.src=src;a.loop=!!loop;a.volume=0;a.muted=muted;
  a.ontimeupdate=()=>{const d=a.duration||0,t=a.currentTime;a.volume=Math.max(0,Math.min(1,t/2,loop||!d?1:(d-t)/3))*.6};
  a.onended=()=>{if(next)next()};a.play().catch(()=>{addEventListener("pointerdown",()=>a.play().catch(()=>{}),{once:true})})}
 function mxIntro(){mxMode="intro";mxPlay(MX.intro)}
-/* jeu : on change de morceau toutes les 30 s (fondu 2 s) ; chaque morceau reprend là où il s'était arrêté */
-const MXPOS={};
-function mxJeu(){mxMode="jeu";const f=()=>{if(mxMode!=="jeu")return;const src=MX.jeu[mxi++%MX.jeu.length],a=AU||(AU=new Audio());a.onerror=a.ontimeupdate=a.onended=null;a.src=src;a.loop=true;a.volume=0;a.muted=muted;
- let t0=null;a.onloadedmetadata=()=>{if(MXPOS[src]&&a.duration)try{a.currentTime=MXPOS[src]%a.duration}catch(e){}};
- a.ontimeupdate=()=>{if(t0===null)t0=Date.now();const e=(Date.now()-t0)/1000;MXPOS[src]=a.currentTime;a.volume=Math.max(0,Math.min(1,e/2,(30-e)/2))*.6;if(e>=30)f()};
- a.play().catch(()=>{addEventListener("pointerdown",()=>a.play().catch(()=>{}),{once:true})})};f()}
-function mxFin(){mxMode="fin";mxPlay(MX.fin,true)}
+function mxJeu(){mxMode="jeu";if(AU)AU.pause();MIXM.start()}
+function mxFin(){mxMode="fin";MIXM.stop();mxPlay(MX.fin,true)}
 function dire(h){$("#sub").innerHTML=h;if(voix&&window.speechSynthesis){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(h.replace(/<[^>]+>/g,""));u.lang="fr-FR";u.rate=.9;u.pitch=.8;speechSynthesis.speak(u)}}
-$("#mute").onclick=()=>{muted=!muted;$("#mute").textContent=muted?"🔇 Son":"🔊 Son";if(drone)drone.gain.value=muted?0:.05;if(AU)AU.muted=muted};
+$("#mute").onclick=()=>{muted=!muted;$("#mute").textContent=muted?"🔇 Son":"🔊 Son";if(drone)drone.gain.value=muted?0:.05;if(AU)AU.muted=muted;MIXM.mute(muted)};
 
 /* --- neige + éclairs --- */
 let noel=false;
