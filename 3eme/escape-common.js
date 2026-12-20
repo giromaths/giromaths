@@ -19,10 +19,10 @@ function build(gens,salt){let out;for(let a=0;a<30;a++){const used=[];out=[];let
 /* Indices du code final : permutation aléatoire des chiffres, puis indices vrais jusqu'à ce qu'un seul code reste. */
 const POS=["unités","dizaines","centaines","milliers","dizaines de mille","centaines de mille","millions"];
 function perms(a){if(a.length<2)return[a];const o=[];a.forEach((x,i)=>perms(a.slice(0,i).concat(a.slice(i+1))).forEach(p=>o.push([x].concat(p))));return o}
-function clues(digits,salt,noPrime,easy){const r=rng(salt+"code"),all=perms(digits),C=shuf(r,digits),n=digits.length;// C[p] = chiffre de la position p
+function clues(digits,salt,noPrime,easy,noSq){const r=rng(salt+"code"),all=perms(digits),C=shuf(r,digits),n=digits.length;// C[p] = chiffre de la position p
  const sq=[1,4,9],pr=[2,3,5,7],cand=[];const P=n=>`mon chiffre des <b>${POS[n]}</b>`;
  for(let p=0;p<n;p++){const d=C[p],a=n=>(x=>x[p]===n);
-  const props=[["est pair",x=>x%2===0],["est impair",x=>x%2===1],["est un carré parfait",x=>sq.includes(x)]].concat(noPrime?[]:[["est un nombre premier",x=>pr.includes(x)]]).concat([["est un multiple de 3",x=>x%3===0],["est supérieur à 5",x=>x>5],["est inférieur à 5",x=>x<5]]);
+  const props=[["est pair",x=>x%2===0],["est impair",x=>x%2===1]].concat(noSq?[]:[["est un carré parfait",x=>sq.includes(x)]]).concat(noPrime?[]:[["est un nombre premier",x=>pr.includes(x)]]).concat([["est un multiple de 3",x=>x%3===0],["est supérieur à 5",x=>x>5],["est inférieur à 5",x=>x<5]]);
   props.forEach(([t,f])=>{if(f(d))cand.push([`Mon chiffre des <b>${POS[p]}</b> ${t}.`,x=>f(x[p])])});
   if(d===Math.max(...digits))cand.push([`Mon chiffre des <b>${POS[p]}</b> est le plus grand de tes ${n==6?"six":n} chiffres.`,x=>x[p]===Math.max(...digits)]);
   if(d===Math.min(...digits))cand.push([`Mon chiffre des <b>${POS[p]}</b> est le plus petit de tes ${n==6?"six":n} chiffres.`,x=>x[p]===Math.min(...digits)]);

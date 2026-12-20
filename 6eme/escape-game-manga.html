@@ -564,7 +564,7 @@ r=>{const M=[[1,"10"],[2,"100"],[3,"1 000"],[-1,"0,1"],[-2,"0,01"],[-3,"0,001"]]
   {q:`<b>Calcul astucieux.</b> Voici <b>B = ${nums7.map(x=>fmt(x)).join(" × ")}</b>.<br>Repère les <b>couples idéaux</b> (deux nombres dont le produit fait 1 ou 10) pour calculer B facilement. Quel est le <b>chiffre des unités</b> de B ? (c'est le chiffre du sceau)`,ans:dg7,digit:true,h:["Cherche deux nombres dont le produit est 10 ou 1, par exemple 2,5 × 4 = 10 ou 0,25 × 4 = 1.","Multiplie d'abord les couples idéaux entre eux (ça donne 10 ou 1, 10…), puis multiplie par le nombre qui reste.",`Le nombre qui reste est ${fmt(kk/10)} : multiplie-le par le produit des couples.`],sol:`Couples idéaux : ${fmt(q1[0])} × ${fmt(q1[1])} = 10 ; ${fmt(q2[0])} × ${fmt(q2[1])} = 1. B = ${fmt(kk/10)} × 10 × 1 = ${kk}. Chiffre des unités : ${dg7}.`}]}}
 ];
 /*FIN GENS*/
-const ROOMS=EG.build(gens,"man6"),CL=EG.clues(ROOMS.map(R=>R.dig),"man6",false,true),CODE=CL.code;
+const ROOMS=EG.build(gens,"man6"),CL=EG.clues(ROOMS.map(R=>R.dig),"man6",false,true,true),CODE=CL.code;
 /* fractions écrites avec une barre horizontale (dans les textes seulement, pas dans les balises) */
 const FR=t=>typeof t==="string"?t.replace(/(<[^>]*>)|(\d+)\/(\d+)/g,(m,tag,a,b)=>tag||`<span class="fr"><i>${a}</i><u>${b}</u></span>`):t;
 const SPD=t=>typeof t==="string"?t.replace(/(<[^>]*>)|([^<]+)/g,(m,tag,tx)=>tag||tx.replace(/(?<![\d,.&#])\d{4,}(?!\d)/g,n=>n.replace(/\B(?=(\d{3})+$)/g,"\u202f"))):t;

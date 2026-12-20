@@ -293,7 +293,7 @@ const gens=[
 const ROOMS=EG.build(gens,"man6");
 const SPD=t=>typeof t==="string"?t.replace(/(<[^>]*>)|([^<]+)/g,(m,tag,tx)=>tag||tx.replace(/(?<![\d,.&#])\d{4,}(?!\d)/g,n=>n.replace(/\B(?=(\d{3})+$)/g,"\u202f"))):t;
 ROOMS.forEach(R=>{R.fig=SPD(R.fig);R.steps.forEach(S=>{["q","sol"].forEach(k=>{if(S[k])S[k]=SPD(S[k])});if(S.h)S.h=S.h.map(SPD)})});
-const CL=EG.clues(ROOMS.map(R=>R.dig),"man6",true,true),CODE=CL.code;
+const CL=EG.clues(ROOMS.map(R=>R.dig),"man6",true,true,true),CODE=CL.code;
 
 /* --- habillage Cluedo / Noël (énigmes des séquences 2 à 7 de 6ème) --- */
 const THEME=[
