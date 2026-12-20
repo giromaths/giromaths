@@ -251,18 +251,14 @@ function musicTick(){if(!musicOn)return;const e=debut?(Date.now()-debut)/1000:0,
  const s=step%16;if(!muted){if(s%4===0){tone(150,.18,"sine",.2,0,45)}if(s%4===2)noise(.05,.07,7000,"highpass");if(BASS[s])tone(BASS[s],dur*1.8,"sawtooth",.035);if(LEAD[s]&&e>20)tone(LEAD[s],dur*.8,"square",.012);if(s===0&&step%64===0)tone(36,dur*8,"sine",.12)}
  step++;setTimeout(musicTick,dur*1000)}
 /* musique : film d'intro = musique synthétisée ; à partir du sas 1, trois morceaux de Sascha Ende (CC BY 4.0) en alternance avec fondus.
-   Le Vol. 14 démarre à 47,4 s, sur le début du passage rythmé (100 bpm). */
-const TRACKS=[["audio/backrooms-14.mp3",47.4],["audio/backrooms-9.mp3",0],["audio/backrooms-26.mp3",0]];let mus=null,mi=0,tracksOn=false,AU=null;
-/* un seul élément audio, « débloqué » par le clic de départ (iOS/Safari refusent un play() lancé plus tard sans geste) */
-function unlockAudio(){if(AU)return;AU=new Audio();AU.muted=true;AU.src=TRACKS[0][0];AU.play().then(()=>AU.pause()).catch(()=>{})}
-function playTrack(){const [src,t0]=TRACKS[mi%TRACKS.length],a=AU||(AU=new Audio()),fin=mi===0?1:3;a.onerror=a.onloadedmetadata=a.ontimeupdate=a.onended=null;a.src=src;mus=a;a.volume=0;a.muted=muted;
- a.onloadedmetadata=()=>{if(mi===0&&t0)a.currentTime=t0};
- a.ontimeupdate=()=>{const d=a.duration||0,t=a.currentTime-(mi===0?t0:0);a.volume=Math.max(0,Math.min(1,t/fin,d?(d-a.currentTime)/3:1))*.6};
- a.onended=()=>{mi++;playTrack()};a.onerror=()=>{mus=null;musicOn=true;musicTick()};a.play().catch(()=>{addEventListener("pointerdown",()=>a.play().catch(()=>{}),{once:true})})}
-function startTracks(){if(tracksOn)return;tracksOn=true;musicOn=false;playTrack()}
+   Séquences de 30 s en alternance (EG.mix). Le Vol. 14 démarre à 47,4 s, sur le début du passage rythmé (100 bpm). */
+const MIX=EG.mix([["audio/backrooms-14.mp3",47.4],["audio/backrooms-9.mp3",0],["audio/backrooms-26.mp3",0]],{seg:30,fade:2,vol:.6});let tracksOn=false;
+/* séquences de 30 s prises tour à tour dans les 3 morceaux ; lecteurs débloqués par le clic de départ (iOS/Safari) */
+function unlockAudio(){MIX.unlock()}
+function startTracks(){if(tracksOn)return;tracksOn=true;musicOn=false;MIX.start()}
 function startMusic(){if(musicOn||!ac())return;musicOn=true;musicTick()}
 function dire(h){$("#sub").innerHTML=h;if(voix&&window.speechSynthesis){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(h.replace(/<[^>]+>/g,""));u.lang="fr-FR";u.rate=1;u.pitch=.7;speechSynthesis.speak(u)}}
-$("#mute").onclick=()=>{muted=!muted;if(mus)mus.muted=muted;$("#mute").textContent=muted?"🔇 Son":"🔊 Son"};
+$("#mute").onclick=()=>{muted=!muted;MIX.mute(muted);$("#mute").textContent=muted?"🔇 Son":"🔊 Son"};
 
 /* ---- pluie de chiffres ---- */
 (function(){const c=$("#rain"),x=c.getContext("2d");let cols=[];const G="0123456789π∑√x²=+−%";function fit(){c.width=innerWidth;c.height=innerHeight;cols=Array.from({length:Math.ceil(c.width/18)},()=>Math.random()*c.height/16)}fit();addEventListener("resize",fit);
