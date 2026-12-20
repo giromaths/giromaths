@@ -341,12 +341,12 @@ html,body{font-family:var(--fx);font-weight:800}
 </style>
 </head>
 <body>
-<div id="tfix" hidden><img src="img/pj-sablier.jpg" alt="" class="sab"> <span id="tf">45:00</span><b id="tpen">−1 min</b></div>
+<div id="tfix" hidden><img src="img/pj-sablier.jpg" alt="" class="sab"> <span id="tf">60:00</span><b id="tpen">−1 min</b></div>
 <div class="top"><button id="mute" type="button" aria-label="Couper ou remettre le son">🔊</button><a href="../6eme.html">← 6ème</a></div>
 <canvas id="fx"></canvas>
 
 <section class="screen on" id="s-titre">
- <div class="stage"><img class="fond" src="img/manga-accueil-v1.jpg" alt="Le Dojo des Nombres. GiroMaths, escape game 6ème, séquences 1 à 7. 7 sceaux à briser, un par séquence : chaque sceau te donne un chiffre. Tu as 45 minutes. Chaque erreur ou chaque indice te coûte 1 minute. Avec tes 7 chiffres et les indices, forge le code du sceau final."><button id="go" type="button" aria-label="Commencer"></button></div>
+ <div class="stage"><img class="fond" src="img/manga-accueil-v1.jpg" alt="Le Dojo des Nombres. GiroMaths, escape game 6ème, séquences 1 à 7. 7 sceaux à briser, un par séquence : chaque sceau te donne un chiffre. Tu as 1 heure. Chaque erreur ou chaque indice te coûte 1 minute. Avec tes 7 chiffres et les indices, forge le code du sceau final."><button id="go" type="button" aria-label="Commencer"></button></div>
  <p class="rot">📱 Tourne ton téléphone en mode paysage pour mieux voir l'écran titre.</p>
  <form id="pform"><b>Corrigé prof</b>, code élève : <input id="pin" size="6"> <button class="btn s">Voir</button></form>
 </section>
@@ -357,7 +357,7 @@ html,body{font-family:var(--fx);font-weight:800}
  <div class="dtop">
   <div class="dtitle"><img class="d1" src="img/pj-jeune.jpg" alt=""><div class="tt"><h1>LE DOJO <span>DES NOMBRES</span></h1><p class="tag">Escape game mathématique · niveau 6ᵉ</p><p class="tag2">Résolvez les 7 épreuves pour ouvrir la porte sacrée !</p></div><img class="d2" src="img/pj-savante.jpg" alt=""></div>
   <div class="dhist pp"><h2>L'HISTOIRE</h2><p>Le Sorcier Mathématicien a volé les sept chiffres du <b>code secret</b> et a enfermé les nombres dans le Dojo.</p><p>Pour sauver le royaume, résous les 7 épreuves et récupère les 7 chiffres.</p><img src="img/pj-sorcier.jpg" alt=""></div>
-  <div class="dinfo pp"><h2>INFOS JEU</h2><ul><li><img src="img/pj-sablier.jpg" alt="">45 minutes de jeu<small>−1 min par erreur ou indice</small></li><li><img src="img/pj-parchemin.jpg" alt="">7 épreuves à résoudre</li><li><img src="img/pj-livre.jpg" alt="">Programme 6ᵉ, séquences 1 à 7</li><li><img src="img/pj-cle.jpg" alt="">Code final : 7 chiffres</li></ul></div>
+  <div class="dinfo pp"><h2>INFOS JEU</h2><ul><li><img src="img/pj-sablier.jpg" alt="">1 heure de jeu<small>−1 min par erreur ou indice</small></li><li><img src="img/pj-parchemin.jpg" alt="">7 épreuves à résoudre</li><li><img src="img/pj-livre.jpg" alt="">Programme 6ᵉ, séquences 1 à 7</li><li><img src="img/pj-cle.jpg" alt="">Code final : 7 chiffres</li></ul></div>
  </div>
  <div class="dgrid" id="grid"></div>
  <div class="dbot"><div class="drec pp"><h2>RÉCAPITULATIF</h2><div class="rc" id="chips"></div></div><div class="dcode pp"><h2>CODE FINAL</h2><p id="fnote"></p><button class="btn" id="fbtn" type="button" disabled>SCEAU FINAL</button></div></div>
@@ -595,7 +595,11 @@ const TRK=[
  {st:.105,roots:[110,87.31,130.81,98],tri:[[0,3,7],[0,4,7],[0,4,7],[0,4,7]],arp:[0,1,2,1,2,1,0,2],w:"triangle",bw:"square"},
  {st:.09,roots:[98,130.81,110,146.83],tri:[[0,4,9],[0,4,9],[0,3,8],[0,4,9]],arp:[0,2,1,2,0,2,1,2],w:"sine",bw:"triangle"},
  {st:.13,roots:[73.42,98,87.31,110],tri:[[0,3,7],[0,4,7],[0,4,7],[0,3,7]],arp:[0,1,2,2,1,0,1,2],w:"square",bw:"sawtooth"},
- {st:.08,roots:[130.81,98,110,87.31],tri:[[0,4,7],[0,4,7],[0,3,7],[0,4,7]],arp:[2,1,0,1,2,1,0,1],w:"triangle",bw:"square"}];
+ {st:.08,roots:[130.81,98,110,87.31],tri:[[0,4,7],[0,4,7],[0,3,7],[0,4,7]],arp:[2,1,0,1,2,1,0,1],w:"triangle",bw:"square"},
+ {st:.1,roots:[82.41,110,98,73.42],tri:[[0,3,7],[0,3,7],[0,4,7],[0,4,7]],arp:[0,2,1,0,2,1,2,1],w:"sine",bw:"sawtooth"},
+ {st:.115,roots:[87.31,65.41,98,110],tri:[[0,4,7],[0,4,7],[0,4,7],[0,3,7]],arp:[1,2,0,2,1,2,0,1],w:"triangle",bw:"triangle"},
+ {st:.095,roots:[98,87.31,110,130.81],tri:[[0,3,7],[0,4,7],[0,3,7],[0,4,7]],arp:[0,1,2,1,0,2,1,2],w:"square",bw:"square"},
+ {st:.12,roots:[110,98,87.31,98],tri:[[0,3,7],[0,4,7],[0,4,7],[0,4,7]],arp:[2,0,1,2,1,0,2,1],w:"sine",bw:"triangle"}];
 function mTrk(){return ((AC.currentTime-MUS.t0)/30|0)%TRK.length}
 function mStart(){if(MUS.on||!ac())return;MUS.on=true;MUS.t=AC.currentTime+.1;MUS.t0=MUS.t;setInterval(()=>{while(MUS.t<AC.currentTime+.3){const e=MUS.t-MUS.t0,k=(e/30|0)%TRK.length,d=e%30,f=Math.max(.08,Math.min(1,d/1.5,(30-d)/1.5));m16(MUS.i++,MUS.t,TRK[k],f);MUS.t+=TRK[k].st}},40)}
 function m16(i,t,T,f){const bar=(i>>4)%4,k=i%16,root=T.roots[bar],tri=T.tri[bar],q=s=>root*Math.pow(2,s/12);
@@ -611,14 +615,14 @@ function boum(txt,ko){const e=document.createElement("div");e.className="boum"+(
 /* ===== horloge ===== */
 let debut=0,nbInd=0;const solved=ROOMS.map(()=>false),prog=ROOMS.map(()=>0);window.fini=false;
 function penalite(){debut-=60000;const b=$("#tpen");b.classList.add("on");clearTimeout(b._t);b._t=setTimeout(()=>b.classList.remove("on"),2500);tick()}
-function tick(){if(!debut)return;const s=45*60-(((Date.now()-debut)/1000)|0),a=Math.abs(s);$("#tf").textContent=(s<0?"+":"")+String(a/60|0).padStart(2,"0")+":"+String(a%60).padStart(2,"0");$("#tfix").classList.toggle("late",s<=0);if(s<=0)perdu()}
+function tick(){if(!debut)return;const s=60*60-(((Date.now()-debut)/1000)|0),a=Math.abs(s);$("#tf").textContent=(s<0?"+":"")+String(a/60|0).padStart(2,"0")+":"+String(a%60).padStart(2,"0");$("#tfix").classList.toggle("late",s<=0);if(s<=0)perdu()}
 
 /* ===== écran titre / intro ===== */
 const INTRO=[
  {w:"nar",t:"Au pied du <b>mont Pi</b>, le <b>Dojo des Nombres</b> forme les meilleurs mathématiciens du pays. Mais ce soir, un nuage violet avale la lune…",on:"ゴゴゴ… GRRRR !"},
  {w:"mentor",t:"Apprenti ! Le <b>Seigneur Néant</b>, démon du Zéro, a scellé le dojo avec <b>7 sceaux</b>. Chaque sceau est un cadenas de nombres !",on:"BOUM !"},
  {w:"hero",t:"Je n'ai pas peur des nombres, Maître ! Je vais les briser <b>un par un</b> !",on:"ZOOOM !"},
- {w:"mentor",t:"Chaque sceau brisé te donne <b>un chiffre</b>. Avec les 7 chiffres et mes indices, tu forgeras le <b>code du sceau final</b>. Mais attention : chaque <b>erreur</b> ou <b>indice</b> te coûte <b>1 minute</b> sur tes <b>45 minutes</b> !",on:"TIC TAC !"},
+ {w:"mentor",t:"Chaque sceau brisé te donne <b>un chiffre</b>. Avec les 7 chiffres et mes indices, tu forgeras le <b>code du sceau final</b>. Mais attention : chaque <b>erreur</b> ou <b>indice</b> te coûte <b>1 minute</b> sur tes <b>1 heure</b> !",on:"TIC TAC !"},
  {w:"hero",t:"Compris ! <b>Que le combat commence !</b>",on:"ドンッ !!"}];
 let ii=0,skipI=false;
 function showIntro(){const e=INTRO[ii],w=e.w,fig=w==="hero"?heroAv():w==="mentor"?mentorAv():ninjaAv();
@@ -791,7 +795,7 @@ $("#fbtn").onclick=()=>{sai="";$("#room").className="room";$("#room").style.setP
   if(sai===CODE)victoire();else{fx.ko();penalite();boum("BZZT !",true);$("#ffb").className="fb ko";$("#ffb").textContent="✘ Le sceau résiste ! (−1 min) Relis chaque indice, un chiffre à la fois.";sai="";draw()}}};
 
 /* ===== victoire : transformation + certificat ===== */
-function victoire(){window.fini=true;fermer();$("#tfix").hidden=true;const sec=((Date.now()-debut)/1000)|0,m=sec/60,rk=m<25?0:m<40?1:2,RK=["OR","ARGENT","BRONZE"][rk],NM=["GRAND MAÎTRE DES NOMBRES","MAÎTRE DES NOMBRES","DISCIPLE ÉPROUVÉ"][rk];
+function victoire(){window.fini=true;fermer();$("#tfix").hidden=true;const sec=((Date.now()-debut)/1000)|0,m=sec/60,rk=m<33?0:m<50?1:2,RK=["OR","ARGENT","BRONZE"][rk],NM=["GRAND MAÎTRE DES NOMBRES","MAÎTRE DES NOMBRES","DISCIPLE ÉPROUVÉ"][rk];
  $("#fin").classList.add("on");document.body.style.overflow="hidden";
  $("#finc").innerHTML=`<div class="stage fs"><img class="fond" src="img/manga-bravo.jpg" alt="Bravo ! Vous avez réussi le Dojo des Nombres"><div class="codebox" id="cb">${CODE}</div><button type="button" class="hz" id="rt" aria-label="Retour au menu" style="left:42.6%;top:85.9%;width:30.9%;height:11.7%"></button></div>
  <div class="fbar"><span>⏱ ${m|0} min ${String(sec%60).padStart(2,"0")} s · médaille ${RK.toLowerCase()} · indices : ${nbInd}</span> <button class="btn s" id="pc" type="button">🖨 Mon certificat</button></div>
