@@ -342,7 +342,22 @@ function(){ var p=P([[3,2],[6,4],[9,6],[5,2],[10,4],[4,1],[8,2]]);var a=p[0],b=p
    'Forme indéterminée ∞/∞ : je factorise par le terme de plus haut degré, n², au numérateur et au dénominateur : u<sub>n</sub> = ('+a+' + '+k+'/n) / ('+b+' − '+k+'/n²) → '+a+'/'+b+' = <b>'+ok+'</b>.',false);},
 function(){ var ok='On ne peut pas conclure';
   return mk('On a u<sub>n</sub> ≤ v<sub>n</sub> pour tout n et lim v<sub>n</sub> = +∞. Que peut-on dire de lim u<sub>n</sub> ?',ok,[INF,MINF,'0'],
-   'Le théorème de comparaison dit : u<sub>n</sub> ≥ v<sub>n</sub> et v<sub>n</sub> → +∞ donne u<sub>n</sub> → +∞. Ici l\'inégalité est dans l\'autre sens : on ne peut rien conclure.',false);}
+   'Le théorème de comparaison dit : u<sub>n</sub> ≥ v<sub>n</sub> et v<sub>n</sub> → +∞ donne u<sub>n</sub> → +∞. Ici l\'inégalité est dans l\'autre sens : on ne peut rien conclure.',false);},
+function(){ var a=P([2,3,4,5]),k=P([1,2,3,4]);var b=a*(1-k);
+  var lin=function(c,d){var m=function(t){return t.replace(/-/g,'−');};return m((c===1?'':c===-1?'−':String(c))+'x'+(d===0?'':(d<0?' − ':' + ')+Math.abs(d)));};
+  var ok='('+lin(-a,a-b)+')e<sup>−x</sup>';
+  return mk('Dérivée de f(x) = ('+lin(a,b)+')e<sup>−x</sup> ?',ok,['('+lin(a,a+b)+')e<sup>−x</sup>','('+lin(a,b)+')e<sup>−x</sup>','('+lin(-a,-a-b)+')e<sup>−x</sup>'].filter(function(x){return x!=='('+lin(-a,a-b)+')e<sup>−x</sup>';}),
+   'f = uv avec u = '+lin(a,b)+', v = e<sup>−x</sup>, v\' = −e<sup>−x</sup> : f\' = u\'v + uv\' = ('+a+' − ('+lin(a,b)+'))e<sup>−x</sup> = <b>'+ok+'</b>.',false);},
+function(){ var a=P([2,3,4]),k=P([1,2,3,4]);var b=a*(1-k);
+  var lin=function(c,d){var m=function(t){return t.replace(/-/g,'−');};return m((c===1?'':c===-1?'−':String(c))+'x'+(d===0?'':(d<0?' − ':' + ')+Math.abs(d)));};
+  return mk('f(x) = ('+lin(a,b)+')e<sup>−x</sup> sur ℝ. En quelle valeur f admet-elle un maximum ?',N(k,0),[N(-k,0),N(k-1,0),N(k+1,0),N(a,0)].filter(function(x){return x!==N(k,0);}),
+   'f\'(x) = ('+lin(-a,a-b)+')e<sup>−x</sup> a le signe de '+lin(-a,a-b)+', positif avant '+k+' puis négatif : maximum en x = <b>'+k+'</b>.',false);},
+function(){ var c=P([2,3,4]);
+  return mk('f(x) = e<sup>x</sup>/(x + '+c+') sur ]−'+c+' ; +∞[. f\'(x) = e<sup>x</sup>(x + '+(c-1)+')/(x + '+c+')². En quelle valeur f admet-elle un minimum ?',N(1-c,0),[N(c-1,0),N(-c,0),'0',N(c,0)],
+   'f\' a le signe de x + '+(c-1)+' : négative avant '+(1-c)+', positive après : minimum en x = <b>'+(1-c)+'</b>.',false);},
+function(){ var a=P([2,3,4,5]),b=P([1,2,3,-1,-2]);var ok='('+Fx(a,0)+'x '+(a+b<0?'− ':'+ ')+Math.abs(a+b)+')e<sup>x</sup>';
+  return mk('Dérivée de f(x) = ('+Fx(a,0)+'x '+(b<0?'− ':'+ ')+Math.abs(b)+')e<sup>x</sup> ?',ok,['('+Fx(a,0)+'x '+(b<0?'− ':'+ ')+Math.abs(b)+')e<sup>x</sup>',Fx(a,0)+'e<sup>x</sup>','('+Fx(a,0)+'x '+'+ '+(a+b+1)+')e<sup>x</sup>'],
+   'f = uv avec u = '+Fx(a,0)+'x '+(b<0?'− ':'+ ')+Math.abs(b)+', v = e<sup>x</sup> : f\' = u\'v + uv\' = ('+Fx(a,0)+' + '+Fx(a,0)+'x '+(b<0?'− ':'+ ')+Math.abs(b)+')e<sup>x</sup> = <b>'+ok+'</b>.',false);}
 ];
 
 /* ================= Chapitre 2 : droites, plans et vecteurs de l'espace ================= */
@@ -462,24 +477,12 @@ function(){ return mk('Dans un cube ABCDEFGH, la mesure de l\'angle GAB est d\'e
 
 /* ================= Chapitre 7 : continuité, dérivabilité, variations ================= */
 var B7=[
-function(){ var c=P([1,2]),k=P([1,3,5]);if(c==2&&k%2==0)throw 0;var a=(c*c+k-1)/c;
-  return mk('f(x) = ax + 1 si x &lt; '+c+' et f(x) = x² + '+k+' si x ≥ '+c+'. Pour quelle valeur de a f est-elle continue en '+c+' ?',N(a,1),[N(a+1,1),N(-a,1),N(a-1,1),N((c*c+k)/c,1)].filter(function(x){return x!==N(a,1);}),
-   'Continuité en '+c+' : a·'+c+' + 1 = '+c+'² + '+k+' = '+(c*c+k)+', donc a = <b>'+N(a,1)+'</b>.',false);},
-function(){ var a=P([2,3,4,5]),k=P([1,2,3,4]);var b=a*(1-k);
-  var lin=function(c,d){var m=function(t){return t.replace(/-/g,'−');};return m((c===1?'':c===-1?'−':String(c))+'x'+(d===0?'':(d<0?' − ':' + ')+Math.abs(d)));};
-  var ok='('+lin(-a,a-b)+')e<sup>−x</sup>';
-  return mk('Dérivée de f(x) = ('+lin(a,b)+')e<sup>−x</sup> ?',ok,['('+lin(a,a+b)+')e<sup>−x</sup>','('+lin(a,b)+')e<sup>−x</sup>','('+lin(-a,-a-b)+')e<sup>−x</sup>'].filter(function(x){return x!=='('+lin(-a,a-b)+')e<sup>−x</sup>';}),
-   'f = uv avec u = '+lin(a,b)+', v = e<sup>−x</sup>, v\' = −e<sup>−x</sup> : f\' = u\'v + uv\' = ('+a+' − ('+lin(a,b)+'))e<sup>−x</sup> = <b>'+ok+'</b>.',false);},
-function(){ var a=P([2,3,4]),k=P([1,2,3,4]);var b=a*(1-k);
-  var lin=function(c,d){var m=function(t){return t.replace(/-/g,'−');};return m((c===1?'':c===-1?'−':String(c))+'x'+(d===0?'':(d<0?' − ':' + ')+Math.abs(d)));};
-  return mk('f(x) = ('+lin(a,b)+')e<sup>−x</sup> sur ℝ. En quelle valeur f admet-elle un maximum ?',N(k,0),[N(-k,0),N(k-1,0),N(k+1,0),N(a,0)].filter(function(x){return x!==N(k,0);}),
-   'f\'(x) = ('+lin(-a,a-b)+')e<sup>−x</sup> a le signe de '+lin(-a,a-b)+', positif avant '+k+' puis négatif : maximum en x = <b>'+k+'</b>.',false);},
-function(){ var c=P([2,3,4]);
-  return mk('f(x) = e<sup>x</sup>/(x + '+c+') sur ]−'+c+' ; +∞[. f\'(x) = e<sup>x</sup>(x + '+(c-1)+')/(x + '+c+')². En quelle valeur f admet-elle un minimum ?',N(1-c,0),[N(c-1,0),N(-c,0),'0',N(c,0)],
-   'f\' a le signe de x + '+(c-1)+' : négative avant '+(1-c)+', positive après : minimum en x = <b>'+(1-c)+'</b>.',false);},
 function(){ var t=R(0,2);
   var Q=[['Une fonction continue en a est dérivable en a.',false,'Faux : |x| est continue en 0 mais pas dérivable en 0.'],['Une fonction dérivable en a est continue en a.',true,'Vrai : propriété du cours.'],['La fonction partie entière est continue sur ℝ.',false,'Faux : elle fait un saut en chaque entier (E(2,9) = 2 mais E(3) = 3).']][t];
   return vf(Q[0],Q[1],Q[2]);},
+function(){ var c=P([1,2]),k=P([1,3,5]);if(c==2&&k%2==0)throw 0;var a=(c*c+k-1)/c;
+  return mk('f(x) = ax + 1 si x &lt; '+c+' et f(x) = x² + '+k+' si x ≥ '+c+'. Pour quelle valeur de a f est-elle continue en '+c+' ?',N(a,1),[N(a+1,1),N(-a,1),N(a-1,1),N((c*c+k)/c,1)].filter(function(x){return x!==N(a,1);}),
+   'Continuité en '+c+' : a·'+c+' + 1 = '+c+'² + '+k+' = '+(c*c+k)+', donc a = <b>'+N(a,1)+'</b>.',false);},
 function(){ var v=P([2.6,-1.3,5.9,-0.4,-3.7,0.2,7.5,-2.2]);var ok=Math.floor(v);
   var cand=[Math.trunc(v),Math.round(v),ok+1,ok-1,ok+2,ok-2,ok];var o=[];cand.forEach(function(x){if(o.indexOf(x)<0)o.push(x);});
   return mk('E désigne la partie entière. E('+String(v).replace('.',',').replace('-','−')+') = ?',N(ok,0),o.filter(function(x){return x!==ok;}).slice(0,3).map(function(x){return N(x,0);}),
@@ -488,15 +491,23 @@ function(){ return vf('La fonction x ↦ √x est dérivable en 0.',false,'Faux 
 function(){ var a=P([0.5,0.2,0.8,-0.5,0.4]),b=P([1,2,3,4,6]);var l=b/(1-a);
   return mk('(u<sub>n</sub>) converge et u<sub>n+1</sub> = '+N(a,1)+'u<sub>n</sub> + '+b+'. Sa limite ℓ vaut :',N(l,2),[N(b,0),N(b*(1-a),2),N(-l,2),N(b/(1+a),2)].filter(function(x){return x!==N(l,2);}),
    'f(x) = '+N(a,1)+'x + '+b+' est continue, donc ℓ = f(ℓ) : ℓ(1 − '+N(a,1)+') = '+b+', ℓ = <b>'+N(l,2)+'</b>.',false);},
-function(){ var a=P([2,3,4,5]),b=P([1,2,3,-1,-2]);var ok='('+Fx(a,0)+'x '+(a+b<0?'− ':'+ ')+Math.abs(a+b)+')e<sup>x</sup>';
-  return mk('Dérivée de f(x) = ('+Fx(a,0)+'x '+(b<0?'− ':'+ ')+Math.abs(b)+')e<sup>x</sup> ?',ok,['('+Fx(a,0)+'x '+(b<0?'− ':'+ ')+Math.abs(b)+')e<sup>x</sup>',Fx(a,0)+'e<sup>x</sup>','('+Fx(a,0)+'x '+'+ '+(a+b+1)+')e<sup>x</sup>'],
-   'f = uv avec u = '+Fx(a,0)+'x '+(b<0?'− ':'+ ')+Math.abs(b)+', v = e<sup>x</sup> : f\' = u\'v + uv\' = ('+Fx(a,0)+' + '+Fx(a,0)+'x '+(b<0?'− ':'+ ')+Math.abs(b)+')e<sup>x</sup> = <b>'+ok+'</b>.',false);},
 function(){ var k=P([2,6,12,20,30]);var l=(1+Math.sqrt(1+4*k))/2;var m=(1-Math.sqrt(1+4*k))/2;
   return mk('u<sub>0</sub> = 1, u<sub>n+1</sub> = √(u<sub>n</sub> + '+k+'), (u<sub>n</sub>) converge. Sa limite ℓ vaut :',N(l,0),[N(m,0),N(k,0),N(l+1,0),N(l-1,0)],
-   'f(x) = √(x + '+k+') est continue, donc ℓ = f(ℓ) : ℓ² = ℓ + '+k+' avec ℓ ≥ 0, d\'où ℓ = <b>'+N(l,0)+'</b> (l\'autre solution '+N(m,0)+' est négative).',false);}
+   'f(x) = √(x + '+k+') est continue, donc ℓ = f(ℓ) : ℓ² = ℓ + '+k+' avec ℓ ≥ 0, d\'où ℓ = <b>'+N(l,0)+'</b> (l\'autre solution '+N(m,0)+' est négative).',false);},
+function(){ var k=P([-3,-1,0,2,4,7]);
+  return mk('E désigne la partie entière. Pour un entier relatif k = '+N(k,0)+', lim E(x) quand x → k<sup>−</sup> vaut :',N(k-1,0),[N(k,0),N(k+1,0),N(k-2,0)],
+   'Juste à gauche de '+N(k,0)+', x est dans [k−1 ; k[ donc E(x) = k − 1 = <b>'+N(k-1,0)+'</b> alors que E(k) = '+N(k,0)+' : E n\'est pas continue en k.',false);},
+function(){ var k=P([4,9,16,25]),l=Math.sqrt(k);
+  return mk('u<sub>0</sub> = 1, u<sub>n+1</sub> = (2u<sub>n</sub> + '+k+')/(u<sub>n</sub> + 2), (u<sub>n</sub>) converge vers ℓ &gt; 0. Que vaut ℓ ?',N(l,0),[N(-l,0),N(k,0),N(k/2,1),N(l+1,0)],
+   'f(x) = (2x + '+k+')/(x + 2) est continue sur [0 ; +∞[, donc ℓ = f(ℓ) : ℓ(ℓ + 2) = 2ℓ + '+k+', ℓ² = '+k+', ℓ = <b>'+N(l,0)+'</b>.',false);},
+function(){ var c=P([1,2,3]),k=P([1,2,5]),m=c*c+k;
+  return mk('f(x) = x² + '+k+' si x ≠ '+c+' et f('+c+') = b. Pour quelle valeur de b f est-elle continue en '+c+' ?',N(m,0),[N(m+1,0),N(m-1,0),N(c+k,0),N(k,0)].filter(function(x){return x!==N(m,0);}),
+   'lim<sub>x→'+c+'</sub> f(x) = '+c+'² + '+k+' = '+m+' ; il faut f('+c+') = <b>'+m+'</b>.',false);},
+function(){ var k=P([1,2,3,5]);
+  return vf('f(x) = x − E(x) est continue en x = '+k+'.',false,'Faux : f('+k+') = 0 mais, pour x &lt; '+k+' proche de '+k+', E(x) = '+(k-1)+' donc f(x) → 1 : f n\'est pas continue en '+k+'.');}
 ];
 
-g.QUIZ_BANQUES={ch1:{t:'Quiz : Récurrence et limites de suites',q:B1},ch2:{t:'Quiz : Droites, plans et vecteurs de l\'espace',q:B2},ch3:{t:'Quiz : Limites de fonctions',q:B3},ch4:{t:'Quiz : Limites des suites géométriques et des suites monotones',q:B4},ch5:{t:'Quiz : Rappels sur les probabilités et loi binomiale',q:B5},ch6:{t:'Quiz : Produit scalaire dans l\'espace',q:B6},ch7:{t:'Quiz : Continuité, dérivabilité et variations',q:B7}};
+g.QUIZ_BANQUES={ch1:{t:'Quiz : Raisonnement par récurrence et limites de suites',q:B1},ch2:{t:'Quiz : Droites, plans et vecteurs de l\'espace',q:B2},ch3:{t:'Quiz : Limites de fonctions',q:B3},ch4:{t:'Quiz : Limites des suites géométriques et des suites monotones',q:B4},ch5:{t:'Quiz : Rappels sur les probabilités et loi binomiale',q:B5},ch6:{t:'Quiz : Produit scalaire dans l\'espace, orthogonalité et distances',q:B6},ch7:{t:'Quiz : Continuité, dérivée d\'une composée et convexité de fonctions',q:B7}};
 g.QUIZ_SH=sh;g.QUIZ_R=R;
 if(typeof module!=='undefined')module.exports=g.QUIZ_BANQUES;
 })(typeof window!=='undefined'?window:globalThis);
