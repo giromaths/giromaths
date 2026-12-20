@@ -629,15 +629,15 @@ function drift(f,els,sp){const P=els.map(e=>({e,x:Math.random()*Math.max(1,f.cli
 const PH={};
 /* couples, variante 1 : mémoire du dojo */
 PH.memory=(S,h,win)=>{const T=rnd([...S.L.map((t,id)=>({t,s:"l",id})),...S.R.map((t,id)=>({t,s:"r",id}))]);
- h.innerHTML=`<p class="rule"><b>Mémoire du dojo.</b> Retourne deux tuiles qui forment un couple (une tuile à bord rouge et sa partenaire à bord bleu). Les tuiles sans partenaire sont des intrus. Toutes les 3 erreurs : −1 min.</p><div class="mem">${T.map((x,n)=>`<button type="button" class="tile ${x.s}" data-n="${n}"><b>${x.t}</b></button>`).join("")}</div>`;
+ h.innerHTML=`<p class="rule"><b>Mémoire du dojo.</b> Retourne deux tuiles qui forment un couple (une tuile à bord rouge et sa partenaire à bord bleu). Les tuiles sans partenaire sont des intrus. Tu as le temps de les mémoriser, puis clique sur « C'est parti ». Seulement −1 min toutes les 6 erreurs.</p><div style="text-align:center;margin-bottom:8px"><button type="button" class="btn s" id="mgo">C'est parti !</button></div><div class="mem">${T.map((x,n)=>`<button type="button" class="tile ${x.s}" data-n="${n}"><b>${x.t}</b></button>`).join("")}</div>`;
  const tiles=[...h.querySelectorAll(".tile")];let open=[],lock=true,bad=0,found=0;
- tiles.forEach(t=>t.classList.add("up"));fbk("👀 Mémorise les tuiles… elles se retournent dans 3 secondes !","");
- setTimeout(()=>{tiles.forEach(t=>t.classList.remove("up"));lock=false;fbk("À toi !","")},3000);
+ tiles.forEach(t=>t.classList.add("up"));fbk("👀 Mémorise les tuiles, puis clique sur « C'est parti ! » (elles se retournent seules dans 15 secondes).","");
+ let started=false;const begin=()=>{if(started)return;started=true;tiles.forEach(t=>t.classList.remove("up"));lock=false;$("#mgo").hidden=true;fbk("À toi !","")};$("#mgo").onclick=begin;setTimeout(begin,15000);
  tiles.forEach((t,n)=>t.onclick=()=>{if(lock||t.classList.contains("up")||t.classList.contains("ok"))return;t.classList.add("up");fx.click();open.push(n);if(open.length<2)return;
   lock=true;const [a,b]=open.map(k=>T[k]),A=tiles[open[0]],B=tiles[open[1]];open=[];
   const L=a.s==="l"?a:b.s==="l"?b:null,R_=a.s==="r"?a:b.s==="r"?b:null,ok=L&&R_&&S.key[L.id]===R_.id;
   if(ok){setTimeout(()=>{A.classList.add("ok");B.classList.add("ok");fx.ok();lock=false;if(++found===S.L.length)win()},350)}
-  else{bad++;setTimeout(()=>{A.classList.add("no");B.classList.add("no")},250);setTimeout(()=>{A.classList.remove("up","no");B.classList.remove("up","no");lock=false;if(bad%3===0)fail("Trop d'erreurs de mémoire !");else soft("Pas un couple. Erreur "+bad%3+"/3 avant la pénalité.")},1000)}})};
+  else{bad++;setTimeout(()=>{A.classList.add("no");B.classList.add("no")},250);setTimeout(()=>{A.classList.remove("up","no");B.classList.remove("up","no");lock=false;if(bad%6===0)fail("Trop d'erreurs de mémoire !");else soft("Pas un couple, essaie encore ! ("+bad%6+"/6 avant la pénalité)")},1000)}})};
 /* couples, variante 2 : tir sur cibles mobiles */
 PH.cibles=(S,h,win,fail)=>{let n=0;
  h.innerHTML=`<p class="rule"><b>Tir au shuriken.</b> Clique sur la cible qui va avec la phrase du haut. Les cibles bougent, certaines sont des intrus !</p><div class="ban" id="ban"></div><div class="field" id="fld">${S.R.map((t,j)=>`<button type="button" class="tg" data-j="${j}"><img src="img/pj-piece.jpg" alt=""><span>${t}</span></button>`).join("")}</div>`;
