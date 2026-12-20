@@ -337,9 +337,9 @@ function(){ var k=P([1,2,3]);var f=P(['sin n','cos n','(−1)<sup>n</sup>']);
 function(){ var ok='+∞ − ∞';
   return mk('Laquelle de ces formes est indéterminée ?',ok,['+∞ + ∞','(+∞) × (+∞)','5 / (+∞)'],
    'La somme de deux infinis de signes opposés est une forme indéterminée : on ne peut pas conclure sans transformer.',false);},
-function(){ var a=P([2,4,6,8,10,1,3]);var ok=N(a/2,1);
-  return mk('Limite de u<sub>n</sub> = √(n² + '+a+'n) − n ?',ok,[N(a,0),'0',INF,N(a/4,2)],
-   'On multiplie par la quantité conjuguée : u<sub>n</sub> = '+a+'n / (√(n²+'+a+'n) + n) = '+a+' / (√(1+'+a+'/n) + 1) → '+a+'/2 = <b>'+ok+'</b>.',false);},
+function(){ var p=P([[3,2],[6,4],[9,6],[5,2],[10,4],[4,1],[8,2]]);var a=p[0],b=p[1],k=P([1,2,3,5]);var ok=N(a/b,2);
+  return mk('Limite de u<sub>n</sub> = ('+a+'n² + '+k+'n) / ('+b+'n² − '+k+') ?',ok,[N(b/a,2),'0',INF,N(a,0)].filter(function(x){return x!==ok;}),
+   'Forme indéterminée ∞/∞ : je factorise par le terme de plus haut degré, n², au numérateur et au dénominateur : u<sub>n</sub> = ('+a+' + '+k+'/n) / ('+b+' − '+k+'/n²) → '+a+'/'+b+' = <b>'+ok+'</b>.',false);},
 function(){ var ok='On ne peut pas conclure';
   return mk('On a u<sub>n</sub> ≤ v<sub>n</sub> pour tout n et lim v<sub>n</sub> = +∞. Que peut-on dire de lim u<sub>n</sub> ?',ok,[INF,MINF,'0'],
    'Le théorème de comparaison dit : u<sub>n</sub> ≥ v<sub>n</sub> et v<sub>n</sub> → +∞ donne u<sub>n</sub> → +∞. Ici l\'inégalité est dans l\'autre sens : on ne peut rien conclure.',false);}
