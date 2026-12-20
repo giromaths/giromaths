@@ -507,7 +507,7 @@ function(){ var k=P([1,2,3,5]);
   return vf('f(x) = x − E(x) est continue en x = '+k+'.',false,'Faux : f('+k+') = 0 mais, pour x &lt; '+k+' proche de '+k+', E(x) = '+(k-1)+' donc f(x) → 1 : f n\'est pas continue en '+k+'.');}
 ];
 
-g.QUIZ_BANQUES={ch1:{t:'Quiz : Récurrence et limites de suites',q:B1},ch2:{t:'Quiz : Droites, plans et vecteurs de l\'espace',q:B2},ch3:{t:'Quiz : Limites de fonctions',q:B3},ch4:{t:'Quiz : Limites des suites géométriques et des suites monotones',q:B4},ch5:{t:'Quiz : Rappels sur les probabilités et loi binomiale',q:B5},ch6:{t:'Quiz : Produit scalaire dans l\'espace',q:B6},ch7:{t:'Quiz : Continuité, dérivabilité et variations',q:B7}};
+g.QUIZ_BANQUES={ch1:{t:'Quiz : Raisonnement par récurrence et limites de suites',q:B1},ch2:{t:'Quiz : Droites, plans et vecteurs de l\'espace',q:B2},ch3:{t:'Quiz : Limites de fonctions',q:B3},ch4:{t:'Quiz : Limites des suites géométriques et des suites monotones',q:B4},ch5:{t:'Quiz : Rappels sur les probabilités et loi binomiale',q:B5},ch6:{t:'Quiz : Produit scalaire dans l\'espace, orthogonalité et distances',q:B6},ch7:{t:'Quiz : Continuité, dérivée d\'une composée et convexité de fonctions',q:B7}};
 g.QUIZ_SH=sh;g.QUIZ_R=R;
 if(typeof module!=='undefined')module.exports=g.QUIZ_BANQUES;
 })(typeof window!=='undefined'?window:globalThis);
