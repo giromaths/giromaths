@@ -136,6 +136,30 @@ h1.t span i{background:linear-gradient(#e0323d 0 40%,#a3121b 75%,#4a050a 100%);-
 .trans.on .tt,.trans.on .big{animation:fadein .8s 1.5s forwards}
 @keyframes fadein{to{opacity:1}}
 [hidden]{display:none!important}
+/* --- téléphones et tablettes (portrait et paysage) --- */
+html{-webkit-text-size-adjust:100%}body{overflow-x:hidden}
+input,select,textarea{font-size:16px}
+@media (max-width:900px){.mback{padding:6px 12px;font-size:.85rem}.modal{padding-bottom:70px}}
+@media (max-width:640px){
+ .screen{padding-left:8px;padding-right:8px}
+ .hud{padding-right:0;padding-top:52px}.hud .ti{font-size:1rem}
+ #rpanel img[src*="cadenas"]{display:none}
+ .mback{left:8px;transform:none;bottom:8px}
+ .card{padding:12px}.room{margin:44px auto 20px}
+ .btn.sang{font-size:1.15rem;padding:10px 12px 12px}
+ .hint-map{font-size:.8rem}
+}
+@media (max-height:520px) and (orientation:landscape){
+ .wrap{grid-template-columns:1.5fr 1fr}
+ .hud{padding-top:36px;padding-right:0}
+ .mapbox svg{max-height:calc(100vh - 100px);margin:0 auto}
+ .wrap>.card{max-height:calc(100vh - 100px);overflow:auto}
+ .room{grid-template-columns:1fr 1.4fr;margin:44px auto 60px}
+ .scene .deco{height:64px}
+ .mback{left:auto;right:10px;transform:none;bottom:8px}
+ #rpanel img[src*="cadenas"]{display:none}
+ .btn.sang{margin:10px 0 14px}
+}
 </style>
 </head>
 <body>
