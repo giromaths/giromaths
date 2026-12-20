@@ -8,7 +8,7 @@
 :root{--c:#22d3ee;--c2:#0e7490;--lime:#a3e635;--red:#ff4d6d;--ink:#d6fbff;--mut:#7fb3bd;--bg:#031014;--card:#06222bd9;--ok:#a3e635;--bad:#ff4d6d;color-scheme:dark}
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:15px/1.5 ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,monospace;overflow-x:hidden}
-#s-titre{padding:0;background:#000;min-height:100vh}.stage{position:relative;container-type:inline-size;width:min(100%,calc(100vh*1.8),1700px);margin:0 auto}.stage .fond{display:block;width:100%;height:auto}
+#s-titre{padding:0;background:#000;min-height:100vh}.stage{position:relative;container-type:inline-size;width:min(100%,calc(100vh*1.8),1700px);margin:0 auto}.ib{position:relative}.stage .fond{display:block;width:100%;height:auto}
 .o-t{position:absolute;left:26%;top:69.5%;width:48%;height:21.5%;display:flex;flex-direction:column;justify-content:center;text-align:center;font-family:ui-monospace,"Courier New",monospace}
 .o2{color:var(--lime);font-weight:700;margin:0 0 .4cqw;font-size:1.5cqw}.o3{color:#cfe9ea;font-size:1.25cqw;margin:0;line-height:1.4}
 #go{position:absolute;left:35.6%;top:54.6%;width:29.6%;height:12.4%;background:none;border:0;padding:0;cursor:pointer;border-radius:12px;transition:box-shadow .2s,background .2s}
@@ -112,9 +112,9 @@ table.t{border-collapse:collapse;margin:8px auto}table.t th,table.t td{border:1p
 <div class="topbtns"><a href="../3eme.html">← 3ème</a><button id="planb" type="button">▦ Plan</button><button id="mute" type="button">🔊 Son</button><button id="skip" type="button" hidden>⏭ Passer</button></div>
 
 <section class="screen on" id="s-titre"><div class="stage">
- <img class="fond" src="img/labo-ouverture.jpg" alt="Laboratoire Giro. GiroMaths présente, escape game 3ème. Protocole de confinement : 6 sas, 6 chiffres, 1 code.">
+ <div class="ib"><img class="fond" src="img/labo-ouverture.jpg" alt="Laboratoire Giro. GiroMaths présente, escape game 3ème. Protocole de confinement : 6 sas, 6 chiffres, 1 code.">
+ <button id="go" type="button" aria-label="Initialiser"></button></div>
  <div class="o-t"><p class="o2">ESCAPE GAME INDIVIDUEL</p><p class="o3">Chaque élève a ses propres nombres : inutile de se passer les réponses, elles ne marcheront pas ! Brouillon et calculatrice autorisés, son conseillé. Il faudra résoudre les énigmes des séquences 1 à 6, éviter la contamination et découvrir le code avant qu'il ne soit trop tard…</p><span id="ecode" hidden></span><form id="pform" style="display:none;margin-top:8px;font-size:.8rem;color:var(--mut)">Corrigé prof, code élève : <input id="pin" size="6" style="background:#010b0e;color:#e6fdff;border:1px solid #22d3ee77;padding:3px"> <button class="btn" style="padding:3px 10px;font-size:.8rem">Voir</button></form></div>
- <button id="go" type="button" aria-label="Initialiser"></button>
 </div></section>
 
 <div class="film" id="film"></div>
