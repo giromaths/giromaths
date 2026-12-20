@@ -82,5 +82,20 @@ function recompense(box,o){// o:{lab:bool,sec,hints,tone(f,d,type,v,t0)}
   requestAnimationFrame(loop)})();
  box.querySelector("#egfw").onclick=()=>{boost=lab?90:60;fr=lab?0:fr;if(T){if(lab)[523,659,784].forEach((f,i)=>T(f,.7,"triangle",.07,i*.15));else T(98,2.8,"sine",.22,0)}};
  return{rk,stop(){live=false;cv.remove()}}}
-return{code,prof,rng,ri,pick,shuf,fmt,build,clues,recompense,POS};
+/* musique alternée : des séquences de `seg` s prises tour à tour dans chaque morceau (chacun reprend où il s'était arrêté), enchaînées par un fondu.
+   Deux éléments audio sont « débloqués » par un geste de l'élève (unlock) pour que iOS/Safari acceptent la lecture ensuite. */
+function mix(list,o={}){const seg=(o.seg||30)*1000,fade=(o.fade||2)*1000,vol=o.vol||.6,pos=list.map(l=>l[1]||0),E=[new Audio(),new Audio()];
+ let idx=-1,flip=0,act=[],tm=null,on=false,mut=false,nextAt=0;
+ const unlock=()=>E.forEach((e,i)=>{if(e._u)return;e._u=1;e.muted=true;e.src=list[0][0];e.play().then(()=>e.pause()).catch(()=>{})});
+ function launch(){idx=(idx+1)%list.length;const e=E[flip^=1],i=idx;e.onerror=null;e.src=list[i][0];e.volume=0;e.muted=mut;
+  const go=()=>{try{e.currentTime=pos[i]}catch(_){}e.play().catch(()=>addEventListener("pointerdown",()=>e.play().catch(()=>{}),{once:true}))};
+  e.onloadedmetadata=()=>{if(e.duration&&pos[i]>e.duration-seg/1000-1)pos[i]=0;go()};if(e.readyState>=1)e.onloadedmetadata();
+  const t=performance.now();act.push({e,i,t});nextAt=t+seg-fade}
+ function tick(){if(!on)return;const n=performance.now();if(n>=nextAt)launch();
+  act=act.filter(a=>{const end=a.t+seg;if(n>=end){pos[a.i]=a.e.currentTime;a.e.pause();return false}
+   a.e.volume=Math.max(0,Math.min(1,(n-a.t)/fade,(end-n)/fade))*vol;return true})}
+ return{unlock,start(){if(on)return;on=true;launch();tm=setInterval(tick,100)},
+  stop(){on=false;clearInterval(tm);act.forEach(a=>a.e.pause());act=[]},
+  mute(b){mut=b;E.forEach(e=>e.muted=b)},get running(){return on},E}}
+return{code,prof,rng,ri,pick,shuf,fmt,build,clues,recompense,POS,mix};
 })();
