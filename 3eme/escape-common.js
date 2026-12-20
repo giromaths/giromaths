@@ -36,7 +36,7 @@ function clues(digits,salt,noPrime,easy){const r=rng(salt+"code"),all=perms(digi
  return{code:C.slice().reverse().join(""),list:shuf(r,out)}}
 /* ---- récompense : décontamination (labo) ou exorcisme (manoir hanté) ---- */
 function recompense(box,o){// o:{lab:bool,sec,hints,tone(f,d,type,v,t0)}
- const m=o.sec/60,rk=m<25?0:m<40?1:2,lab=o.lab,T=o.tone;
+ const m=o.sec/60,rk=m<(o.g||25)?0:m<(o.s||40)?1:2,lab=o.lab,T=o.tone;
  const RK=[["OR","#fbbf24","#fde68a"],["ARGENT","#cbd5e1","#f1f5f9"],["BRONZE","#d08a4a","#f0c08a"]][rk];
  const NM=lab?["NIVEAU 0 · AIR PUR","NIVEAU 1 · TRACES RÉSIDUELLES","NIVEAU 2 · DÉCONTAMINÉ DE JUSTESSE"][rk]:["GRAND EXORCISTE","CHASSEUR DE FANTÔMES","APPRENTI EXORCISTE"][rk];
  const tx=lab?"#e6fdff":"#2a1a0e",bg=lab?"#02161c":"#f3e8cf",ac=lab?"#a3e635":"#7c1d1d",F=lab?"ui-monospace,monospace":"Georgia,serif",tm=`${o.sec/60|0} min ${String(o.sec%60).padStart(2,"0")} s`;
@@ -53,7 +53,7 @@ function recompense(box,o){// o:{lab:bool,sec,hints,tone(f,d,type,v,t0)}
  :`<svg class="eg-tr" viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="egg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="${RK[1]}"/><stop offset=".5" stop-color="${RK[2]}"/><stop offset="1" stop-color="${RK[1]}"/></linearGradient></defs><g class="eg-ray" opacity=".3">${ring}</g><path d="M70,10 L100,70 L130,10z" fill="#7c1d1d" stroke="#0005"/><circle cx="100" cy="105" r="58" fill="url(#egg)" stroke="#0006" stroke-width="3"/><circle cx="100" cy="105" r="48" fill="#1c1030" stroke="#0008" stroke-width="2"/><g transform="translate(100,104) scale(1.7)"><path d="M-14,14 V-4 a14,14 0 0 1 28,0 V14 l-5,-4 l-4.5,4 l-4.5,-4 l-4.5,4 l-4.5,-4z" fill="#fff" opacity=".95"><animateTransform attributeName="transform" type="translate" values="0,-1.5;0,1.5;0,-1.5" dur="2.4s" repeatCount="indefinite"/></path><circle cx="-5" cy="-3" r="2.2" fill="#1c1030"/><circle cx="5" cy="-3" r="2.2" fill="#1c1030"/><ellipse cy="4" rx="2.5" ry="3.5" fill="#1c1030"/></g><path d="M52,128 q48,40 96,0" fill="none" stroke="#fff4" stroke-width="3" stroke-dasharray="3 5"/><g transform="translate(100,172)"><rect x="-4" y="0" width="8" height="18" fill="#f1f5f9"/><path d="M0,-2 q-6,-10 0,-20 q6,10 0,20z" fill="#f59e0b"><animate attributeName="opacity" values="1;.5;1" dur=".4s" repeatCount="indefinite"/></path></g></svg>`;
  box.innerHTML=`${emblem}<div class="eg-cert"><div style="letter-spacing:.3em;font-size:.68rem;color:${lab?"#22d3ee":"#7c1d1d"}">GIROMATHS · ESCAPE GAME INDIVIDUEL</div><h3>${lab?"Certificat de décontamination":"Certificat d'exorcisme"}</h3>
  <p>décerné à<br><input id="egname" placeholder="écris ton prénom" maxlength="30" aria-label="Prénom"></p>
- <p>${lab?"qui a ouvert les six sas du « Laboratoire Giro », neutralisé la contamination et rendu l'air respirable.":"qui a démasqué le coupable et délivré le manoir Giro de ses fantômes : plus un seul n'y hante les couloirs."}</p>
+ <p>${lab?"qui a ouvert les six sas du « Laboratoire Giro », neutralisé la contamination et rendu l'air respirable.":"qui a démasqué le coupable et délivré le manoir "+(o.lieu||"Giro")+" de ses fantômes : plus un seul n'y hante les couloirs."}</p>
  <p><span class="eg-rk">${NM}</span></p>
  <p>Temps : <b>${tm}</b> · Indices : <b>${o.hints}</b> · Code élève : <b style="color:${ac}">${code}</b></p>
  <div style="font-size:.75rem;opacity:.75">${lab?"Saturation de l'air : 0 %. Zone déclarée sûre.":"La dernière bougie vacille, puis s'éteint : la nuit est enfin paisible."} Un jeu GiroMaths.</div></div>
