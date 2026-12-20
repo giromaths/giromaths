@@ -1,4 +1,4 @@
-/* Banques de questions du quiz Terminale (chapitres 4 et 5). Chaque générateur tire de nouvelles valeurs
+/* Banques de questions du quiz Terminale (chapitres 1 à 7). Chaque générateur tire de nouvelles valeurs
    et calcule la bonne réponse par programme. mk() lève une erreur si les options ne sont pas distinctes : la question est alors retirée. */
 (function(g){
 var R=function(a,b){return a+Math.floor(Math.random()*(b-a+1));};
@@ -298,7 +298,197 @@ function(){ var n=P([3,4,5]),p=P([0.2,0.3,0.4,0.5]),k=R(0,n),E=0,E2=0,t=[];for(v
   return mk('On construit le tableau de la loi de X ~ B('+n+' ; '+N(p,1)+') et on calcule Σ k·P(X = k). On trouve :',ok,[N(E+0.5,2),N(n*p*(1-p),2),N(n*p*p,2),N(n/p,2)],
    'On retrouve E(X) = np = '+n+' × '+N(p,1)+' = <b>'+ok+'</b>.',false);}
 ];
-g.QUIZ_BANQUES={ch4:{t:'Quiz : Limites des suites géométriques et des suites monotones',q:B4},ch5:{t:'Quiz : Rappels sur les probabilités et loi binomiale',q:B5}};
+/* ================= Chapitre 1 : récurrence et limites de suites ================= */
+var lin=function(a,b){var s='';if(a!=0){s+=(a==1?'':a==-1?'−':N(a,0))+'n';}if(b!=0){s+=(b>0&&s?' + ':b<0?(s?' − ':'−'):'')+N(Math.abs(b),0);}return s||'0';};
+var gcd=function(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t=a%b;a=b;b=t;}return a;};
+var FRX=function(a,c){if(c<0){a=-a;c=-c;}var g=gcd(a,c);a/=g;c/=g;return c==1?Fx(a,0):Fx(a,0)+'/'+c;};
+var cf=function(a,v){return a==1?v:a==-1?'−'+v:Fx(a,0)+v;};
+var eqs=function(a,b,c,d){var o='';[[a,'x'],[b,'y'],[c,'z']].forEach(function(t){if(t[0]==0)return;var ab=Math.abs(t[0]);o+=(o?(t[0]<0?' − ':' + '):(t[0]<0?'−':''))+(ab==1?'':ab)+t[1];});if(d!=0)o+=(d<0?' − ':' + ')+Math.abs(d);return o+' = 0';};
+var B1=[
+function(){ var a=P([-3,-2,-1,1,2,3,5]),b=P([-4,-2,1,3,6]),c=P([-5,-1,2,7]);
+  var ok=a>0?INF:MINF;
+  return mk('Limite de u<sub>n</sub> = '+cf(a,'n²')+' '+(b<0?'− ':'+ ')+Math.abs(b)+'n '+(c<0?'− ':'+ ')+Math.abs(c)+' ?',ok,[INF,MINF,'0',NOL].concat([a>0?MINF:INF]),
+   'Pour un polynôme, on garde le terme de plus haut degré : '+cf(a,'n²')+'. Limite <b>'+ok+'</b>.',true);},
+function(){ var a=P([2,3,4,6,-3,-2,5]),c=P([1,2,3,4,5]),b=P([1,2,3,-1,-4]),d=P([1,2,5,-3]);
+  var ok=FRX(a,c);
+  return mk('Limite de u<sub>n</sub> = ('+lin(a,b)+') / ('+lin(c,d)+') ?',ok,[FRX(c,a),Fx(a,0),'0',INF,MINF],
+   'On divise par n : le quotient tend vers a/c = '+Fx(a,0)+'/'+Fx(c,0)+' = <b>'+ok+'</b>.',false);},
+function(){ var p=P([2,3]),q=P([2,3]);var A=P([1,2,3]),B=P([1,2,5]);if(p==q)throw 0;
+  var ok=p>q?INF:'0';
+  return mk('Limite de u<sub>n</sub> = ('+cf(A,'n<sup>'+p+'</sup>')+' + 1) / ('+cf(B,'n<sup>'+q+'</sup>')+' + 3) ?',ok,[INF,'0',FRX(A,B),MINF,'1'],
+   'On compare les degrés : numérateur de degré '+p+', dénominateur de degré '+q+'. Limite <b>'+ok+'</b>.',false);},
+function(){ var a=P([2,3,4,5]),b=P([1,2,3]),A=P([100,500,1000,2000]);
+  var n=Math.floor((A-b)/a)+1;
+  return mk('u<sub>n</sub> = '+a+'n + '+b+'. Quel est le plus petit entier n tel que u<sub>n</sub> &gt; '+A+' ?',n,[n-1,n+1,n+2,Math.round(A/a)],
+   a+'n + '+b+' &gt; '+A+' ⇔ n &gt; '+N((A-b)/a,2)+' : le plus petit entier est <b>'+n+'</b>.',false);},
+function(){ var k=P([1,2,3,5]),p=P([2,3,4]);var n=Math.pow(10,p)-k+1;
+  return mk('À partir de quel entier n a-t-on 1/(n + '+k+') &lt; 10<sup>−'+p+'</sup> ?',n,[n-1,n+1,Math.pow(10,p),Math.pow(10,p)-k],
+   '1/(n+'+k+') &lt; 10<sup>−'+p+'</sup> ⇔ n + '+k+' &gt; '+Math.pow(10,p)+' ⇔ n ≥ <b>'+n+'</b>.',false);},
+function(){ var a=P([2,3,-2,0.5]),b=P([-3,-1,1,4]),u0=P([1,2,3]);var u=u0,t=[u0];for(var i=0;i<3;i++){u=a*u+b;t.push(u);}
+  var ok=N(t[3],3);
+  return mk('u<sub>0</sub> = '+u0+' et u<sub>n+1</sub> = '+N(a,1)+'u<sub>n</sub> '+(b<0?'− ':'+ ')+Math.abs(b)+'. Que vaut u<sub>3</sub> ?',ok,[N(t[2],3),N(a*t[3]+b,3),N(t[3]+1,3),N(a*u0+b,3)],
+   'u<sub>1</sub> = '+N(t[1],3)+', u<sub>2</sub> = '+N(t[2],3)+', u<sub>3</sub> = <b>'+ok+'</b>.',false);},
+function(){ var v=P([0,1]);
+  return v?vf('Pour démontrer une propriété par récurrence, il suffit de démontrer l\'hérédité.',false,'Il faut <b>aussi</b> l\'initialisation : sans elle, « héréditaire » ne prouve rien (exemple : « 2<sup>n</sup> &lt; 0 » est héréditaire !).')
+   :vf('Dans l\'hérédité, on suppose la propriété vraie au rang k et on démontre qu\'elle est vraie au rang k + 1.',true,'C\'est exactement la structure de l\'hérédité (k est un entier fixé).');},
+function(){ var k=P([1,2,3]);var f=P(['sin n','cos n','(−1)<sup>n</sup>']);
+  return mk('Limite de u<sub>n</sub> = ('+f+') / (n + '+k+') ?','0',[INF,'1',NOL,MINF],
+   'Encadrement −1/(n+'+k+') ≤ u<sub>n</sub> ≤ 1/(n+'+k+') et théorème des gendarmes : limite <b>0</b>.',true);},
+function(){ var ok='+∞ − ∞';
+  return mk('Laquelle de ces formes est indéterminée ?',ok,['+∞ + ∞','(+∞) × (+∞)','5 / (+∞)'],
+   'La somme de deux infinis de signes opposés est une forme indéterminée : on ne peut pas conclure sans transformer.',false);},
+function(){ var a=P([2,4,6,8,10,1,3]);var ok=N(a/2,1);
+  return mk('Limite de u<sub>n</sub> = √(n² + '+a+'n) − n ?',ok,[N(a,0),'0',INF,N(a/4,2)],
+   'On multiplie par la quantité conjuguée : u<sub>n</sub> = '+a+'n / (√(n²+'+a+'n) + n) = '+a+' / (√(1+'+a+'/n) + 1) → '+a+'/2 = <b>'+ok+'</b>.',false);},
+function(){ var ok='On ne peut pas conclure';
+  return mk('On a u<sub>n</sub> ≤ v<sub>n</sub> pour tout n et lim v<sub>n</sub> = +∞. Que peut-on dire de lim u<sub>n</sub> ?',ok,[INF,MINF,'0'],
+   'Le théorème de comparaison dit : u<sub>n</sub> ≥ v<sub>n</sub> et v<sub>n</sub> → +∞ donne u<sub>n</sub> → +∞. Ici l\'inégalité est dans l\'autre sens : on ne peut rien conclure.',false);}
+];
+
+/* ================= Chapitre 2 : droites, plans et vecteurs de l'espace ================= */
+var pt=function(p){return '('+p.map(function(x){return Fx(x,0);}).join(' ; ')+')';};
+var rp=function(){return [R(-5,5),R(-5,5),R(-5,5)];};
+var B2=[
+function(){ var A=rp(),B=rp();var v=[B[0]-A[0],B[1]-A[1],B[2]-A[2]];
+  return mk('A'+pt(A)+' et B'+pt(B)+'. Coordonnées du vecteur AB ?',pt(v),[pt([-v[0],-v[1],-v[2]]),pt([A[0]+B[0],A[1]+B[1],A[2]+B[2]]),pt([v[0],v[1],-v[2]]),pt([v[1],v[0],v[2]])],
+   'AB = (x<sub>B</sub> − x<sub>A</sub> ; y<sub>B</sub> − y<sub>A</sub> ; z<sub>B</sub> − z<sub>A</sub>) = <b>'+pt(v)+'</b> (« arrivée moins départ »).',false);},
+function(){ var A=[2*R(-3,3),2*R(-3,3),2*R(-3,3)],B=[2*R(-3,3),2*R(-3,3),2*R(-3,3)];
+  var m=[(A[0]+B[0])/2,(A[1]+B[1])/2,(A[2]+B[2])/2];
+  return mk('Milieu I de [AB] avec A'+pt(A)+' et B'+pt(B)+' ?',pt(m),[pt([A[0]+B[0],A[1]+B[1],A[2]+B[2]]),pt([(B[0]-A[0])/2,(B[1]-A[1])/2,(B[2]-A[2])/2]),pt([m[0],m[1],-m[2]]),pt([m[1],m[0],m[2]])],
+   'Chaque coordonnée de I est la moyenne des coordonnées de A et B : <b>'+pt(m)+'</b>.',false);},
+function(){ var u=[R(1,4),R(-4,4),R(-4,4)],k=P([-3,-2,2,3,0.5,-0.5]);var v=[u[0]*k,u[1]*k,u[2]*k];
+  return mk('u'+pt(u)+' et v'+pt(v.map(function(x){return Math.round(x*10)/10;}))+' sont colinéaires. Le réel k tel que v = k·u vaut :',N(k,1),[N(-k,1),N(1/k,2),N(k+1,1),'0'],
+   'On compare les coordonnées : v = '+N(k,1)+' × u, donc k = <b>'+N(k,1)+'</b>.',false);},
+function(){ var A=rp(),B=rp(),C=rp();var D=[A[0]+C[0]-B[0],A[1]+C[1]-B[1],A[2]+C[2]-B[2]];
+  return mk('A'+pt(A)+', B'+pt(B)+', C'+pt(C)+'. Coordonnées de D tel que ABCD soit un parallélogramme ?',pt(D),[pt([B[0]+C[0]-A[0],B[1]+C[1]-A[1],B[2]+C[2]-A[2]]),pt([A[0]+B[0]-C[0],A[1]+B[1]-C[1],A[2]+B[2]-C[2]]),pt([(A[0]+C[0])/2,(A[1]+C[1])/2,(A[2]+C[2])/2])],
+   'ABCD parallélogramme ⇔ AD = BC, donc D = A + BC = A + C − B = <b>'+pt(D)+'</b>.',false);},
+function(){ var u=rp(),v=rp(),a=P([2,3,-1,-2]),b=P([-3,2,1,-2]);var w=[a*u[0]+b*v[0],a*u[1]+b*v[1],a*u[2]+b*v[2]];
+  return mk('u'+pt(u)+', v'+pt(v)+'. Coordonnées de '+a+'u '+(b<0?'− ':'+ ')+Math.abs(b)+'v ?',pt(w),[pt([a*u[0]-b*v[0],a*u[1]-b*v[1],a*u[2]-b*v[2]]),pt([u[0]+v[0],u[1]+v[1],u[2]+v[2]]),pt([-w[0],-w[1],-w[2]]),pt([a*u[0]+b*v[0],a*u[1]+b*v[1],w[2]+1])],
+   'On calcule coordonnée par coordonnée : <b>'+pt(w)+'</b>.',false);},
+function(){ return vf('Deux droites de l\'espace qui n\'ont aucun point commun sont forcément parallèles.',false,'Faux : elles peuvent être <b>non coplanaires</b> (exemple : deux arêtes (AB) et (CG) d\'un cube).');},
+function(){ var p=P([2,3,4,-1,-2]),q=P([3,5,-2,2]);var m=1-p-q;
+  return mk('A(1 ; 0 ; 0), B(0 ; 1 ; 0), C(0 ; 0 ; 1), D('+Fx(p,0)+' ; '+Fx(q,0)+' ; m). Pour quelle valeur de m les points sont-ils coplanaires ?',N(m,0),[N(m+1,0),N(-m,0),N(p+q,0),N(m-1,0)],
+   'AD = a·AB + b·AC donne a = '+Fx(q,0)+', b = m et '+Fx(p-1,0)+' = −a − b, d\'où m = 1 − ('+Fx(p,0)+') − ('+Fx(q,0)+') = <b>'+Fx(m,0)+'</b>.',false);},
+function(){ return vf('Trois vecteurs non coplanaires de l\'espace forment une base de l\'espace.',true,'Oui : c\'est la définition d\'une base de l\'espace (tout vecteur s\'écrit alors de façon unique x·i + y·j + z·k).');},
+function(){ var a=P([2,3,-1,-2]),b=P([3,-2,2,1]);
+  return mk('(u ; v) dirige un plan P et w = '+a+'u '+(b<0?'− ':'+ ')+Math.abs(b)+'v dirige une droite d. Position de d et P ?','d est parallèle à P',['d est sécante à P','d est incluse dans P','d est orthogonale à P'],
+   'w est combinaison linéaire de u et v : les vecteurs u, v, w sont coplanaires, donc <b>d est parallèle à P</b> (ou contenue dans P).',true);},
+function(){ var A=rp(),v=[R(-3,3),R(1,3),R(-3,3)],t=P([2,3,-1,-2,0.5]);var M=[A[0]+t*v[0],A[1]+t*v[1],A[2]+t*v[2]];
+  return mk('A'+pt(A)+', vecteur directeur u'+pt(v)+'. Point M de la droite tel que AM = '+N(t,1)+'·u ?',pt(M.map(function(x){return Math.round(x*10)/10;})),[pt([A[0]-t*v[0],A[1]-t*v[1],A[2]-t*v[2]].map(function(x){return Math.round(x*10)/10;})),pt([t*v[0],t*v[1],t*v[2]].map(function(x){return Math.round(x*10)/10;})),pt([A[0]+v[0],A[1]+v[1],A[2]+v[2]])],
+   'M = A + '+N(t,1)+'·u = <b>'+pt(M.map(function(x){return Math.round(x*10)/10;}))+'</b>.',false);}
+];
+
+/* ================= Chapitre 3 : limites de fonctions ================= */
+var B3=[
+function(){ var n=P([2,3,4,5]),s=P(['+','−']);var neg=(s==='−'?n%2==1:false);
+  var ok=(s==='+')?INF:(n%2==0?INF:MINF);
+  return mk('Limite de x<sup>'+n+'</sup> quand x → '+(s==='+'?'+∞':'−∞')+' ?',ok,[INF,MINF,'0','1'],
+   'Puissance '+(n%2==0?'paire':'impaire')+' : '+(s==='+'?'toujours +∞ en +∞':'en −∞ le signe suit la parité de l\'exposant')+' : <b>'+ok+'</b>.',true);},
+function(){ var a=P([-3,-1,2,4,5]),s=P(['+','−']);var ok=(s==='+')?INF:MINF;
+  return mk('Limite de 1/(x '+(a<0?'+ ':'− ')+Math.abs(a)+') quand x → '+N(a,0)+(s==='+'?'<sup>+</sup>':'<sup>−</sup>')+' ?',ok,[INF,MINF,'0','1'],
+   'Quand x → '+N(a,0)+'<sup>'+s+'</sup>, le dénominateur tend vers 0<sup>'+s+'</sup> : l\'inverse tend vers <b>'+ok+'</b>.',true);},
+function(){ var a=P([2,3,4,-3,6]),c=P([1,2,3,-1,5]),b=P([1,-2,5]),d=P([-3,4,2]);var ok=FRX(a,c);
+  return mk('Limite en +∞ de f(x) = ('+cf(a,'x²')+(b<0?' − ':' + ')+cf(Math.abs(b),'x')+') / ('+cf(c,'x²')+(d<0?' − ':' + ')+Math.abs(d)+') ?',ok,[FRX(c,a),'0',INF,Fx(a,0)],
+   'Terme de plus haut degré au numérateur et au dénominateur : '+Fx(a,0)+'x²/'+Fx(c,0)+'x² = <b>'+ok+'</b>.',false);},
+function(){ var a=P([2,3,5,-4]),b=P([1,3,-2]);
+  return mk('Limite en +∞ de f(x) = '+Fx(a,0)+(b<0?' − ':' + ')+cf(Math.abs(b),'e<sup>−x</sup>')+' ?',Fx(a,0),[Fx(a+b,0),'0',INF,Fx(b,0)],
+   'e<sup>−x</sup> → 0 quand x → +∞ : limite <b>'+Fx(a,0)+'</b> (asymptote horizontale y = '+Fx(a,0)+').',false);},
+function(){ var n=P([1,2,3,4]);var t=P([0,1,2]);
+  var q=['Limite en +∞ de x<sup>'+n+'</sup>e<sup>−x</sup> ?','Limite en +∞ de e<sup>x</sup>/x<sup>'+n+'</sup> ?','Limite en −∞ de x<sup>'+n+'</sup>e<sup>x</sup> ?'][t];
+  var ok=[ '0',INF,'0'][t];
+  return mk(q,ok,[INF,MINF,'0','1'],'Croissances comparées : l\'exponentielle l\'emporte sur toute puissance de x. Limite <b>'+ok+'</b>.',true);},
+function(){ var a=P([2,3,-2,5]),b=P([1,-3,4]),c=P([1,2,-1,3]),d=P([-3,2,4,1]);if(c*d==0)throw 0;
+  var h=FRX(a,c),vx=FRX(-d,c);
+  return mk('f(x) = ('+cf(a,'x')+(b<0?' − ':' + ')+Math.abs(b)+') / ('+cf(c,'x')+(d<0?' − ':' + ')+Math.abs(d)+'). Équation de l\'asymptote horizontale ?','y = '+h,['y = '+FRX(c,a),'x = '+h,'y = '+vx,'y = 0'],
+   'Limite en ±∞ : '+h+'. L\'asymptote horizontale est <b>y = '+h+'</b> (et l\'asymptote verticale x = '+vx+').',false);},
+function(){ var f=P(['sin x','cos x']);
+  return mk('Limite en +∞ de ('+f+') / x ?','0',[INF,'1',NOL,MINF],
+   'Pour x &gt; 0 : −1/x ≤ ('+f+')/x ≤ 1/x ; théorème des gendarmes : limite <b>0</b>.',true);},
+function(){ var a=P([1,2,3,5]),b=P([1,-2,3]);var s=P(['+','−']);var ok=(s==='+')?'0':INF;
+  return mk('Limite de e<sup>'+cf(-a,'x')+(b<0?' − ':' + ')+Math.abs(b)+'</sup> quand x → '+(s==='+'?'+∞':'−∞')+' ?',ok,[INF,'0','1',MINF],
+   'En composant : '+cf(-a,'x')+' + ('+Fx(b,0)+') → '+(s==='+'?'−∞':'+∞')+', et e<sup>X</sup> → '+ok+'. Limite <b>'+ok+'</b>.',true);},
+function(){ var a=P([2,4,6,8,10]);var ok=N(a/2,0);
+  return mk('Limite en +∞ de √(x² + '+a+'x) − x ?',ok,[N(a,0),'0',INF,N(a/4,2)],
+   'Quantité conjuguée : '+a+'x / (√(x²+'+a+'x) + x) → '+a+'/2 = <b>'+ok+'</b>.',false);},
+function(){ return vf('La courbe d\'une fonction ne peut jamais couper son asymptote horizontale.',false,'Faux : f(x) = sin(x)/x a pour asymptote y = 0 en +∞ et la courbe coupe cet axe une infinité de fois.');},
+function(){ var ok='+∞ − ∞';
+  return mk('Laquelle de ces limites conduit à une forme indéterminée ?','lim<sub>x→+∞</sub> (x² − e<sup>x</sup>)',['lim<sub>x→+∞</sub> (x² + e<sup>x</sup>)','lim<sub>x→+∞</sub> (3 − x)','lim<sub>x→0<sup>+</sup></sub> 1/x'],
+   'x² → +∞ et e<sup>x</sup> → +∞ : la différence est de la forme +∞ − ∞, indéterminée (on factorise par e<sup>x</sup> et on utilise les croissances comparées).',true);}
+];
+
+/* ================= Chapitre 6 : produit scalaire dans l'espace ================= */
+var sq=function(n){var r=Math.round(Math.sqrt(n));return r*r==n?String(r):'√'+n;};
+var trip=function(){return [R(-4,4),R(-4,4),R(-4,4)];};
+var B6=[
+function(){ var u=trip(),v=trip();var p=u[0]*v[0]+u[1]*v[1]+u[2]*v[2];
+  return mk('u'+pt(u)+' et v'+pt(v)+' dans un repère orthonormé. u·v = ?',N(p,0),[N(-p,0),N(u[0]*v[0]+u[1]*v[1]-u[2]*v[2],0),N(p+1,0),N(u[0]*v[1]+u[1]*v[2]+u[2]*v[0],0)],
+   'u·v = xx\' + yy\' + zz\' = <b>'+p+'</b>.',false);},
+function(){ var u=trip();var n=u[0]*u[0]+u[1]*u[1]+u[2]*u[2];if(n==0)throw 0;
+  return mk('Dans un repère orthonormé, norme de u'+pt(u)+' ?',sq(n),[sq(n+1),sq(Math.abs(u[0]+u[1]+u[2])),String(n),sq(n-1>0?n-1:n+2)],
+   '‖u‖ = √(x² + y² + z²) = √'+n+(sq(n)[0]==='√'?'':' = '+sq(n))+'.',false);},
+function(){ var a=P([1,2,3]),b=P([1,-1,2,-2]),c=P([1,2,-1,-3]),x=P([1,2,3,-1]),y=P([1,-2,2,3]);
+  var s=a*x+b*y;var m=-s/c;if(m!=Math.round(m)||m==0)throw 0;
+  return mk('u'+pt([a,b,c])+' et v('+Fx(x,0)+' ; '+Fx(y,0)+' ; m). Pour quelle valeur de m a-t-on u ⊥ v ?',N(m,0),[N(-m,0),N(m+1,0),N(s,0),N(m-1,0)],
+   'u·v = '+Fx(a*x,0)+' + ('+Fx(b*y,0)+') + ('+Fx(c,0)+')×m = '+Fx(s,0)+' + ('+Fx(c,0)+')m = 0 ⇔ m = <b>'+Fx(m,0)+'</b>.',false);},
+function(){ var t=P([[2,3,6],[1,2,2],[2,6,9],[4,4,7],[2,-3,6],[6,-2,3]]);var l=Math.sqrt(t[0]*t[0]+t[1]*t[1]+t[2]*t[2]);var A=rp();var B=[A[0]+t[0],A[1]+t[1],A[2]+t[2]];
+  return mk('A'+pt(A)+' et B'+pt(B)+' dans un repère orthonormé. Distance AB ?',N(l,0),[N(l+1,0),N(l-1,0),N(l*l,0),N(Math.abs(t[0])+Math.abs(t[1])+Math.abs(t[2]),0)],
+   'AB = √('+t[0]*t[0]+' + '+t[1]*t[1]+' + '+t[2]*t[2]+') = √'+l*l+' = <b>'+l+'</b>.',false);},
+function(){ var n=trip();if(!n[0]||!n[1]||!n[2])throw 0;var A=rp();var d=-(n[0]*A[0]+n[1]*A[1]+n[2]*A[2]);
+  return mk('Équation cartésienne du plan passant par A'+pt(A)+' de vecteur normal n'+pt(n)+' ?',eqs(n[0],n[1],n[2],d),[eqs(n[0],n[1],n[2],-d),eqs(n[0],n[1],n[2],d+1),eqs(n[1],n[0],n[2],d)],
+   'ax + by + cz + d = 0 avec (a ; b ; c) = n, puis d = −(a·x<sub>A</sub> + b·y<sub>A</sub> + c·z<sub>A</sub>) = <b>'+Fx(d,0)+'</b>.',false);},
+function(){ var n=P([[1,2,2],[2,-1,2],[2,3,6],[4,4,7],[-2,1,2]]);var M=rp(),d=R(-6,6);
+  var v=Math.abs(n[0]*M[0]+n[1]*M[1]+n[2]*M[2]+d);var l=Math.sqrt(n[0]*n[0]+n[1]*n[1]+n[2]*n[2]);if(v==0)throw 0;
+  var ok=N(v/l,2);
+  return mk('Distance du point M'+pt(M)+' au plan d\'équation '+eqs(n[0],n[1],n[2],d)+' ?',ok,[N(v,2),N(v*l,2),N(v/(l*l),2),N((v+1)/l,2)],
+   'd = |ax<sub>M</sub> + by<sub>M</sub> + cz<sub>M</sub> + d| / √(a² + b² + c²) = '+v+'/'+l+' = <b>'+ok+'</b>.',false);},
+function(){ return vf('Deux droites orthogonales de l\'espace sont toujours perpendiculaires (sécantes).',false,'Faux : elles peuvent être non coplanaires (par exemple (EH) et (BF) dans un cube) ; « perpendiculaires » = orthogonales <b>et</b> sécantes.');},
+function(){ var a=P([1,2,3,5]);var t=R(0,2);
+  var q=['AB·AG','AC·AG','AH·BF'][t],ok=[a*a,2*a*a,a*a][t];
+  return mk('ABCDEFGH est un cube d\'arête '+a+'. Que vaut '+q+' ?',N(ok,0),[N(ok+a*a,0),N(Math.abs(ok-a*a)||3*a*a,0),N(3*a*a,0),N(ok*a,0)].filter(function(x){return x!=N(ok,0);}).concat(['0']),
+   'Dans le repère (A ; AB, AD, AE)/'+a+' : '+q+' = <b>'+ok+'</b>.',false);},
+function(){ return vf('Une droite orthogonale à deux droites sécantes d\'un plan est orthogonale à ce plan.',true,'Oui, c\'est le théorème de la porte : il suffit de deux droites <b>sécantes</b>.');},
+function(){ var n=trip();if(!n[0]||!n[1]||!n[2])throw 0;var d=R(-5,5);
+  return mk('Un vecteur normal au plan d\'équation '+eqs(n[0],n[1],n[2],d)+' est :',pt(n),[pt([n[1],n[0],n[2]]),pt([n[0],n[1],-n[2]]),pt([n[0],n[1],d])],
+   'Les coefficients de x, y, z donnent un vecteur normal : <b>'+pt(n)+'</b>.',false);},
+function(){ return mk('Dans un cube ABCDEFGH, la mesure de l\'angle GAB est d\'environ :','54,7°',['45°','60°','35,3°','90°'],'cos(GAB) = AB·AG/(AB×AG) = 1/√3 ≈ 0,577, donc l\'angle vaut environ <b>54,7°</b>.',true);}
+];
+
+/* ================= Chapitre 7 : continuité, composée, convexité ================= */
+var B7=[
+function(){ var c=P([1,2]),k=P([1,3,5]);if(c==2&&k%2==0)throw 0;var a=(c*c+k-1)/c;
+  return mk('f(x) = ax + 1 si x &lt; '+c+' et f(x) = x² + '+k+' si x ≥ '+c+'. Pour quelle valeur de a f est-elle continue en '+c+' ?',N(a,1),[N(a+1,1),N(-a,1),N(a-1,1),N((c*c+k)/c,1)].filter(function(x){return x!==N(a,1);}),
+   'Continuité en '+c+' : a·'+c+' + 1 = '+c+'² + '+k+' = '+(c*c+k)+', donc a = <b>'+N(a,1)+'</b>.',false);},
+function(){ var a=P([2,3,-1,-2,5]),b=P([1,-3,2,4]);var t=R(0,2);
+  var f=['e<sup>'+a+'x '+(b<0?'− ':'+ ')+Math.abs(b)+'</sup>','('+a+'x '+(b<0?'− ':'+ ')+Math.abs(b)+')<sup>3</sup>','√('+a+'x '+(b<0?'− ':'+ ')+Math.abs(b)+')'][t];
+  var base=a+'x '+(b<0?'− ':'+ ')+Math.abs(b);
+  var ok=[a+'e<sup>'+base+'</sup>',(3*a)+'('+base+')²',a+'/(2√('+base+'))'][t];
+  var bad=[[ 'e<sup>'+base+'</sup>',a+'xe<sup>'+base+'</sup>','e<sup>'+a+'</sup>'],[ '3('+base+')²',a+'('+base+')²','3('+base+')'],[ '1/(2√('+base+'))','√('+base+')/'+a,a+'√('+base+')']][t];
+  return mk('Dérivée de f(x) = '+f+' ?',ok,bad,'Formule (v∘u)\' = u\'·v\'∘u avec u(x) = '+base+' et u\' = '+a+' : <b>'+ok+'</b>.',false);},
+function(){ var a=P([2,3,4]);
+  return mk('Dérivée de f(x) = e<sup>−x²+'+a+'x</sup> ?','(−2x + '+a+')e<sup>−x²+'+a+'x</sup>',['(−x² + '+a+'x)e<sup>−x²+'+a+'x</sup>','e<sup>−2x+'+a+'</sup>','(−2x + '+a+')e<sup>−x²+'+a+'x−1</sup>'],
+   'f = e<sup>u</sup> avec u = −x² + '+a+'x : f\' = u\'e<sup>u</sup> = (−2x + '+a+')e<sup>u</sup>.',true);},
+function(){ var a=P([1,2,3,4]);
+  return mk('f(x) = x³ − '+(3*a)+'x². Le point d\'inflexion de la courbe a pour abscisse :',N(a,0),[N(2*a,0),N(-a,0),'0',N(3*a,0)],
+   'f\'\'(x) = 6x − '+(6*a)+' s\'annule en changeant de signe en x = <b>'+a+'</b>.',false);},
+function(){ var t=R(0,2);
+  var Q=[['Une fonction continue en a est dérivable en a.',false,'Faux : |x| est continue en 0 mais pas dérivable en 0.'],['Une fonction dérivable en a est continue en a.',true,'Vrai : propriété du cours.'],['Si f\'\' ≥ 0 sur I, alors f est croissante sur I.',false,'Faux : f\'\' ≥ 0 signifie que f\' est croissante (x² est convexe mais décroissante sur ]−∞ ; 0]).']][t];
+  return vf(Q[0],Q[1],Q[2]);},
+function(){ return mk('La tangente à la courbe de la fonction exponentielle au point d\'abscisse 0 a pour équation :','y = x + 1',['y = x','y = e<sup>x</sup>','y = 1','y = x − 1'],'exp(0) = 1 et exp\'(0) = 1 : y = 1·x + 1. Comme exp est convexe, e<sup>x</sup> ≥ x + 1.',true);},
+function(){ var k=P([1,2,3,5]);
+  return mk('f est continue et strictement croissante sur [0 ; 5], f(0) = −'+k+' et f(5) = '+(k+2)+'. Combien l\'équation f(x) = 0 a-t-elle de solutions dans [0 ; 5] ?','Exactement une',['Aucune','Exactement deux','On ne peut pas savoir'],
+   'Corollaire du théorème des valeurs intermédiaires : f continue strictement monotone et 0 entre f(0) et f(5) ⇒ <b>une unique solution</b>.',true);},
+function(){ var a=P([0.5,0.2,0.8,-0.5,0.4]),b=P([1,2,3,4,6]);var l=b/(1-a);
+  return mk('(u<sub>n</sub>) converge et u<sub>n+1</sub> = '+N(a,1)+'u<sub>n</sub> + '+b+'. Sa limite ℓ vaut :',N(l,2),[N(b,0),N(b*(1-a),2),N(-l,2),N(b/(1+a),2)].filter(function(x){return x!==N(l,2);}),
+   'f(x) = '+N(a,1)+'x + '+b+' est continue, donc ℓ = f(ℓ) : ℓ(1 − '+N(a,1)+') = '+b+', ℓ = <b>'+N(l,2)+'</b>.',false);},
+function(){ var a=P([2,3,4,5]),b=P([1,2,3,-1,-2]);var ok='('+Fx(a,0)+'x '+(a+b<0?'− ':'+ ')+Math.abs(a+b)+')e<sup>x</sup>';
+  return mk('Dérivée de f(x) = ('+Fx(a,0)+'x '+(b<0?'− ':'+ ')+Math.abs(b)+')e<sup>x</sup> ?',ok,['('+Fx(a,0)+'x '+(b<0?'− ':'+ ')+Math.abs(b)+')e<sup>x</sup>',Fx(a,0)+'e<sup>x</sup>','('+Fx(a,0)+'x '+'+ '+(a+b+1)+')e<sup>x</sup>'],
+   'f = uv avec u = '+Fx(a,0)+'x '+(b<0?'− ':'+ ')+Math.abs(b)+', v = e<sup>x</sup> : f\' = u\'v + uv\' = ('+Fx(a,0)+' + '+Fx(a,0)+'x '+(b<0?'− ':'+ ')+Math.abs(b)+')e<sup>x</sup> = <b>'+ok+'</b>.',false);},
+function(){ var t=R(0,3);var q=[['x²','convexe'],['−x²','concave'],['e<sup>x</sup>','convexe'],['x³ sur ]−∞ ; 0]','concave']][t];
+  return mk('La fonction '+q[0]+' est :',q[1],['convexe','concave','ni convexe ni concave'].filter(function(x){return x!==q[1];}).concat(['affine']).slice(0,3),
+   'On regarde le signe de la dérivée seconde : <b>'+q[1]+'</b>.',true);}
+];
+
+g.QUIZ_BANQUES={ch1:{t:'Quiz : Récurrence et limites de suites',q:B1},ch2:{t:'Quiz : Droites, plans et vecteurs de l\'espace',q:B2},ch3:{t:'Quiz : Limites de fonctions',q:B3},ch4:{t:'Quiz : Limites des suites géométriques et des suites monotones',q:B4},ch5:{t:'Quiz : Rappels sur les probabilités et loi binomiale',q:B5},ch6:{t:'Quiz : Produit scalaire dans l\'espace',q:B6},ch7:{t:'Quiz : Continuité, dérivée d\'une composée et convexité',q:B7}};
 g.QUIZ_SH=sh;g.QUIZ_R=R;
 if(typeof module!=='undefined')module.exports=g.QUIZ_BANQUES;
 })(typeof window!=='undefined'?window:globalThis);
