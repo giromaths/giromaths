@@ -480,6 +480,9 @@ function(){ var k=P([1,2,3,5]);
 function(){ var a=P([0.5,0.2,0.8,-0.5,0.4]),b=P([1,2,3,4,6]);var l=b/(1-a);
   return mk('(u<sub>n</sub>) converge et u<sub>n+1</sub> = '+N(a,1)+'u<sub>n</sub> + '+b+'. Sa limite ℓ vaut :',N(l,2),[N(b,0),N(b*(1-a),2),N(-l,2),N(b/(1+a),2)].filter(function(x){return x!==N(l,2);}),
    'f(x) = '+N(a,1)+'x + '+b+' est continue, donc ℓ = f(ℓ) : ℓ(1 − '+N(a,1)+') = '+b+', ℓ = <b>'+N(l,2)+'</b>.',false);},
+function(){ var a=P([2,3,4,5]),b=P([1,2,3,-1,-2]);var ok='('+Fx(a,0)+'x '+(a+b<0?'− ':'+ ')+Math.abs(a+b)+')e<sup>x</sup>';
+  return mk('Dérivée de f(x) = ('+Fx(a,0)+'x '+(b<0?'− ':'+ ')+Math.abs(b)+')e<sup>x</sup> ?',ok,['('+Fx(a,0)+'x '+(b<0?'− ':'+ ')+Math.abs(b)+')e<sup>x</sup>',Fx(a,0)+'e<sup>x</sup>','('+Fx(a,0)+'x '+'+ '+(a+b+1)+')e<sup>x</sup>'],
+   'f = uv avec u = '+Fx(a,0)+'x '+(b<0?'− ':'+ ')+Math.abs(b)+', v = e<sup>x</sup> : f\' = u\'v + uv\' = ('+Fx(a,0)+' + '+Fx(a,0)+'x '+(b<0?'− ':'+ ')+Math.abs(b)+')e<sup>x</sup> = <b>'+ok+'</b>.',false);},
 function(){ var t=R(0,3);var q=[['x²','convexe'],['−x²','concave'],['e<sup>x</sup>','convexe'],['x³ sur ]−∞ ; 0]','concave']][t];
   return mk('La fonction '+q[0]+' est :',q[1],['convexe','concave','ni convexe ni concave'].filter(function(x){return x!==q[1];}).concat(['affine']).slice(0,3),
    'On regarde le signe de la dérivée seconde : <b>'+q[1]+'</b>.',true);}
