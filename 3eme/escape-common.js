@@ -19,7 +19,7 @@ function build(gens,salt){let out;for(let a=0;a<30;a++){const used=[];out=[];let
 /* Indices du code final : permutation aléatoire des chiffres, puis indices vrais jusqu'à ce qu'un seul code reste. */
 const POS=["unités","dizaines","centaines","milliers","dizaines de mille","centaines de mille","millions"];
 function perms(a){if(a.length<2)return[a];const o=[];a.forEach((x,i)=>perms(a.slice(0,i).concat(a.slice(i+1))).forEach(p=>o.push([x].concat(p))));return o}
-function clues(digits,salt,noPrime){const r=rng(salt+"code"),all=perms(digits),C=shuf(r,digits),n=digits.length;// C[p] = chiffre de la position p
+function clues(digits,salt,noPrime,easy){const r=rng(salt+"code"),all=perms(digits),C=shuf(r,digits),n=digits.length;// C[p] = chiffre de la position p
  const sq=[1,4,9],pr=[2,3,5,7],cand=[];const P=n=>`mon chiffre des <b>${POS[n]}</b>`;
  for(let p=0;p<n;p++){const d=C[p],a=n=>(x=>x[p]===n);
   const props=[["est pair",x=>x%2===0],["est impair",x=>x%2===1],["est un carré parfait",x=>sq.includes(x)]].concat(noPrime?[]:[["est un nombre premier",x=>pr.includes(x)]]).concat([["est un multiple de 3",x=>x%3===0],["est supérieur à 5",x=>x>5],["est inférieur à 5",x=>x<5]]);
@@ -30,7 +30,8 @@ function clues(digits,salt,noPrime){const r=rng(salt+"code"),all=perms(digits),C
    if(d<e)cand.push([`Mon chiffre des <b>${POS[p]}</b> est plus petit que mon chiffre des <b>${POS[s]}</b>.`,x=>x[p]<x[s]]);
    if(d===2*e)cand.push([`Mon chiffre des <b>${POS[p]}</b> est le double de mon chiffre des <b>${POS[s]}</b>.`,x=>x[p]===2*x[s]]);
    if(s>p&&d+e<=12)cand.push([`La somme de mon chiffre des <b>${POS[p]}</b> et de mon chiffre des <b>${POS[s]}</b> vaut <b>${d+e}</b>.`,x=>x[p]+x[s]===d+e]);}}
- let left=all,out=[];shuf(r,cand).forEach(([t,f])=>{if(left.length>1){const n=left.filter(f);if(n.length<left.length){left=n;out.push(t)}}});
+ let left=all,out=[];if(easy)shuf(r,Array.from({length:n},(_,k)=>k)).slice(0,4).forEach(p=>{out.push(`Mon chiffre des <b>${POS[p]}</b> est <b>${C[p]}</b>.`);left=left.filter(x=>x[p]===C[p])});
+ shuf(r,easy?cand.filter(c=>!/somme|double/.test(c[0])):cand).forEach(([t,f])=>{if(left.length>1){const n=left.filter(f);if(n.length<left.length){left=n;out.push(t)}}});
  if(left.length>1){/* secours : on donne directement des positions */for(let p=0;p<n&&left.length>1;p++){out.push(`Mon chiffre des <b>${POS[p]}</b> est <b>${C[p]}</b>.`);left=left.filter(x=>x[p]===C[p])}}
  return{code:C.slice().reverse().join(""),list:shuf(r,out)}}
 /* ---- récompense : décontamination (labo) ou exorcisme (manoir hanté) ---- */
