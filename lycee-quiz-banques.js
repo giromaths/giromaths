@@ -109,7 +109,7 @@ function(){ var L=[
  ['La suite (0,99<sup>n</sup>) converge vers 0.',1,'−1 &lt; 0,99 &lt; 1.'],
  ['La suite ((−1,01)<sup>n</sup>) converge.',0,'−1,01 ≤ −1 : pas de limite.'],
  ['Une suite non majorée tend vers +∞.',0,'Non : u<sub>n</sub> = n·(−1)<sup>n</sup> n\'est pas majorée et n\'a pas de limite. Il faut aussi qu\'elle soit croissante.'],
- ['Une suite croissante et non majorée diverge vers +∞.',1,'Propriété du cours (démonstration avec A et N).'],
+ ['Une suite croissante et non majorée diverge vers +∞.',1,'Propriété du cours (théorème de convergence monotone).'],
  ['Si u<sub>n</sub> &gt; 0 pour tout n et (u<sub>n</sub>) converge vers ℓ, alors ℓ &gt; 0.',0,'On a seulement ℓ ≥ 0 : u<sub>n</sub> = 1/(n+1).'],
  ['Si u<sub>n+1</sub> = f(u<sub>n</sub>) avec f croissante, alors (u<sub>n</sub>) est croissante.',0,'Pas toujours : tout dépend de u<sub>0</sub> (ex. f(x) = x/2, u<sub>0</sub> = 4 est décroissante).'],
  ['q<sup>n</sup> → 0 si −1 &lt; q &lt; 1.',1,'C\'est le cours.']];
