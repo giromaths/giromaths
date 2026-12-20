@@ -567,7 +567,8 @@ r=>{const M=[[1,"10"],[2,"100"],[3,"1 000"],[-1,"0,1"],[-2,"0,01"],[-3,"0,001"]]
 const ROOMS=EG.build(gens,"man6"),CL=EG.clues(ROOMS.map(R=>R.dig),"man6",false,true),CODE=CL.code;
 /* fractions écrites avec une barre horizontale (dans les textes seulement, pas dans les balises) */
 const FR=t=>typeof t==="string"?t.replace(/(<[^>]*>)|(\d+)\/(\d+)/g,(m,tag,a,b)=>tag||`<span class="fr"><i>${a}</i><u>${b}</u></span>`):t;
-ROOMS.forEach(R=>R.steps.forEach(S=>{["q","sol"].forEach(k=>{if(S[k])S[k]=FR(S[k])});["L","R","opts","h"].forEach(k=>{if(S[k])S[k]=S[k].map(FR)});if(S.items)S.items.forEach(x=>{x.t=FR(x.t)})}));
+const SPD=t=>typeof t==="string"?t.replace(/(<[^>]*>)|([^<]+)/g,(m,tag,tx)=>tag||tx.replace(/(?<![\d,.&#])\d{4,}(?!\d)/g,n=>n.replace(/\B(?=(\d{3})+$)/g,"\u202f"))):t;
+ROOMS.forEach(R=>R.steps.forEach(S=>{const F=t=>SPD(FR(t));["q","sol"].forEach(k=>{if(S[k])S[k]=F(S[k])});["L","R","opts","h"].forEach(k=>{if(S[k])S[k]=S[k].map(F)});if(S.items)S.items.forEach(x=>{x.t=F(x.t)})}));
 
 /* ===== dessins ===== */
 const hero=(o={})=>{const hair=o.hair||"#1f2937",aura=o.aura?`<g class="aur"><polygon points="100,10 120,60 160,20 150,80 200,70 160,120 210,170 150,160 160,250 100,200 40,250 50,160 -10,170 40,120 0,70 50,80 40,20 80,60" fill="#fde047" stroke="#f59e0b" stroke-width="4" opacity=".85"><animateTransform attributeName="transform" type="scale" values="1;1.05;1" dur=".5s" repeatCount="indefinite" additive="sum"/></polygon></g>`:"";
