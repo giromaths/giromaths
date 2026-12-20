@@ -433,62 +433,70 @@ function(){ var a=P([1,2,3]),b=P([1,-1,2,-2]),c=P([1,2,-1,-3]),x=P([1,2,3,-1]),y
 function(){ var t=P([[2,3,6],[1,2,2],[2,6,9],[4,4,7],[2,-3,6],[6,-2,3]]);var l=Math.sqrt(t[0]*t[0]+t[1]*t[1]+t[2]*t[2]);var A=rp();var B=[A[0]+t[0],A[1]+t[1],A[2]+t[2]];
   return mk('A'+pt(A)+' et B'+pt(B)+' dans un repère orthonormé. Distance AB ?',N(l,0),[N(l+1,0),N(l-1,0),N(l*l,0),N(Math.abs(t[0])+Math.abs(t[1])+Math.abs(t[2]),0)],
    'AB = √('+t[0]*t[0]+' + '+t[1]*t[1]+' + '+t[2]*t[2]+') = √'+l*l+' = <b>'+l+'</b>.',false);},
-function(){ var n=trip();if(!n[0]||!n[1]||!n[2])throw 0;var A=rp();var d=-(n[0]*A[0]+n[1]*A[1]+n[2]*A[2]);
-  return mk('Équation cartésienne du plan passant par A'+pt(A)+' de vecteur normal n'+pt(n)+' ?',eqs(n[0],n[1],n[2],d),[eqs(n[0],n[1],n[2],-d),eqs(n[0],n[1],n[2],d+1),eqs(n[1],n[0],n[2],d)],
-   'ax + by + cz + d = 0 avec (a ; b ; c) = n, puis d = −(a·x<sub>A</sub> + b·y<sub>A</sub> + c·z<sub>A</sub>) = <b>'+Fx(d,0)+'</b>.',false);},
-function(){ var n=P([[1,2,2],[2,-1,2],[2,3,6],[4,4,7],[-2,1,2]]);var M=rp(),d=R(-6,6);
-  var v=Math.abs(n[0]*M[0]+n[1]*M[1]+n[2]*M[2]+d);var l=Math.sqrt(n[0]*n[0]+n[1]*n[1]+n[2]*n[2]);if(v==0)throw 0;
-  var ok=N(v/l,2);
-  return mk('Distance du point M'+pt(M)+' au plan d\'équation '+eqs(n[0],n[1],n[2],d)+' ?',ok,[N(v,2),N(v*l,2),N(v/(l*l),2),N((v+1)/l,2)],
-   'd = |ax<sub>M</sub> + by<sub>M</sub> + cz<sub>M</sub> + d| / √(a² + b² + c²) = '+v+'/'+l+' = <b>'+ok+'</b>.',false);},
+function(){ var n=P([[1,2,2],[2,-1,2],[2,3,6],[1,-2,2],[-2,1,2]]);var A=rp(),w=trip();if(!w[0]&&!w[1]&&!w[2])throw 0;
+  var yes=R(0,1)===0;
+  if(yes){ var r=trip();var c=[n[1]*r[2]-n[2]*r[1],n[2]*r[0]-n[0]*r[2],n[0]*r[1]-n[1]*r[0]];if(!c[0]&&!c[1]&&!c[2])throw 0;w=c; }
+  var M=[A[0]+w[0],A[1]+w[1],A[2]+w[2]];var p=w[0]*n[0]+w[1]*n[1]+w[2]*n[2];if(!yes&&p===0)throw 0;
+  return mk('Le plan P passe par A'+pt(A)+' et a pour vecteur normal n'+pt(n)+'. Le point M'+pt(M)+' appartient-il à P ?',yes?'Oui, car AM·n = 0':'Non, car AM·n = '+p,[yes?'Non, car AM·n ≠ 0':'Oui, car AM·n = 0',yes?'Non, car AM = n':'On ne peut pas savoir',yes?'Oui, car AM est colinéaire à n':'Non, car AM est colinéaire à n'],
+   'AM'+pt(w)+' donc AM·n = <b>'+p+'</b> : '+(yes?'nul, M est dans P.':'non nul, M n\'est pas dans P.'),false);},
+function(){ var n=P([[1,2,2],[2,-1,2],[2,3,6],[4,4,7],[-2,1,2]]);var A=rp(),w=trip();var p=w[0]*n[0]+w[1]*n[1]+w[2]*n[2];if(p===0)throw 0;
+  var M=[A[0]+w[0],A[1]+w[1],A[2]+w[2]];var l=Math.sqrt(n[0]*n[0]+n[1]*n[1]+n[2]*n[2]);var ok=N(Math.abs(p)/l,2);
+  return mk('Le plan P passe par A'+pt(A)+' et a pour vecteur normal n'+pt(n)+'. Distance du point M'+pt(M)+' à P (au centième) ?',ok,[N(Math.abs(p),2),N(Math.abs(p)*l,2),N(Math.abs(p)/(l*l),2),N((Math.abs(p)+1)/l,2)],
+   'Le projeté H vérifie H = M + t·n et AH·n = 0, d\'où t = −AM·n/‖n‖² ; MH = |t|·‖n‖ = |AM·n|/‖n‖ = '+Math.abs(p)+'/'+l+' = <b>'+ok+'</b>.',false);},
 function(){ return vf('Deux droites orthogonales de l\'espace sont toujours perpendiculaires (sécantes).',false,'Faux : elles peuvent être non coplanaires (par exemple (EH) et (BF) dans un cube) ; « perpendiculaires » = orthogonales <b>et</b> sécantes.');},
 function(){ var a=P([1,2,3,5]);var t=R(0,2);
   var q=['AB·AG','AC·AG','AH·BF'][t],ok=[a*a,2*a*a,a*a][t];
   return mk('ABCDEFGH est un cube d\'arête '+a+'. Que vaut '+q+' ?',N(ok,0),[N(ok+a*a,0),N(Math.abs(ok-a*a)||3*a*a,0),N(3*a*a,0),N(ok*a,0)].filter(function(x){return x!=N(ok,0);}).concat(['0']),
    'Dans le repère (A ; AB, AD, AE)/'+a+' : '+q+' = <b>'+ok+'</b>.',false);},
 function(){ return vf('Une droite orthogonale à deux droites sécantes d\'un plan est orthogonale à ce plan.',true,'Oui, c\'est le théorème de la porte : il suffit de deux droites <b>sécantes</b>.');},
-function(){ var n=trip();if(!n[0]||!n[1]||!n[2])throw 0;var d=R(-5,5);
-  return mk('Un vecteur normal au plan d\'équation '+eqs(n[0],n[1],n[2],d)+' est :',pt(n),[pt([n[1],n[0],n[2]]),pt([n[0],n[1],-n[2]]),pt([n[0],n[1],d])],
-   'Les coefficients de x, y, z donnent un vecteur normal : <b>'+pt(n)+'</b>.',false);},
+function(){ var n=P([[1,2,2],[2,-1,2],[1,1,1],[1,-2,3],[2,3,1]]);var r1=trip(),r2=trip();
+  var cr=function(a,b){return [a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];};
+  var u=cr(n,r1),v=cr(n,r2);var cc=cr(u,v);if((!u[0]&&!u[1]&&!u[2])||(!v[0]&&!v[1]&&!v[2])||(!cc[0]&&!cc[1]&&!cc[2]))throw 0;
+  var q=[u[0]+v[0],u[1]+v[1],u[2]+v[2]];var bad=[q,[n[0],n[1],-n[2]],[n[0]+1,n[1],n[2]],[u[0]-v[0],u[1]-v[1],u[2]-v[2]]];
+  var o=[pt(n)];bad.forEach(function(b){var t=pt(b);if(o.indexOf(t)<0&&o.length<4&&(b[0]*u[0]+b[1]*u[1]+b[2]*u[2]!==0||b[0]*v[0]+b[1]*v[1]+b[2]*v[2]!==0))o.push(t);});
+  if(o.length<3)throw 0;
+  return mk('u'+pt(u)+' et v'+pt(v)+' sont deux vecteurs non colinéaires d\'un plan P (repère orthonormé). Lequel de ces vecteurs est normal à P ?',o[0],o.slice(1),
+   'Un vecteur normal doit être orthogonal à u <b>et</b> à v : n·u = 0 et n·v = 0 pour <b>'+pt(n)+'</b>.',false);},
 function(){ return mk('Dans un cube ABCDEFGH, la mesure de l\'angle GAB est d\'environ :','54,7°',['45°','60°','35,3°','90°'],'cos(GAB) = AB·AG/(AB×AG) = 1/√3 ≈ 0,577, donc l\'angle vaut environ <b>54,7°</b>.',true);}
 ];
 
-/* ================= Chapitre 7 : continuité, composée, convexité ================= */
+/* ================= Chapitre 7 : continuité, dérivabilité, variations ================= */
 var B7=[
 function(){ var c=P([1,2]),k=P([1,3,5]);if(c==2&&k%2==0)throw 0;var a=(c*c+k-1)/c;
   return mk('f(x) = ax + 1 si x &lt; '+c+' et f(x) = x² + '+k+' si x ≥ '+c+'. Pour quelle valeur de a f est-elle continue en '+c+' ?',N(a,1),[N(a+1,1),N(-a,1),N(a-1,1),N((c*c+k)/c,1)].filter(function(x){return x!==N(a,1);}),
    'Continuité en '+c+' : a·'+c+' + 1 = '+c+'² + '+k+' = '+(c*c+k)+', donc a = <b>'+N(a,1)+'</b>.',false);},
-function(){ var a=P([2,3,-1,-2,5]),b=P([1,-3,2,4]);var t=R(0,2);
-  var f=['e<sup>'+a+'x '+(b<0?'− ':'+ ')+Math.abs(b)+'</sup>','('+a+'x '+(b<0?'− ':'+ ')+Math.abs(b)+')<sup>3</sup>','√('+a+'x '+(b<0?'− ':'+ ')+Math.abs(b)+')'][t];
-  var base=a+'x '+(b<0?'− ':'+ ')+Math.abs(b);
-  var ok=[a+'e<sup>'+base+'</sup>',(3*a)+'('+base+')²',a+'/(2√('+base+'))'][t];
-  var bad=[[ 'e<sup>'+base+'</sup>',a+'xe<sup>'+base+'</sup>','e<sup>'+a+'</sup>'],[ '3('+base+')²',a+'('+base+')²','3('+base+')'],[ '1/(2√('+base+'))','√('+base+')/'+a,a+'√('+base+')']][t];
-  return mk('Dérivée de f(x) = '+f+' ?',ok,bad,'Formule (v∘u)\' = u\'·v\'∘u avec u(x) = '+base+' et u\' = '+a+' : <b>'+ok+'</b>.',false);},
-function(){ var a=P([2,3,4]);
-  return mk('Dérivée de f(x) = e<sup>−x²+'+a+'x</sup> ?','(−2x + '+a+')e<sup>−x²+'+a+'x</sup>',['(−x² + '+a+'x)e<sup>−x²+'+a+'x</sup>','e<sup>−2x+'+a+'</sup>','(−2x + '+a+')e<sup>−x²+'+a+'x−1</sup>'],
-   'f = e<sup>u</sup> avec u = −x² + '+a+'x : f\' = u\'e<sup>u</sup> = (−2x + '+a+')e<sup>u</sup>.',true);},
-function(){ var a=P([1,2,3,4]);
-  return mk('f(x) = x³ − '+(3*a)+'x². Le point d\'inflexion de la courbe a pour abscisse :',N(a,0),[N(2*a,0),N(-a,0),'0',N(3*a,0)],
-   'f\'\'(x) = 6x − '+(6*a)+' s\'annule en changeant de signe en x = <b>'+a+'</b>.',false);},
+function(){ var a=P([2,3,4,5]),k=P([1,2,3,4]);var b=a*(1-k);
+  var lin=function(c,d){var m=function(t){return t.replace(/-/g,'−');};return m((c===1?'':c===-1?'−':String(c))+'x'+(d===0?'':(d<0?' − ':' + ')+Math.abs(d)));};
+  var ok='('+lin(-a,a-b)+')e<sup>−x</sup>';
+  return mk('Dérivée de f(x) = ('+lin(a,b)+')e<sup>−x</sup> ?',ok,['('+lin(a,a+b)+')e<sup>−x</sup>','('+lin(a,b)+')e<sup>−x</sup>','('+lin(-a,-a-b)+')e<sup>−x</sup>'].filter(function(x){return x!=='('+lin(-a,a-b)+')e<sup>−x</sup>';}),
+   'f = uv avec u = '+lin(a,b)+', v = e<sup>−x</sup>, v\' = −e<sup>−x</sup> : f\' = u\'v + uv\' = ('+a+' − ('+lin(a,b)+'))e<sup>−x</sup> = <b>'+ok+'</b>.',false);},
+function(){ var a=P([2,3,4]),k=P([1,2,3,4]);var b=a*(1-k);
+  var lin=function(c,d){var m=function(t){return t.replace(/-/g,'−');};return m((c===1?'':c===-1?'−':String(c))+'x'+(d===0?'':(d<0?' − ':' + ')+Math.abs(d)));};
+  return mk('f(x) = ('+lin(a,b)+')e<sup>−x</sup> sur ℝ. En quelle valeur f admet-elle un maximum ?',N(k,0),[N(-k,0),N(k-1,0),N(k+1,0),N(a,0)].filter(function(x){return x!==N(k,0);}),
+   'f\'(x) = ('+lin(-a,a-b)+')e<sup>−x</sup> a le signe de '+lin(-a,a-b)+', positif avant '+k+' puis négatif : maximum en x = <b>'+k+'</b>.',false);},
+function(){ var c=P([2,3,4]);
+  return mk('f(x) = e<sup>x</sup>/(x + '+c+') sur ]−'+c+' ; +∞[. f\'(x) = e<sup>x</sup>(x + '+(c-1)+')/(x + '+c+')². En quelle valeur f admet-elle un minimum ?',N(1-c,0),[N(c-1,0),N(-c,0),'0',N(c,0)],
+   'f\' a le signe de x + '+(c-1)+' : négative avant '+(1-c)+', positive après : minimum en x = <b>'+(1-c)+'</b>.',false);},
 function(){ var t=R(0,2);
-  var Q=[['Une fonction continue en a est dérivable en a.',false,'Faux : |x| est continue en 0 mais pas dérivable en 0.'],['Une fonction dérivable en a est continue en a.',true,'Vrai : propriété du cours.'],['Si f\'\' ≥ 0 sur I, alors f est croissante sur I.',false,'Faux : f\'\' ≥ 0 signifie que f\' est croissante (x² est convexe mais décroissante sur ]−∞ ; 0]).']][t];
+  var Q=[['Une fonction continue en a est dérivable en a.',false,'Faux : |x| est continue en 0 mais pas dérivable en 0.'],['Une fonction dérivable en a est continue en a.',true,'Vrai : propriété du cours.'],['La fonction partie entière est continue sur ℝ.',false,'Faux : elle fait un saut en chaque entier (E(2,9) = 2 mais E(3) = 3).']][t];
   return vf(Q[0],Q[1],Q[2]);},
-function(){ return mk('La tangente à la courbe de la fonction exponentielle au point d\'abscisse 0 a pour équation :','y = x + 1',['y = x','y = e<sup>x</sup>','y = 1','y = x − 1'],'exp(0) = 1 et exp\'(0) = 1 : y = 1·x + 1. Comme exp est convexe, e<sup>x</sup> ≥ x + 1.',true);},
-function(){ var k=P([1,2,3,5]);
-  return mk('f est continue et strictement croissante sur [0 ; 5], f(0) = −'+k+' et f(5) = '+(k+2)+'. Combien l\'équation f(x) = 0 a-t-elle de solutions dans [0 ; 5] ?','Exactement une',['Aucune','Exactement deux','On ne peut pas savoir'],
-   'Corollaire du théorème des valeurs intermédiaires : f continue strictement monotone et 0 entre f(0) et f(5) ⇒ <b>une unique solution</b>.',true);},
+function(){ var v=P([2.6,-1.3,5.9,-0.4,-3.7,0.2,7.5,-2.2]);var ok=Math.floor(v);
+  var cand=[Math.trunc(v),Math.round(v),ok+1,ok-1,ok+2,ok-2,ok];var o=[];cand.forEach(function(x){if(o.indexOf(x)<0)o.push(x);});
+  return mk('E désigne la partie entière. E('+String(v).replace('.',',').replace('-','−')+') = ?',N(ok,0),o.filter(function(x){return x!==ok;}).slice(0,3).map(function(x){return N(x,0);}),
+   'E(x) est le plus grand entier ≤ x : <b>'+ok+'</b>.',false);},
+function(){ return vf('La fonction x ↦ √x est dérivable en 0.',false,'Faux : le taux d\'accroissement √h/h = 1/√h tend vers +∞ quand h → 0⁺ ; √x est continue en 0 mais pas dérivable en 0.');},
 function(){ var a=P([0.5,0.2,0.8,-0.5,0.4]),b=P([1,2,3,4,6]);var l=b/(1-a);
   return mk('(u<sub>n</sub>) converge et u<sub>n+1</sub> = '+N(a,1)+'u<sub>n</sub> + '+b+'. Sa limite ℓ vaut :',N(l,2),[N(b,0),N(b*(1-a),2),N(-l,2),N(b/(1+a),2)].filter(function(x){return x!==N(l,2);}),
    'f(x) = '+N(a,1)+'x + '+b+' est continue, donc ℓ = f(ℓ) : ℓ(1 − '+N(a,1)+') = '+b+', ℓ = <b>'+N(l,2)+'</b>.',false);},
 function(){ var a=P([2,3,4,5]),b=P([1,2,3,-1,-2]);var ok='('+Fx(a,0)+'x '+(a+b<0?'− ':'+ ')+Math.abs(a+b)+')e<sup>x</sup>';
   return mk('Dérivée de f(x) = ('+Fx(a,0)+'x '+(b<0?'− ':'+ ')+Math.abs(b)+')e<sup>x</sup> ?',ok,['('+Fx(a,0)+'x '+(b<0?'− ':'+ ')+Math.abs(b)+')e<sup>x</sup>',Fx(a,0)+'e<sup>x</sup>','('+Fx(a,0)+'x '+'+ '+(a+b+1)+')e<sup>x</sup>'],
    'f = uv avec u = '+Fx(a,0)+'x '+(b<0?'− ':'+ ')+Math.abs(b)+', v = e<sup>x</sup> : f\' = u\'v + uv\' = ('+Fx(a,0)+' + '+Fx(a,0)+'x '+(b<0?'− ':'+ ')+Math.abs(b)+')e<sup>x</sup> = <b>'+ok+'</b>.',false);},
-function(){ var t=R(0,3);var q=[['x²','convexe'],['−x²','concave'],['e<sup>x</sup>','convexe'],['x³ sur ]−∞ ; 0]','concave']][t];
-  return mk('La fonction '+q[0]+' est :',q[1],['convexe','concave','ni convexe ni concave'].filter(function(x){return x!==q[1];}).concat(['affine']).slice(0,3),
-   'On regarde le signe de la dérivée seconde : <b>'+q[1]+'</b>.',true);}
+function(){ var k=P([2,6,12,20,30]);var l=(1+Math.sqrt(1+4*k))/2;var m=(1-Math.sqrt(1+4*k))/2;
+  return mk('u<sub>0</sub> = 1, u<sub>n+1</sub> = √(u<sub>n</sub> + '+k+'), (u<sub>n</sub>) converge. Sa limite ℓ vaut :',N(l,0),[N(m,0),N(k,0),N(l+1,0),N(l-1,0)],
+   'f(x) = √(x + '+k+') est continue, donc ℓ = f(ℓ) : ℓ² = ℓ + '+k+' avec ℓ ≥ 0, d\'où ℓ = <b>'+N(l,0)+'</b> (l\'autre solution '+N(m,0)+' est négative).',false);}
 ];
 
-g.QUIZ_BANQUES={ch1:{t:'Quiz : Récurrence et limites de suites',q:B1},ch2:{t:'Quiz : Droites, plans et vecteurs de l\'espace',q:B2},ch3:{t:'Quiz : Limites de fonctions',q:B3},ch4:{t:'Quiz : Limites des suites géométriques et des suites monotones',q:B4},ch5:{t:'Quiz : Rappels sur les probabilités et loi binomiale',q:B5},ch6:{t:'Quiz : Produit scalaire dans l\'espace',q:B6},ch7:{t:'Quiz : Continuité, dérivée d\'une composée et convexité',q:B7}};
+g.QUIZ_BANQUES={ch1:{t:'Quiz : Récurrence et limites de suites',q:B1},ch2:{t:'Quiz : Droites, plans et vecteurs de l\'espace',q:B2},ch3:{t:'Quiz : Limites de fonctions',q:B3},ch4:{t:'Quiz : Limites des suites géométriques et des suites monotones',q:B4},ch5:{t:'Quiz : Rappels sur les probabilités et loi binomiale',q:B5},ch6:{t:'Quiz : Produit scalaire dans l\'espace',q:B6},ch7:{t:'Quiz : Continuité, dérivabilité et variations',q:B7}};
 g.QUIZ_SH=sh;g.QUIZ_R=R;
 if(typeof module!=='undefined')module.exports=g.QUIZ_BANQUES;
 })(typeof window!=='undefined'?window:globalThis);
