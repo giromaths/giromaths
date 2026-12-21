@@ -259,6 +259,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:10px 0 30px
 <footer>GiroMaths · Calcul mental · Rien n'est enregistré ni envoyé : l'entraînement reste sur ton appareil.</footer>
 
 <script src="prepa-banque.js"></script>
+<script src="prepa-gen.js"></script>
 <script>
 "use strict";
 /* ---------- Niveaux ---------- */
@@ -626,10 +627,10 @@ TYPES.push(
 const BQ = window.BANQUE_CPGE || {themes: [], questions: []};
 for (const th of BQ.themes) {
   const qs = BQ.questions.filter(q => q.t === th[0]);
-  TYPES.push({id: "qz_" + th[0], nom: th[1], ex: th[2], niv: [1], quiz: true, themeNum: BQ.themes.indexOf(th) + 1, banque: qs});
+  TYPES.push({id: "qz_" + th[0], nom: th[1], ex: th[2], niv: [1], quiz: true, themeNum: BQ.themes.indexOf(th) + 1, banque: qs, theme: th[0]});
 }
 function questionQuiz(q, th) {
-  const o = {h: q.h, m: q.m, blanc: true, k: "qz" + q.id, tab: th.themeNum, tabNom: th.nom, n: q.n || 2, cours: (BQ.cours || {})[q.t]};
+  const o = {h: q.h, m: q.m, blanc: true, k: q.k || "qz" + q.id, tab: th.themeNum, tabNom: th.nom, n: q.n || 2, cours: (BQ.cours || {})[q.t]};
   if (q.o) { const ordre = q.o.map((_, i) => i); for (let j = ordre.length - 1; j > 0; j--) { const t = Math.floor(Math.random() * (j + 1)); [ordre[j], ordre[t]] = [ordre[t], ordre[j]]; }
     o.opts = ordre.map(i => q.o[i]); o.a = ordre.indexOf(0); }
   else { const r = RF(q.a[0], q.a[1]); o.a = r.a; o.ah = r.ah; }
@@ -660,7 +661,7 @@ function typesDuNiveau() { return TYPES.filter(t => t.niv.includes(NUM[R.niv]) &
 function dessiner() {
   const N = NIVEAUX[R.niv]; document.documentElement.style.setProperty("--c", N.c); document.documentElement.style.setProperty("--cl", N.l);
   $("lienNiv").textContent = N.nom; $("lienNiv").href = "../../" + (N.page || R.niv + ".html");
-  if (R.niv === "prepa") $("bolt").textContent = "∫ ∑"; if (QUIZ) { $("titreCm").textContent = "Quiz d'automatismes"; $("subCm").textContent = "CPGE : 18 thèmes (dont 7 de 2e année), sans calculatrice, solution détaillée et rappel de cours en cas d'erreur."; $("crumbEnd").textContent = "Quiz"; document.title = "Quiz d'automatismes · CPGE · GiroMaths"; $("start").textContent = "C'est parti !"; $("cardTypesTitre").firstChild.nodeValue = "Les thèmes "; }
+  if (R.niv === "prepa") $("bolt").textContent = "∫ ∑"; if (QUIZ) { $("titreCm").textContent = "Quiz d'automatismes"; $("subCm").textContent = "CPGE : 18 thèmes (dont 7 de 2e année), sans calculatrice, données tirées au hasard à chaque partie, solution détaillée et rappel de cours en cas d'erreur."; $("crumbEnd").textContent = "Quiz"; document.title = "Quiz d'automatismes · CPGE · GiroMaths"; $("start").textContent = "C'est parti !"; $("cardTypesTitre").firstChild.nodeValue = "Les thèmes "; }
   const nv = $("niveaux"); nv.innerHTML = "";
   if (verrou) nv.innerHTML = `<span class="chip niv" aria-pressed="true" style="--nc:${N.c};cursor:default">${N.nom}</span>`;
   else for (const k in NIVEAUX) { const b = chip(NIVEAUX[k].nom, k === R.niv, () => { R.niv = k; R.types = R.types.filter(id => typesDuNiveau().some(t => t.id === id)); if (!R.types.length) R.types = defTypes(); dessiner(); }, "niv"); b.style.setProperty("--nc", NIVEAUX[k].c); nv.appendChild(b); }
@@ -695,7 +696,10 @@ function fabriquer() {
   const types = R.types.map(id => TYPES.find(t => t.id === id)), vus = new Set(), L = [];
   const n = NUM[R.niv];
   if (QUIZ) {   // quiz : questions tirées sans remise dans la banque des thèmes choisis
-    for (const t of types) for (const q of t.banque) if ((R.etoiles || [1, 2, 3]).includes(q.n || 2)) L.push(questionQuiz(q, t));
+    const GEN_PAR_MODELE = 2;   // chaque modèle à données aléatoires (prepa-gen.js) fournit 2 questions différentes par série
+    for (const t of types) { for (const q of t.banque) if ((R.etoiles || [1, 2, 3]).includes(q.n || 2)) L.push(questionQuiz(q, t));
+      for (const g of (window.GEN_CPGE || [])) if (g.t === t.theme && (R.etoiles || [1, 2, 3]).includes(g.n)) { const vus = new Set();
+        for (let e = 0; e < 12 && vus.size < GEN_PAR_MODELE; e++) { const q = g.g(); if (vus.has(q.h)) continue; vus.add(q.h); q.t = g.t; q.k = "g" + g.id + ":" + q.h; L.push(questionQuiz(q, t)); } } }
     for (let j = L.length - 1; j > 0; j--) { const k = Math.floor(Math.random() * (j + 1)); [L[j], L[k]] = [L[k], L[j]]; }
     L.forEach(q => { q.type = q.tabNom; });
     return L.slice(0, Math.min(R.nbq, L.length));
