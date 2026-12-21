@@ -213,16 +213,18 @@ const gens=[
     h:["Pour chaque verrou, compare AM/AB et AN/AC, ou les produits en croix AM × AC et AN × AB.",`Il y a ${S.length} verrou${S.length>1?"x":""} non parallèle${S.length>1?"s":""}.`],
     sol:`${sol}. Non parallèles : ${S.join(", ")}${S.length>1?", produit "+S.join(" × ")+" = "+dg:""}.`}]}},
  /* S6 : statistiques */
- r=>{let T,so,mo,md,dg;for(let i=0;i<5000;i++){T=Array.from({length:8},()=>ri(r,-5,8));so=T.reduce((x,y)=>x+y,0);if(so<0||so%8||Math.min(...T)>=0)continue;const S=T.slice().sort((x,y)=>x-y);md=(S[3]+S[4])/2;mo=so/8;dg=2*md+mo;if(md>=0&&Number.isInteger(dg)&&dg>=2&&dg<=9&&new Set(T).size>=7)break}
+ r=>{let T,so,mo,md,dg,xa,nm;for(let i=0;i<5000;i++){T=Array.from({length:8},()=>ri(r,-5,8));so=T.reduce((x,y)=>x+y,0);if(so<0||so%8||Math.min(...T)>=0)continue;const S=T.slice().sort((x,y)=>x-y);md=(S[3]+S[4])/2;mo=so/8;xa=9*(mo+1)-so;nm=S[4];dg=xa-nm-md;if(md>=0&&Number.isInteger(dg)&&dg>=1&&dg<=9&&new Set(T).size>=7)break}
   const S=T.slice().sort((x,y)=>x-y),mn=Math.min(...T),mx=Math.max(...T);
   return{dig:dg,seq:"Séquence 6 · Statistiques",titre:"La salle des données",col:"#c084fc",
-  intro:"Dernier sas : la chambre froide a enregistré huit températures (en °C). Le coffre n'obéit qu'à celui qui sait lire cette série.",
+  intro:"Dernier sas : la chambre froide a enregistré huit températures (en °C). Le coffre n'obéit qu'à celui qui sait lire cette série, et même la compléter.",
   fig:`<div style="padding:14px;text-align:center;background:#021419;color:#fff"><div style="color:#c084fc;font-size:.85rem">Températures relevées (°C)</div><table class="t"><tr><th>Jour</th>${T.map((_,i)=>`<td>${i+1}</td>`).join("")}</tr><tr><th>°C</th>${T.map(x=>`<td>${fmt(x)}</td>`).join("")}</tr></table></div>`,
   steps:[
    {q:"Quel écart sépare le relevé le plus glacial du pic de chaleur (en °C) ?",ans:mx-mn,h:["Étendue = plus grande valeur − plus petite valeur.","Attention : la plus petite est négative."],sol:`${mx} − (${fmt(mn)}) = ${mx-mn}.`},
    {q:"Si la chambre était restée à une seule température tout du long, laquelle serait-ce ?",ans:mo,h:["Additionne les 8 valeurs (négatives comprises), puis divise par 8.",`La somme vaut ${so}.`],sol:`(${T.map(fmt).join(" + ")}) ÷ 8 = ${so} ÷ 8 = ${mo}.`},
    {q:"Range les relevés du plus froid au plus chaud : quelle valeur coupe la série en deux moitiés égales ?",ans:md,h:["Range d'abord les valeurs dans l'ordre croissant.",`${S.map(fmt).join(" ; ")}. Il y a 8 valeurs : la médiane est entre la 4ᵉ et la 5ᵉ.`],sol:`Valeurs rangées : ${S.map(fmt).join(" ; ")}. Médiane = (${fmt(S[3])} + ${fmt(S[4])}) ÷ 2 = ${fmt(md)}.`},
-   {q:"Le coffre affiche deux fois la valeur du milieu, plus la température unique de tout à l'heure (2 × médiane + moyenne).",ans:dg,digit:true,h:["Tu as déjà les deux nombres."],sol:`2 × ${fmt(md)} + ${mo} = ${fmt(2*md)} + ${mo} = ${dg}.`}]}}
+   {q:`Un neuvième relevé est ajouté à la série. Pour que la moyenne des 9 relevés soit exactement ${fmt(mo+1)} °C, quelle température doit-il valoir ?`,ans:xa,h:["Nouvelle somme = 9 × nouvelle moyenne.",`9 × ${fmt(mo+1)} = ${9*(mo+1)}. L'ancienne somme vaut ${so}.`],sol:`9 × ${fmt(mo+1)} = ${9*(mo+1)} et ${9*(mo+1)} − ${so} = ${xa} °C.`},
+   {q:`Avec ce neuvième relevé (${xa} °C), la série compte 9 valeurs. Quelle est sa nouvelle médiane ?`,ans:nm,h:["Avec 9 valeurs, la médiane est la 5ᵉ valeur rangée dans l'ordre croissant.",`Le nouveau relevé (${xa}) est plus grand que toutes les anciennes valeurs : il se place en dernier.`],sol:`Série rangée : ${S.map(fmt).join(" ; ")} ; ${xa}. La 5ᵉ valeur est ${fmt(nm)}.`},
+   {q:"Le coffre affiche la valeur du neuvième relevé, moins la nouvelle médiane, moins l'ancienne médiane (de la série de 8 valeurs).",ans:dg,digit:true,h:["Tu as déjà les trois nombres.",`Ancienne médiane : ${fmt(md)}.`],sol:`${xa} − ${fmt(nm)} − ${fmt(md)} = ${dg}.`}]}}
 ];
 const ROOMS=EG.build(gens,"lab");
 const CL=EG.clues(ROOMS.map(R=>R.dig),"lab"),CODE=CL.code;
