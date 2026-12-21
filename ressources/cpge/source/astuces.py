@@ -1,6 +1,6 @@
 # Génère prepa-astuces.html (astuces classiques CPGE) ; chaque exemple chiffré est vérifié (sympy/mpmath/fractions).
 # Usage : python3 ressources/cpge/source/astuces.py  (depuis la racine du dépôt)
-import re, math
+import re, math, itertools
 from fractions import Fraction as F
 from math import comb, factorial, gcd
 import sympy as sp
@@ -200,11 +200,24 @@ add("Arithmétique et polynômes", "Racines évidentes, racines multiples",
  "$P=X^3-3X+2$ : $P(1)=P'(1)=0$ donc $P=(X-1)^2(X+2)$. Contrôle : $P(2)=4=1\\cdot4$ ✓.",
  "Un polynôme de degré $n$ non nul a au plus $n$ racines (comptées avec multiplicité) ; un polynôme qui en a davantage est nul.",
  lambda: sp.expand((x_-1)**2*(x_+2)-(x_**3-3*x_+2))==0)
-add("Arithmétique et polynômes", "Dénombrement : barres et étoiles, Vandermonde",
- "Le nombre de $(x_1,\\dots,x_k)\\in\\mathbb N^k$ avec $\\sum x_i=n$ est $\\binom{n+k-1}{k-1}$. Vandermonde : $\\sum_k\\binom ak\\binom b{n-k}=\\binom{a+b}n$. Passage au complémentaire : « au moins un » $=1-$ « aucun ».",
- "$x+y+z=4$ : $\\binom62=15$ solutions (on les liste : ✓). Vandermonde $a=3$, $b=4$, $n=3$ : $4+18+12+1=35=\\binom73$ ✓. Un six en $4$ lancers : $1-\\big(\\frac56\\big)^4=\\frac{671}{1296}$.",
- "Pour des solutions $\\ge1$ : poser $y_i=x_i-1$ ou utiliser $\\binom{n-1}{k-1}$.",
- lambda: sum(1 for a in range(5) for b in range(5) for c in range(5) if a+b+c==4)==15==comb(6,2) and sum(comb(3,k)*comb(4,3-k) for k in range(4))==35==comb(7,3) and 1-F(5,6)**4==F(671,1296))
+add("Arithmétique et polynômes", "Barres et étoiles",
+ "Le nombre de $(x_1,\\dots,x_k)\\in\\mathbb N^k$ tels que $x_1+\\dots+x_k=n$ est $\\binom{n+k-1}{k-1}$ : on range $n$ étoiles et $k-1$ barres. Si les $x_i$ sont $\\ge1$ : $\\binom{n-1}{k-1}$ (poser $y_i=x_i-1$). Si $x_i\\ge m_i$ : poser $y_i=x_i-m_i$ et remplacer $n$ par $n-\\sum m_i$.",
+ "$x+y+z=4$ en entiers $\\ge0$ : $\\binom62=15$ solutions (on les énumère : ✓). En entiers $\\ge1$ : $\\binom32=3$ : $(2,1,1),(1,2,1),(1,1,2)$ ✓. Avec $x\\ge2$, $y,z\\ge0$ et $x+y+z=6$ : $x'=x-2$, soit $\\binom{4+2}{2}=15$.",
+ "Se tromper sur le nombre de barres : il en faut $k-1$ (et non $k$) ; ne pas oublier de dire si les variables sont $\\ge0$ ou $\\ge1$.",
+ lambda: sum(1 for a in range(5) for b in range(5) for c in range(5) if a+b+c==4)==15==comb(6,2)
+         and sum(1 for a in range(1,5) for b in range(1,5) for c in range(1,5) if a+b+c==4)==3==comb(3,2)
+         and sum(1 for a in range(2,7) for b in range(7) for c in range(7) if a+b+c==6)==15==comb(6,2))
+add("Arithmétique et polynômes", "Principe des tiroirs (Dirichlet)",
+ "Si l'on range $m$ objets dans $n$ tiroirs, un tiroir contient au moins $\\lceil\\frac mn\\rceil$ objets ; en particulier $m\\gt n$ ⟹ deux objets dans le même tiroir. Il faut <b>choisir les tiroirs</b> (restes modulo $n$, intervalles, parité…).",
+ "Parmi $5$ entiers, deux ont le même reste modulo $4$ : leur différence est divisible par $4$. Parmi $5$ nombres de $\\{1,\\dots,8\\}$, l'un divise un autre : tiroirs $\\{k,2k,4k,\\dots\\}$ pour $k$ impair ($4$ tiroirs : $k=1,3,5,7$) ; contrôle par énumération des $\\binom85=56$ parties ✓.",
+ "Le principe prouve l'<b>existence</b> mais ne dit pas lesquels ; avec exactement $n$ objets pour $n$ tiroirs, rien n'est garanti.",
+ lambda: all(any(a!=b and (a%b==0 or b%a==0) for a in c for b in c) for c in itertools.combinations(range(1,9),5)) and len(list(itertools.combinations(range(1,9),5)))==56
+         and any(len({v%4 for v in c})==4 for c in itertools.combinations(range(8),4)) and all(len({v%4 for v in c})<5 for c in itertools.combinations(range(8),5)))
+add("Arithmétique et polynômes", "Vandermonde et passage au complémentaire",
+ "Vandermonde : $\\sum_k\\binom ak\\binom b{n-k}=\\binom{a+b}n$ (choisir $n$ personnes dans deux groupes). « Au moins un » $=1-$ « aucun ».",
+ "$a=3$, $b=4$, $n=3$ : $4+18+12+1=35=\\binom73$ ✓. Au moins un six en $4$ lancers : $1-\\big(\\frac56\\big)^4=\\frac{671}{1296}$.",
+ "Le complémentaire de « au moins un » est « aucun », pas « un seul ».",
+ lambda: sum(comb(3,k)*comb(4,3-k) for k in range(4))==35==comb(7,3) and 1-F(5,6)**4==F(671,1296))
 
 # ---------- Algèbre linéaire ----------
 add("Algèbre linéaire", "Polynôme annulateur : inverse et puissances",
