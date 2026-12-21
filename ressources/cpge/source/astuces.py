@@ -209,7 +209,7 @@ add("Arithmétique et polynômes", "Barres et étoiles",
          and sum(1 for a in range(2,7) for b in range(7) for c in range(7) if a+b+c==6)==15==comb(6,2))
 add("Arithmétique et polynômes", "Principe des tiroirs (Dirichlet)",
  "Si l'on range $m$ objets dans $n$ tiroirs, un tiroir contient au moins $\\lceil\\frac mn\\rceil$ objets ; en particulier $m\\gt n$ ⟹ deux objets dans le même tiroir. Il faut <b>choisir les tiroirs</b> (restes modulo $n$, intervalles, parité…).",
- "Parmi $5$ entiers, deux ont le même reste modulo $4$ : leur différence est divisible par $4$. Parmi $5$ nombres de $\\{1,\\dots,8\\}$, l'un divise un autre : tiroirs $\\{k,2k,4k,\\dots\\}$ pour $k$ impair ($4$ tiroirs : $k=1,3,5,7$) ; contrôle par énumération des $\\binom85=56$ parties ✓.",
+ "Parmi $5$ entiers, deux ont le même reste modulo $4$ : leur différence est divisible par $4$. Parmi $5$ nombres de $\\{1,\\dots,8\\}$, l'un divise un autre : tiroirs $\\{k,2k,4k,\\dots\\}$ pour $k$ impair ($4$ tiroirs : $k=1,3,5,7$) ; contrôle par énumération des $\\binom85=56$ parties ✓. <a href=\"prepa-exos-den.html#ex8\">Exercice complet : tiroirs de Dirichlet dans $\\{1,\\dots,2n\\}$ ★★★</a>.",
  "Le principe prouve l'<b>existence</b> mais ne dit pas lesquels ; avec exactement $n$ objets pour $n$ tiroirs, rien n'est garanti.",
  lambda: all(any(a!=b and (a%b==0 or b%a==0) for a in c for b in c) for c in itertools.combinations(range(1,9),5)) and len(list(itertools.combinations(range(1,9),5)))==56
          and any(len({v%4 for v in c})==4 for c in itertools.combinations(range(8),4)) and all(len({v%4 for v in c})<5 for c in itertools.combinations(range(8),5)))
