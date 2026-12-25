@@ -2,4 +2,5 @@
 
 [← Retour à la séquence](../README.md)
 
-_Bientôt disponible._
+- [Cours élève à compléter – Factorisation et équations produit nul](cours-factorisation-produit-nul-eleve.pdf) (PDF)
+- [Activité : découvrir la propriété du produit nul](activite-produit-nul-eleve.pdf) (PDF)

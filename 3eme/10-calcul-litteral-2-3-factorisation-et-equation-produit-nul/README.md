@@ -13,15 +13,19 @@ Page du site : [index.html](index.html)
 
 ## Cours professeur
 
-_Bientôt disponible._
+- [Cours professeur – Factorisation et équations produit nul](cours-prof/cours-factorisation-produit-nul-prof.pdf) (PDF)
+- [Activité : découvrir le produit nul (corrigé)](cours-prof/activite-produit-nul-prof.pdf) (PDF)
 
 ## Cours élève
 
-_Bientôt disponible._
+- [Cours élève à compléter – Factorisation et équations produit nul](cours-eleve/cours-factorisation-produit-nul-eleve.pdf) (PDF)
+- [Activité : découvrir le produit nul](cours-eleve/activite-produit-nul-eleve.pdf) (PDF)
 
 ## Fiches d'exercices
 
-_Bientôt disponible._
+- [Fiche 1 (★ à ★★) : les bases](exercices/fiche-1-bases-factorisation-produit-nul.pdf) (PDF) · [corrigé](exercices/fiche-1-bases-factorisation-produit-nul-corrige.pdf)
+- [Fiche 2 (★★ à ★★★) : programmes de calcul et problèmes](exercices/fiche-2-programmes-de-calcul-et-problemes.pdf) (PDF) · [corrigé](exercices/fiche-2-programmes-de-calcul-et-problemes-corrige.pdf)
+- [Fiche 3 (★★★ à ★★★★) : synthèse type brevet](exercices/fiche-3-synthese-type-brevet.pdf) (PDF) · [corrigé](exercices/fiche-3-synthese-type-brevet-corrige.pdf)
 
 ## Vidéos
 
