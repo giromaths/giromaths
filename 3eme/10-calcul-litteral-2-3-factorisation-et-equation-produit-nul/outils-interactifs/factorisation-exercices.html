@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Factorisation et produit nul : exercices interactifs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--acc:#c026d3;--acc2:#86198f;--soft:#fbe6fd;--bg:#fdf7fe;--card:#fff;--ink:#2a1530;--muted:#6b5873;--line:#ecd5f0;
+  --ok:#15803d;--oksoft:#dcfce7;--ko:#b91c1c;--kosoft:#fee2e2;--warn:#b45309;--warnsoft:#fef3c7;--connu:#2563eb;--cherche:#dc2626;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--acc:#e879f9;--acc2:#f5d0fe;--soft:#3a1740;--bg:#170e1a;--card:#221626;--ink:#f6eaf8;--muted:#bfa9c6;--line:#43294a;
+  --ok:#4ade80;--oksoft:#0f2e1b;--ko:#f87171;--kosoft:#450a0a;--warn:#fbbf24;--warnsoft:#422006;--connu:#60a5fa;--cherche:#f87171;color-scheme:dark}}
+:root[data-theme="dark"]{--acc:#e879f9;--acc2:#f5d0fe;--soft:#3a1740;--bg:#170e1a;--card:#221626;--ink:#f6eaf8;--muted:#bfa9c6;--line:#43294a;
+  --ok:#4ade80;--oksoft:#0f2e1b;--ko:#f87171;--kosoft:#450a0a;--warn:#fbbf24;--warnsoft:#422006;--connu:#60a5fa;--cherche:#f87171;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:20px 16px 60px}
+header.hero{background:linear-gradient(135deg,#c026d3,#701a75);color:#fff;border-radius:18px;padding:20px 22px;position:relative;overflow:hidden}
+header.hero::after{content:"ab + ac = a(b + c)";position:absolute;right:14px;bottom:-10px;font:700 46px/1 "Space Grotesk",sans-serif;opacity:.14;white-space:nowrap}
+.eyebrow{font:600 .8rem "Space Grotesk",sans-serif;letter-spacing:.08em;text-transform:uppercase;opacity:.9}
+h1{font:700 clamp(1.5rem,4.5vw,2.2rem)/1.1 "Space Grotesk",sans-serif;margin:4px 0 6px}
+header.hero p{margin:0;max-width:64ch;opacity:.95;position:relative;z-index:1}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 12px}
+.tab{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 14px;font:600 .9rem Inter,sans-serif;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--acc);border-color:var(--acc);color:#fff}
+.tab .st{color:#f59e0b;font-size:.8em;margin-left:3px}.tab[aria-selected="true"] .st{color:#fde68a}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.card h2{font:700 1.05rem "Space Grotesk",sans-serif;color:var(--acc2);margin:0 0 8px;display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}
+.score{margin-left:auto;font:700 .95rem "Space Grotesk",sans-serif;color:var(--muted);font-variant-numeric:tabular-nums}
+.niv{color:#f59e0b;font-size:.9rem}
+.consigne{color:var(--muted);font-size:.93rem;margin:0 0 8px}
+.enonce{font-weight:600;font-size:1.08rem;margin:6px 0}
+.ch{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:8px 14px;font:600 1.02rem Inter,sans-serif;cursor:pointer;min-width:64px;text-align:left}
+.ch:hover{border-color:var(--acc)}.ch.bon{background:var(--oksoft);border-color:var(--ok);color:var(--ok)}.ch.faux{background:var(--kosoft);border-color:var(--ko);color:var(--ko)}.ch:disabled{cursor:default}
+.choix{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.choix.col{flex-direction:column;align-items:stretch}
+.saisie{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.saisie label{font-weight:600}
+.saisie input{font:600 1.05rem Inter,sans-serif;width:8.5em;padding:7px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.btn{border:1.5px solid var(--acc);background:var(--card);color:var(--acc);border-radius:8px;padding:7px 14px;font:600 .95rem Inter,sans-serif;cursor:pointer}
+.btn:hover{background:var(--soft)}.btn.primary{background:var(--acc);color:#fff}
+.btn:focus-visible,.tab:focus-visible,.ch:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.msg{border-radius:10px;padding:8px 12px;margin:8px 0;font-weight:600}
+.msg.ok{background:var(--oksoft);color:var(--ok)}.msg.ko{background:var(--kosoft);color:var(--ko)}.msg.warn{background:var(--warnsoft);color:var(--warn)}
+.corr{border:2px solid var(--ok);border-radius:12px;padding:10px 14px;margin-top:8px;background:var(--card)}
+.corr h3{font:700 .85rem "Space Grotesk",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--ok);margin:0 0 4px}
+.corr ol{margin:0;padding-left:0;list-style:none}.corr li{padding:2px 0}
+.corr .note{color:var(--muted);font-style:italic;font-size:.9rem}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.95em;margin:0 3px;line-height:1.25}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 4px}
+.k{color:var(--connu);font-weight:700}.q{color:var(--cherche);font-weight:700}
+.rappel{font-size:.92rem;background:var(--soft);border-radius:10px;padding:8px 12px;margin-top:10px}
+.hide{display:none!important}
+svg.fig{width:100%;max-width:440px;height:auto;display:block;margin:6px auto;touch-action:manipulation}
+svg.fig text{font:600 10px Inter,sans-serif;fill:var(--ink)}
+svg.fig .g{stroke:var(--line);stroke-width:1}svg.fig .ax{stroke:var(--ink);stroke-width:1.6}
+svg.fig .dr{stroke:var(--acc);stroke-width:3;stroke-linecap:round}
+svg.fig .pt{fill:var(--cherche)}svg.fig .pc{fill:var(--connu)}
+svg.fig text.pl{font-size:13px;font-weight:700;fill:var(--cherche)}
+.fsbtn{position:absolute;top:14px;right:14px;z-index:2;background:rgba(255,255,255,.18);color:#fff;border:1.5px solid rgba(255,255,255,.6);border-radius:10px;padding:6px 12px;font:600 14px Inter,system-ui,sans-serif;cursor:pointer}
+html:fullscreen{overflow:auto}html:fullscreen .wrap{max-width:1300px}
+table.tp{border-collapse:collapse;margin:6px 8px;font-variant-numeric:tabular-nums}table.tp td{border:1.5px solid var(--acc);padding:3px 12px;text-align:center;font-weight:600}
+
+:root{--cf:#7c3aed;--cfs:#ede9fe;--ca:#2563eb;--cas:#dbeafe;--cb:#c2410c;--cbs:#ffedd5;--cc:#15803d;--ccs:#dcfce7}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--cf:#c4b5fd;--cfs:#3b2a6b;--ca:#93c5fd;--cas:#1e3a8a;--cb:#fdba74;--cbs:#5a2a0b;--cc:#86efac;--ccs:#0f3a1f}}
+:root[data-theme="dark"]{--cf:#c4b5fd;--cfs:#3b2a6b;--ca:#93c5fd;--cas:#1e3a8a;--cb:#fdba74;--cbs:#5a2a0b;--cc:#86efac;--ccs:#0f3a1f}
+.cf,.ca,.cb,.cc{font-weight:700;border-radius:5px;padding:0 3px;white-space:nowrap}
+.cf{color:var(--cf);background:var(--cfs);box-shadow:inset 0 -2px 0 var(--cf)}
+.ca{color:var(--ca);background:var(--cas);box-shadow:inset 0 -2px 0 var(--ca)}
+.cb{color:var(--cb);background:var(--cbs);box-shadow:inset 0 -2px 0 var(--cb)}
+.cc{color:var(--cc);background:var(--ccs);box-shadow:inset 0 -2px 0 var(--cc)}
+.legende{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:.88rem;margin:6px 0 0;color:var(--muted)}
+.expr{font-size:1.25rem;font-weight:600;margin:8px 0;font-variant-numeric:tabular-nums}
+.corr li.l{padding:3px 0}.corr .sol2{display:grid;grid-template-columns:1fr 1fr;gap:2px 22px;margin:2px 0 2px 14px}
+.prop{font-style:italic;color:var(--muted);border-left:3px solid var(--line);padding-left:8px;margin:3px 0}
+.aide{background:var(--warnsoft);border-radius:10px;padding:8px 12px;margin:8px 0}
+sup{font-size:.7em;line-height:0}
+</style>
+<script src="../../../ressources/outils/scores.js"></script>
+<style>.stp{border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;margin:8px 0}.stp.done{border-color:var(--ok);opacity:.95}.stph{font:700 .9rem "Space Grotesk",sans-serif;color:var(--acc2);margin:0 0 4px}.recap{margin-top:4px}.sym .btn{min-width:42px;padding:5px 10px}.choix{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.ch.on{border-color:var(--acc);background:var(--soft)}</style>
+<style id="entete-compact">/* en-tête réduit : plus de place pour les exercices (demande de sg) */
+h1{font-size:clamp(1.1rem,3vw,1.35rem)!important;line-height:1.15!important;margin:0 0 3px!important}
+header p,header .sub,header .intro,header .tag,header .eyebrow,.eyebrow,.kick{font-size:.74rem!important;line-height:1.3!important;margin:0!important}
+header.hero{padding:8px 14px!important;border-radius:12px!important}
+header.hero::after{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <button class="fsbtn" id="fsbtn" type="button" title="Plein écran (touche F)">⛶ Plein écran</button>
+  <div class="eyebrow">3<sup>e</sup> · Calcul littéral 2/3 · exercices interactifs</div>
+  <h1>Factorisation et produit nul : je m'entraîne</h1>
+  <p>Factoriser (facteur commun, identités remarquables) et résoudre des équations produit nul. Une nouvelle question à chaque fois, avec une correction en couleurs.</p>
+</header>
+<div class="legende"><span><b>Code couleur :</b></span><span class="cf">facteur commun</span><span class="ca">a</span><span class="cb">b</span><span class="cc">2ab</span></div>
+<div class="tabs" role="tablist" id="tabs"></div>
+<section class="card">
+  <h2><span id="titre"></span><span class="niv" id="niv"></span><span class="score" id="score"></span></h2>
+  <p class="consigne" id="consigne"></p>
+  <div class="enonce" id="enonce"></div>
+  <div id="zone"></div>
+  <div id="retour"></div>
+  <div id="aideBox"></div>
+  <div id="correction"></div>
+  <div class="saisie"><button class="btn" id="aide" type="button">💡 Coup de pouce</button><button class="btn" id="voir" type="button" disabled title="Vérifie ta réponse d'abord">Voir la correction</button><button class="btn primary" id="suivante" type="button">Question suivante ▶</button><button class="btn" id="nouvSerie" type="button">Nouvelle série</button></div>
+  <p style="font-size:.85rem;color:var(--muted,#64748b);margin:8px 0 0">Une erreur reste comptée dans « ratés », même si tu corriges ensuite. L'onglet devient vert à partir de 75 % de réussite, rouge sinon. Le coup de pouce ne compte pas comme une erreur. « Nouvelle série » remet le compteur de l'onglet à zéro.</p>
+  <div class="rappel"><b>Rappel :</b> <span class="cf">facteur commun</span> : ka + kb = k(a + b). Identités : a² + 2ab + b² = (a + b)² ; a² − 2ab + b² = (a − b)² ; a² − b² = (a − b)(a + b). Produit nul : A × B = 0 équivaut à A = 0 ou B = 0.<br>Écris tes réponses avec x^2 ou x² pour le carré, 3/2 pour une fraction, et sépare les solutions par « ; ».</div>
+</section>
+</div>
+<script>
+"use strict";
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const $=id=>document.getElementById(id);
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b];}return a;};
+const Q=(n,d=1)=>{if(d<0){n=-n;d=-d;}const g=gcd(n,d)||1;return {n:n/g,d:d/g};};
+const mul=(x,y)=>Q(x.n*y.n,x.d*y.d),div=(x,y)=>Q(x.n*y.d,x.d*y.n),add=(x,y)=>Q(x.n*y.d+y.n*x.d,x.d*y.d),sub=(x,y)=>Q(x.n*y.d-y.n*x.d,x.d*y.d);
+const eq=(x,y)=>x.n===y.n&&x.d===y.d,neg=x=>Q(-x.n,x.d),num=x=>x.n/x.d;
+const isDec=x=>{let d=x.d;while(d%2===0)d/=2;while(d%5===0)d/=5;return d===1;};
+const MOINS="−";
+const fr=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+function dec(x){let p=0,m=1;while(m%x.d!==0){m*=10;p++;if(p>9)break;}
+  let s=String(Math.abs(x.n)*(m/x.d));if(p){while(s.length<=p)s="0"+s;s=s.slice(0,s.length-p)+","+s.slice(s.length-p);}return (x.n<0?MOINS:"")+s;}
+function fmt(x){if(x.d===1)return (x.n<0?MOINS:"")+Math.abs(x.n);return (x.n<0?MOINS:"")+fr(Math.abs(x.n),x.d);}
+const fmtF=x=>x.d===1?fmt(x):fmt(x); // toujours en fraction si non entier
+// lecture d'un nombre / d'une fraction
+function parse(s){s=String(s).trim().replace(/\s/g,"").replace(/[−–]/g,"-").replace(/,/g,".");if(!s)return null;
+  const D=t=>{const m=/^([+-]?)(\d+)(?:\.(\d+))?$/.exec(t);if(!m)return null;const f=m[3]||"";return Q(parseInt(m[2]+f,10)*(m[1]==="-"?-1:1),Math.pow(10,f.length));};
+  const m=/^(.+)\/(.+)$/.exec(s);
+  if(m){const a=D(m[1]),b=D(m[2]);if(!a||!b||b.n===0)return null;return div(a,b);}
+  return D(s);}
+// ---------- polynômes (tableaux de Q, indice = degré) ----------
+const trim=p=>{p=[...p];while(p.length&&p[p.length-1].n===0)p.pop();return p;};
+const padd=(p,q)=>{const n=Math.max(p.length,q.length),r=[];for(let i=0;i<n;i++)r.push(add(p[i]||Q(0),q[i]||Q(0)));return trim(r);};
+const pmul=(p,q)=>{if(!p.length||!q.length)return [];const r=Array(p.length+q.length-1).fill(0).map(()=>Q(0));p.forEach((a,i)=>q.forEach((b,j)=>{r[i+j]=add(r[i+j],mul(a,b));}));return trim(r);};
+const pneg=p=>p.map(neg);
+const psub=(p,q)=>padd(p,pneg(q));
+const peq=(p,q)=>{p=trim(p);q=trim(q);return p.length===q.length&&p.every((a,i)=>eq(a,q[i]));};
+const pdeg=p=>trim(p).length-1;
+const qp=cs=>trim(cs.map(c=>Q(c)));
+const ppow=(p,e)=>{let r=[Q(1)];for(let i=0;i<e;i++)r=pmul(r,p);return r;};
+// ---------- écriture ----------
+function mon(a,d,v){const c=Math.abs(a);const cs=(d>0&&c===1)?"":String(c);return cs+(d>0?v+(d>1?`<sup>${d}</sup>`:""):"");}
+function polyHTML(cs,v,asc){const idx=[];cs.forEach((c,i)=>{if(c!==0)idx.push(i);});if(!asc)idx.reverse();let h="";
+  idx.forEach((i,k)=>{const c=cs[i];h+=(k===0?(c<0?MOINS:""):(c<0?` ${MOINS} `:" + "))+mon(c,i,v);});return h||"0";}
+const par=h=>"("+h+")";
+const lin=(a,b,v,asc)=>polyHTML([b,a],v,asc);   // ax + b
+const sp=(c,h)=>`<span class="${c}">${h}</span>`;
+// ---------- analyseur d'expressions saisies ----------
+function tokenize(s){
+  s=s.replace(/\s+/g,"").replace(/[−–—]/g,"-").replace(/[×·]/g,"*").replace(/,/g,".").replace(/²/g,"^2").replace(/³/g,"^3").replace(/[\[{]/g,"(").replace(/[\]}]/g,")");
+  const t=[];let i=0;
+  while(i<s.length){const c=s[i];
+    if(/\d/.test(c)){let j=i;while(j<s.length&&/[\d.]/.test(s[j]))j++;t.push({k:"n",v:s.slice(i,j)});i=j;}
+    else if(/[a-zA-Z]/.test(c)){t.push({k:"v",v:c});i++;}
+    else if("+-*^()".includes(c)){t.push({k:c});i++;}
+    else throw {msg:"Je ne comprends pas le caractère « "+c+" »."};}
+  return t;}
+const pk=T=>T.t[T.i]?T.t[T.i].k:null;
+function pExpr(T){const terms=[];let s=1;
+  if(pk(T)==="+"||pk(T)==="-"){s=pk(T)==="-"?-1:1;T.i++;}
+  terms.push({s,n:pTerm(T)});
+  while(pk(T)==="+"||pk(T)==="-"){const s2=pk(T)==="-"?-1:1;T.i++;terms.push({s:s2,n:pTerm(T)});}
+  if(terms.length===1)return terms[0].s===1?terms[0].n:{t:"mul",fs:[{t:"num",v:Q(-1)},terms[0].n]};
+  return {t:"add",terms};}
+function pTerm(T){const fs=[pPow(T)];
+  for(;;){const k=pk(T);
+    if(k==="*"){T.i++;fs.push(pPow(T));}
+    else if(k==="("||k==="v")fs.push(pPow(T));
+    else if(k==="n")throw {msg:"Écris le nombre avant la lettre ou la parenthèse (par exemple 3(x + 1) ou 3x)."};
+    else break;}
+  return fs.length===1?fs[0]:{t:"mul",fs};}
+function pPow(T){const b=pAtom(T);
+  if(pk(T)==="^"){T.i++;const e=T.t[T.i];if(!e||e.k!=="n"||!/^\d+$/.test(e.v)||+e.v<2||+e.v>4)throw {msg:"Je ne comprends pas l'exposant (écris par exemple x^2)."};T.i++;return {t:"pow",b,e:+e.v};}
+  return b;}
+function pAtom(T){const t=T.t[T.i];if(!t)throw {msg:"Ton expression semble incomplète."};
+  if(t.k==="n"){T.i++;const q=parse(t.v);if(!q)throw {msg:"Nombre non compris : "+t.v};return {t:"num",v:q};}
+  if(t.k==="v"){if(t.v!==T.v)throw {msg:"Utilise la lettre « "+T.v+" » dans ta réponse."};T.i++;return {t:"var"};}
+  if(t.k==="("){T.i++;const e=pExpr(T);if(pk(T)!==")")throw {msg:"Il manque une parenthèse fermante."};T.i++;return {t:"par",n:e};}
+  throw {msg:"Ton expression est mal écrite (un signe ou une parenthèse au mauvais endroit ?)."};}
+function parseInput(txt,v){txt=String(txt).trim();if(!txt)throw {msg:"Écris ta réponse dans la case."};
+  const m=/^[A-Za-z]\s*=(.*)$/.exec(txt);if(m&&m[1].trim()&&!/=/.test(m[1])&&m[0][0]!==v)txt=m[1];
+  if(/=/.test(txt))throw {msg:"Écris seulement l'expression factorisée (sans signe =)."};
+  const T={t:tokenize(txt),i:0,v};const e=pExpr(T);if(T.i<T.t.length)throw {msg:"Ton expression est mal écrite : je ne comprends pas la fin."};return e;}
+const S=n=>{while(n.t==="par")n=n.n;return n;};
+function evalP(n){switch(n.t){case "num":return trim([n.v]);case "var":return [Q(0),Q(1)];case "par":return evalP(n.n);
+  case "add":return n.terms.reduce((a,t)=>padd(a,t.s===1?evalP(t.n):pneg(evalP(t.n))),[]);
+  case "mul":return n.fs.reduce((a,f)=>pmul(a,evalP(f)),[Q(1)]);case "pow":return ppow(evalP(n.b),n.e);}}
+const hasAdd=n=>{switch(n.t){case "add":return true;case "par":return hasAdd(n.n);case "mul":return n.fs.some(hasAdd);case "pow":return hasAdd(n.b);default:return false;}};
+function factorsOf(n){n=S(n);
+  if(n.t==="mul")return n.fs.flatMap(factorsOf);
+  if(n.t==="pow"&&n.e>=2){const b=S(n.b);if(b.t==="add"||b.t==="mul")return Array(n.e).fill(0).flatMap(()=>factorsOf(b));}
+  return [n];}
+const kindOf=f=>{f=S(f);if(f.t==="add")return "sum";return pdeg(evalP(f))<=0?"const":"mono";};
+const flatSum=f=>{f=S(f);return f.t==="add"&&f.terms.every(t=>!hasAdd(t.n));};
+const allInt=p=>p.every(c=>c.d===1);
+const content=p=>p.reduce((g,c)=>gcd(g,c.n),0);
+// vérifie une factorisation saisie. q = {v,poly,mode:"fcs"|"lin",prim:bool}
+function checkFact(txt,q){let ast;try{ast=parseInput(txt,q.v);}catch(e){return {ok:false,msg:e.msg||"Je ne comprends pas ta réponse."};}
+  const p=evalP(ast);
+  if(!peq(p,q.poly))return {ok:false,msg:"Ce n'est pas égal à l'expression de départ : développe ta réponse pour vérifier."};
+  const top=S(ast);
+  if(top.t==="add")return {ok:false,msg:"Ta réponse est encore une somme : il faut écrire un produit (une multiplication)."};
+  const F=factorsOf(top);
+  if(F.length<2)return {ok:false,msg:"Ta réponse n'est pas un produit de facteurs."};
+  if(q.mode==="fcs"){
+    const sums=F.filter(f=>kindOf(f)==="sum");
+    if(sums.length===0)return {ok:false,msg:"Il faut une parenthèse : facteur commun × (ce qui reste)."};
+    if(sums.length>1)return {ok:false,msg:"Une seule parenthèse est attendue : mets le plus grand facteur commun en évidence."};
+    if(!flatSum(sums[0]))return {ok:false,msg:"Réduis ce qu'il y a dans la parenthèse (il reste des parenthèses à l'intérieur)."};
+    const g=evalP(sums[0]),c=allInt(g)?content(g):1,md=g.findIndex(x=>x.n!==0);
+    if(c>1||md>0)return {ok:false,msg:"C'est égal à l'expression, mais la factorisation n'est pas complète : il reste un facteur commun dans la parenthèse. Cherche le plus grand facteur commun."};
+    return {ok:true,msg:""};}
+  // facteurs du premier degré
+  for(const f of F){const k=kindOf(f);if(k==="const")continue;
+    if(k==="sum"&&!flatSum(f))return {ok:false,msg:"Réduis tes parenthèses : un facteur contient encore des parenthèses à l'intérieur."};
+    const d=pdeg(evalP(f));
+    if(d>1)return {ok:false,msg:"Un de tes facteurs peut encore se factoriser (il doit rester des facteurs du 1er degré)."};
+    if(q.prim){const g=evalP(f);if(!allInt(g)||content(g)!==1)return {ok:false,msg:"Un de tes facteurs contient encore un nombre en facteur commun : ce n'est pas la forme attendue."};}}
+  if(F.filter(f=>kindOf(f)!=="const").length!==2)return {ok:false,msg:"Il faut obtenir un produit de deux parenthèses du 1er degré."};
+  return {ok:true,msg:""};}
+// liste de solutions saisies
+function parseSols(txt){let s=String(txt).trim().replace(/[−–]/g,"-");if(!s)return {err:"Écris tes solutions dans la case."};
+  s=s.replace(/^S\s*=/i,"").replace(/[{}]/g,"");
+  if(/aucune/i.test(s))return {sols:[]};
+  const parts=s.split(/;|\bet\b|\bou\b/i).map(x=>x.trim()).filter(Boolean);
+  const out=[];for(let p of parts){p=p.replace(/^[a-zA-Z]\s*=/,"");const q=parse(p);if(!q)return {err:"Je ne comprends pas « "+p+" » : écris des nombres ou des fractions (3/2), séparés par « ; »."};out.push(q);}
+  const u=[];out.forEach(q=>{if(!u.some(x=>eq(x,q)))u.push(q);});return {sols:u};}
+const sortQ=a=>[...a].sort((x,y)=>num(x)-num(y));
+const sameSols=(a,b)=>a.length===b.length&&sortQ(a).every((x,i)=>eq(x,sortQ(b)[i]));
+const setHTML=s=>"{"+sortQ(s).map(fmt).join(" ; ")+"}";
+const stripTags=h=>h.replace(/<span class="fr"><span>([^<]*)<\/span><span>([^<]*)<\/span><\/span>/g,"($1)/($2)").replace(/<sup>(\d)<\/sup>/g,"^$1").replace(/<[^>]+>/g,"").replace(/&nbsp;/g," ");
+
+const nz=(a,b)=>{let x=0;while(x===0)x=R(a,b);return x;};
+const LV=()=>pick(["x","x","x","x","a","t","y","n"]);
+const star=n=>"★".repeat(n);
+// concatène des polynômes (non réduits) : [[signe, coefficients entiers]...]
+function concat(list,v){let h="",first=true;list.forEach(([s,cs])=>{const idx=[];cs.forEach((c,i)=>{if(c!==0)idx.push(i);});idx.reverse();
+  idx.forEach(i=>{const c=cs[i]*s;h+=(first?(c<0?MOINS:""):(c<0?` ${MOINS} `:" + "))+mon(c,i,v);first=false;});});return h;}
+function exprTerms(cs,v,asc){return polyHTML(cs,v,asc);}
+// ================= 1. facteur commun simple =================
+function genFCS(){const v=LV();const kind=pick(["num","num","let","let","both","both","three"]);let kc,kd,G;
+  for(;;){
+    if(kind==="num"){kc=R(2,9);kd=0;G=[nz(-9,9),nz(-5,5)];}
+    else if(kind==="let"){kc=1;kd=1;G=[nz(-9,9),pick([1,1,2,3,4])];}
+    else if(kind==="both"){kc=R(2,6);kd=1;G=[nz(-6,6),nz(-4,4)];}
+    else {kc=R(2,5);kd=0;G=[nz(-9,9),nz(-6,6),nz(1,4)];}
+    if(G[G.length-1]<0&&Math.random()<.75)G=G.map(c=>-c);
+    if(gcd(G.reduce((g,c)=>gcd(g,c),0),1)===1&&G.reduce((g,c)=>gcd(g,c),0)===1&&G.every(c=>Math.abs(kc*c)<=40))break;}
+  const E=[];G.forEach((c,d)=>{E[d+kd]=kc*c;});for(let i=0;i<E.length;i++)if(E[i]===undefined)E[i]=0;
+  const asc=Math.random()<.2;const K=(kc>1?kc:"")+(kd?v:"");
+  const Kh=sp("cf",K);
+  const terms=[];E.forEach((c,d)=>{if(c!==0)terms.push({c,d});});const ordered=asc?terms:[...terms].reverse();
+  const quot=t=>{const c=t.c/kc,d=t.d-kd;return d===0?String(Math.abs(c)):mon(c,d,v);};
+  const sgn=(c,k)=>k===0?(c<0?MOINS:""):(c<0?` ${MOINS} `:" + ");
+  const why=[];if(kc>1)why.push(`le plus grand nombre qui divise ${ordered.map(t=>Math.abs(t.c)).join(" et ")} est <b>${kc}</b>`);if(kd)why.push(`la lettre <b>${v}</b> est présente dans tous les termes`);
+  const l1=`Facteur commun : ${Kh} (${why.join(" ; ")}).`;
+  const l2=ordered.map(t=>`${polyHTML(t.d===0?[t.c]:Array(t.d).fill(0).concat([t.c]),v).replace(/^−/,"")} = ${Kh} × ${quot(t)}`).map((s,i)=>(ordered[i].c<0?MOINS:"")+s).join("<br>");
+  const l3=ordered.map((t,k)=>sgn(t.c,k)+`${Kh} × ${quot(t)}`).join("");
+  const Gs=polyHTML(G,v,asc);
+  const l4=`${Kh}(${Gs})`;
+  const target=qp(E);
+  return {id:"fcs",niv:1,v,poly:target,prim:false,mode:"fcs",method:"fcs",
+    consigne:"Factorise l'expression (écris un produit : le plus grand facteur commun, puis une parenthèse).",
+    enonce:`<div class="expr">${polyHTML(E,v,asc)}</div>`,
+    ans:`${K}(${stripTags(Gs)})`,
+    aide:`Cherche ce qui est présent dans <b>tous</b> les termes (un nombre, une lettre, ou les deux). ${why.join(" ; ")}. Le facteur commun est ${Kh}.`,
+    corr:[l1,`On écrit chaque terme avec ce facteur :<br>${ordered.map((t,k)=>(t.c<0?MOINS:"")+polyHTML(t.d===0?[Math.abs(t.c)]:Array(t.d).fill(0).concat([Math.abs(t.c)]),v)+` = ${Kh} × ${quot(t)}`).join("<br>")}`,
+      `${polyHTML(E,v,asc)} = ${l3}`,`${polyHTML(E,v,asc)} = ${l4}`,`<span class="note">On peut vérifier en développant : on retrouve l'expression de départ.</span>`],
+    final:l4,rec:{texte:"Il y a un facteur commun apparent (un nombre, une lettre, ou les deux) dans tous les termes : "+Kh+"."}};}
+// ================= 2. facteur commun : une parenthèse =================
+function genFCP(){const v=LV();let P,Q1,Q2,m,type,s2,G,tr;
+  for(;;){P=[nz(-9,9),pick([1,1,2,3,5])];Q1=[nz(-9,9),nz(-5,5)];Q2=[nz(-9,9),nz(-5,5)];m=R(2,5);s2=pick([1,-1]);type=pick(["A","A","B","C","D","D"]);
+    if(type==="A")G=[Q1[0]+s2*Q2[0],Q1[1]+s2*Q2[1]];
+    else if(type==="B")G=[Q1[0]+s2,Q1[1]];
+    else if(type==="C")G=[P[0]+s2*m,P[1]];
+    else G=[m+s2*Q1[0],s2*Q1[1]];
+    if(G[1]!==0&&(type==="C"||type==="B"||type==="D"||JSON.stringify(Q1)!==JSON.stringify(Q2))&&Math.abs(G[0])<=20&&Math.abs(G[1])<=15&&(type!=="A"||Q1[1]!==0)&&gcd(P[0],P[1])===1)break;}
+  const Ph=par(lin(P[1],P[0],v)),Q1h=par(lin(Q1[1],Q1[0],v)),Q2h=par(lin(Q2[1],Q2[0],v)),mh=String(m);
+  const H=x=>sp("cf",x);
+  const sg=s=>s===1?" + ":` ${MOINS} `;
+  let ordF=()=>Math.random()<.5;
+  let t1,t2,c1,c2,c1raw,c2raw;
+  // t1, t2 : écritures des deux termes ; c1, c2 : cofacteurs (HTML) ; P colorée dans l'aide
+  const o=ordF(),o2=ordF();
+  const prod=(a,b,ord)=>ord?`${a}${b}`:`${b}${a}`;
+  if(type==="A"){t1=(x)=>prod(x?H(Ph):Ph,Q1h,o);t2=(x)=>prod(x?H(Ph):Ph,Q2h,o2);c1=Q1h;c2=Q2h;}
+  else if(type==="B"){t1=(x)=>prod(x?H(Ph):Ph,Q1h,o);t2=(x)=>x?H(Ph):Ph;c1=Q1h;c2="1";}
+  else if(type==="C"){t1=(x)=>`${x?H(Ph):Ph}<sup>2</sup>`;t2=(x)=>`${mh}${x?H(Ph):Ph}`;c1=Ph;c2=mh;}
+  else {t1=(x)=>`${mh}${x?H(Ph):Ph}`;t2=(x)=>prod(x?H(Ph):Ph,Q1h,o2);c1=mh;c2=Q1h;}
+  // termes en ordre : pour D le terme constante d'abord ; pour C P² d'abord
+  const first=x=>t1(x),second=x=>t2(x);
+  const exprH=x=>`${first(x)}${sg(s2)}${second(x)}`.replace(/^/,"");
+  const inner=type==="A"?[[1,Q1],[s2,Q2]]:type==="B"?[[1,Q1],[s2,[1]]]:type==="C"?[[1,P],[s2,[m]]]:[[1,[m]],[s2,Q1]];
+  const l2=`${H(Ph)} × ${c1} ${s2===1?"+":MOINS} ${H(Ph)} × ${c2}`;
+  const wrap=(c,s)=>s===-1&&/^\(/.test(c)?c:c;
+  const l3=`${H(Ph)}[${c1} ${s2===1?"+":MOINS} ${c2}]`;
+  const l4=`${H(Ph)}(${concat(inner,v).replace(/^/,"")})`;
+  const l5=`${H(Ph)}(${polyHTML(G,v)})`;
+  const target=pmul(qp(P),qp(G));
+  const note=s2===-1?`<span class="note">Attention : devant une parenthèse, le signe − change tous les signes (−${c2.replace(/^−/,"")} s'écrit en changeant les signes à l'intérieur).</span>`:"";
+  const startLine=`${exprH(false)}`;
+  return {id:"fcp",niv:2,v,poly:target,prim:false,mode:"lin",method:"fcp",
+    consigne:"Factorise l'expression et réduis le second facteur (le facteur commun est une parenthèse).",
+    enonce:`<div class="expr">${exprH(false)}</div>`,
+    ans:`${stripTags(Ph)}(${stripTags(polyHTML(G,v))})`,
+    aide:`Cherche la parenthèse qui apparaît dans les deux termes : c'est ${H(Ph)}.<br>${exprH(true)}`,
+    corr:[`Facteur commun : la parenthèse ${H(Ph)} (elle est dans les deux termes).<br>${exprH(true)}`,
+      `On écrit chaque terme avec ce facteur : ${l2}`,
+      `On met ${H(Ph)} en facteur : ${l3}`,
+      `On supprime les crochets (attention aux signes) : ${l4}`,
+      `On réduit : ${l5}${s2===-1?"":""}`,note].filter(Boolean),
+    final:l5,rec:{texte:"La même parenthèse "+H(Ph)+" apparaît dans les deux termes : c'est le facteur commun."}};}
+// ================= 3. identités remarquables n°1 et n°2 =================
+function genIR12(){const v=LV();const type=pick([1,1,2,2]);let k,n;
+  for(;;){k=R(1,5);n=R(1,9);if(gcd(k,n)===1)break;}
+  const varFirst=Math.random()<.65;
+  // A = premier terme du carré, B = second
+  const A=varFirst?{c:k,d:1}:{c:n,d:0},B=varFirst?{c:n,d:0}:{c:k,d:1};
+  const sq=t=>({c:t.c*t.c,d:2*t.d});
+  const ab=2*A.c*B.c,dab=A.d+B.d;const sgn=type===1?1:-1;
+  const E=[0,0,0];E[sq(A).d]+=sq(A).c;E[sq(B).d]+=sq(B).c;E[dab]+=sgn*ab;
+  const asc=Math.random()<.35;
+  const Ah=(A.d?mon(A.c,1,v):String(A.c)),Bh=(B.d?mon(B.c,1,v):String(B.c));
+  const aSq=A.d?`${mon(A.c*A.c,2,v)}`:String(A.c*A.c),bSq=B.d?`${mon(B.c*B.c,2,v)}`:String(B.c*B.c);
+  const ABh=mon(ab,dab,v);
+  // énoncé coloré (aide)
+  const col=(x,a,b,c2)=>x;
+  const terms=[{k:"a",c:A.c*A.c,d:sq(A).d},{k:"ab",c:sgn*ab,d:dab},{k:"b",c:B.c*B.c,d:sq(B).d}];
+  const order=(asc?[...terms].reverse():terms).sort((p,q)=>asc?p.d-q.d:q.d-p.d);
+  const colored=(cl)=>{let h="";order.forEach((t,i)=>{const body=mon(t.c,t.d,v);const cls=t.k==="a"?"ca":t.k==="b"?"cb":"cc";const sg=i===0?(t.c<0?MOINS:""):(t.c<0?` ${MOINS} `:" + ");h+=sg+(cl?sp(cls,body):body);});return h;};
+  const plain=colored(false),clr=colored(true);
+  const form=type===1?"(a + b)²":"(a − b)²";
+  const fa=sp("ca",par(Ah).replace(/^\((\w+)\)$/,"$1")),fb=sp("cb",par(Bh).replace(/^\((\w+)\)$/,"$1"));
+  const sqA=`(${sp("ca",Ah)})<sup>2</sup>`,sqB=`(${sp("cb",Bh)})<sup>2</sup>`;
+  const res=`(${sp("ca",Ah)} ${type===1?"+":MOINS} ${sp("cb",Bh)})<sup>2</sup>`;
+  const poly=qp(E);
+  const ans=`(${stripTags(Ah)}${type===1?"+":"-"}${stripTags(Bh)})^2`;
+  return {id:"ir12",niv:2,v,poly,prim:true,mode:"lin",method:"ir",
+    consigne:"Factorise l'expression à l'aide d'une identité remarquable.",
+    enonce:`<div class="expr">${plain}</div>`,ans,
+    aide:`Trois termes dont deux carrés : ${sp("ca","a²")}, ${sp("cb","b²")} et un double produit ${sp("cc","2ab")}.<br>${clr}<br>Ici ${sp("ca","a² = "+aSq)} donc ${sp("ca","a = "+Ah)} ; ${sp("cb","b² = "+bSq)} donc ${sp("cb","b = "+Bh)}.`,
+    corr:[`Trois termes, avec deux carrés : c'est une ${type===1?"1<sup>re</sup>":"2<sup>e</sup>"} identité remarquable.<br>${clr}`,
+      `${sp("ca","a² = "+aSq)}, donc ${sp("ca","a = "+Ah)} ; ${sp("cb","b² = "+bSq)}, donc ${sp("cb","b = "+Bh)}.`,
+      `On vérifie le double produit : ${sp("cc","2ab")} = 2 × ${sp("ca",Ah)} × ${sp("cb",Bh)} = ${sp("cc",ABh)}${type===2?" (précédé du signe −)":""} ✓`,
+      `On réécrit avec a et b : ${sqA} ${type===1?"+":MOINS} 2 × ${sp("ca",par(Ah))} × ${sp("cb",par(Bh))} + ${sqB}`,
+      `${plain} = ${res} <span class="note">${type===1?"a² + 2ab + b² = (a + b)²":"a² − 2ab + b² = (a − b)²"}</span>`],
+    final:res,rec:{texte:`Trois termes dont deux carrés (${sp("ca","a²")} et ${sp("cb","b²")}) et un double produit (${sp("cc","2ab")}) : identité remarquable n°${type}.`}};}
+// ================= 4. identité n°3 : a² − b² =================
+function genIR3(){const v=LV();const t=pick([1,1,2,2,3,3,4,4,5,6,6,7,7,8,8]);let E,Ah,Bh,niv,aV,bV,final,ans,cases;
+  const lin1=(a,b)=>lin(a,b,v);
+  const pr=(a,b)=>[a,b];
+  if(t===1){const n=R(2,12);E=[-n*n,0,1];Ah=v;Bh=String(n);niv=1;final=`(${sp("ca",v)} ${MOINS} ${sp("cb",n)})(${sp("ca",v)} + ${sp("cb",n)})`;ans=`(${v}-${n})(${v}+${n})`;
+    var enon=polyHTML(E,v),aS=`${v}²`,bS=`${n*n}`,aW=v,bW=String(n),aSq=mon(1,2,v),bSq=String(n*n);
+    var pol=qp(E),mid=null;}
+  else if(t===2){let k,n;for(;;){k=R(2,7);n=R(1,12);if(gcd(k,n)===1)break;}E=[-n*n,0,k*k];Ah=mon(k,1,v);Bh=String(n);niv=1;
+    final=`(${sp("ca",Ah)} ${MOINS} ${sp("cb",n)})(${sp("ca",Ah)} + ${sp("cb",n)})`;ans=`(${k}${v}-${n})(${k}${v}+${n})`;var enon=polyHTML(E,v),aSq=mon(k*k,2,v),bSq=String(n*n),pol=qp(E),mid=null;}
+  else if(t===3){let k,n;for(;;){k=R(1,7);n=R(2,12);if(gcd(k,n)===1)break;}E=[n*n,0,-k*k];Ah=String(n);Bh=k===1?v:mon(k,1,v);niv=1;
+    final=`(${sp("ca",n)} ${MOINS} ${sp("cb",Bh)})(${sp("ca",n)} + ${sp("cb",Bh)})`;ans=`(${n}-${k}${v})(${n}+${k}${v})`;var enon=polyHTML(E,v,true).replace(/^(\d+) − /,"$1 − "),aSq=String(n*n),bSq=mon(k*k,2,v),pol=qp(E),mid=null;enon=`${n*n} ${MOINS} ${mon(k*k,2,v)}`;}
+  else if(t===4){const p=R(1,6),n=R(1,9);niv=3;    enon=`(${lin1(1,p)})<sup>2</sup> ${MOINS} ${n*n}`;Ah=par(lin1(1,p));Bh=String(n);var aSq=`(${lin1(1,p)})²`,bSq=String(n*n);
+    final=`(${sp("ca",Ah)} ${MOINS} ${sp("cb",n)})(${sp("ca",Ah)} + ${sp("cb",n)})`;var mid=`(${lin1(1,p)} ${MOINS} ${n})(${lin1(1,p)} + ${n})`;var red=`(${lin1(1,p-n)})(${lin1(1,p+n)})`;ans=`(${v}+${p}-${n})(${v}+${p}+${n})`;var pol=pmul(qp([p-n,1]),qp([p+n,1]));var finalR=red;}
+  else if(t===5){const p=R(1,6),n=R(2,9);niv=3;enon=`${n*n} ${MOINS} (${lin1(1,p)})<sup>2</sup>`;Ah=String(n);Bh=par(lin1(1,p));var aSq=String(n*n),bSq=`(${lin1(1,p)})²`;
+    final=`(${sp("ca",n)} ${MOINS} ${sp("cb",Bh)})(${sp("ca",n)} + ${sp("cb",Bh)})`;var mid=`(${n} ${MOINS} (${lin1(1,p)}))(${n} + (${lin1(1,p)}))`;
+    var red=`(${polyHTML([n-p,-1],v)})(${polyHTML([n+p,1],v)})`;ans=`(${n}-(${v}+${p}))(${n}+(${v}+${p}))`;var pol=psub([Q(n*n)],ppow(qp([p,1]),2));}
+  else if(t===6){let k,p,n;for(;;){k=R(2,4);p=nz(-6,6);n=R(1,9);if(gcd(k,p)===1)break;}niv=3;
+    enon=`(${lin1(k,p)})<sup>2</sup> ${MOINS} ${n*n}`;Ah=par(lin1(k,p));Bh=String(n);var aSq=`(${lin1(k,p)})²`,bSq=String(n*n);
+    final=`(${sp("ca",Ah)} ${MOINS} ${sp("cb",n)})(${sp("ca",Ah)} + ${sp("cb",n)})`;var mid=`(${lin1(k,p)} ${MOINS} ${n})(${lin1(k,p)} + ${n})`;var red=`(${lin1(k,p-n)})(${lin1(k,p+n)})`;ans=`(${k}${v}+${p}-${n})(${k}${v}+${p}+${n})`;var pol=pmul(qp([p-n,k]),qp([p+n,k]));}
+  else if(t===7){let a,b,c,d;for(;;){a=R(1,5);c=R(1,5);b=nz(-6,6);d=nz(-6,6);if(a!==c&&(a+c)!==0&&(a!==c)&&JSON.stringify([a,b])!==JSON.stringify([c,d])&&(b-d)!==0&&Math.abs(a-c)<=6)break;}
+    niv=4;enon=`(${lin1(a,b)})<sup>2</sup> ${MOINS} (${lin1(c,d)})<sup>2</sup>`;Ah=par(lin1(a,b));Bh=par(lin1(c,d));var aSq=`(${lin1(a,b)})²`,bSq=`(${lin1(c,d)})²`;
+    final=`(${sp("ca",Ah)} ${MOINS} ${sp("cb",Bh)})(${sp("ca",Ah)} + ${sp("cb",Bh)})`;var mid=`(${lin1(a,b)} ${MOINS} (${lin1(c,d)}))(${lin1(a,b)} + (${lin1(c,d)}))`;
+    var red=`(${lin1(a-c,b-d)})(${lin1(a+c,b+d)})`;ans=`(${a}${v}+${b}-(${c}${v}+${d}))(${a}${v}+${b}+(${c}${v}+${d}))`;var pol=pmul(qp([b-d,a-c]),qp([b+d,a+c]));}
+  else {// calcul numérique
+    let a,b;for(;;){a=R(21,200);b=pick([a-1,a-2,a-3,a-4,a-5,a-10]);if(b>10&&a*a-b*b>0)break;}
+    if(Math.random()<.4){const m=pick([20,30,40,50,60,100]);a=m+R(1,5);b=m-R(1,5);}
+    const res=a*a-b*b;return {id:"ir3",niv:2,v:"x",num:true,answer:Q(res),method:"ir",
+      consigne:"Calcule de tête en reconnaissant une différence de deux carrés (identité n°3), puis écris le résultat.",
+      enonce:`<div class="expr">${a}<sup>2</sup> ${MOINS} ${b}<sup>2</sup></div>`,ans:String(res),
+      aide:`C'est ${sp("ca","a²")} ${MOINS} ${sp("cb","b²")} avec ${sp("ca","a = "+a)} et ${sp("cb","b = "+b)}.`,
+      corr:[`${sp("ca","a = "+a)} et ${sp("cb","b = "+b)} : c'est <b>a² − b²</b>.`,
+        `${a}² ${MOINS} ${b}² = (${sp("ca",a)} ${MOINS} ${sp("cb",b)})(${sp("ca",a)} + ${sp("cb",b)}) = ${a-b} × ${a+b}`,`${a-b} × ${a+b} = <b>${res}</b>`],
+      final:`${a-b} × ${a+b} = ${res}`,rec:{texte:"Deux carrés séparés par un signe − : identité n°3."}};}
+  if(typeof red!=="undefined"&&red)ans=stripTags(red);
+  const poly=pol||qp(E);
+  const lines=[`Deux termes séparés par un signe ${MOINS}, qui sont des carrés : c'est la 3<sup>e</sup> identité remarquable ${sp("ca","a²")} ${MOINS} ${sp("cb","b²")} = (a ${MOINS} b)(a + b).`,
+    `${sp("ca","a² = "+aSq)}, donc ${sp("ca","a = "+Ah)} ; ${sp("cb","b² = "+bSq)}, donc ${sp("cb","b = "+Bh)}.`,
+    `${enon} = ${final}`];
+  if(typeof mid!=="undefined"&&mid)lines.push(`On supprime les parenthèses intérieures et on réduit : ${mid} = ${red}`);
+  return {id:"ir3",niv,v,poly,prim:niv<3,mode:"lin",method:"ir",
+    consigne:niv>=3?"Factorise l'expression (identité remarquable n°3 : la lettre a ou b peut être une expression entre parenthèses).":"Factorise l'expression à l'aide de l'identité remarquable n°3.",
+    enonce:`<div class="expr">${enon}</div>`,ans,
+    aide:`Deux carrés séparés par un signe ${MOINS} : ${sp("ca","a² = "+aSq)} donc ${sp("ca","a = "+Ah)} ; ${sp("cb","b² = "+bSq)} donc ${sp("cb","b = "+Bh)}.`,
+    corr:lines,final:typeof red!=="undefined"?red:final,rec:{texte:`Deux carrés séparés par un signe ${MOINS} : ${sp("ca","a²")} ${MOINS} ${sp("cb","b²")}, identité n°3.`}};}
+
+// ================= équations =================
+const PROP="Un produit de facteurs est nul si, et seulement si, l'un au moins de ses facteurs est nul.";
+const fa=(a,b,o,v)=>o==="bx"?lin(a,b,v,true):lin(a,b,v);
+function linSteps(a,b,o,v){const L=[`${fa(a,b,o,v)} = 0`];const sol=Q(-b,a);
+  if(a===1){L.push(`${v} = ${fmt(sol)}`);return {L,sol};}
+  const ax=polyHTML([0,a],v);
+  L.push(b===0?`${ax} = 0`:`${ax} = ${(-b<0?MOINS:"")+Math.abs(b)}`);
+  const nn=(-b<0?MOINS:"")+Math.abs(b),dd=(a<0?MOINS:"")+Math.abs(a);
+  if((-b)%a===0)L.push(`${v} = ${fmt(sol)}`);
+  else{const f1=fr(nn,dd);L.push(`${v} = ${f1}`+((a<0||gcd(b,a)>1)?` = ${fmt(sol)}`:""));}
+  return {L,sol};}
+// bloc de rédaction : eqH = équation affichée, fs = [[a,b,ordre]], k = facteur constant éventuel
+function pnBlock(eqH,fs,v,k,opts){opts=opts||{};const cols=fs.map(f=>linSteps(f[0],f[1],f[2]||"ax",v));
+  const sols=[];cols.forEach(c=>{if(!sols.some(x=>eq(x,c.sol)))sols.push(c.sol);});
+  const don=cols.map(c=>c.L[0]).join("  <b>ou</b>  ");
+  let h=`<div>${eqH}</div><div class="prop">${PROP}${k?` Ici, le facteur ${k} n'est pas nul.`:""}</div><div>donc ${don}</div>`;
+  h+=`<div class="sol2">${cols.map(c=>`<div>${c.L.slice(1).join("<br>")}</div>`).join("")}</div>`;
+  if(!opts.noConcl)h+=`<div><b>${sols.length===1?"L'équation admet une seule solution":"Les solutions sont"}</b> : ${sortQ(sols).map(fmt).join(" et ")}.</div>`;
+  return {h,sols};}
+const EV=(poly,x)=>poly.reduceRight((a,c)=>add(mul(a,x),c),Q(0));
+function factorHTML(fs,v){return fs.map(f=>par(fa(f[0],f[1],f[2]||"ax",v))).join("");}
+// ---------- 5. équation produit nul (déjà produit) ----------
+function genPN(){const v=pick(["x","x","x","x","a","t","y"]);const t=pick(["two","two","two","two","x","k","sq"]);
+  const co=()=>pick([1,1,2,3,4,5,-2,-3]);let fs,k=null,sols;
+  for(;;){
+    if(t==="x"){fs=[[1,0,"ax"],[co(),nz(-9,9),pick(["ax","bx"])]];if(fs[1][0]===1&&Math.random()<.5)fs[1][0]=2;}
+    else if(t==="sq"){const a=pick([1,2,3,4,5]);fs=[[a,nz(-9,9),"ax"],[a,0,"ax"]];fs[1]=fs[0];}
+    else {fs=[[co(),nz(-9,9),pick(["ax","ax","bx"])],[co(),nz(-9,9),pick(["ax","ax","bx"])]];}
+    if(t==="k")k=pick([2,3,5]);
+    sols=[];fs.forEach(f=>{const s=Q(-f[1],f[0]);if(!sols.some(x=>eq(x,s)))sols.push(s);});
+    if(t==="sq"||sols.length===(fs.length)||t==="x"&&sols.length===2)break;
+    if(t==="two"||t==="k")if(sols.length===2)break;}
+  const fh=(t==="x")?`${v}${factorHTML([fs[1]],v)}`:factorHTML(fs,v);
+  const eqH=(k?String(k):"")+fh+" = 0";
+  const blockFs=t==="sq"?[fs[0]]:fs;
+  const poly=fs.reduce((p,f)=>pmul(p,qp([f[1],f[0]])),[Q(1)]);
+  const B=pnBlock(eqH,t==="sq"?[fs[0]]:fs,v,k);
+  const mark=a=>a;
+  return {id:"pn",niv:1,v,sols,consigne:"Résous l'équation. Écris les solutions séparées par « ; » (fractions : 3/2).",
+    enonce:`<div class="expr">${eqH}</div>`,
+    ans:sortQ(sols).map(s=>s.d===1?String(s.n):s.n+"/"+s.d).join(" ; "),
+    aide:`Pense à la propriété du produit nul : le produit est déjà écrit, il suffit de dire que <b>chaque facteur</b> peut valoir 0.`+(k?` Le facteur ${k} ne s'annule jamais.`:""),
+    corr:[B.h],final:null};}
+// ---------- 7. résolution pas à pas ----------
+function genPAS(){const v=pick(["x","x","x","x","a","t","y"]);const type=pick([1,1,2,3,3,4,4,5]);let o;
+  const cf=(x)=>sp("cf",x);
+  if(type===1){// facteur commun simple : u v² + w v = 0 ou k v² = m v
+    const form=pick(["zero","zero","autre"]);let k,u,w;
+    for(;;){k=pick([1,1,2,3,5]);u=pick([1,2,3,4]);w=nz(-9,9);if(gcd(u,w)===1)break;}
+    if(form==="zero"){const E=[0,k*w,k*u];const K=(k>1?k:"")+v;
+      o={L:E,R:[0],lhsH:polyHTML(E,v),rhsH:"0",fs:[[1,0,"ax"],[u,w,"ax"]],k:k>1?k:null,
+        fact:{poly:qp(E),mode:"fcs",prim:false,method:"fcs",finalH:`${cf(K)}(${lin(u,w,v)})`,
+          aide:`Le facteur commun est ${cf(K)} (nombre et lettre présents dans les deux termes).`,why:`le facteur commun est ${cf(K)}`,
+          ans:`${K}(${stripTags(lin(u,w,v))})`}};}
+    else {const m=nz(-9,9);const E=[0,-m,k];o=null;let kk=k,mm=m;
+      // k v² = m v  -> k v² − m v = 0
+      for(;;){kk=pick([1,2,3,4,5]);mm=nz(-9,9)*pick([1,2]);if(gcd(kk,mm)!==1||true)break;}
+      const g=gcd(kk,mm);const Kc=g;const u2=kk/g,w2=-mm/g;const K=(Kc>1?Kc:"")+v;
+      const E2=[0,-mm,kk];
+      o={L:[0,0,kk],R:[0,mm],lhsH:mon(kk,2,v),rhsH:(mm<0?MOINS:"")+mon(mm,1,v),fs:[[1,0,"ax"],[u2,w2,"ax"]],k:Kc>1?Kc:null,
+        fact:{poly:qp(E2),mode:"fcs",prim:false,method:"fcs",finalH:`${cf(K)}(${lin(u2,w2,v)})`,aide:`Le facteur commun est ${cf(K)}.`,why:`le facteur commun est ${cf(K)}`,ans:`${K}(${stripTags(lin(u2,w2,v))})`}};}}
+  else if(type===2){// k²x² − n² = 0  ou = ...
+    let k,n;for(;;){k=R(1,6);n=R(2,12);if(gcd(k,n)===1)break;}
+    const nonzero=Math.random()<.5;const Ah=k===1?v:mon(k,1,v);
+    const E=[-n*n,0,k*k];
+    o={L:nonzero?[0,0,k*k]:E,R:nonzero?[n*n]:[0],lhsH:nonzero?mon(k*k,2,v):polyHTML(E,v),rhsH:nonzero?String(n*n):"0",
+      fs:[[k,-n,"ax"],[k,n,"ax"]],k:null,
+      fact:{poly:qp(E),mode:"lin",prim:true,method:"ir",finalH:`(${sp("ca",Ah)} ${MOINS} ${sp("cb",n)})(${sp("ca",Ah)} + ${sp("cb",n)})`,
+        aide:`Deux carrés séparés par ${MOINS} : ${sp("ca","a² = "+mon(k*k,2,v))} donc ${sp("ca","a = "+Ah)} ; ${sp("cb","b² = "+n*n)} donc ${sp("cb","b = "+n)}.`,why:`identité n°3 avec a = ${Ah} et b = ${n}`,
+        ans:`(${k===1?"":k}${v}-${n})(${k===1?"":k}${v}+${n})`}};}
+  else if(type===3){// (x+p)² = n²
+    const p=nz(-6,6),n=R(1,9);const A=lin(1,p,v);const nonzero=Math.random()<.7;
+    const E=psub(ppow(qp([p,1]),2),[Q(n*n)]);
+    o={L:nonzero?trim(ppow(qp([p,1]),2)).map(q=>q.n):E.map(q=>q.n),R:nonzero?[n*n]:[0],lhsH:`(${A})<sup>2</sup>`+(nonzero?"":` ${MOINS} ${n*n}`),rhsH:nonzero?String(n*n):"0",
+      fs:[[1,p-n,"ax"],[1,p+n,"ax"]],k:null,
+      fact:{poly:E,mode:"lin",prim:false,method:"ir",finalH:`(${sp("ca",par(A))} ${MOINS} ${sp("cb",n)})(${sp("ca",par(A))} + ${sp("cb",n)})`,
+        aide:`Deux carrés séparés par ${MOINS} : ${sp("ca","a = "+par(A))} et ${sp("cb","b = "+n)}.`,why:`identité n°3 avec a = (${A}) et b = ${n}`,
+        ans:`(${stripTags(lin(1,p-n,v))})(${stripTags(lin(1,p+n,v))})`}};}
+  else if(type===4){// facteur commun parenthèse : (x+p)(qx+r) = (x+p)(sx+t)
+    let p,q,r,s,t;for(;;){p=nz(-8,8);q=pick([1,2,3,4]);r=nz(-9,9);s=pick([1,2,3,4,-1]);t=nz(-9,9);if(q!==s&&gcd(q-s,r-t)>=1&&Math.abs(q-s)<=5)break;}
+    const P=lin(1,p,v);const E=psub(pmul(qp([p,1]),qp([r,q])),pmul(qp([p,1]),qp([t,s])));
+    o={L:pmul(qp([p,1]),qp([r,q])).map(c=>c.n),R:pmul(qp([p,1]),qp([t,s])).map(c=>c.n),
+      lhsH:`(${P})(${lin(q,r,v)})`,rhsH:`(${P})(${lin(s,t,v)})`,fs:[[1,p,"ax"],[q-s,r-t,"ax"]],k:null,
+      fact:{poly:E,mode:"lin",prim:false,method:"fcp",finalH:`${cf(par(P))}[(${lin(q,r,v)}) ${MOINS} (${lin(s,t,v)})] = ${cf(par(P))}(${lin(q-s,r-t,v)})`,
+        aide:`La parenthèse ${cf(par(P))} est dans les deux termes : c'est le facteur commun.`,why:`le facteur commun est ${cf(par(P))}`,ans:`(${stripTags(lin(1,p,v))})(${stripTags(lin(q-s,r-t,v))})`}};
+    o.zeroH=`${cf(par(P))}(${lin(q,r,v)}) ${MOINS} ${cf(par(P))}(${lin(s,t,v)})`;}
+  else {// carré parfait : x² + 2px + p² = 0
+    const p=nz(-8,8);const E=[p*p,2*p,1];const A=sp("ca",v),B=sp("cb",Math.abs(p));
+    o={L:E,R:[0],lhsH:polyHTML(E,v),rhsH:"0",fs:[[1,p,"ax"]],k:null,
+      fact:{poly:qp(E),mode:"lin",prim:true,method:"ir",finalH:`(${A} ${p>0?"+":MOINS} ${B})<sup>2</sup>`,
+        aide:`Trois termes : ${sp("ca","a² = "+v+"²")}, ${sp("cb","b² = "+p*p)} donc ${sp("cb","b = "+Math.abs(p))}, et ${sp("cc","2ab = "+mon(2*Math.abs(p),1,v))} ✓.`,why:`identité n°${p>0?1:2} avec a = ${v} et b = ${Math.abs(p)}`,
+        ans:`(${stripTags(lin(1,p,v))})^2`}};}
+  o.v=v;o.type=type;
+  const Lp=qp(o.L),Rp=qp(o.R);o.zeroPoly=psub(Lp,Rp);o.Lp=Lp;o.Rp=Rp;
+  o.sols=[];o.fs.forEach(f=>{const s=Q(-f[1],f[0]);if(!o.sols.some(x=>eq(x,s)))o.sols.push(s);});
+  o.nonzero=!peq(Rp,[]);
+  return o;}
+
+// ================= interface =================
+let mode=null,q=null,compte=false,SC=null,stepFail=false;
+function majScore(){if(SC)SC.paint(mode.id);}
+function marque(ok){if(compte)return;compte=true;SC.mark(mode.id,ok);$("voir").disabled=false;majScore();}
+function msg(cl,t){$("retour").innerHTML=`<div class="msg ${cl}">${t}</div>`;}
+function showCorr(){$("correction").innerHTML=`<div class="corr"><h3>Correction</h3><ol>${q.corr.map(l=>`<li class="l">${l}</li>`).join("")}</ol></div>`;}
+function bravo(t){marque(true);msg("ok",t||"Bravo, c'est exact !");showCorr();}
+function rate(t){marque(false);msg("ko",t||"Ce n'est pas la bonne réponse. Réessaie, ou clique sur « Voir la correction ».");}
+const champ=(id,label,w)=>`<div class="saisie"><label for="${id}">${label}</label><input id="${id}" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:${w||"min(100%,20em)"}"></div>`;
+const BTN=`<div class="saisie"><button class="btn primary" id="ver" type="button">Vérifier</button></div>`;
+const SYM=`<div class="saisie sym">${["²","(",")","×","+","−"].map(c=>`<button class="btn" type="button" data-ins="${c}" aria-label="insérer ${c}">${c}</button>`).join("")}</div>`;
+function entree(ids,fn){const go=()=>fn();$("ver").onclick=go;ids.forEach(i=>$(i).addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();go();}}));$(ids[0]).focus();
+  document.querySelectorAll("[data-ins]").forEach(b=>b.onclick=()=>{const el=$(ids[0]);const s=el.selectionStart??el.value.length,e=el.selectionEnd??s;el.value=el.value.slice(0,s)+b.dataset.ins+el.value.slice(e);el.focus();el.selectionStart=el.selectionEnd=s+1;});}
+// --- questions de factorisation ---
+function fact(o){
+  if(o.num){o.zone=champ("rep","Résultat :","10em")+BTN;
+    o.init=()=>entree(["rep"],()=>{const p=parse($("rep").value);if(!p){msg("warn","Écris un nombre (par exemple 1600).");return;}if(eq(p,o.answer))bravo();else rate("Ce n'est pas le bon résultat. Regarde le coup de pouce : tu dois utiliser a² − b² = (a − b)(a + b).");});return o;}
+  o.zone=champ("rep","Ta réponse :")+SYM+BTN;
+  o.init=()=>entree(["rep"],()=>{const r=checkFact($("rep").value,o);if(r.ok)bravo();else rate(r.msg);});return o;}
+const LAB={fcs:"Facteur commun simple (nombre, lettre)",fcp:"Facteur commun : une parenthèse",ir:"Identité remarquable"};
+function genREC(){let o;for(;;){o=pick([genFCS,genFCS,genFCP,genFCP,genIR12,genIR3,genIR3])();if(!o.num)break;}
+  const r={niv:1,consigne:"Quelle méthode permet de factoriser cette expression ?",enonce:o.enonce,aide:o.aide,
+    zone:`<div class="choix">${Object.keys(LAB).map(k=>`<button class="ch" type="button" data-k="${k}">${LAB[k]}</button>`).join("")}</div>`,
+    corr:[`<b>${LAB[o.method]}</b> : ${o.rec.texte}`,`Factorisation :${o.enonce}= ${o.final}`],
+    init(){document.querySelectorAll(".ch").forEach(b=>b.onclick=()=>{if(b.dataset.k===o.method){b.classList.add("bon");document.querySelectorAll(".ch").forEach(x=>x.disabled=true);bravo("Bien vu !");}else{b.classList.add("faux");b.disabled=true;rate("Regarde bien l'expression : cherche d'abord un facteur commun, sinon des carrés.");}});}};
+  return r;}
+function genPNq(){const o=genPN();
+  o.zone=champ("rep","Solutions :")+BTN;
+  o.init=()=>entree(["rep"],()=>{const r=parseSols($("rep").value);if(r.err){msg("warn",r.err);return;}
+    if(sameSols(r.sols,o.sols))bravo();else rate(r.sols.length<o.sols.length&&r.sols.every(s=>o.sols.some(x=>eq(x,s)))?"Il manque une solution : chaque facteur peut être nul.":"Ce n'est pas exact. Pour chaque facteur, résous « facteur = 0 », puis vérifie en remplaçant.");});
+  return o;}
+// --- résolution pas à pas ---
+function genPASq(){const o=genPAS();const v=o.v;const Hq=x=>x;
+  const eqH=`${o.lhsH} = ${o.rhsH}`;
+  const facEq=()=>{const parts=o.fs.map(f=>(f[0]===1&&f[1]===0)?v:par(fa(f[0],f[1],f[2]||"ax",v)));
+    if(o.type===5)return `${parts[0]}${parts[0]} = 0`;return (o.k?o.k:"")+parts.join("")+" = 0";};
+  const zeroH=o.type===4?o.zeroH:polyHTML(o.zeroPoly.map(c=>c.n),v);
+  const B=pnBlock(facEq(),o.type===5?[o.fs[0]]:o.fs,v,o.k);
+  const ver=o.sols.map(s=>{const L=EV(o.Lp,s),Rr=EV(o.Rp,s);return `Pour ${v} = ${fmt(s)} : membre de gauche = ${fmt(L)} ; membre de droite = ${fmt(Rr)}. Les deux membres sont égaux ✓`;});
+  const corr=[];
+  corr.push(o.nonzero?`<b>Rendre l'équation nulle</b> : on passe le membre de droite à gauche.<br>${o.lhsH} ${MOINS} (${o.rhsH}) = 0, soit ${zeroH} = 0`:`<b>Rendre l'équation nulle</b> : le second membre est déjà 0 ✓`);
+  corr.push(`<b>Factoriser</b> (${o.fact.why}) :<br>${o.type===4?o.zeroH:(o.nonzero?polyHTML(o.zeroPoly.map(c=>c.n),v):o.lhsH)} = ${o.fact.finalH}`);
+  corr.push(`<b>Résoudre</b> l'équation produit nul :<br>${B.h}`);
+  corr.push(`<b>Vérifier</b> :<br>${ver.join("<br>")}`);
+  const r={o,niv:3,consigne:"Résous l'équation en suivant les étapes : 1. rendre l'équation nulle ; 2. factoriser ; 3. résoudre l'équation produit nul ; 4. vérifier les solutions.",
+    enonce:`<div class="expr">${eqH}</div>`,zone:`<div id="stps"></div>`,corr,
+    aideF:null,aide:null};
+  const steps=[];
+  if(o.nonzero)steps.push({t:"Rendre l'équation nulle",aide:`Pour que le second membre soit 0, on passe tout dans le membre de gauche : (membre de gauche) ${MOINS} (membre de droite).`,
+    html:`<p>Écris le membre de gauche de l'équation pour que le membre de droite soit égal à <b>0</b> :</p>${champ("s1","Membre de gauche = 0 avec :")}`,ids:["s1"],
+    verify(){let txt=$("s1").value.replace(/=\s*0\s*$/,"");let ast;try{ast=parseInput(txt,v);}catch(e){return {ok:false,msg:e.msg};}
+      if(peq(evalP(ast),o.zeroPoly))return {ok:true,recap:`${stripTags($("s1").value.replace(/=\s*0\s*$/,"")).replace(/\*/g,"×")} = 0`};
+      return {ok:false,msg:"Ce n'est pas équivalent : tout passer à gauche donne (membre de gauche) − (membre de droite). Fais attention aux signes."};}});
+  const mchips=Object.keys(LAB).map(k=>`<button class="ch" type="button" data-k="${k}">${LAB[k]}</button>`).join("");
+  steps.push({t:"Factoriser le membre de gauche",aide:`${o.fact.aide}`,
+    html:`<p>Quelle méthode utilises-tu ?</p><div class="choix" id="mch">${mchips}</div><p>Écris le membre de gauche factorisé :</p>${champ("s2","Forme factorisée :")}${SYM}`,ids:["s2"],
+    verify(){const sel=document.querySelector("#mch .ch.on");if(!sel)return {ok:false,msg:"Choisis d'abord la méthode de factorisation."};
+      if(sel.dataset.k!==o.fact.method)return {ok:false,msg:"Ce n'est pas la bonne méthode ici. Regarde le coup de pouce (code couleur).",aideNow:true};
+      const r=checkFact($("s2").value,{v,poly:o.fact.poly,mode:o.fact.mode,prim:o.fact.prim});if(!r.ok)return r;
+      return {ok:true,recap:`${stripTags($("s2").value)} = 0`};},
+    after(){document.querySelectorAll("#mch .ch").forEach(b=>b.onclick=()=>{document.querySelectorAll("#mch .ch").forEach(x=>x.classList.remove("on"));b.classList.add("on");});}});
+  steps.push({t:"Résoudre l'équation produit nul",aide:`Propriété du produit nul : A × B = 0 équivaut à A = 0 ou B = 0.${o.k?` Le facteur ${o.k} n'est jamais nul.`:""}`,
+    html:`<div class="prop">${PROP}</div><p>Résous « chaque facteur = 0 » et donne les solutions (séparées par « ; ») :</p>${champ("s3","Solutions :")}`,ids:["s3"],
+    verify(){const r=parseSols($("s3").value);if(r.err)return {ok:false,msg:r.err};
+      if(sameSols(r.sols,o.sols))return {ok:true,recap:`${B.h}`};
+      return {ok:false,msg:r.sols.length<o.sols.length&&r.sols.every(s=>o.sols.some(x=>eq(x,s)))?"Il manque une solution : chaque facteur peut être nul.":"Ce n'est pas exact : résous chaque équation du 1er degré « facteur = 0 »."};}});
+  const vids=o.sols.map((s,i)=>`<div class="saisie"><b>Pour ${v} = ${fmt(s)}</b> :<label for="vl${i}">membre de gauche =</label><input id="vl${i}" type="text" autocomplete="off" style="width:7em">`+(o.nonzero?`<label for="vr${i}">membre de droite =</label><input id="vr${i}" type="text" autocomplete="off" style="width:7em">`:`<span> (membre de droite : 0)</span>`)+`</div>`).join("");
+  steps.push({t:"Vérifier les solutions",aide:`On remplace ${v} par la solution dans l'équation de départ : ${o.lhsH} = ${o.rhsH}. Les deux membres doivent être égaux.`,
+    html:`<p>Remplace ${v} par chaque solution dans l'équation de départ et calcule :</p>${vids}`,ids:o.sols.map((s,i)=>"vl"+i),
+    verify(){for(let i=0;i<o.sols.length;i++){const s=o.sols[i];const a=parse($("vl"+i).value);if(!a||!eq(a,EV(o.Lp,s)))return {ok:false,msg:`Revois le calcul du membre de gauche pour ${v} = ${stripTags(fmt(s))}.`};
+      if(o.nonzero){const b=parse($("vr"+i).value);if(!b||!eq(b,EV(o.Rp,s)))return {ok:false,msg:`Revois le calcul du membre de droite pour ${v} = ${stripTags(fmt(s))}.`};}}
+      return {ok:true,recap:ver.join("<br>")};}});
+  r.init=()=>{let i=0;stepFail=false;const root=$("stps");root.innerHTML="";
+    const show=()=>{if(i>=steps.length){bravoFin();return;}const s=steps[i];
+      const d=document.createElement("div");d.className="stp";d.innerHTML=`<h3 class="stph">Étape ${i+1} sur ${steps.length} : ${s.t}</h3>${s.html}<div class="saisie"><button class="btn primary" type="button" id="sv${i}">Vérifier l'étape</button></div><div id="sr${i}"></div>`;
+      root.appendChild(d);r.aideF=()=>s.aide;if(s.after)s.after();
+      const go=()=>{const res=s.verify();const box=$("sr"+i);
+        if(res.ok){d.classList.add("done");d.querySelectorAll("input,button").forEach(x=>x.disabled=true);box.innerHTML=`<div class="msg ok">✓ Étape réussie</div><div class="corr recap">${res.recap}</div>`;i++;show();}
+        else{marque(false);stepFail=true;box.innerHTML=`<div class="msg ko">${res.msg}</div>`;if(res.aideNow)$("aide").click();}};
+      $("sv"+i).onclick=go;s.ids.forEach(id=>$(id).addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();go();}}));
+      document.querySelectorAll("[data-ins]").forEach(b=>b.onclick=()=>{const el=$(s.ids[0]);const a=el.selectionStart??el.value.length;el.value=el.value.slice(0,a)+b.dataset.ins+el.value.slice(el.selectionEnd??a);el.focus();});
+      if(s.ids[0])$(s.ids[0]).focus();};
+    const bravoFin=()=>{marque(true);msg(stepFail?"warn":"ok",stepFail?"Équation résolue ! (Une erreur s'est glissée en route : l'exercice est compté « raté ».)":"Bravo, équation résolue sans erreur !");showCorr();};
+    show();};
+  return r;}
+function stars(n){return "★".repeat(n);}
+function nouvelle(){q=mode.gen();compte=false;$("voir").disabled=true;$("aide").disabled=false;$("aideBox").innerHTML="";
+  $("titre").textContent=mode.titre;$("niv").textContent=q.niv?stars(q.niv):"";
+  $("consigne").innerHTML=q.consigne||"";$("enonce").innerHTML=q.enonce||"";$("zone").innerHTML=q.zone||"";$("retour").innerHTML="";$("correction").innerHTML="";majScore();if(q.init)q.init();}
+function choisir(id){mode=MODES.find(m=>m.id===id);document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected",t.dataset.t===id?"true":"false"));
+  try{history.replaceState(null,"","#"+id);}catch(e){}SC.cur=id;SC.save();nouvelle();}
+function demarre(){const T=$("tabs");SC=GMScores.counters("giromaths-3e-s10-factorisation-v1",MODES.map(m=>m.id));
+  MODES.forEach((m,i)=>{const b=document.createElement("button");b.className="tab";b.setAttribute("role","tab");b.dataset.t=m.id;b.innerHTML=`${i+1}. ${m.titre}<span class="st">${m.st}</span>`;b.onclick=()=>choisir(m.id);T.appendChild(b);});
+  $("suivante").onclick=nouvelle;$("nouvSerie").onclick=()=>{SC.reset(mode.id);nouvelle();};
+  $("voir").onclick=()=>{if(!q)return;marque(false);showCorr();};
+  $("aide").onclick=()=>{const h=q.aideF?q.aideF():q.aide;if(h)$("aideBox").innerHTML=`<div class="aide">💡 ${h}</div>`;};
+  const h=(location.hash||"").slice(1);choisir(MODES.some(m=>m.id===h)?h:(SC.cur||MODES[0].id));}
+const MODES=[
+ {id:"rec",titre:"Reconnaître la méthode",st:"★",gen:genREC},
+ {id:"fcs",titre:"Facteur commun simple",st:"★",gen:()=>fact(genFCS())},
+ {id:"fcp",titre:"Facteur commun : une parenthèse",st:"★★",gen:()=>fact(genFCP())},
+ {id:"ir12",titre:"Identités n°1 et n°2",st:"★★",gen:()=>fact(genIR12())},
+ {id:"ir3",titre:"Identité n°3 : a² − b²",st:"★ à ★★★★",gen:()=>fact(genIR3())},
+ {id:"pn",titre:"Équation produit nul",st:"★",gen:genPNq},
+ {id:"pas",titre:"Résoudre pas à pas",st:"★★★",gen:genPASq},
+];
+if(!window.__TEST)demarre();
+
+
+(function(){const b=$("fsbtn");if(!b)return;const el=document.documentElement;
+ if(!el.requestFullscreen){b.style.display="none";return;}
+ const t=()=>document.fullscreenElement?document.exitFullscreen():el.requestFullscreen();
+ b.onclick=t;document.addEventListener("keydown",e=>{if((e.key==="f"||e.key==="F")&&!/INPUT|TEXTAREA/.test((e.target.tagName||"")))t();});})();
+</script>
+</body>
+</html>

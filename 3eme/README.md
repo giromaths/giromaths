@@ -13,7 +13,7 @@ Page du site : [3eme.html](../3eme.html)
 | 07 | [Trigonométrie 1/2 · CAH SOH TOA](07-trigonometrie-1-2-cah-soh-toa/README.md) | Espace et géométrie | 10 ressources |
 | 08 | [Fonctions 2/3 · Fonctions linéaires](08-fonctions-2-3-fonctions-lineaires/README.md) | Fonctions | 6 ressources |
 | 09 | [Agrandissement et réduction · Solides et volumes](09-agrandissement-et-reduction-solides-et-volumes/README.md) | Grandeurs et mesures | 11 ressources |
-| 10 | [Calcul littéral 2/3 · Factorisation et équation produit nul](10-calcul-litteral-2-3-factorisation-et-equation-produit-nul/README.md) | Nombres et calculs | 10 ressources |
+| 10 | [Calcul littéral 2/3 · Factorisation et équation produit nul](10-calcul-litteral-2-3-factorisation-et-equation-produit-nul/README.md) | Nombres et calculs | 12 ressources |
 | 11 | [Arithmétique · Diviseurs et multiples](11-arithmetique-diviseurs-et-multiples/README.md) | Nombres et calculs | 8 ressources |
 | 12 | [Trigonométrie 2/2 · Propriétés et problèmes](12-trigonometrie-2-2-proprietes-et-problemes/README.md) | Espace et géométrie | 1 ressource |
 | 13 | [Fonctions 3/3 · Fonctions affines](13-fonctions-3-3-fonctions-affines/README.md) | Fonctions | en préparation |

@@ -108,5 +108,17 @@ module.exports=[
 ["Les longueurs d’un solide sont multipliées par 3. Par combien son volume est-il multiplié ?","27",["3","9","6"],"3³ = 27."],
 ["Un salon de 40 m² est représenté sur un plan par un rectangle de 4 cm sur 2,5 cm. Quelle est l’échelle du plan ?","{1/200}",["{1/40 000}","{1/20}","{1/2 000}"],"40 m² = 400 000 cm² et l’aire sur le plan est 10 cm² : k² = {10/400 000} = {1/40 000}, donc k = {1/200}."],
 ["On réduit une figure avec k = {1/2}. Par combien son aire est-elle multipliée ?","{1/4}",["{1/2}","{1/8}","2"],"Les aires sont multipliées par k² = {1/4}."]
+]},
+{dir:"10-calcul-litteral-2-3-factorisation-et-equation-produit-nul",titre:"Factorisation et équation produit nul",q:[
+["Factoriser une expression, c’est…","l’écrire sous la forme d’un produit",["la développer","l’écrire sous la forme d’une somme","la réduire"],"Factoriser est l’opération inverse de développer : on passe d’une somme à un produit de facteurs."],
+["Parmi ces expressions, laquelle est factorisée ?","(x + 2)(x − 5)",["(x + 2) + (x − 5)","(x + 2)(x − 5) + 1","x² − 3x − 10"],"Une expression est factorisée quand la dernière opération à effectuer est une multiplication. Les autres sont des sommes."],
+["Quelle est la factorisation de 7x + 21 ?","7(x + 3)",["7(x + 21)","21(x + 7)","7x(1 + 3)"],"7x = 7 × x et 21 = 7 × 3 : le facteur commun est 7, donc 7x + 21 = 7(x + 3)."],
+["Quel est le facteur commun de (x + 4)(2x − 1) + (x + 4)(x + 5) ?","(x + 4)",["(2x − 1)","(x + 5)","x"],"La parenthèse (x + 4) apparaît dans les deux termes : on la met en facteur."],
+["Quelle est la factorisation de (x + 4)(2x − 1) + (x + 4)(x + 5) ?","(x + 4)(3x + 4)",["(x + 4)(3x + 6)","(x + 4)(x − 6)","(x + 4)(2x + 4)"],"(x + 4)[(2x − 1) + (x + 5)] = (x + 4)(2x − 1 + x + 5) = (x + 4)(3x + 4)."],
+["Quelle est la factorisation de x² − 10x + 25 ?","(x − 5)²",["(x + 5)²","(x − 5)(x + 5)","(x − 25)²"],"x² − 10x + 25 = x² − 2 × x × 5 + 5² : c’est a² − 2ab + b² = (a − b)² avec a = x et b = 5."],
+["Quelle est la factorisation de 9x² − 16 ?","(3x − 4)(3x + 4)",["(3x − 4)²","(9x − 4)(x + 4)","(3x + 4)²"],"9x² − 16 = (3x)² − 4² : c’est a² − b² = (a − b)(a + b) avec a = 3x et b = 4."],
+["Un produit de facteurs est nul si, et seulement si…","l’un au moins de ses facteurs est nul",["tous ses facteurs sont nuls","l’un de ses facteurs est égal à 1","la somme de ses facteurs est nulle"],"C’est la propriété du produit nul : A × B = 0 équivaut à A = 0 ou B = 0."],
+["Quelles sont les solutions de (x − 3)(2x + 5) = 0 ?","3 et {−5/2}",["−3 et {5/2}","3 et {5/2}","{−5/2} seulement"],"x − 3 = 0 donne x = 3 ; 2x + 5 = 0 donne 2x = −5, donc x = {−5/2}."],
+["Combien de solutions l’équation x² = 5x a-t-elle ?","2 : 0 et 5",["1 : 5","1 : 0","aucune"],"x² − 5x = 0, soit x(x − 5) = 0, donc x = 0 ou x = 5. Diviser par x ferait perdre la solution 0."]
 ]}
 ];
