@@ -330,8 +330,11 @@ function qPb(){
   // décor : sol
   const ys=Object.values(pts).map(q=>q[1]),yb=Math.max(...ys);
   let deco=`<line class="sol" x1="20" y1="${yb}" x2="420" y2="${yb}"/>`;
-  if(p.ctx==="echelle"){const [mx]=pts[D];deco+=`<rect class="objet" x="${mx}" y="${pts[T][1]-30}" width="16" height="${yb-pts[T][1]+30}"/>`;}
   let fond="";
+  if(p.ctx==="echelle"){const P0=pts[S],H=pts[T],[mx]=pts[D],top=H[1]-25;
+    fond+=`<rect x="${mx-70}" y="${top}" width="70" height="${yb-top}" fill="#d7a98c" opacity=".8"/><rect x="${mx-52}" y="${top+14}" width="28" height="30" fill="#e3f2fd" stroke="#6d4c41" stroke-width="2"/><path d="M${mx-70},${top}H${mx}" stroke="#8d6e63" stroke-width="4"/>`;
+    const L=Math.hypot(H[0]-P0[0],H[1]-P0[1]),ux=(H[0]-P0[0])/L,uy=(H[1]-P0[1])/L;
+    for(let i=1;i<7;i++){const x=P0[0]+ux*L*i/7,y=P0[1]+uy*L*i/7;deco+=`<line x1="${x-uy*6}" y1="${y+ux*6}" x2="${x+uy*6}" y2="${y-ux*6}" stroke="#6d4c41" stroke-width="2.5"/>`;}}
   if(p.ctx==="arbre"){const [px]=pts[D],[,sy]=pts[T],[ox]=pts[S];
     fond+=`<rect x="${px-8}" y="${sy}" width="16" height="${yb-sy}" fill="#8d6e63"/><circle cx="${px}" cy="${sy+30}" r="30" fill="#43a047" opacity=".75"/><circle cx="${px-20}" cy="${sy+38}" r="20" fill="#2e7d32" opacity=".75"/><circle cx="${px+20}" cy="${sy+38}" r="20" fill="#2e7d32" opacity=".75"/>`;
     const dx=pts[T][0]-ox,dy=pts[T][1]-yb,n=Math.hypot(dx,dy),sx=Math.max(25,pts[T][0]+dx/n*95),sy2=Math.max(25,pts[T][1]+dy/n*95);
