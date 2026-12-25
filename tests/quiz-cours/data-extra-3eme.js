@@ -98,5 +98,17 @@ module.exports={
 ["L’aire d’une figure passe de 50 cm² à 200 cm². Quel est le rapport d’agrandissement ?","2",["4","3","150"],"k² = {200/50} = 4 donc k = 2."],
 ["Sur une carte à l’échelle {1/50 000}, 4 cm représentent en réalité…","2 km",["200 m","20 km","8 km"],"4 × 50 000 = 200 000 cm = 2 000 m = 2 km."],
 ["Un triangle d’aire 12 cm² est agrandi avec k = 1,5. Quelle est la nouvelle aire ?","27 cm²",["18 cm²","13,5 cm²","40,5 cm²"],"12 × 1,5² = 12 × 2,25 = 27 cm²."],
-["Un cube d’arête 2 cm est agrandi avec k = 3. Quel est le volume du nouveau cube ?","216 cm³",["24 cm³","72 cm³","36 cm³"],"L’arête devient 6 cm : 6³ = 216 cm³."]]
+["Un cube d’arête 2 cm est agrandi avec k = 3. Quel est le volume du nouveau cube ?","216 cm³",["24 cm³","72 cm³","36 cm³"],"L’arête devient 6 cm : 6³ = 216 cm³."]],
+"10-calcul-litteral-2-3-factorisation-et-equation-produit-nul":[
+["Quelle est la factorisation de 5x − 15 ?","5(x − 3)",["5(x − 15)","15(x − 5)","5x(1 − 3)"],"5x = 5 × x et 15 = 5 × 3, donc 5x − 15 = 5(x − 3)."],
+["Quelle est la factorisation de x² + 9x ?","x(x + 9)",["x(x² + 9)","9(x² + x)","x²(1 + 9x)"],"x² = x × x et 9x = x × 9 : le facteur commun est x."],
+["Quel est le facteur commun de (2x + 1)² − 3(2x + 1) ?","(2x + 1)",["3","2x","(2x + 1)²"],"(2x + 1)² = (2x + 1)(2x + 1) : la parenthèse (2x + 1) apparaît dans les deux termes."],
+["Quelle est la factorisation de (2x + 1)² − 3(2x + 1) ?","(2x + 1)(2x − 2)",["(2x + 1)(2x + 4)","(2x + 1)(2x − 3)","(2x + 1)(−2)"],"(2x + 1)[(2x + 1) − 3] = (2x + 1)(2x + 1 − 3) = (2x + 1)(2x − 2)."],
+["Quelle est la factorisation de x² + 6x + 9 ?","(x + 3)²",["(x + 9)²","(x + 3)(x − 3)","(x − 3)²"],"x² + 2 × x × 3 + 3² = (x + 3)² : 1re identité remarquable."],
+["Quelle est la factorisation de 25 − x² ?","(5 − x)(5 + x)",["(5 − x)²","(x − 5)(x + 5)","(5 + x)²"],"25 − x² = 5² − x² = (5 − x)(5 + x) : 3e identité remarquable."],
+["Quel nombre faut-il écrire pour que 4x² + 12x + … = (2x + 3)² ?","9",["6","3","12"],"(2x + 3)² = (2x)² + 2 × 2x × 3 + 3² = 4x² + 12x + 9."],
+["Que peut-on dire si (x + 2)(x − 7) = 0 ?","x = −2 ou x = 7",["x = 2 ou x = −7","x = 2 ou x = 7","x = −5"],"x + 2 = 0 donne x = −2 ; x − 7 = 0 donne x = 7."],
+["Quelles sont les solutions de x² − 49 = 0 ?","−7 et 7",["7 seulement","49 et −49","aucune solution"],"x² − 49 = (x − 7)(x + 7) = 0 donc x = 7 ou x = −7."],
+["Combien de solutions l’équation x² + 4 = 0 a-t-elle ?","aucune",["deux : 2 et −2","une : 2","deux : 4 et −4"],"Un carré est toujours positif ou nul : x² + 4 est toujours supérieur ou égal à 4, il ne vaut jamais 0."]
+]
 };
