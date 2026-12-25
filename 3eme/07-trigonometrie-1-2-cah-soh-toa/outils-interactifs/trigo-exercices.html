@@ -331,9 +331,19 @@ function qPb(){
   const ys=Object.values(pts).map(q=>q[1]),yb=Math.max(...ys);
   let deco=`<line class="sol" x1="20" y1="${yb}" x2="420" y2="${yb}"/>`;
   if(p.ctx==="echelle"){const [mx]=pts[D];deco+=`<rect class="objet" x="${mx}" y="${pts[T][1]-30}" width="16" height="${yb-pts[T][1]+30}"/>`;}
-  if(p.ctx==="arbre"){const [px]=pts[D],[,sy]=pts[T];deco+=`<circle class="objet" cx="${px}" cy="${sy+10}" r="22"/>`;}
+  let fond="";
+  if(p.ctx==="arbre"){const [px]=pts[D],[,sy]=pts[T],[ox]=pts[S];
+    fond+=`<rect x="${px-8}" y="${sy}" width="16" height="${yb-sy}" fill="#8d6e63"/><circle cx="${px}" cy="${sy-4}" r="34" fill="#43a047" opacity=".75"/><circle cx="${px-20}" cy="${sy+10}" r="22" fill="#2e7d32" opacity=".75"/><circle cx="${px+20}" cy="${sy+10}" r="22" fill="#2e7d32" opacity=".75"/>`;
+    const dx=pts[T][0]-ox,dy=pts[T][1]-yb,n=Math.hypot(dx,dy),sx=Math.max(25,pts[T][0]+dx/n*95),sy2=Math.max(25,pts[T][1]+dy/n*95);
+    deco+=`<g stroke="#f9a825" stroke-width="3" stroke-linecap="round">${[0,45,90,135,180,225,270,315].map(g=>`<line x1="${sx+19*Math.cos(g*DEG)}" y1="${sy2+19*Math.sin(g*DEG)}" x2="${sx+27*Math.cos(g*DEG)}" y2="${sy2+27*Math.sin(g*DEG)}"/>`).join("")}</g><circle cx="${sx}" cy="${sy2}" r="15" fill="#fdd835" stroke="#f9a825" stroke-width="2"/>`;}
+  if(p.ctx==="cable"){const A=pts[S],B=pts[T],m=[A[0]+(B[0]-A[0])*.45,A[1]+(B[1]-A[1])*.45];
+    fond+=`<polygon points="${A[0]-40},${yb} ${B[0]-30},${B[1]+22} ${B[0]+20},${B[1]+22} ${B[0]+70},${yb}" fill="#a1887f" opacity=".5"/><polygon points="${B[0]-8},${B[1]+22} ${B[0]+4},${B[1]+4} ${B[0]+16},${B[1]+22}" fill="#fff" opacity=".9"/>`;
+    deco+=`<rect x="${A[0]-30}" y="${A[1]-16}" width="26" height="16" fill="#90a4ae"/><polygon points="${A[0]-34},${A[1]-16} ${A[0]-17},${A[1]-28} ${A[0]},${A[1]-16}" fill="#546e7a"/><rect x="${B[0]-2}" y="${B[1]-14}" width="26" height="16" fill="#90a4ae"/><polygon points="${B[0]-6},${B[1]-14} ${B[0]+11},${B[1]-26} ${B[0]+28},${B[1]-14}" fill="#546e7a"/><line x1="${m[0]}" y1="${m[1]}" x2="${m[0]}" y2="${m[1]+8}" stroke="#37474f" stroke-width="2"/><rect x="${m[0]-13}" y="${m[1]+8}" width="26" height="18" rx="4" fill="#e53935" stroke="#37474f" stroke-width="1.5"/><rect x="${m[0]-9}" y="${m[1]+12}" width="7" height="8" fill="#e3f2fd"/><rect x="${m[0]+2}" y="${m[1]+12}" width="7" height="8" fill="#e3f2fd"/>`;}
+  if(p.ctx==="rampe"){const A=pts[S],B=pts[T],C=pts[D],m=[A[0]+(C[0]-A[0])*.75,A[1]+(B[1]-A[1])*.75];
+    fond+=`<rect x="${C[0]}" y="${B[1]-70}" width="90" height="${yb-B[1]+70}" fill="#b0bec5" opacity=".7"/><rect x="${C[0]+30}" y="${B[1]-46}" width="30" height="46" fill="#6d4c41"/><circle cx="${C[0]+55}" cy="${B[1]-22}" r="2.5" fill="#ffd54f"/>`;
+    deco+=`<g transform="translate(${m[0]},${m[1]-4})" stroke="#37474f" stroke-width="2.5" fill="none" stroke-linecap="round"><circle cx="0" cy="-30" r="5" fill="#37474f"/><path d="M0,-24V-12H10M0,-20H8"/><circle cx="-2" cy="-4" r="8"/></g>`;}
   if(p.ctx==="cerf"){const [cx,cy]=pts[T];deco+=`<path class="objet" d="M${cx},${cy-16}L${cx+12},${cy}L${cx},${cy+22}L${cx-12},${cy}Z"/>`;}
-  dessine(t,{angle:p.a+"°",angleCl:"connu",cotes,deco,leg:1});
+  dessine(t,{angle:p.a+"°",angleCl:"connu",cotes,deco,fond,leg:1});
   $("leg").innerHTML+=`<span>${p.legende}</span>`;
   $("enonce").innerHTML=p.txt;
   const R0=redaction(t,p.f,p.inc,p.v,"m",p.dec,p.prec);
