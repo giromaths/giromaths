@@ -11,7 +11,7 @@ Page du site : [index.html](index.html)
 
 ## Cours professeur
 
-_Bientôt disponible._
+- [Carte mentale – Se repérer dans le temps (A4 paysage, à imprimer ou projeter)](cours-prof/carte-mentale-19-temps.pdf) (PDF)
 
 ## Cours élève
 

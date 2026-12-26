@@ -12,7 +12,7 @@ Page du site : [index.html](index.html)
 
 ## Cours professeur
 
-_Bientôt disponible._
+- [Carte mentale – Aires (A4 paysage, à imprimer ou projeter)](cours-prof/carte-mentale-16-aires.pdf) (PDF)
 
 ## Cours élève
 

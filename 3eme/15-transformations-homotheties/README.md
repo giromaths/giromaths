@@ -11,7 +11,7 @@ Page du site : [index.html](index.html)
 
 ## Cours professeur
 
-_Bientôt disponible._
+- [Carte mentale – Transformations et homothéties (A4 paysage, à imprimer ou projeter)](cours-prof/carte-mentale-15-homotheties.pdf) (PDF)
 
 ## Cours élève
 

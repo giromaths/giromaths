@@ -10,7 +10,7 @@ Page du site : [index.html](index.html)
 
 ## Cours professeur
 
-_Bientôt disponible._
+- [Carte mentale – Division décimale (A4 paysage, à imprimer ou projeter)](cours-prof/carte-mentale-12-division-decimale.pdf) (PDF)
 
 ## Cours élève
 

@@ -10,7 +10,7 @@ Page du site : [index.html](index.html)
 
 ## Cours professeur
 
-_Bientôt disponible._
+- [Carte mentale – Propriétés des angles (A4 paysage, à imprimer ou projeter)](cours-prof/carte-mentale-10-proprietes-angles.pdf) (PDF)
 
 ## Cours élève
 

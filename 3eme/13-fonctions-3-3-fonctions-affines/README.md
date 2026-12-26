@@ -13,7 +13,7 @@ Page du site : [index.html](index.html)
 
 ## Cours professeur
 
-_Bientôt disponible._
+- [Carte mentale – Fonctions affines (A4 paysage, à imprimer ou projeter)](cours-prof/carte-mentale-13-fonctions-affines.pdf) (PDF)
 
 ## Cours élève
 

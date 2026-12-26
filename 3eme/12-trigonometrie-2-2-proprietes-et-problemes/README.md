@@ -12,7 +12,7 @@ Page du site : [index.html](index.html)
 
 ## Cours professeur
 
-_Bientôt disponible._
+- [Carte mentale – Trigonométrie 2/2 (A4 paysage, à imprimer ou projeter)](cours-prof/carte-mentale-12-trigonometrie-angle.pdf) (PDF)
 
 ## Cours élève
 

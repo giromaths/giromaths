@@ -12,7 +12,7 @@ Page du site : [index.html](index.html)
 
 ## Cours professeur
 
-_Bientôt disponible._
+- [Carte mentale – Périmètres (A4 paysage, à imprimer ou projeter)](cours-prof/carte-mentale-13-perimetres.pdf) (PDF)
 
 ## Cours élève
 

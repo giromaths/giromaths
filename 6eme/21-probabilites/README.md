@@ -12,7 +12,7 @@ Page du site : [index.html](index.html)
 
 ## Cours professeur
 
-_Bientôt disponible._
+- [Carte mentale – Probabilités (A4 paysage, à imprimer ou projeter)](cours-prof/carte-mentale-21-probabilites.pdf) (PDF)
 
 ## Cours élève
 
