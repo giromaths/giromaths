@@ -12,7 +12,6 @@ Page du site : [index.html](index.html)
 ## Cours professeur
 
 - [Cours complet – Multiplier des nombres décimaux (ordre des facteurs, par 10, 100… et 0,1 ; 0,01…, calcul posé, produits astucieux, problèmes)](cours-prof/cours-multiplication-decimaux-prof.pdf) (PDF)
-- [Carte mentale – Multiplier des décimaux (A4 paysage, à imprimer ou projeter)](cours-prof/carte-mentale-07-multiplication-decimaux.pdf) (PDF)
 
 ## Cours élève
 

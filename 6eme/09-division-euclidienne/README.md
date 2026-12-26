@@ -12,7 +12,6 @@ Page du site : [index.html](index.html)
 ## Cours professeur
 
 - [Cours complet – Division euclidienne, multiples et diviseurs (critères de divisibilité par 2, 3, 4, 5, 9, 10)](cours-prof/cours-division-euclidienne-prof.pdf) (PDF)
-- [Carte mentale – Division euclidienne (A4 paysage, à imprimer ou projeter)](cours-prof/carte-mentale-09-division-euclidienne.pdf) (PDF)
 
 ## Cours élève
 
