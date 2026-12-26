@@ -12,6 +12,7 @@ Page du site : [index.html](index.html)
 ## Cours professeur
 
 - [Cours complet – Trigonométrie (1/2) : vocabulaire, cosinus, sinus, tangente, calculatrice, calculer une longueur](cours-prof/cours-trigonometrie-prof.pdf) (PDF)
+- [Carte mentale – Trigonométrie (1/2) (A4 paysage, à imprimer ou projeter)](cours-prof/carte-mentale-07-trigonometrie.pdf) (PDF)
 
 ## Cours élève
 
