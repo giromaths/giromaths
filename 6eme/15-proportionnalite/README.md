@@ -12,7 +12,7 @@ Page du site : [index.html](index.html)
 
 ## Cours professeur
 
-_Bientôt disponible._
+- [Carte mentale – Proportionnalité (A4 paysage, à imprimer ou projeter)](cours-prof/carte-mentale-15-proportionnalite.pdf) (PDF)
 
 ## Cours élève
 

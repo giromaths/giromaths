@@ -11,7 +11,7 @@ Page du site : [index.html](index.html)
 
 ## Cours professeur
 
-_Bientôt disponible._
+- [Carte mentale – Organisation de données (A4 paysage, à imprimer ou projeter)](cours-prof/carte-mentale-11-organisation-donnees.pdf) (PDF)
 
 ## Cours élève
 

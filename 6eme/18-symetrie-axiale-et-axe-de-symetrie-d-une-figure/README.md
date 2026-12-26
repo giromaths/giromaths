@@ -13,7 +13,7 @@ Page du site : [index.html](index.html)
 
 ## Cours professeur
 
-_Bientôt disponible._
+- [Carte mentale – Symétrie axiale (A4 paysage, à imprimer ou projeter)](cours-prof/carte-mentale-18-symetrie-axiale.pdf) (PDF)
 
 ## Cours élève
 

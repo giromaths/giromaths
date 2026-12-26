@@ -10,7 +10,7 @@ Page du site : [index.html](index.html)
 
 ## Cours professeur
 
-_Bientôt disponible._
+- [Carte mentale – Sections de solides (A4 paysage, à imprimer ou projeter)](cours-prof/carte-mentale-17-sections-solides.pdf) (PDF)
 
 ## Cours élève
 

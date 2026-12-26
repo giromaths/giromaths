@@ -11,7 +11,7 @@ Page du site : [index.html](index.html)
 
 ## Cours professeur
 
-_Bientôt disponible._
+- [Carte mentale – Addition et soustraction de fractions, proportion (A4 paysage, à imprimer ou projeter)](cours-prof/carte-mentale-17-fractions-proportion.pdf) (PDF)
 
 ## Cours élève
 

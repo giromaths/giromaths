@@ -12,7 +12,7 @@ Page du site : [index.html](index.html)
 
 ## Cours professeur
 
-_Bientôt disponible._
+- [Carte mentale – Inéquations (A4 paysage, à imprimer ou projeter)](cours-prof/carte-mentale-18-inequations.pdf) (PDF)
 
 ## Cours élève
 

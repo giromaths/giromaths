@@ -12,7 +12,7 @@ Page du site : [index.html](index.html)
 
 ## Cours professeur
 
-_Bientôt disponible._
+- [Carte mentale – Fractions (A4 paysage, à imprimer ou projeter)](cours-prof/carte-mentale-14-fractions.pdf) (PDF)
 
 ## Cours élève
 

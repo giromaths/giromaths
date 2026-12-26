@@ -11,7 +11,7 @@ Page du site : [index.html](index.html)
 
 ## Cours professeur
 
-_Bientôt disponible._
+- [Carte mentale – Solides et volumes (A4 paysage, à imprimer ou projeter)](cours-prof/carte-mentale-20-solides-volumes.pdf) (PDF)
 
 ## Cours élève
 
