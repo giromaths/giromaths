@@ -6,3 +6,4 @@
 - [Quiz de cours : arithmétique (10 questions tirées au hasard, explications)](quiz-arithmetique.html) (Quiz)
 - [Animation : deux bus partent de la gare à 8 h, chacun avec une durée de tour différente ; ils se retrouvent ensemble à la gare après PPCM minutes (plus petit multiple commun)](ppcm-bus.html) (Interactif)
 - [Animation : faire des lots identiques sans reste (roses/muguets, framboises/fraises…) ; le plus grand nombre de lots est le PGCD](pgcd-lots.html) (Interactif)
+- [Arithmétique 3ème](https://view.genially.com/68e6d4a8a859b4c660791272) (Genially)
