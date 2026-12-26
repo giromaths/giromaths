@@ -12,7 +12,6 @@ Page du site : [index.html](index.html)
 ## Cours professeur
 
 - [Cours complet – Droites parallèles et perpendiculaires (3 propriétés, code couleur on sait / on déduit, 5 méthodes), médiatrice d'un segment (définition, constructions, équidistance), modèles de rédaction « On sait que / Or / Donc »](cours-prof/cours-mediatrice-prof.pdf) (PDF)
-- [Carte mentale – Médiatrice (A4 paysage, à imprimer ou projeter)](cours-prof/carte-mentale-08-mediatrice.pdf) (PDF)
 
 ## Cours élève
 

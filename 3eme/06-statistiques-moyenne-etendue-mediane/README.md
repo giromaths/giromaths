@@ -16,7 +16,6 @@ Page du site : [index.html](index.html)
 ## Cours professeur
 
 - [Cours complet – Statistiques : effectifs, fréquences, moyenne, étendue, médiane, interpréter](cours-prof/cours-statistiques-prof.pdf) (PDF)
-- [Carte mentale – Statistiques (A4 paysage, à imprimer ou projeter)](cours-prof/carte-mentale-06-statistiques.pdf) (PDF)
 
 ## Cours élève
 
