@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simulateur : fréquence et probabilité</title>
+<style>
+:root{--acc:#c026d3;--soft:#fbe6fd;--bg:#fdf7fe;--card:#fff;--ink:#2a1530;--line:#ecd5f0;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--acc:#e879f9;--soft:#3a1740;--bg:#170e1a;--card:#221626;--ink:#f6eaf8;--line:#43294a;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+.w{max-width:860px;margin:0 auto;padding:12px 16px 40px}h1{font-size:1.4rem;margin:.4em 0;color:var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
+select,button{font:inherit;border:1.5px solid var(--acc);border-radius:8px;padding:6px 12px;background:var(--card);color:var(--ink);cursor:pointer}
+button.p{background:var(--acc);color:#fff}button:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{border:1px solid var(--line);padding:4px 8px;text-align:center}th{background:var(--soft)}
+tr.sel td{background:var(--soft);font-weight:700}tbody tr{cursor:pointer}
+canvas{width:100%;height:240px;display:block}small{opacity:.8}
+</style></head><body><div class="w">
+<h1>Simulateur : la fréquence se rapproche de la probabilité</h1>
+<div class="card"><div class="bar"><label>Expérience :
+<select id="exp"><option value="coin">Une pièce</option><option value="die">Un dé à 6 faces</option><option value="d20">Un dé à 20 faces</option><option value="two">Deux pièces (couples)</option><option value="sum">Deux dés (somme)</option></select></label>
+<button class="p" data-n="1">+1</button><button class="p" data-n="10">+10</button><button class="p" data-n="100">+100</button><button class="p" data-n="1000">+1000</button><button id="rst">Remise à zéro</button></div>
+<p><b id="n">0 lancer</b> — clique sur une ligne du tableau pour suivre l’évolution de sa fréquence.</p>
+<canvas id="cv" width="800" height="240" role="img" aria-label="Courbe de la fréquence de l’issue choisie en fonction du nombre de lancers"></canvas>
+<small>Trait pointillé : probabilité théorique.</small></div>
+<div class="card"><table><thead><tr><th>Issue</th><th>Effectif</th><th>Fréquence</th><th>Probabilité</th></tr></thead><tbody id="tb"></tbody></table></div>
+<p><small>Plus le nombre de lancers est grand, plus les fréquences se rapprochent des probabilités ; avec peu de lancers, elles fluctuent beaucoup.</small></p>
+</div>
+<script>
+const EXP={coin:{o:["Pile","Face"],f:()=>[Math.random()<.5?0:1],p:[1/2,1/2],t:["1/2","1/2"]},
+die:{o:[1,2,3,4,5,6],f:()=>[Math.floor(Math.random()*6)],p:Array(6).fill(1/6),t:Array(6).fill("1/6")},
+d20:{o:Array.from({length:20},(_,i)=>i+1),f:()=>[Math.floor(Math.random()*20)],p:Array(20).fill(1/20),t:Array(20).fill("1/20")},
+two:{o:["(P ; P)","(P ; F)","(F ; P)","(F ; F)"],f:()=>[Math.floor(Math.random()*4)],p:Array(4).fill(1/4),t:Array(4).fill("1/4")}};
+const cnt=[];for(let s=2;s<=12;s++)cnt.push(6-Math.abs(s-7));
+EXP.sum={o:Array.from({length:11},(_,i)=>"somme "+(i+2)),f:()=>[Math.floor(Math.random()*6)+Math.floor(Math.random()*6)],p:cnt.map(c=>c/36),t:cnt.map(c=>c+"/36")};
+let E,counts,n,sel,hist;
+const $=id=>document.getElementById(id);
+function reset(){E=EXP[$("exp").value];counts=E.o.map(()=>0);n=0;sel=0;hist=[];draw()}
+function add(k){for(let i=0;i<k;i++){counts[E.f()[0]]++;n++;if(n<=2000||n%10==0)hist.push([n,counts.map(c=>c/n)])}draw()}
+function draw(){$("n").textContent=n+" lancer"+(n>1?"s":"");
+ $("tb").innerHTML=E.o.map((o,i)=>`<tr class="${i==sel?"sel":""}" data-i="${i}"><td>${o}</td><td>${counts[i]}</td><td>${n?(counts[i]/n).toFixed(3).replace(".",","):"–"}</td><td>${E.t[i]} ≈ ${E.p[i].toFixed(3).replace(".",",")}</td></tr>`).join("");
+ const c=$("cv"),g=c.getContext("2d"),W=c.width,H=c.height,css=getComputedStyle(document.body),acc=getComputedStyle(document.documentElement).getPropertyValue("--acc");
+ g.clearRect(0,0,W,H);g.fillStyle=css.color;g.font="14px system-ui";const m=34,pmax=Math.min(1,Math.max(E.p[sel]*2,E.p[sel]+.15));
+ const Y=v=>H-m-(H-2*m)*v/pmax;g.strokeStyle=css.color;g.globalAlpha=.4;g.beginPath();g.moveTo(m,10);g.lineTo(m,H-m);g.lineTo(W-10,H-m);g.stroke();g.globalAlpha=1;
+ g.fillText("0",12,H-m+4);g.fillText(pmax.toFixed(2).replace(".",","),0,16);g.fillText("lancers →",W-80,H-8);
+ g.setLineDash([6,5]);g.strokeStyle="#16a34a";g.beginPath();g.moveTo(m,Y(E.p[sel]));g.lineTo(W-10,Y(E.p[sel]));g.stroke();g.setLineDash([]);
+ if(hist.length){g.strokeStyle=acc;g.lineWidth=2;g.beginPath();const last=hist[hist.length-1][0];hist.forEach(([k,f],j)=>{const x=m+(W-m-10)*k/last,y=Y(Math.min(pmax,f[sel]));j?g.lineTo(x,y):g.moveTo(x,y)});g.stroke();g.lineWidth=1}}
+document.querySelectorAll("button[data-n]").forEach(b=>b.onclick=()=>add(+b.dataset.n));
+$("rst").onclick=reset;$("exp").onchange=reset;
+$("tb").onclick=e=>{const r=e.target.closest("tr");if(r){sel=+r.dataset.i;draw()}};
+reset();
+</script></body></html>

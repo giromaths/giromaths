@@ -2,4 +2,5 @@
 
 [← Retour à la séquence](../README.md)
 
-_Bientôt disponible._
+- [Quiz de cours : probabilités (10 questions tirées au hasard, explications)](quiz-cours.html) (Quiz)
+- [Simulateur : la fréquence se rapproche de la probabilité](simulateur-probabilites.html) (Interactif)
