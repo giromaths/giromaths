@@ -110,5 +110,17 @@ module.exports={
 ["Que peut-on dire si (x + 2)(x − 7) = 0 ?","x = −2 ou x = 7",["x = 2 ou x = −7","x = 2 ou x = 7","x = −5"],"x + 2 = 0 donne x = −2 ; x − 7 = 0 donne x = 7."],
 ["Quelles sont les solutions de x² − 49 = 0 ?","−7 et 7",["7 seulement","49 et −49","aucune solution"],"x² − 49 = (x − 7)(x + 7) = 0 donc x = 7 ou x = −7."],
 ["Combien de solutions l’équation x² + 4 = 0 a-t-elle ?","aucune",["deux : 2 et −2","une : 2","deux : 4 et −4"],"Un carré est toujours positif ou nul : x² + 4 est toujours supérieur ou égal à 4, il ne vaut jamais 0."]
+],
+"14-probabilites-experiences-a-une-ou-deux-epreuves":[
+["Avec une pièce équilibrée, quelle est la probabilité d’obtenir pile ?", "{1/2}", ["{1/3}", "1", "0,2"], "Deux issues équiprobables : pile et face, donc p(pile) = {1/2}."],
+["On tire une carte dans un jeu de 32 cartes. Probabilité d’obtenir un cœur ?", "{1/4}", ["{1/8}", "{1/32}", "{1/2}"], "8 cœurs sur 32 cartes : {8/32} = {1/4}."],
+["Quelle est la probabilité d’un événement impossible ?", "0", ["1", "−1", "0,5"], "Un événement impossible ne se produit jamais : sa probabilité est 0."],
+["Un sac contient 5 billes bleues et 3 rouges. Probabilité de tirer une bille rouge ?", "{3/8}", ["{3/5}", "{5/8}", "{1/3}"], "3 billes rouges sur 8 billes : {3/8}."],
+["La somme des probabilités de toutes les issues d’une expérience aléatoire est égale à…", "1", ["0", "100", "le nombre d’issues"], "Une des issues se réalise forcément : la somme vaut 1."],
+["On lance deux fois une pièce. Combien y a-t-il d’issues ?", "4", ["2", "3", "6"], "(P ; P), (P ; F), (F ; P) et (F ; F) : 4 issues."],
+["On lance deux fois une pièce équilibrée. Probabilité d’obtenir exactement un Pile ?", "{1/2}", ["{1/4}", "{1/3}", "{3/4}"], "(P ; F) et (F ; P) : {1/4} + {1/4} = {1/2}."],
+["On lance deux dés cubiques. Combien y a-t-il d’issues équiprobables ?", "36", ["12", "6", "21"], "6 × 6 = 36."],
+["On lance deux dés cubiques et on fait la somme. Probabilité d’obtenir 7 ?", "{1/6}", ["{1/12}", "{7/36}", "{1/36}"], "Pour la somme 7 : (1 ; 6), (2 ; 5), (3 ; 4), (4 ; 3), (5 ; 2), (6 ; 1), soit {6/36} = {1/6}."],
+["Une urne contient 3 boules rouges et 7 bleues. On tire 2 boules sans remise. Probabilité de deux rouges ?", "{1/15}", ["{9/100}", "{3/10}", "{6/100}"], "{3/10} × {2/9} = {6/90} = {1/15} : après une rouge, il reste 2 rouges sur 9 boules."]
 ]
 };

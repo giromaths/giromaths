@@ -120,5 +120,17 @@ module.exports=[
 ["Un produit de facteurs est nul si, et seulement si…","l’un au moins de ses facteurs est nul",["tous ses facteurs sont nuls","l’un de ses facteurs est égal à 1","la somme de ses facteurs est nulle"],"C’est la propriété du produit nul : A × B = 0 équivaut à A = 0 ou B = 0."],
 ["Quelles sont les solutions de (x − 3)(2x + 5) = 0 ?","3 et {−5/2}",["−3 et {5/2}","3 et {5/2}","{−5/2} seulement"],"x − 3 = 0 donne x = 3 ; 2x + 5 = 0 donne 2x = −5, donc x = {−5/2}."],
 ["Combien de solutions l’équation x² = 5x a-t-elle ?","2 : 0 et 5",["1 : 5","1 : 0","aucune"],"x² − 5x = 0, soit x(x − 5) = 0, donc x = 0 ou x = 5. Diviser par x ferait perdre la solution 0."]
+]},
+{dir:"14-probabilites-experiences-a-une-ou-deux-epreuves",titre:"Probabilités",q:[
+["Quelle condition ne fait PAS partie de la définition d’une expérience aléatoire ?", "le résultat doit être toujours le même", ["on connaît tous les résultats possibles", "le résultat n’est pas prévisible", "elle peut être répétée"], "Une expérience aléatoire a des résultats possibles connus mais un résultat imprévisible : si le résultat était toujours le même, elle ne serait pas aléatoire."],
+["On lance un dé cubique. Combien l’univers Ω a-t-il d’issues ?", "6", ["1", "3", "12"], "Ω = {1 ; 2 ; 3 ; 4 ; 5 ; 6} : 6 issues."],
+["Quelle est la probabilité d’un événement certain ?", "1", ["0", "0,5", "100"], "Un événement certain se produit toujours : sa probabilité est égale à 1."],
+["Un nombre peut-il être la probabilité d’un événement ?", "oui : {3/8}", ["oui : 1,2", "oui : −0,5", "oui : {7/4}"], "Une probabilité est comprise entre 0 et 1 : {3/8} convient ; 1,2, −0,5 et {7/4} sortent de [0 ; 1]."],
+["On lance un dé équilibré. Quelle est la probabilité d’obtenir un multiple de 3 ?", "{1/3}", ["{1/6}", "{1/2}", "{3/6}"], "Les multiples de 3 sur le dé sont 3 et 6 : 2 issues favorables sur 6, donc {2/6} = {1/3}."],
+["Une roue équilibrée a 8 secteurs : 4 T, 3 M et 1 A. Quelle est la probabilité d’obtenir une consonne (T ou M) ?", "{7/8}", ["{1/8}", "{4/8}", "{3/8}"], "p(T) + p(M) = {4/8} + {3/8} = {7/8}."],
+["Si p(A) = {3/12}, que vaut la probabilité de l’événement contraire de A ?", "{3/4}", ["{1/4}", "{9/4}", "{3/12}"], "p(non A) = 1 − {3/12} = {9/12} = {3/4}."],
+["Dans un jeu de 32 cartes, « obtenir un roi » et « obtenir un as » sont…", "incompatibles", ["contraires", "égaux", "compatibles"], "Une carte ne peut pas être à la fois un roi et un as : ils sont incompatibles (mais pas contraires)."],
+["Dans un arbre, que fait-on pour obtenir la probabilité d’une issue ?", "on multiplie les probabilités le long du chemin", ["on additionne les probabilités le long du chemin", "on prend la plus grande probabilité du chemin", "on prend la dernière branche seulement"], "La probabilité d’une issue est le produit des probabilités rencontrées le long du chemin."],
+["Une urne contient 3 boules rouges et 7 bleues. On tire 2 boules en remettant la première. Probabilité de deux boules rouges ?", "{9/100}", ["{3/10}", "{6/90}", "{6/100}"], "{3/10} × {3/10} = {9/100}. Sans remise, on aurait {3/10} × {2/9} = {1/15}."]
 ]}
 ];
