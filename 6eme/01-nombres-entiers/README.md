@@ -12,6 +12,7 @@ Page du site : [index.html](index.html)
 ## Cours professeur
 
 - [Cours complet – Nombres entiers](cours-prof/cours-nombres-entiers-prof.pdf) (PDF)
+- [Carte mentale – Nombres entiers (A4 paysage, à imprimer ou projeter)](cours-prof/carte-mentale-01-nombres-entiers.pdf) (PDF)
 
 ## Cours élève
 

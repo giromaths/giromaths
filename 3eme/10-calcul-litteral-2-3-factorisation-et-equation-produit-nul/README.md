@@ -15,6 +15,7 @@ Page du site : [index.html](index.html)
 
 - [Cours professeur – Factorisation et équations produit nul](cours-prof/cours-factorisation-produit-nul-prof.pdf) (PDF)
 - [Activité : découvrir le produit nul (corrigé)](cours-prof/activite-produit-nul-prof.pdf) (PDF)
+- [Carte mentale – Factorisation et produit nul (A4 paysage, à imprimer ou projeter)](cours-prof/carte-mentale-10-factorisation.pdf) (PDF)
 
 ## Cours élève
 

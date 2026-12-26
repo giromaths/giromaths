@@ -15,6 +15,9 @@ Page du site : [index.html](index.html)
 - [Fiche de cours (1 page) – Les nombres relatifs](cours-prof/fiche-cours-relatifs.pdf) (PDF)
 - [Fiche de cours (1 page) – Les fractions](cours-prof/fiche-cours-fractions.pdf) (PDF)
 - [Fiche de cours (1 page) – Le théorème de Pythagore et les modèles de rédaction](cours-prof/fiche-cours-pythagore.pdf) (PDF)
+- [Carte mentale – Relatifs (A4 paysage, à imprimer ou projeter)](cours-prof/carte-mentale-01-relatifs.pdf) (PDF)
+- [Carte mentale – Fractions (A4 paysage, à imprimer ou projeter)](cours-prof/carte-mentale-01-fractions.pdf) (PDF)
+- [Carte mentale – Pythagore (A4 paysage, à imprimer ou projeter)](cours-prof/carte-mentale-01-pythagore.pdf) (PDF)
 
 ## Cours élève
 
