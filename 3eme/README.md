@@ -17,7 +17,7 @@ Page du site : [3eme.html](../3eme.html)
 | 11 | [Arithmétique · Diviseurs et multiples](11-arithmetique-diviseurs-et-multiples/README.md) | Nombres et calculs | 8 ressources |
 | 12 | [Trigonométrie 2/2 · Propriétés et problèmes](12-trigonometrie-2-2-proprietes-et-problemes/README.md) | Espace et géométrie | 1 ressource |
 | 13 | [Fonctions 3/3 · Fonctions affines](13-fonctions-3-3-fonctions-affines/README.md) | Fonctions | en préparation |
-| 14 | [Probabilités · Expériences à une ou deux épreuves](14-probabilites-experiences-a-une-ou-deux-epreuves/README.md) | Données et probabilités | 23 ressources |
+| 14 | [Probabilités · Expériences à une ou deux épreuves](14-probabilites-experiences-a-une-ou-deux-epreuves/README.md) | Données et probabilités | 24 ressources |
 | 15 | [Transformations · Homothéties](15-transformations-homotheties/README.md) | Espace et géométrie | en préparation |
 | 16 | [Triangles égaux · Triangles égaux et semblables](16-triangles-egaux-triangles-egaux-et-semblables/README.md) | Espace et géométrie | en préparation |
 | 17 | [Modéliser une situation spatiale · Sections de solides](17-modeliser-une-situation-spatiale-sections-de-solides/README.md) | Espace et géométrie | en préparation |

@@ -42,6 +42,7 @@ Page du site : [index.html](index.html)
 
 ## Outils interactifs
 
+- [Exercices interactifs auto-corrigés (vocabulaire, probabilités, contraire, arbres, tableaux, problèmes)](outils-interactifs/probabilites-exercices.html) (Interactif)
 - [Simulateur : la fréquence se rapproche de la probabilité en diagramme en bâtons (pièce, dés, deux épreuves)](outils-interactifs/simulateur-probabilites.html) (Interactif)
 - [Quiz de cours : probabilités (10 questions tirées au hasard, explications)](outils-interactifs/quiz-cours.html) (Quiz)
 
