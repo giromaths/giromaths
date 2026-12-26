@@ -42,7 +42,7 @@ Page du site : [index.html](index.html)
 
 ## Outils interactifs
 
-- [Simulateur : la fréquence se rapproche de la probabilité (pièce, dés, deux épreuves)](outils-interactifs/simulateur-probabilites.html) (Interactif)
+- [Simulateur : la fréquence se rapproche de la probabilité en diagramme en bâtons (pièce, dés, deux épreuves)](outils-interactifs/simulateur-probabilites.html) (Interactif)
 - [Exercices corrigés de probabilités 3e (Pass-Education)](https://www.pass-education.fr/probabilites-3eme-exercices-corriges-mathematiques-college-soutien-scolaire/) (Lien)
 - [Quiz brevet : probabilités (L'Étudiant)](https://www.letudiant.fr/quiz/brevet/mathematiques/brevet-mathematiques-probabilites-0001.html) (Quiz)
 - [Quiz de cours : probabilités (10 questions tirées au hasard, explications)](outils-interactifs/quiz-cours.html) (Quiz)
