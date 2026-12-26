@@ -26,6 +26,6 @@ _Bientôt disponible._
 
 ## Outils interactifs
 
-_Bientôt disponible._
+- [Division décimale](https://view.genial.ly/605ee5126bd9330d1ecc37d3) (Genially, Juliette Hernando)
 
 [← Toutes les séquences de 6ème](../README.md)

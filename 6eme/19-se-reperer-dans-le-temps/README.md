@@ -27,6 +27,6 @@ _Bientôt disponible._
 
 ## Outils interactifs
 
-_Bientôt disponible._
+- [Durées](https://view.genial.ly/603a30c0170b3a0d305f9d55) (Genially, Juliette Hernando)
 
 [← Toutes les séquences de 6ème](../README.md)

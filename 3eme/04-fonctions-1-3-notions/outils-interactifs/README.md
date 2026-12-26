@@ -6,3 +6,4 @@
 - [Notion de fonction : 35 exercices interactifs](notion-de-fonction-exercices.html) (Exercices)
 - [Révisions fonctions : 13 exercices interactifs](revisions-fonctions.html) (Révisions)
 - [Lire sur une courbe : images et antécédents](lire-sur-une-courbe.html) (Interactif)
+- [Découvrir les fonctions](https://view.genial.ly/652a39cb860e120011f3ecb5) (Genially, Juliette Hernando)
