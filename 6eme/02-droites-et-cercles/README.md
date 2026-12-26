@@ -35,5 +35,10 @@ _Bientôt disponible._
 - [Programmes de construction avec des cercles (compas, points d'intersection)](outils-interactifs/programmes-de-construction.html?theme=cercles) (Interactif)
 - [Genially – Droites, demi-droites, segments](https://view.genially.com/5f4ba947033a890d1cc221c9) (Genially)
 - [Genially – Le cercle](https://view.genially.com/6114050a8140450dac525d91) (Genially)
+- [Éléments de géométrie](https://view.genial.ly/5f4ba947033a890d1cc221c9) (Genially, Juliette Hernando)
+- [Cercles et disques, longueur](https://view.genial.ly/6114050a8140450dac525d91) (Genially, Juliette Hernando)
+- [Cercle et distance](https://view.genial.ly/5f6f4270be23070d182df8ba) (Genially, Juliette Hernando)
+- [Distance d'un point à une droite](https://view.genial.ly/61279c8b76fb4b0e1a66f916) (Genially, Juliette Hernando)
+- [Propriété des parallèles et perpendiculaires](https://view.genial.ly/605443027296780d847170cf) (Genially, Juliette Hernando)
 
 [← Toutes les séquences de 6ème](../README.md)

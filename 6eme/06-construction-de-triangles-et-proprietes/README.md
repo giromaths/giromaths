@@ -42,5 +42,8 @@ Page du site : [index.html](index.html)
 - [Les triangles particuliers : explorer, reconnaître, calculer un angle](outils-interactifs/triangles-particuliers.html) (Interactif)
 - [La carte au trésor des triangles](outils-interactifs/carte-au-tresor-triangles.html) (Jeu)
 - [« La carte au trésor » d'Yvan Monka (maths-et-tiques.fr) – version interactive](outils-interactifs/carte-au-tresor-yvan-monka.html) (Jeu)
+- [Triangles](https://view.genial.ly/606856adccc9790cde5a0d7b) (Genially, Juliette Hernando)
+- [Construction de triangles](https://view.genial.ly/5fb3ecf3f8a0ef13943d4a4c) (Genially, Juliette Hernando)
+- [Reproduction de figures](https://view.genial.ly/5ff499f83351a80d8b698c61) (Genially, Juliette Hernando)
 
 [← Toutes les séquences de 6ème](../README.md)

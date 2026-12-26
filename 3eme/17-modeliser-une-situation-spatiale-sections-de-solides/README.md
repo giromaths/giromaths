@@ -26,6 +26,7 @@ _Bientôt disponible._
 
 ## Outils interactifs
 
-_Bientôt disponible._
+- [Sections de solides par des plans](https://view.genial.ly/654226074dc44100115aeb9d) (Genially, Juliette Hernando)
+- [Repérage sur une sphère et coordonnées géographiques](https://view.genial.ly/67a6256970de985ecbf917a6) (Genially, Juliette Hernando)
 
 [← Toutes les séquences de 3ème](../README.md)

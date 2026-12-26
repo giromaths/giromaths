@@ -40,4 +40,6 @@ Page du site : [index.html](index.html)
 - [Révisions fonctions : 13 exercices interactifs](outils-interactifs/revisions-fonctions.html) (Révisions)
 - [Lire sur une courbe : images et antécédents](outils-interactifs/lire-sur-une-courbe.html) (Interactif)
 
+- [Découvrir les fonctions](https://view.genial.ly/652a39cb860e120011f3ecb5) (Genially, Juliette Hernando)
+
 [← Toutes les séquences de 3ème](../README.md)

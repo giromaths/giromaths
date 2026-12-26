@@ -5,3 +5,4 @@
 - [Fonctions linéaires : exercices interactifs (linéaire ou non, images, antécédents, déterminer une fonction à partir d'un couple ou d'un graphique, construire la droite) avec correction rédigée](fonctions-lineaires-exercices.html) (Interactif)
 - [Augmentations et réductions : coefficient multiplicateur, montant final, montant initial, pourcentage d'évolution (1 + t/100 et 1 − t/100)](augmentations-reductions-prix.html) (Interactif)
 - [Quiz de cours : fonctions linéaires et pourcentages (10 questions tirées au hasard parmi 60, explications)](quiz-fonctions-lineaires.html) (Quiz)
+- [Fonctions linéaires](https://view.genial.ly/65c0bef06238790014830bc1) (Genially, Juliette Hernando)

@@ -36,4 +36,6 @@ _Bientôt disponible._
 - [Augmentations et réductions : coefficient multiplicateur, montant final, montant initial, pourcentage d'évolution (1 + t/100 et 1 − t/100)](outils-interactifs/augmentations-reductions-prix.html) (Interactif)
 - [Quiz de cours : fonctions linéaires et pourcentages (10 questions tirées au hasard, explications)](outils-interactifs/quiz-fonctions-lineaires.html) (Quiz)
 
+- [Fonctions linéaires](https://view.genial.ly/65c0bef06238790014830bc1) (Genially, Juliette Hernando)
+
 [← Toutes les séquences de 3ème](../README.md)
