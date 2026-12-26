@@ -18,7 +18,7 @@ canvas{width:100%;height:280px;display:block}small{opacity:.8}
 <div class="card"><div class="bar"><label>Expérience :
 <select id="exp"><option value="coin">Une pièce</option><option value="die">Un dé à 6 faces</option><option value="d20">Un dé à 20 faces</option><option value="two">Deux pièces (couples)</option><option value="sum">Deux dés (somme)</option></select></label>
 <button class="p" data-n="1">+1</button><button class="p" data-n="10">+10</button><button class="p" data-n="100">+100</button><button class="p" data-n="1000">+1000</button><button id="rst">Remise à zéro</button></div>
-<p><b id="n">0 lancer</b> — chaque bâton est la fréquence d’une issue.</p>
+<p><b id="n">0 lancer</b> — pour chaque issue, un bâton vert (probabilité) et un bâton coloré (fréquence).</p>
 <canvas id="cv" width="800" height="280" role="img" aria-label="Diagramme en bâtons des fréquences de chaque issue"></canvas></div>
 <div class="card"><table><thead><tr><th>Issue</th><th>Effectif</th><th>Fréquence</th><th>Probabilité</th></tr></thead><tbody id="tb"></tbody></table></div>
 <p><small>Plus le nombre de lancers est grand, plus les fréquences se rapprochent des probabilités ; avec peu de lancers, elles fluctuent beaucoup.</small></p>
@@ -42,10 +42,12 @@ function draw(){$("n").textContent=n+" lancer"+(n>1?"s":"");
  g.globalAlpha=.25;for(let v=0;v<=pmax+1e-9;v+=pmax>.5?.2:.1){g.beginPath();g.moveTo(m,Y(v));g.lineTo(W-6,Y(v));g.strokeStyle=css.color;g.stroke()}g.globalAlpha=1;
  g.textAlign="right";for(let v=0;v<=pmax+1e-9;v+=pmax>.5?.2:.1)g.fillText(v.toFixed(1).replace(".",","),m-4,Y(v)+4);
  const bw=(W-m-6)/k;g.textAlign="center";
- E.o.forEach((o,i)=>{const x=m+bw*i+bw*.2,w=bw*.6;g.fillStyle=i==sel?acc:acc;g.globalAlpha=i==sel?1:.65;g.fillRect(x,Y(fr[i]),w,H-m-Y(fr[i]));g.globalAlpha=1;
-  g.strokeStyle="#16a34a";g.lineWidth=2.5;g.beginPath();g.moveTo(x-bw*.1,Y(E.p[i]));g.lineTo(x+w+bw*.1,Y(E.p[i]));g.stroke();g.lineWidth=1;
-  g.fillStyle=css.color;if(k<=11||i%2==0)g.fillText(String(o).replace("somme ",""),x+w/2,H-m+14)});
- g.textAlign="left";g.fillText("Hauteur des bâtons : fréquences ; trait vert : probabilités théoriques",m,H-2)}
+ E.o.forEach((o,i)=>{const x=m+bw*i+bw*.08,w=bw*.42;
+  g.fillStyle="#16a34a";g.globalAlpha=.8;g.fillRect(x,Y(E.p[i]),w,H-m-Y(E.p[i]));
+  g.fillStyle=acc;g.globalAlpha=i==sel?1:.75;g.fillRect(x+w+1,Y(fr[i]),w,H-m-Y(fr[i]));g.globalAlpha=1;
+  g.fillStyle=css.color;g.font=(k>6?"10":"12")+"px system-ui";if(k<=6)g.fillText(E.t[i],x+w,Y(Math.max(E.p[i],fr[i]))-4);g.font="13px system-ui";
+  g.fillText(String(o).replace("somme ",""),x+w,H-m+14)});
+ g.textAlign="left";g.fillText("Bâtons verts : probabilités de chaque issue ; bâtons colorés : fréquences observées",m,H-2)}
 document.querySelectorAll("button[data-n]").forEach(b=>b.onclick=()=>add(+b.dataset.n));
 $("rst").onclick=reset;$("exp").onchange=reset;
 $("tb").onclick=e=>{const r=e.target.closest("tr");if(r){sel=+r.dataset.i;draw()}};

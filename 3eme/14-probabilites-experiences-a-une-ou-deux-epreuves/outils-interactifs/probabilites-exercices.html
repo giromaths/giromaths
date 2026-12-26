@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Probabilités : exercices interactifs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--acc:#c026d3;--acc2:#86198f;--soft:#fbe6fd;--bg:#fdf7fe;--card:#fff;--ink:#2a1530;--muted:#6b5873;--line:#ecd5f0;
+  --ok:#15803d;--oksoft:#dcfce7;--ko:#b91c1c;--kosoft:#fee2e2;--warn:#b45309;--warnsoft:#fef3c7;--connu:#2563eb;--cherche:#dc2626;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--acc:#e879f9;--acc2:#f5d0fe;--soft:#3a1740;--bg:#170e1a;--card:#221626;--ink:#f6eaf8;--muted:#bfa9c6;--line:#43294a;
+  --ok:#4ade80;--oksoft:#0f2e1b;--ko:#f87171;--kosoft:#450a0a;--warn:#fbbf24;--warnsoft:#422006;--connu:#60a5fa;--cherche:#f87171;color-scheme:dark}}
+:root[data-theme="dark"]{--acc:#e879f9;--acc2:#f5d0fe;--soft:#3a1740;--bg:#170e1a;--card:#221626;--ink:#f6eaf8;--muted:#bfa9c6;--line:#43294a;
+  --ok:#4ade80;--oksoft:#0f2e1b;--ko:#f87171;--kosoft:#450a0a;--warn:#fbbf24;--warnsoft:#422006;--connu:#60a5fa;--cherche:#f87171;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:20px 16px 60px}
+header.hero{background:linear-gradient(135deg,#c026d3,#701a75);color:#fff;border-radius:18px;padding:20px 22px;position:relative;overflow:hidden}
+header.hero::after{content:"p = 1/6";position:absolute;right:14px;bottom:-10px;font:700 46px/1 "Space Grotesk",sans-serif;opacity:.14;white-space:nowrap}
+.eyebrow{font:600 .8rem "Space Grotesk",sans-serif;letter-spacing:.08em;text-transform:uppercase;opacity:.9}
+h1{font:700 clamp(1.5rem,4.5vw,2.2rem)/1.1 "Space Grotesk",sans-serif;margin:4px 0 6px}
+header.hero p{margin:0;max-width:64ch;opacity:.95;position:relative;z-index:1}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 12px}
+.tab{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 14px;font:600 .9rem Inter,sans-serif;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--acc);border-color:var(--acc);color:#fff}
+.tab .st{color:#f59e0b;font-size:.8em;margin-left:3px}.tab[aria-selected="true"] .st{color:#fde68a}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.card h2{font:700 1.05rem "Space Grotesk",sans-serif;color:var(--acc2);margin:0 0 8px;display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}
+.score{margin-left:auto;font:700 .95rem "Space Grotesk",sans-serif;color:var(--muted);font-variant-numeric:tabular-nums}
+.niv{color:#f59e0b;font-size:.9rem}
+.consigne{color:var(--muted);font-size:.93rem;margin:0 0 8px}
+.enonce{font-weight:600;font-size:1.08rem;margin:6px 0}
+.ch{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:8px 14px;font:600 1.02rem Inter,sans-serif;cursor:pointer;min-width:64px;text-align:left}
+.ch:hover{border-color:var(--acc)}.ch.bon{background:var(--oksoft);border-color:var(--ok);color:var(--ok)}.ch.faux{background:var(--kosoft);border-color:var(--ko);color:var(--ko)}.ch:disabled{cursor:default}
+.choix{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.choix.col{flex-direction:column;align-items:stretch}
+.saisie{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.saisie label{font-weight:600}
+.saisie input{font:600 1.05rem Inter,sans-serif;width:8.5em;padding:7px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.btn{border:1.5px solid var(--acc);background:var(--card);color:var(--acc);border-radius:8px;padding:7px 14px;font:600 .95rem Inter,sans-serif;cursor:pointer}
+.btn:hover{background:var(--soft)}.btn.primary{background:var(--acc);color:#fff}
+.btn:focus-visible,.tab:focus-visible,.ch:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.msg{border-radius:10px;padding:8px 12px;margin:8px 0;font-weight:600}
+.msg.ok{background:var(--oksoft);color:var(--ok)}.msg.ko{background:var(--kosoft);color:var(--ko)}.msg.warn{background:var(--warnsoft);color:var(--warn)}
+.corr{border:2px solid var(--ok);border-radius:12px;padding:10px 14px;margin-top:8px;background:var(--card)}
+.corr h3{font:700 .85rem "Space Grotesk",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--ok);margin:0 0 4px}
+.corr ol{margin:0;padding-left:0;list-style:none}.corr li{padding:2px 0}
+.corr .note{color:var(--muted);font-style:italic;font-size:.9rem}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.95em;margin:0 3px;line-height:1.25}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 4px}
+.k{color:var(--connu);font-weight:700}.q{color:var(--cherche);font-weight:700}
+.rappel{font-size:.92rem;background:var(--soft);border-radius:10px;padding:8px 12px;margin-top:10px}
+.hide{display:none!important}
+svg.fig{width:100%;max-width:440px;height:auto;display:block;margin:6px auto;touch-action:manipulation}
+svg.fig text{font:600 10px Inter,sans-serif;fill:var(--ink)}
+svg.fig .g{stroke:var(--line);stroke-width:1}svg.fig .ax{stroke:var(--ink);stroke-width:1.6}
+svg.fig .dr{stroke:var(--acc);stroke-width:3;stroke-linecap:round}
+svg.fig .pt{fill:var(--cherche)}svg.fig .pc{fill:var(--connu)}
+svg.fig text.pl{font-size:13px;font-weight:700;fill:var(--cherche)}
+.fsbtn{position:absolute;top:14px;right:14px;z-index:2;background:rgba(255,255,255,.18);color:#fff;border:1.5px solid rgba(255,255,255,.6);border-radius:10px;padding:6px 12px;font:600 14px Inter,system-ui,sans-serif;cursor:pointer}
+html:fullscreen{overflow:auto}html:fullscreen .wrap{max-width:1300px}
+table.tp{border-collapse:collapse;margin:6px 8px;font-variant-numeric:tabular-nums}table.tp td{border:1.5px solid var(--acc);padding:3px 12px;text-align:center;font-weight:600}
+
+:root{--cf:#7c3aed;--cfs:#ede9fe;--ca:#2563eb;--cas:#dbeafe;--cb:#c2410c;--cbs:#ffedd5;--cc:#15803d;--ccs:#dcfce7}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--cf:#c4b5fd;--cfs:#3b2a6b;--ca:#93c5fd;--cas:#1e3a8a;--cb:#fdba74;--cbs:#5a2a0b;--cc:#86efac;--ccs:#0f3a1f}}
+:root[data-theme="dark"]{--cf:#c4b5fd;--cfs:#3b2a6b;--ca:#93c5fd;--cas:#1e3a8a;--cb:#fdba74;--cbs:#5a2a0b;--cc:#86efac;--ccs:#0f3a1f}
+.cf,.ca,.cb,.cc{font-weight:700;border-radius:5px;padding:0 3px;white-space:nowrap}
+.cf{color:var(--cf);background:var(--cfs);box-shadow:inset 0 -2px 0 var(--cf)}
+.ca{color:var(--ca);background:var(--cas);box-shadow:inset 0 -2px 0 var(--ca)}
+.cb{color:var(--cb);background:var(--cbs);box-shadow:inset 0 -2px 0 var(--cb)}
+.cc{color:var(--cc);background:var(--ccs);box-shadow:inset 0 -2px 0 var(--cc)}
+.legende{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:.88rem;margin:6px 0 0;color:var(--muted)}
+.expr{font-size:1.25rem;font-weight:600;margin:8px 0;font-variant-numeric:tabular-nums}
+.corr li.l{padding:3px 0}.corr .sol2{display:grid;grid-template-columns:1fr 1fr;gap:2px 22px;margin:2px 0 2px 14px}
+.prop{font-style:italic;color:var(--muted);border-left:3px solid var(--line);padding-left:8px;margin:3px 0}
+.aide{background:var(--warnsoft);border-radius:10px;padding:8px 12px;margin:8px 0}
+sup{font-size:.7em;line-height:0}
+</style>
+<script src="../../../ressources/outils/scores.js"></script>
+<style id="entete-compact">/* en-tête réduit : plus de place pour les exercices (demande de sg) */
+h1{font-size:clamp(1.1rem,3vw,1.35rem)!important;line-height:1.15!important;margin:0 0 3px!important}
+header p,header .sub,header .intro,header .tag,header .eyebrow,.eyebrow,.kick{font-size:.74rem!important;line-height:1.3!important;margin:0!important}
+header.hero{padding:8px 14px!important;border-radius:12px!important}
+header.hero::after{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <button class="fsbtn" id="fsbtn" type="button" title="Plein écran (touche F)">⛶ Plein écran</button>
+  <div class="eyebrow">3<sup>e</sup> · Probabilités · exercices interactifs</div>
+  <h1>Probabilités : je m'entraîne</h1>
+  <p>Vocabulaire, calcul d'une probabilité, événement contraire, arbres et tableaux à double entrée. Une nouvelle question à chaque fois, avec une correction.</p>
+</header>
+<div class="tabs" role="tablist" id="tabs"></div>
+<section class="card">
+  <h2><span id="titre"></span><span class="niv" id="niv"></span><span class="score" id="score"></span></h2>
+  <p class="consigne" id="consigne"></p>
+  <div class="enonce" id="enonce"></div>
+  <div id="zone"></div>
+  <div id="retour"></div>
+  <div id="aideBox"></div>
+  <div id="correction"></div>
+  <div class="saisie"><button class="btn" id="aide" type="button">💡 Coup de pouce</button><button class="btn" id="voir" type="button" disabled title="Vérifie ta réponse d'abord">Voir la correction</button><button class="btn primary" id="suivante" type="button">Question suivante ▶</button><button class="btn" id="nouvSerie" type="button">Nouvelle série</button></div>
+  <p style="font-size:.85rem;color:var(--muted,#64748b);margin:8px 0 0">Une erreur reste comptée dans « ratés », même si tu corriges ensuite. L'onglet devient vert à partir de 75 % de réussite, rouge sinon. Réponds par une fraction (3/8), un nombre décimal (0,375) ou un pourcentage (37,5 %).</p>
+  <div class="rappel"><b>Rappel :</b> équiprobabilité : p(A) = nombre d'issues favorables ÷ nombre d'issues possibles. 0 ≤ p(A) ≤ 1. Contraire : p(non A) = 1 − p(A). Incompatibles : p(A ou B) = p(A) + p(B). Arbre : on <b>multiplie</b> le long d'un chemin, on <b>additionne</b> les chemins.</div>
+</section>
+</div>
+<script>
+"use strict";
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const $=id=>document.getElementById(id);
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b];}return a;};
+const Q=(n,d=1)=>{const g=gcd(n,d)||1;return {n:n/g,d:d/g};};
+const mulQ=(x,y)=>Q(x.n*y.n,x.d*y.d),addQ=(x,y)=>Q(x.n*y.d+y.n*x.d,x.d*y.d),subQ=(x,y)=>Q(x.n*y.d-y.n*x.d,x.d*y.d),eqQ=(x,y)=>x.n===y.n&&x.d===y.d;
+const fr=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const fq=x=>x.d===1?String(x.n):fr(x.n,x.d);              // fraction réduite
+const fn=(n,d)=>d===1?String(n):fr(n,d);                    // fraction non réduite
+const fqe=(n,d)=>{const q=Q(n,d);return (q.d===d)?fn(n,d):fn(n,d)+" = "+fq(q);}; // n/d puis forme réduite
+// lecture d'une réponse : fraction, décimal ou pourcentage
+function parse(v){v=String(v).trim().replace(/\s+/g,"").replace(/−/g,"-").replace(/,/g,".");if(!v)return null;
+  let pc=false;if(v.endsWith("%")){pc=true;v=v.slice(0,-1);}
+  let r=null;const f=v.match(/^(\d+)\/(\d+)$/);
+  if(f){if(+f[2]===0)return null;r=Q(+f[1],+f[2]);}
+  else if(/^\d+(\.\d+)?$/.test(v)){const p=v.split(".");const dd=p[1]?p[1].length:0;if(dd>6)return null;r=Q(+(p[0]+(p[1]||"")),Math.pow(10,dd));}
+  if(!r)return null;return pc?Q(r.n,r.d*100):r;}
+// ---------------- états ----------------
+let mode=null,q=null,compte=false,SC=null;
+function majScore(){if(SC)SC.paint(mode.id);}
+function marque(ok){if(compte)return;compte=true;SC.mark(mode.id,ok);$("voir").disabled=false;majScore();}
+function msg(cl,t){$("retour").innerHTML=`<div class="msg ${cl}">${t}</div>`;}
+function showCorr(){$("correction").innerHTML=`<div class="corr"><h3>Correction</h3><ol>${q.corr.map(l=>`<li class="l">${l}</li>`).join("")}</ol></div>`;}
+function bravo(t){marque(true);msg("ok",t||"Bravo, c'est exact !");showCorr();}
+function rate(t){marque(false);msg("ko",t||"Ce n'est pas la bonne réponse. Réessaie, ou clique sur « Voir la correction ».");}
+const BTN=`<div class="saisie"><button class="btn primary" id="ver" type="button">Vérifier</button></div>`;
+const champ=(id,label,w)=>`<div class="saisie"><label for="${id}">${label}</label><input id="${id}" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:${w||"9em"}"></div>`;
+function entree(id,fn2){const go=()=>fn2();$("ver").onclick=go;$(id).addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();go();}});$(id).focus();}
+// question à réponse numérique (probabilité)
+function numQ(o){o.zone=champ("rep","Probabilité :")+BTN;
+  o.init=()=>entree("rep",()=>{const p=parse($("rep").value);
+    if(!p){msg("warn","Écris une fraction (3/8), un nombre décimal (0,375) ou un pourcentage (37,5 %).");return;}
+    if(eqQ(p,o.answer)){const m=$("rep").value.replace(/\s/g,"").match(/^(\d+)\/(\d+)$/);const red=!m||gcd(+m[1],+m[2])===1;
+      bravo(red?"Bravo, c'est exact !":"Exact ! Pense à simplifier la fraction : "+fq(o.answer)+".");}
+    else if(p.n>p.d)rate("Une probabilité est toujours comprise entre 0 et 1 : ta réponse est supérieure à 1.");
+    else rate(o.hint||"Ce n'est pas la bonne réponse. Compte bien les issues favorables et le nombre total d'issues.");});
+  return o;}
+// question à choix
+function choixQ(o){o.zone=`<div class="choix ${o.col?"col":""}">${o.choix.map((c,i)=>`<button class="ch" type="button" data-i="${i}">${c}</button>`).join("")}</div>`;
+  o.init=()=>document.querySelectorAll(".ch").forEach(b=>b.onclick=()=>{if(+b.dataset.i===o.bon){b.classList.add("bon");document.querySelectorAll(".ch").forEach(x=>x.disabled=true);bravo("Bien vu !");}else{b.classList.add("faux");b.disabled=true;rate(o.err||"Ce n'est pas ça. Essaie une autre réponse.");}});
+  return o;}
+// ================= générateurs =================
+// --- 1. vocabulaire ---
+const ALEA=[["on lance un dé équilibré et on note la face supérieure",1,"les résultats possibles sont connus (1 à 6) mais le résultat n'est pas prévisible"],
+ ["on lance une pièce de monnaie et on regarde la face supérieure",1,"deux issues possibles, résultat imprévisible"],
+ ["on fait tourner une roue de loterie et on note la couleur désignée",1,"les couleurs possibles sont connues, mais on ne peut pas prévoir laquelle sortira"],
+ ["on tire une carte au hasard dans un jeu de 32 cartes",1,"résultat imprévisible parmi 32 issues connues"],
+ ["on choisit au hasard un élève de la classe pour interroger",1,"résultat imprévisible parmi les élèves de la classe"],
+ ["on tire une boule dans une urne qui contient 4 boules rouges uniquement",0,"toutes les boules sont rouges : le résultat est prévisible (rouge), ce n'est pas une expérience aléatoire"],
+ ["on lance un dé dont les six faces portent le numéro 3 et on note le nombre obtenu",0,"on est certain d'obtenir 3 : le résultat est prévisible"],
+ ["on regarde le jour qui suit un lundi",0,"le résultat est toujours mardi : il est prévisible"],
+ ["on lance deux fois une pièce et on note les deux faces obtenues",1,"résultat imprévisible, il y a 4 issues possibles"]];
+function genAlea(){const [t,a,w]=pick(ALEA);return choixQ({niv:1,consigne:"Cette expérience est-elle aléatoire ?",enonce:`Expérience : ${t}.`,choix:["Oui, c'est une expérience aléatoire","Non, ce n'est pas une expérience aléatoire"],bon:a?0:1,
+  aide:"Une expérience est aléatoire si on connaît tous les résultats possibles mais qu'on ne peut pas prévoir lequel se produira.",corr:[`${a?"Oui":"Non"} : ${w}.`]});}
+const FACES=[1,2,3,4,5,6];
+const EVD=[["obtenir un nombre pair",n=>n%2===0],["obtenir un nombre impair",n=>n%2===1],["obtenir un multiple de 3",n=>n%3===0],["obtenir un nombre supérieur ou égal à 5",n=>n>=5],["obtenir un nombre strictement inférieur à 3",n=>n<3],["obtenir un nombre premier",n=>[2,3,5].includes(n)],["obtenir un diviseur de 6",n=>6%n===0],["obtenir un nombre supérieur à 6",n=>n>6],["obtenir un nombre inférieur à 7",n=>n<7],["obtenir un multiple de 7",n=>n%7===0],["obtenir le nombre 4",n=>n===4],["obtenir un diviseur de 5",n=>5%n===0]];
+function genEvt(){const [t,f]=pick(EVD);const fav=FACES.filter(f);const k=fav.length;const kind=k===0?2:k===6?3:k===1?0:1;
+  const names=["élémentaire","non élémentaire (plusieurs issues)","impossible","certain"];
+  const exp=[`réalisé par une seule issue (${fav.join(" ; ")}) : événement élémentaire`,`réalisé par ${k} issues (${fav.join(" ; ")}) : événement non élémentaire, ni impossible ni certain`,`aucune des issues 1 à 6 ne le réalise : événement impossible, de probabilité 0`,`les 6 issues le réalisent : événement certain, de probabilité 1`];
+  return choixQ({niv:1,consigne:"On lance un dé équilibré à six faces. Quel est cet événement ?",enonce:`« ${t} »`,choix:names.map(s=>s[0].toUpperCase()+s.slice(1)),bon:kind,col:true,
+    aide:"Compte les issues du dé (1, 2, 3, 4, 5, 6) qui réalisent l'événement : aucune → impossible ; une seule → élémentaire ; toutes → certain.",corr:[`« ${t} » est ${exp[kind]}.`]});}
+// --- 2. calculer une probabilité (équiprobabilité) ---
+function genDe(){const [t,f]=pick(EVD.filter(e=>FACES.filter(e[1]).length>0));const fav=FACES.filter(f);
+  return numQ({niv:1,consigne:"On lance un dé équilibré à six faces.",enonce:`Quelle est la probabilité de l'événement « ${t} » ?`,answer:Q(fav.length,6),
+  aide:"Équiprobabilité : p = nombre d'issues favorables ÷ nombre total d'issues (6 ici).",corr:[`Issues favorables : ${fav.join(" ; ")} → ${fav.length} issue${fav.length>1?"s":""} sur 6.`,`p = ${fqe(fav.length,6)}.`]});}
+function genUrne(){const r=R(2,6),b=R(2,6),v=R(0,4),N=r+b+v;
+  const ev=pick([["rouge",r],["bleue",b],["rouge ou bleue",r+b],["qui n'est pas rouge",b+v]]);if(v===0&&ev[0]==="qui n'est pas rouge")ev[1]=b;
+  const nb=ev[1];const compo=`${r} boule${r>1?"s":""} rouge${r>1?"s":""}, ${b} bleue${b>1?"s":""}`+(v?` et ${v} verte${v>1?"s":""}`:"");
+  return numQ({niv:2,consigne:`Une urne contient ${compo}, indiscernables au toucher. On tire une boule au hasard.`,enonce:`Quelle est la probabilité d'obtenir une boule ${ev[0]} ?`,answer:Q(nb,N),
+  aide:"Nombre total de boules = somme de toutes les boules de l'urne.",corr:[`Nombre total de boules : ${r} + ${b}${v?" + "+v:""} = ${N}.`,`Boules favorables : ${nb}.`,`p = ${fqe(nb,N)}.`]});}
+function genRoue(){const n=pick([8,10,12]);const t=Math.round(n/2),m=R(1,Math.floor((n-t)*0.8)),a=n-t-m;
+  const L=["T","M","A"],cnt=[t,m,a];const labs=shuffle(L.map((l,i)=>Array(cnt[i]).fill(l)).flat());
+  const ev=pick([["T",t],["M",m],["A",a],["T ou M",t+m],["différente de A",t+m]]);
+  return numQ({niv:2,consigne:`On fait tourner une roue équilibrée partagée en ${n} secteurs de même aire. Lettres inscrites, dans l'ordre : ${labs.join(" ")}.`,enonce:`Quelle est la probabilité que la flèche désigne la lettre ${ev[0]} ?`,answer:Q(ev[1],n),
+  aide:"Compte le nombre de secteurs portant chaque lettre ; les secteurs sont de même aire, donc il y a équiprobabilité.",corr:[`T : ${t} secteurs ; M : ${m} secteurs ; A : ${a} secteurs ; total : ${n}.`,`Secteurs favorables : ${ev[1]}.`,`p = ${fqe(ev[1],n)}.`]});}
+function genCartes(){const ev=pick([["un as",4,"il y a 4 as"],["un cœur",8,"il y a 8 cœurs"],["une carte rouge",16,"il y a 16 cartes rouges (cœur et carreau)"],["une figure (valet, dame ou roi)",12,"il y a 3 figures par couleur : 3 × 4 = 12"],["un roi de pique",1,"il n'y a qu'un roi de pique"],["un 7 ou un 8",8,"il y a 4 sept et 4 huit"]]);
+  return numQ({niv:1,consigne:"On tire une carte au hasard dans un jeu de 32 cartes (7, 8, 9, 10, valet, dame, roi et as dans chacune des 4 couleurs).",enonce:`Quelle est la probabilité d'obtenir ${ev[0]} ?`,answer:Q(ev[1],32),
+  aide:"Il y a 32 cartes : 8 cartes dans chacune des 4 couleurs.",corr:[`${ev[2][0].toUpperCase()+ev[2].slice(1)} : ${ev[1]} cartes favorables sur 32.`,`p = ${fqe(ev[1],32)}.`]});}
+// --- 3. contraire et incompatibles ---
+function genContraire(){const d=pick([5,6,8,10,12,20]);const n=R(1,d-1);
+  const ph=pick([["on obtient un nombre pair","on obtient un nombre impair"],["on gagne","on perd"],["on tire une boule rouge","on ne tire pas une boule rouge"]]);
+  return numQ({niv:1,consigne:`On sait que p(A) = ${fn(n,d)}.`,enonce:`Quelle est la probabilité de l'événement contraire de A ?`,answer:Q(d-n,d),
+  aide:"p(non A) = 1 − p(A).",corr:[`p(non A) = 1 − p(A) = 1 − ${fn(n,d)} = ${fn(d,d)} − ${fn(n,d)} = ${fqe(d-n,d)}.`]});}
+function genContraireDe(){const [t,f]=pick(EVD.filter(e=>{const k=FACES.filter(e[1]).length;return k>0&&k<6;}));const k=FACES.filter(f).length;
+  const nt=t.replace("obtenir","ne pas obtenir");
+  return numQ({niv:2,consigne:"On lance un dé équilibré à six faces. A : « "+t+" ».",enonce:`Quelle est la probabilité de l'événement contraire « ${nt} » ?`,answer:Q(6-k,6),
+  aide:"Calcule p(A), puis p(non A) = 1 − p(A) — ou compte directement les issues qui ne réalisent pas A.",corr:[`p(A) = ${fqe(k,6)}.`,`p(non A) = 1 − ${fq(Q(k,6))} = ${fqe(6-k,6)}.`]});}
+function genIncomp(){const d=pick([10,12,20,30]);const a=R(1,Math.floor(d/2)-1),b=R(1,d-a-1);
+  return numQ({niv:2,consigne:`A et B sont deux événements incompatibles. p(A) = ${fn(a,d)} et p(B) = ${fn(b,d)}.`,enonce:"Quelle est la probabilité de l'événement « A ou B » ?",answer:Q(a+b,d),
+  aide:"Pour deux événements incompatibles : p(A ou B) = p(A) + p(B).",corr:[`A et B sont incompatibles donc p(A ou B) = p(A) + p(B) = ${fn(a,d)} + ${fn(b,d)} = ${fqe(a+b,d)}.`]});}
+const COMP=[["« obtenir un roi » et « obtenir un as » (jeu de 32 cartes)",0,"une carte ne peut pas être à la fois un roi et un as"],["« obtenir un roi » et « obtenir un trèfle » (jeu de 32 cartes)",1,"le roi de trèfle réalise les deux événements"],["« obtenir un nombre pair » et « obtenir un multiple de 3 » (dé à six faces)",1,"le 6 est pair et multiple de 3"],["« obtenir un nombre pair » et « obtenir un nombre impair » (dé à six faces)",0,"aucun nombre n'est à la fois pair et impair"],["« obtenir un nombre inférieur à 3 » et « obtenir un nombre supérieur à 4 » (dé à six faces)",0,"aucun nombre n'est à la fois inférieur à 3 et supérieur à 4"],["« obtenir un cœur » et « obtenir une carte rouge » (jeu de 32 cartes)",1,"tout cœur est une carte rouge"]];
+function genCompat(){const [t,inc,w]=pick(COMP);return choixQ({niv:1,consigne:"Ces deux événements sont-ils incompatibles ?",enonce:t,choix:["Incompatibles (ils ne peuvent pas se produire en même temps)","Compatibles (une issue peut réaliser les deux)"],bon:inc?1:0,
+  aide:"Cherche une issue qui réalise les deux événements à la fois : s'il y en a une, ils sont compatibles.",corr:[`${inc?"Compatibles":"Incompatibles"} : ${w}.`]});}
+// --- 4. arbre ---
+function treeSVG(r,b,remise){const N=r+b;const p1={R:Q(r,N),B:Q(b,N)};const p2=(c1)=>remise?{R:Q(r,N),B:Q(b,N)}:{R:Q(r-(c1==="R"?1:0),N-1),B:Q(b-(c1==="B"?1:0),N-1)};
+  const dy=26,H=4*dy+10,W=330;let s=`<svg class="fig" viewBox="0 0 ${W} ${H}" width="${W}" role="img" aria-label="arbre de probabilités"><circle cx="10" cy="${H/2}" r="3.5" fill="currentColor"/>`;
+  const lab=x=>x.n===0?"0":x.d===1?"1":x.n+"/"+x.d;let k=0;
+  ["R","B"].forEach((c1,i)=>{const ym=5+dy*(2*i+1);s+=`<line x1="10" y1="${H/2}" x2="105" y2="${ym}" stroke="currentColor"/><text x="48" y="${(H/2+ym)/2+(i?12:-4)}" fill="#b02cc4">${lab(p1[c1])}</text><text x="110" y="${ym+4}" font-weight="700">${c1}</text>`;
+    ["R","B"].forEach((c2,j)=>{const y=5+dy*(2*i+j)+dy/2;s+=`<line x1="124" y1="${ym}" x2="205" y2="${y}" stroke="currentColor"/><text x="150" y="${ym+(y-ym)*.55+(j?12:-4)}" fill="#b02cc4">${lab(p2(c1)[c2])}</text><text x="210" y="${y+4}" font-weight="700">${c2}</text><text x="236" y="${y+4}">(${c1} ; ${c2})</text>`;});});
+  return s+"</svg>";}
+function genArbre(remise,niv){const r=R(2,6),b=R(2,6);const N=r+b;
+  const cas=pick(["RR","BB","RB","BR"]);const c1=cas[0],c2=cas[1];const n1=c1==="R"?r:b;const n2=remise?(c2==="R"?r:b):(c2==="R"?r:b)-(c1===c2?1:0);const N2=remise?N:N-1;
+  const p1=Q(n1,N),p2=Q(n2,N2),ans=mulQ(p1,p2);const nom={R:"rouge",B:"bleue"};
+  const t=`une boule ${nom[c1]} puis une boule ${nom[c2]}`;
+  return numQ({niv,consigne:`Une urne contient ${r} boule${r>1?"s":""} rouge${r>1?"s":""} (R) et ${b} boule${b>1?"s":""} bleue${b>1?"s":""} (B). On tire deux boules l'une après l'autre, ${remise?"en remettant la première boule dans l'urne":"sans remettre la première boule dans l'urne"}.`,
+    enonce:`Quelle est la probabilité de tirer ${t} ?`,answer:ans,hint:"Multiplie les probabilités le long du chemin. Attention au nombre de boules restantes"+(remise?" (la boule est remise : l'urne ne change pas).":" (la première boule n'est pas remise)."),
+    aide:`On multiplie les probabilités des deux branches du chemin (${c1} ; ${c2}).`,
+    corr:[treeSVG(r,b,remise),`1<sup>er</sup> tirage : p(${c1}) = ${fn(n1,N)}.`,`2<sup>e</sup> tirage ${remise?"(l'urne n'a pas changé)":"(il reste "+N2+" boules)"} : probabilité ${fn(n2,N2)}.`,`p(${c1} ; ${c2}) = ${fn(n1,N)} × ${fn(n2,N2)} = ${fqe(n1*n2,N*N2)}.`]});}
+function genArbre2(){const r=R(2,5),b=R(2,5),N=r+b;const pr=Q(r,N),pb=Q(b,N);const ans=addQ(mulQ(pr,pb),mulQ(pb,pr));
+  return numQ({niv:3,consigne:`Une urne contient ${r} boule${r>1?"s":""} rouge${r>1?"s":""} et ${b} boule${b>1?"s":""} bleue${b>1?"s":""}. On tire deux boules l'une après l'autre <b>avec remise</b>.`,enonce:"Quelle est la probabilité d'obtenir une boule rouge et une boule bleue (dans un ordre quelconque) ?",answer:ans,
+   hint:"Il y a deux chemins : (R ; B) et (B ; R). Calcule la probabilité de chacun, puis additionne.",aide:"Deux chemins réalisent l'événement : on calcule chaque produit puis on additionne.",
+   corr:[treeSVG(r,b,true),`p(R ; B) = ${fn(r,N)} × ${fn(b,N)} = ${fn(r*b,N*N)}.`,`p(B ; R) = ${fn(b,N)} × ${fn(r,N)} = ${fn(r*b,N*N)}.`,`Les deux chemins sont incompatibles : p = ${fn(r*b,N*N)} + ${fn(r*b,N*N)} = ${fqe(2*r*b,N*N)}.`]});}
+// --- 5. deux épreuves : tableaux ---
+function tabDes(f){const hd="<tr><th>dé 1 \\ dé 2</th>"+FACES.map(c=>`<th>${c}</th>`).join("")+"</tr>";return `<table class="tp">${hd}${FACES.map(a=>`<tr><th>${a}</th>${FACES.map(b=>`<td>${f(a,b)}</td>`).join("")}</tr>`).join("")}</table>`;}
+function genSomme(){const k=pick([2,3,4,5,6,7,8,9,10,11,12]);const c=FACES.flatMap(a=>FACES.map(b=>a+b)).filter(s=>s===k).length;
+  return numQ({niv:2,consigne:"On lance deux dés cubiques équilibrés et on fait la somme des deux nombres. Voici le tableau des sommes (36 issues équiprobables).",enonce:tabDes((a,b)=>a+b)+`<div style="margin-top:6px">Quelle est la probabilité d'obtenir la somme ${k} ?</div>`,answer:Q(c,36),
+  aide:"Compte combien de cases du tableau contiennent le nombre "+k+", puis divise par 36.",corr:[`La somme ${k} apparaît dans ${c} case${c>1?"s":""} du tableau sur 36.`,`p = ${fqe(c,36)}.`]});}
+function genSomme2(){const T=pick([["une somme supérieure ou égale à 10",s=>s>=10],["une somme paire",s=>s%2===0],["une somme inférieure ou égale à 4",s=>s<=4],["une somme strictement supérieure à 7",s=>s>7],["une somme égale à 7 ou à 11",s=>s===7||s===11]]);
+  const c=FACES.flatMap(a=>FACES.map(b=>a+b)).filter(T[1]).length;
+  return numQ({niv:3,consigne:"On lance deux dés cubiques équilibrés et on fait la somme des deux nombres.",enonce:tabDes((a,b)=>a+b)+`<div style="margin-top:6px">Quelle est la probabilité d'obtenir ${T[0]} ?</div>`,answer:Q(c,36),
+   aide:"Repère toutes les cases du tableau qui vérifient la condition et compte-les.",corr:[`${c} cases du tableau vérifient la condition, sur 36.`,`p = ${fqe(c,36)}.`]});}
+function genDouble(){const T=pick([["un double (deux nombres identiques)",(a,b)=>a===b,"les 6 cases de la diagonale : (1 ; 1), (2 ; 2)…"],["un produit égal à 12",(a,b)=>a*b===12,"(2 ; 6), (3 ; 4), (4 ; 3), (6 ; 2)"],["deux nombres dont le plus grand est 6",(a,b)=>Math.max(a,b)===6,"la ligne et la colonne du 6 (la case (6 ; 6) est comptée une seule fois) : 6 + 6 − 1 = 11"],["un produit impair",(a,b)=>a*b%2===1,"les couples formés de deux nombres impairs : 3 × 3 = 9"]]);
+  const c=FACES.flatMap(a=>FACES.map(b=>[a,b])).filter(x=>T[1](...x)).length;
+  return numQ({niv:3,consigne:"On lance deux dés cubiques équilibrés, un rouge et un bleu : il y a 6 × 6 = 36 issues équiprobables (couples).",enonce:`Quelle est la probabilité d'obtenir ${T[0]} ?`,answer:Q(c,36),
+    aide:"Construis le tableau à double entrée (6 lignes × 6 colonnes) et repère les cases favorables.",corr:[`Issues favorables : ${T[2]} → ${c}.`,`p = ${fqe(c,36)}.`]});}
+function genCombi(){const L=pick([[3,4,"pantalons","hauts"],[4,2,"robes","chapeaux"],[5,3,"entrées","desserts"],[3,3,"pulls","bonnets"]]);const [a,b,x,y]=L;const same=Math.min(a,b);
+  const ans=Q(1,a*b);return numQ({niv:2,consigne:`Un élève a ${a} ${x} et ${b} ${y}. Il choisit au hasard un ${x.slice(0,-1)} et un ${y.slice(0,-1)}. On construit le tableau à double entrée des tenues.`,enonce:`Quelle est la probabilité qu'il choisisse une tenue précise donnée à l'avance (par exemple le premier ${x.slice(0,-1)} avec le dernier ${y.slice(0,-1)}) ?`,answer:ans,
+    hint:"Nombre d'issues = nombre de lignes × nombre de colonnes du tableau.",aide:`Le tableau a ${a} lignes et ${b} colonnes : ${a} × ${b} issues équiprobables.`,corr:[`Nombre d'issues : ${a} × ${b} = ${a*b}.`,`Une tenue précise : 1 issue sur ${a*b}, donc p = ${fn(1,a*b)}.`]});}
+function genPieces(){const T=pick([["obtenir deux fois Pile",1,"(P ; P)"],["obtenir exactement une fois Face",2,"(P ; F) et (F ; P)"],["obtenir au moins une fois Face",3,"(P ; F), (F ; P) et (F ; F)"],["obtenir deux résultats différents",2,"(P ; F) et (F ; P)"]]);
+  return numQ({niv:1,consigne:"On lance deux fois de suite une pièce équilibrée. Les issues sont (P ; P), (P ; F), (F ; P), (F ; F).",enonce:`Quelle est la probabilité ${/^[aeiouéèh]/i.test(T[0])?"d'":"de "}${T[0]} ?`,answer:Q(T[1],4),
+    aide:"Il y a 4 issues équiprobables : repère celles qui réalisent l'événement.",corr:[`Issues favorables : ${T[2]} → ${T[1]} sur 4.`,`p = ${fqe(T[1],4)}.`]});}
+
+// --- 6. problèmes inspirés du manuel ---
+const VF=[["On lance un dé cubique non truqué. La probabilité d'obtenir un nombre pair est 0,5.",1,"3 issues paires sur 6 : 3/6 = 0,5."],
+ ["On lance un dé cubique non truqué. La probabilité d'obtenir un multiple de 3 est 0,3.",0,"Multiples de 3 : 3 et 6, donc 2/6 = 1/3 ≈ 0,33 et non 0,3."],
+ ["On lance un dé cubique non truqué. La probabilité d'obtenir un 7 est 1.",0,"Il n'y a pas de 7 sur le dé : l'événement est impossible, sa probabilité est 0."],
+ ["On lance un dé cubique non truqué. La probabilité d'obtenir un 6 est 1/6.",1,"Une issue favorable sur 6 issues équiprobables."],
+ ["Stéphane a lancé une pièce équilibrée et a obtenu pile. Au prochain lancer, on ne peut pas savoir ce qu'il va obtenir.",1,"Le résultat est aléatoire : le lancer précédent n'a aucune influence."],
+ ["Stéphane a lancé une pièce équilibrée et a obtenu pile. Au prochain lancer, il obtiendra forcément face.",0,"La pièce n'a pas de mémoire : on peut obtenir pile ou face."],
+ ["Stéphane a lancé une pièce équilibrée et a obtenu pile. Au prochain lancer, il a une chance sur deux d'obtenir face.",1,"p(face) = 1/2 à chaque lancer."],
+ ["Stéphane a lancé une pièce équilibrée et a obtenu pile. Au prochain lancer, la probabilité d'obtenir face est supérieure à 0,5.",0,"p(face) = 0,5 à chaque lancer, quels que soient les résultats précédents."],
+ ["Léa et Léo jouent à pile ou face avec une pièce équilibrée. Léa dit : « Face tu perds, pile je gagne ». La probabilité que Léa gagne est 1/2.",1,"Léa gagne si on obtient pile : p(pile) = 1/2."],
+ ["Léa et Léo jouent à pile ou face avec une pièce équilibrée. Léa dit : « Face tu perds, pile je gagne ». La probabilité que Léa gagne est 1/3.",0,"Il y a deux issues équiprobables : p(pile) = 1/2 et non 1/3."],
+ ["La probabilité d'un événement peut être égale à 1,2.",0,"Une probabilité est comprise entre 0 et 1."],
+ ["Un événement dont la probabilité est égale à 0 est impossible.",1,"C'est la définition d'un événement impossible."]];
+function genVF(){const [t,v,w]=pick(VF);return choixQ({niv:1,consigne:"Vrai ou faux ?",enonce:t,choix:["Vrai","Faux"],bon:v?0:1,aide:"Compare avec le calcul de la probabilité ou avec la définition du cours.",corr:[`${v?"Vrai":"Faux"} : ${w}`]});}
+function genIcosa(){const T=pick([["un multiple de 2",n=>n%2===0],["un multiple de 3",n=>n%3===0],["un numéro impair",n=>n%2===1],["un numéro qui ne soit ni un multiple de 2 ni un multiple de 3",n=>n%2&&n%3],["un multiple de 5",n=>n%5===0]]);
+  const F=Array.from({length:20},(_,i)=>i+1).filter(T[1]);
+  return numQ({niv:2,consigne:"Un dé a la forme d'un icosaèdre régulier : ses vingt faces sont numérotées de 1 à 20 et on a autant de chances d'obtenir chacune des faces.",enonce:`Quelle est la probabilité d'obtenir ${T[0]} ?`,answer:Q(F.length,20),
+   aide:"Liste les numéros de 1 à 20 qui conviennent, puis divise par 20.",corr:[`Numéros favorables : ${F.join(" ; ")} → ${F.length} sur 20.`,`p = ${fqe(F.length,20)}.`]});}
+function genJetons(){const all=Array.from({length:100},(_,i)=>String(i).padStart(2,"0"));
+  const T=pick([["un jeton portant un numéro supérieur à 60",x=>+x>60],["un jeton contenant au moins un zéro",x=>x.includes("0")],["un jeton ne contenant pas de zéro",x=>!x.includes("0")],["un jeton ne contenant que des 5 ou des 7",x=>/^[57]{2}$/.test(x)],["un jeton portant un numéro inférieur ou égal à 9",x=>+x<=9]]);
+  const c=all.filter(T[1]).length;
+  return numQ({niv:3,consigne:"On place dans un sac cent jetons indiscernables au toucher, numérotés de 00 à 99. On tire un jeton et on observe le numéro.",enonce:`Quelle est la probabilité de tirer ${T[0]} ?`,answer:Q(c,100),
+   aide:"Compte les numéros de 00 à 99 qui conviennent (attention aux numéros comme 05 ou 70).",corr:[`Numéros favorables : ${c} sur 100.`,`p = ${fqe(c,100)}.`]});}
+function genLoterie(){const a=R(3,8),b=R(2,6),c=R(2,4),d=R(1,3),e=R(3,6);const N=a+b+c+d+e;const T=pick([["ne rien gagner",e],["gagner au moins 50 €",c+d],["gagner 10 € ou plus",b+c+d],["gagner exactement 5 €",a]]);
+  return numQ({niv:2,consigne:`Une roue de loterie est divisée en ${N} secteurs de même taille : ${a} permettent de gagner 5 €, ${b} de gagner 10 €, ${c} de gagner 50 €, ${d} de gagner 100 € et ${e} ne font rien gagner. On fait tourner la roue ; elle s'immobilise et on observe le gain.`,
+   enonce:`Quelle est la probabilité ${/^[aeiouéèh]/i.test(T[0])?"d'":"de "}${T[0]} ?`,answer:Q(T[1],N),aide:"Compte les secteurs qui réalisent l'événement ; il y a équiprobabilité.",corr:[`Nombre total de secteurs : ${a} + ${b} + ${c} + ${d} + ${e} = ${N}.`,`Secteurs favorables : ${T[1]}.`,`p = ${fqe(T[1],N)}.`]});}
+function genCartes52(){const T=pick([["un carreau",13,"il y a 13 carreaux"],["un valet",4,"il y a 4 valets"],["un valet de carreau",1,"il n'y a qu'un valet de carreau"],["une carte rouge",26,"26 cartes rouges"]]);
+  return numQ({niv:1,consigne:"On tire une carte dans un jeu ordinaire de 52 cartes (4 couleurs de 13 cartes).",enonce:`Quelle est la probabilité d'obtenir ${T[0]} ?`,answer:Q(T[1],52),aide:"Le jeu comporte 52 cartes.",corr:[`${T[2][0].toUpperCase()+T[2].slice(1)} sur 52 cartes.`,`p = ${fqe(T[1],52)}.`]});}
+function genUrneNum(){const a=R(3,6),b=R(a,9),c=R(b,10);const N=a+b+c;const k=R(1,Math.min(a,4));const T=pick([["blanche",a],["noire",b],["grise",c]]);
+  const m=[a,b,c].filter(x=>x>=k).length;const choix=pick([0,1]);
+  if(choix===0)return numQ({niv:2,consigne:`Une urne contient ${a} boules blanches numérotées de 1 à ${a}, ${b} noires numérotées de 1 à ${b} et ${c} grises numérotées de 1 à ${c}, indiscernables au toucher. On tire une boule au hasard.`,enonce:`Quelle est la probabilité de tirer une boule ${T[0]} ?`,answer:Q(T[1],N),
+    aide:"Nombre total de boules = a + b + c.",corr:[`Total : ${a} + ${b} + ${c} = ${N} boules.`,`p = ${fqe(T[1],N)}.`]});
+  return numQ({niv:2,consigne:`Une urne contient ${a} boules blanches numérotées de 1 à ${a}, ${b} noires numérotées de 1 à ${b} et ${c} grises numérotées de 1 à ${c}, indiscernables au toucher. On tire une boule au hasard.`,enonce:`Quelle est la probabilité de tirer une boule qui porte le numéro ${k} ?`,answer:Q(m,N),
+    aide:"Combien de couleurs ont une boule portant ce numéro ?",corr:[`Total : ${N} boules. Le numéro ${k} figure sur ${m} boule${m>1?"s":""} (une par couleur ayant au moins ${k} boules).`,`p = ${fqe(m,N)}.`]});}
+function genDe8(){const T=pick([["obtenir une voyelle (A, E)",2],["obtenir une consonne",6],["obtenir une lettre du mot CHAGE",5],["ne pas obtenir la lettre D",7],["obtenir une lettre entre B et E incluses",4]]);
+  return numQ({niv:1,consigne:"Sur les faces d'un dé équilibré à 8 faces sont écrites les lettres A, B, C, D, E, F, G et H. On lance ce dé et on observe la lettre.",enonce:`Quelle est la probabilité ${/^[aeiouéèh]/i.test(T[0])?"d'":"de "}${T[0]} ?`,answer:Q(T[1],8),aide:"8 issues équiprobables : A, B, C, D, E, F, G, H.",corr:[`Issues favorables : ${T[1]} sur 8.`,`p = ${fqe(T[1],8)}.`]});}
+function genRoues(){const pb=pick([[3,4],[2,3],[4,5]]);const pB=Q(pb[0],pb[1]),pR=subQ(Q(1,1),pB);const un6=Q(1,6);
+  const T=pick([["(R ; 1)",mulQ(pR,un6),"R puis 1","p(R) × p(1)"],["(B ; 4)",mulQ(pB,un6),"B puis 4","p(B) × p(4)"],["« Bleu » et un chiffre pair",mulQ(pB,Q(1,2)),"B et un pair (2, 4 ou 6 : probabilité 3/6 = 1/2)","p(B) × p(pair)"],["« Rouge » et un chiffre impair",mulQ(pR,Q(1,2)),"R et un impair (1, 3 ou 5 : probabilité 1/2)","p(R) × p(impair)"]]);
+  return numQ({niv:3,consigne:`Dans un jeu, on tourne deux roues. La première donne la couleur bleu avec la probabilité ${fq(pB)} (sinon rouge). La deuxième donne un chiffre entre 1 et 6, chaque chiffre ayant la même probabilité. Les deux roues sont indépendantes.`,enonce:`Quelle est la probabilité du résultat ${T[0]} ?`,answer:T[1],
+   aide:"Arbre : on multiplie la probabilité de la couleur par celle du chiffre.",corr:[`p(R) = 1 − ${fq(pB)} = ${fq(pR)} ; chaque chiffre a la probabilité ${fr(1,6)}.`,`${T[0]} : ${T[2]} → ${T[3]} = ${fq(T[1])}.`]});}
+function genMeme(){const r=R(2,6),b=R(2,6),N=r+b;const rem=pick([true,false]);const p=rem?addQ(mulQ(Q(r,N),Q(r,N)),mulQ(Q(b,N),Q(b,N))):addQ(mulQ(Q(r,N),Q(r-1,N-1)),mulQ(Q(b,N),Q(b-1,N-1)));
+  return numQ({niv:3,consigne:`Une urne contient ${r} boules rouges et ${b} boules bleues. On tire deux boules l'une après l'autre, ${rem?"avec remise":"sans remise"}.`,enonce:"Quelle est la probabilité que les deux boules aient la même couleur ?",answer:p,hint:"Deux chemins conviennent : (R ; R) et (B ; B). Calcule chacun puis additionne.",
+   aide:"« Même couleur » = (R ; R) ou (B ; B) : on additionne les probabilités de ces deux chemins.",
+   corr:[`p(R ; R) = ${fn(r,N)} × ${rem?fn(r,N):fn(r-1,N-1)}.`,`p(B ; B) = ${fn(b,N)} × ${rem?fn(b,N):fn(b-1,N-1)}.`,`p(même couleur) = p(R ; R) + p(B ; B) = ${fq(p)}.`]});}
+function genCharles(){const T=pick([9,10,11,12]);let c=0;for(let a=1;a<=8;a++)for(let d=1;d<=12;d++)if(a+d>T)c++;
+  return numQ({niv:3,consigne:`Ali et Charles jouent à un jeu de rôle : celui qui obtient la plus grande somme avec deux dés gagne le combat. Ali lance un dé à 8 faces et un dé à 12 faces (toutes les faces sont équiprobables). Charles a obtenu ${T}.`,enonce:`Quelle est la probabilité qu'Ali gagne (somme strictement supérieure à ${T}) ?`,answer:Q(c,96),
+   hint:"Il y a 8 × 12 = 96 issues. Compte, pour chaque valeur du dé à 8 faces, les valeurs du dé à 12 faces qui donnent une somme strictement supérieure.",aide:"Construis (ou imagine) le tableau à double entrée : 8 lignes × 12 colonnes = 96 cases équiprobables.",
+   corr:[`Nombre d'issues : 8 × 12 = 96.`,`Pour chaque valeur a du dé à 8 faces, il faut un dé à 12 faces supérieur à ${T} − a. En tout, ${c} cases du tableau conviennent.`,`p = ${fqe(c,96)}.`]});}
+function gen3Pieces(){const T=pick([["que les trois pièces tombent du même côté",2,"PPP et FFF"],["d'obtenir exactement deux Piles",3,"PPF, PFP et FPP"],["d'obtenir trois Piles",1,"PPP"],["d'obtenir au moins une Face",7,"toutes les issues sauf PPP"]]);
+  return numQ({niv:2,consigne:"On lance trois pièces de monnaie équilibrées : l'arbre donne 2 × 2 × 2 = 8 issues équiprobables.",enonce:`Quelle est la probabilité ${T[0]} ?`,answer:Q(T[1],8),
+   aide:"Écris les 8 issues (PPP, PPF, PFP, PFF, FPP, FPF, FFP, FFF) et repère celles qui conviennent.",corr:[`Issues favorables : ${T[2]} → ${T[1]} sur 8.`,`p = ${fqe(T[1],8)}.`]});}
+const MODES=[
+ {id:"voc",titre:"Vocabulaire",st:"★",gen:()=>pick([genAlea,genAlea,genEvt,genEvt,genCompat,genVF,genVF])()},
+ {id:"eq",titre:"Calculer une probabilité",st:"★ à ★★",gen:()=>pick([genDe,genDe,genUrne,genUrne,genRoue,genCartes,genCartes52,genDe8,genIcosa,genUrneNum])()},
+ {id:"contr",titre:"Contraire et incompatibles",st:"★ à ★★",gen:()=>pick([genContraire,genContraireDe,genIncomp,genIncomp,genCompat])()},
+ {id:"arbre",titre:"Arbres et tirages",st:"★★ à ★★★",gen:()=>pick([()=>genArbre(true,2),()=>genArbre(false,2),()=>genArbre(false,3),genArbre2])()},
+ {id:"tab",titre:"Tableaux à double entrée",st:"★ à ★★★",gen:()=>pick([genPieces,genCombi,genSomme,genSomme,genSomme2,genDouble])()},
+ {id:"pb",titre:"Problèmes",st:"★★ à ★★★",gen:()=>pick([genLoterie,genJetons,genRoues,genMeme,genCharles,gen3Pieces,genUrneNum,genIcosa])()},
+];
+// ================= interface =================
+function stars(n){return "★".repeat(n);}
+function nouvelle(){q=mode.gen();compte=false;$("voir").disabled=true;$("aideBox").innerHTML="";
+  $("titre").textContent=mode.titre;$("niv").textContent=q.niv?stars(q.niv):"";
+  $("consigne").innerHTML=q.consigne||"";$("enonce").innerHTML=q.enonce||"";$("zone").innerHTML=q.zone||"";$("retour").innerHTML="";$("correction").innerHTML="";majScore();if(q.init)q.init();}
+function choisir(id){mode=MODES.find(m=>m.id===id);document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected",t.dataset.t===id?"true":"false"));
+  try{history.replaceState(null,"","#"+id);}catch(e){}SC.cur=id;SC.save();nouvelle();}
+function demarre(){const T=$("tabs");SC=GMScores.counters("giromaths-3e-s14-probabilites-v1",MODES.map(m=>m.id));
+  MODES.forEach((m,i)=>{const b=document.createElement("button");b.className="tab";b.setAttribute("role","tab");b.dataset.t=m.id;b.innerHTML=`${i+1}. ${m.titre}<span class="st">${m.st}</span>`;b.onclick=()=>choisir(m.id);T.appendChild(b);});
+  $("suivante").onclick=nouvelle;$("nouvSerie").onclick=()=>{SC.reset(mode.id);nouvelle();};
+  $("voir").onclick=()=>{if(!q)return;marque(false);showCorr();};
+  $("aide").onclick=()=>{if(q.aide)$("aideBox").innerHTML=`<div class="aide">💡 ${q.aide}</div>`;};
+  const h=(location.hash||"").slice(1);choisir(MODES.some(m=>m.id===h)?h:(SC.cur||MODES[0].id));}
+if(!window.__TEST)demarre();
+(function(){const b=$("fsbtn");if(!b)return;const el=document.documentElement;
+ if(!el.requestFullscreen){b.style.display="none";return;}
+ const t=()=>document.fullscreenElement?document.exitFullscreen():el.requestFullscreen();
+ b.onclick=t;document.addEventListener("keydown",e=>{if((e.key==="f"||e.key==="F")&&!/INPUT|TEXTAREA/.test((e.target.tagName||"")))t();});})();
+
+</script>
+</body>
+</html>
