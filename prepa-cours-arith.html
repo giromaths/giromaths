@@ -81,6 +81,7 @@
 <br><b>Niveau.</b> <span class="pc-st">★</span> programme ; <span class="pc-st">★★★</span> concours.</div>
 
 <h2 class="pc-th" id="r1">1. Division euclidienne et pgcd</h2>
+<div class="df dfb"><b>Définitions.</b> Pour $a,b\in\mathbb Z$, $a$ <b>divise</b> $b$ (on note $a\mid b$) s'il existe $k\in\mathbb Z$ tel que $b=ka$. Un entier $p\ge2$ est <b>premier</b> si ses seuls diviseurs positifs sont $1$ et $p$. Deux entiers $a,b$ sont <b>premiers entre eux</b> si leur seul diviseur positif commun est $1$, c'est-à-dire $a\wedge b=1$.</div>
 <div class="th"><b>Théorème 1 (division euclidienne).</b> Pour $a\in\mathbb Z$ et $b\in\mathbb N^*$, il existe un unique couple $(q,r)\in\mathbb Z\times\mathbb N$ avec $a=bq+r$ et $0\le r\lt b$.</div>
 <details class="pf"><summary>Preuve</summary><p><b>Hypothèses.</b> $a\in\mathbb Z$, $b\in\mathbb N^*$.</p>
 <p>(1) <b>Existence.</b> Soit $E=\{a-bk\ :\ k\in\mathbb Z\}\cap\mathbb N$. Il est non vide : pour $k=-|a|$, $a-bk=a+b|a|\ge a+|a|\ge0$ car $b\ge1$. Toute partie non vide de $\mathbb N$ a un plus petit élément : notons $r=a-bq$ celui de $E$. Si on avait $r\ge b$, alors $r-b=a-b(q+1)$ serait un élément de $E$ strictement plus petit que $r$, ce qui contredit la minimalité. Donc $0\le r\lt b$ et $a=bq+r$.</p>
