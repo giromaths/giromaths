@@ -4,6 +4,8 @@ Accueil : chapitres + icônes, puis Khôlles, Quiz, Calcul mental. Chapitre : Co
 Lit prepa-cours/exos/meth-<id>.html (coupés par split_cpge.py) ; ancres me1.., ex1... Usage : python3 regen_cpge.py (à la racine du dépôt)."""
 import re, html
 IDS = "alg cplx arith poly fonc suites lim der int dl ed den ev mat pro".split()
+IDS2 = "red euc evn ser sf se ig ipa edl dif vad".split()  # 2e année (PC), générés par gen_pc.py
+import subprocess
 R = lambda p: open(p, encoding="utf-8").read()
 CSS = """<style id="mk2">
 .hub{display:grid;gap:14px;max-width:980px;margin:0 auto}
@@ -38,7 +40,8 @@ def chap(i, id_):
     pie = next((a for a, t in plan if "Pièges" in t), None)
     meths = re.findall(r'<div class="meth" id="(me\d+)"><b>(.*?)</b>', m_)
     exs = re.findall(r'<div class="pc-ex" id="(ex\d+)"><h3><span>\d+</span>(.*?)</h3>', e)
-    pdf = re.search(r'/Count (\d+)', open(f"ressources/cpge/pdf/cours-{id_}.pdf", "rb").read().decode("latin1"))
+    try: pdf = re.search(r'Pages:\s+(\d+)', subprocess.run(["pdfinfo", f"ressources/cpge/pdf/cours-{id_}.pdf"], capture_output=True, text=True).stdout)
+    except OSError: pdf = None
     pdfs = f", {pdf.group(1)} pages" if pdf else ""
     ul = lambda it: "<ul>" + "".join(it) + "</ul>"
     meth_li = [f'<li><a href="{mp}#{a}">{re.sub(r"^Méthode( \d+)? ?[—:] ?", "", tx(t)).rstrip(".")}</a></li>' for a, t in meths]
@@ -58,14 +61,16 @@ def chap(i, id_):
     ttl = tx(re.search(r'<h1>(.*?)</h1>', head).group(1)); an = re.search(r'Chapitre \d+ · ([^<]*)<', head).group(1)
     return f'<a class="seq ready" href="{sp}"><span class="seq-n">{i:02d}</span><span class="seq-body"><span class="seq-title">{ttl}</span><span class="tags"><span class="tag theme-tag">{an}</span></span></span>{ico}</a>'
 
-cards = "".join(chap(i, d) for i, d in enumerate(IDS, 1))
+cards1 = "".join(chap(i, d) for i, d in enumerate(IDS, 1))
+cards2 = "".join(chap(i, d) for i, d in enumerate(IDS2, len(IDS) + 1))
 h = R("prepa-cpge.html")
 a, b = h.index('<section class="level-hero'), h.index('</main>')
 tile = lambda c, i, t, d, href, ext="": f'<a class="tile" style="--tc:{c}" href="{href}"{ext}><i aria-hidden="true">{i}</i><b>{t}</b><span>{d}</span><u>Ouvrir</u></a>'
 ex = ' target="_blank" rel="noopener"'
-home = ('<section class="level-hero"><div class="wrap"><p class="crumbs"><a href="index.html">Accueil</a> / CPGE</p><h1>CPGE</h1><p class="lead">Maths sup et maths spé · 15 chapitres, khôlles, quiz et calcul mental</p></div><span class="hero-sym" aria-hidden="true">∫</span></section>'
-        + CSS + '<div class="wrap seq-page pc-page hub"><h2 class="hub-t">Les chapitres</h2><p>Dans chaque chapitre : <b>Cours</b> (en ligne et PDF), <b>Exercices</b> et <b>Méthodes</b>.</p>'
-        f'<div class="seq-grid">{cards}</div><h2 class="hub-t">S\'entraîner</h2><div class="tiles">'
+home = ('<section class="level-hero"><div class="wrap"><p class="crumbs"><a href="index.html">Accueil</a> / CPGE</p><h1>CPGE</h1><p class="lead">Filière PC : maths sup (PCSI) et maths spé (PC) · 26 chapitres, khôlles, quiz et calcul mental</p></div><span class="hero-sym" aria-hidden="true">∫</span></section>'
+        + CSS + '<div class="wrap seq-page pc-page hub"><h2 class="hub-t">Première année (PCSI) · 15 chapitres</h2><p>Programme de la filière <b>PC</b> : la classe de première année est la PCSI, suivie de la PC. Dans chaque chapitre : <b>Cours</b> (en ligne et PDF), <b>Exercices</b> et <b>Méthodes</b>.</p>'
+        f'<div class="seq-grid">{cards1}</div><h2 class="hub-t">Deuxième année (PC) · 11 chapitres</h2><p>Programme officiel de PC : réduction, espaces euclidiens, normes, séries, suites et séries de fonctions, séries entières, intégration, équations différentielles, calcul différentiel, probabilités.</p>'
+        f'<div class="seq-grid">{cards2}</div><h2 class="hub-t">S\'entraîner</h2><div class="tiles">'
         + tile("#E11D48", "🎓", "Khôlles", "253 exercices de colle avec indication et solution, filtrables par année, chapitre et niveau (Centrale, Mines, X).", "prepa-kholles.html")
         + tile("#F08400", "📝", "Quiz d'automatismes", "300 questions en 18 thèmes, solution détaillée après chaque réponse, bilan par thème.", "ressources/calcul-mental/index.html?niveau=prepa&quiz=1", ex)
         + tile("#A233D8", "⚡", "Calcul mental", "Dérivées, limites, DL, intégrales, complexes, matrices… correction immédiate.", "ressources/calcul-mental/index.html?niveau=prepa", ex)

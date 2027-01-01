@@ -1,0 +1,532 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}\usepackage[T1]{fontenc}\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[a4paper,margin=1.6cm]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{longtable,array,booktabs,enumitem,hyperref}
+\usepackage{microtype}
+\hypersetup{colorlinks=true,linkcolor=cpge,urlcolor=cpge}
+\definecolor{cpge}{HTML}{991B1B}
+\setlength{\parindent}{0pt}\setlength{\parskip}{3pt}
+\setcounter{secnumdepth}{0}\sloppy\emergencystretch=2em
+\newcommand{\lt}{<}\providecommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}}
+\DeclareUnicodeCharacter{2605}{\ensuremath{\bigstar}}
+\DeclareUnicodeCharacter{220E}{\ensuremath{\blacksquare}}
+\DeclareUnicodeCharacter{2713}{\ensuremath{\checkmark}}
+\DeclareUnicodeCharacter{26A0}{\textbf{!}}
+\DeclareUnicodeCharacter{2102}{\ensuremath{\mathbb C}}\DeclareUnicodeCharacter{2124}{\ensuremath{\mathbb Z}}
+\DeclareUnicodeCharacter{3B8}{\ensuremath{\theta}}\DeclareUnicodeCharacter{21D2}{\ensuremath{\Rightarrow}}
+\DeclareUnicodeCharacter{21D0}{\ensuremath{\Leftarrow}}\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}\DeclareUnicodeCharacter{D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2022}{\ensuremath{\bullet}}
+\newtcolorbox{boxth}{colback=red!6,colframe=cpge,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxdf}{colback=white,colframe=cpge,boxrule=1pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxexm}{colback=green!5,colframe=green!45!black,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxatt}{colback=red!4,colframe=red!70!black,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxmeth}{colback=blue!4,colframe=blue!60!black,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxgl}{colback=yellow!12,colframe=orange!70!black,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxcex}{colback=gray!8,colframe=gray!70,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxintro}{colback=white,colframe=cpge,boxrule=0.8pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxex}{colback=white,colframe=gray!60,boxrule=0.6pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=5pt,after skip=5pt}
+\newenvironment{boxpf}{\begin{quote}\footnotesize\setlength{\parskip}{3pt}}{\end{quote}}
+\begin{document}
+\begin{center}{\Large\bfseries\color{cpge} Espaces préhilbertiens et euclidiens}\\[2pt]{\small Cours de CPGE \textbullet{} GiroMaths}\end{center}
+{\small\textit{Produit scalaire, Cauchy-Schwarz, orthogonalité, Gram-Schmidt, projection orthogonale et meilleure approximation, matrices orthogonales, théorème spectral. Preuves, méthodes, pièges, exercices niveau grandes prépas.}}
+
+\begin{boxintro}
+
+\textbf{Synthèse.} Un produit scalaire est une forme bilinéaire symétrique définie positive ; \(\|x\|=\sqrt{\langle x,x\rangle}\) et \(|\langle x,y\rangle|\le\|x\|\|y\|\) (égalité \(\iff\) liés). Une famille orthogonale de vecteurs non nuls est libre ; Gram-Schmidt orthonormalise. Si \(F\) est de dimension finie, \(E=F\oplus F^\perp\), \(p_F(x)=\sum\langle x,e_i\rangle e_i\) et \(d(x,F)=\|x-p_F(x)\|\). \(A\) orthogonale \(\iff A^TA=I_n\iff\) colonnes orthonormées. \textbf{Théorème spectral} : toute matrice symétrique réelle est diagonalisable dans une base orthonormée.\\
+\textbf{Niveau.} ★ programme ; ★★★ concours.
+
+\end{boxintro}
+
+\hypertarget{e1}{%
+\section{1. Produit scalaire et Cauchy-Schwarz}\label{e1}}
+
+\begin{boxdf}
+
+\textbf{Définition 1.} Un \emph{produit scalaire} sur un \(\mathbb R\)-espace \(E\) est une application \(\langle\cdot,\cdot\rangle:E^2\to\mathbb R\) bilinéaire, symétrique, positive (\(\langle x,x\rangle\ge0\)) et définie (\(\langle x,x\rangle=0\Rightarrow x=0\)). Exemples : \(\sum x_iy_i\) sur \(\mathbb R^n\) ; \(\mathrm{tr}(A^TB)\) sur \(\mathcal M_n(\mathbb R)\) ; \(\int_a^bfg\) sur \(\mathcal C([a,b],\mathbb R)\).
+
+\end{boxdf}
+
+\begin{boxth}
+
+\textbf{Théorème 2 (Cauchy-Schwarz).} \(|\langle x,y\rangle|\le\|x\|\,\|y\|\), avec égalité si et seulement si \(x\) et \(y\) sont colinéaires. Conséquence : \(\|x+y\|\le\|x\|+\|y\|\).
+
+\end{boxth}
+
+\begin{boxpf}
+
+\textbf{Preuve.}
+
+\textbf{Hypothèses.} \(x,y\in E\). Si \(y=0\), les deux membres sont nuls et \(x,y\) sont colinéaires. Supposons \(y\ne0\).
+
+(1) Pour tout \(t\in\mathbb R\) : \(0\le\|x+ty\|^2=\|x\|^2+2t\langle x,y\rangle+t^2\|y\|^2\), trinôme de degré \(2\) (car \(\|y\|^2>0\)) de signe constant.
+
+(2) Son discriminant est donc \(\le0\) : \(4\langle x,y\rangle^2-4\|x\|^2\|y\|^2\le0\), soit l\textquotesingle inégalité.
+
+(3) Égalité \(\iff\) discriminant nul \(\iff\) le trinôme a une racine \(t_0\) \(\iff\|x+t_0y\|=0\iff x=-t_0y\).
+
+(4) Triangulaire : \(\|x+y\|^2=\|x\|^2+2\langle x,y\rangle+\|y\|^2\le(\|x\|+\|y\|)^2\). ∎
+
+\end{boxpf}
+
+\begin{boxexm}
+
+\textbf{Exemple 1.} Pour \(a_1,\dots,a_n\) réels, Cauchy-Schwarz avec \(x=(a_i)\) et \(y=(1,\dots,1)\) : \(\left(\sum a_i\right)^2\le n\sum a_i^2\). Pour \(n=3\) et \(a=(1,2,3)\) : \(36\le3\times14=42\) ✓.
+
+\end{boxexm}
+
+\hypertarget{e2}{%
+\section{2. Orthogonalité, projection orthogonale}\label{e2}}
+
+\begin{boxth}
+
+\textbf{Proposition 3.} Une famille orthogonale de vecteurs non nuls est libre. Si \((e_1,\dots,e_p)\) est orthonormée et \(x=\sum x_ie_i\), alors \(x_i=\langle x,e_i\rangle\) et \(\|x\|^2=\sum x_i^2\). Théorème de Pythagore : \(x\perp y\iff\|x+y\|^2=\|x\|^2+\|y\|^2\).
+
+\end{boxth}
+
+\begin{boxpf}
+
+\textbf{Preuve.}
+
+Si \(\sum\lambda_ie_i=0\), le produit scalaire avec \(e_j\) donne \(\lambda_j\|e_j\|^2=0\) (les autres termes sont nuls par orthogonalité), donc \(\lambda_j=0\) car \(e_j\ne0\). Les formules pour \(x\) s\textquotesingle obtiennent en prenant le produit scalaire de \(x=\sum x_ie_i\) avec \(e_j\), puis avec \(x\). Pythagore : \(\|x+y\|^2=\|x\|^2+2\langle x,y\rangle+\|y\|^2\). ∎
+
+\end{boxpf}
+
+\begin{boxth}
+
+\textbf{Théorème 4 (Gram-Schmidt).} Toute famille libre \((v_1,\dots,v_p)\) admet une unique famille orthonormée \((e_1,\dots,e_p)\) telle que, pour tout \(k\), \(\mathrm{Vect}(e_1,\dots,e_k)=\mathrm{Vect}(v_1,\dots,v_k)\) et \(\langle v_k,e_k\rangle>0\). Construction : \(w_k=v_k-\sum_{j\lt k}\langle v_k,e_j\rangle e_j\), \(e_k=w_k/\|w_k\|\). Conséquence : tout espace euclidien a une base orthonormée.
+
+\end{boxth}
+
+\begin{boxpf}
+
+\textbf{Preuve.}
+
+\textbf{Existence par récurrence sur \(k\).} Supposons \(e_1,\dots,e_{k-1}\) construits. (1) \(w_k=v_k-\sum_{j\lt k}\langle v_k,e_j\rangle e_j\ne0\) : sinon \(v_k\in\mathrm{Vect}(e_1,\dots,e_{k-1})=\mathrm{Vect}(v_1,\dots,v_{k-1})\), contredisant la liberté. (2) Pour \(i\lt k\) : \(\langle w_k,e_i\rangle=\langle v_k,e_i\rangle-\langle v_k,e_i\rangle=0\). (3) \(\langle v_k,e_k\rangle=\langle w_k,w_k\rangle/\|w_k\|=\|w_k\|>0\), et les espaces engendrés coïncident puisque \(v_k=w_k+(\text{combinaison des }e_j)\).
+
+\textbf{Unicité.} \(e_k\) est orthogonal à \(\mathrm{Vect}(e_1,\dots,e_{k-1})\), dans le plan \(\mathrm{Vect}(e_1,\dots,e_{k-1},v_k)\) de dimension augmentée de \(1\) : il est colinéaire à \(w_k\), unitaire, et \(\langle v_k,e_k\rangle>0\) fixe le signe. ∎
+
+\end{boxpf}
+
+\begin{boxth}
+
+\textbf{Théorème 5 (projection orthogonale).} Soit \(F\) un sous-espace de dimension finie. Alors \(E=F\oplus F^\perp\) ; si \((e_1,\dots,e_p)\) est une base orthonormée de \(F\), la projection orthogonale est \(p_F(x)=\sum\langle x,e_i\rangle e_i\), et \(\|x-p_F(x)\|=\min_{y\in F}\|x-y\|=d(x,F)\), atteint uniquement en \(p_F(x)\). Inégalité de Bessel : \(\|p_F(x)\|\le\|x\|\).
+
+\end{boxth}
+
+\begin{boxpf}
+
+\textbf{Preuve.}
+
+(1) \textbf{Décomposition.} Posons \(p=\sum\langle x,e_i\rangle e_i\in F\). Alors \(\langle x-p,e_j\rangle=\langle x,e_j\rangle-\langle x,e_j\rangle=0\) pour tout \(j\), donc \(x-p\in F^\perp\) : \(E=F+F^\perp\). Et \(F\cap F^\perp=\{0\}\) (un \(y\in F\cap F^\perp\) vérifie \(\langle y,y\rangle=0\)).
+
+(2) \textbf{Minimalité.} Pour \(y\in F\) : \(x-y=(x-p)+(p-y)\) avec \(x-p\in F^\perp\) et \(p-y\in F\), donc par Pythagore \(\|x-y\|^2=\|x-p\|^2+\|p-y\|^2\ge\|x-p\|^2\), avec égalité si et seulement si \(y=p\).
+
+(3) \textbf{Bessel.} \(\|x\|^2=\|p\|^2+\|x-p\|^2\ge\|p\|^2\). ∎
+
+\end{boxpf}
+
+\begin{boxexm}
+
+\textbf{Exemple 2 (meilleure approximation).} Sur \(\mathbb R_2[X]\) avec \(\langle P,Q\rangle=\int_{-1}^1PQ\), Gram-Schmidt sur \((1,X,X^2)\) donne la base orthogonale \((1,X,X^2-\frac13)\). La projection de \(X^2\) sur \(\mathbb R_1[X]\) est \(\frac13\) (par parité), et \(\min_{a,b}\int_{-1}^1(x^2-ax-b)^2dx=\|X^2-\frac13\|^2=\frac25-\frac49+\frac29=\frac8{45}\) ✓.
+
+\end{boxexm}
+
+\begin{boxexm}
+
+\textbf{Exemple 3.} Projection de \((1,2,3)\) sur le plan \(P:x+y+z=0\) de \(\mathbb R^3\) : la normale est \(n=(1,1,1)/\sqrt3\), \(p_P(x)=x-\langle x,n\rangle n=(1,2,3)-2(1,1,1)=(-1,0,1)\) ✓ (\(-1+0+1=0\)), et \(d(x,P)=\|2(1,1,1)\|=2\sqrt3\).
+
+\end{boxexm}
+
+\hypertarget{e3}{%
+\section{3. Matrices orthogonales et théorème spectral}\label{e3}}
+
+\begin{boxdf}
+
+\textbf{Définition 6.} \(A\in\mathcal M_n(\mathbb R)\) est \emph{orthogonale} si \(A^TA=I_n\) ; on note \(O_n(\mathbb R)\). Un endomorphisme \(u\) est \emph{orthogonal} s\textquotesingle il conserve la norme (\(\|u(x)\|=\|x\|\)), ce qui équivaut à conserver le produit scalaire ; il est \emph{symétrique} si \(\langle u(x),y\rangle=\langle x,u(y)\rangle\).
+
+\end{boxdf}
+
+\begin{boxth}
+
+\textbf{Proposition 7.} Pour \(A\in\mathcal M_n(\mathbb R)\) : \(A\in O_n\iff\) ses colonnes (ou ses lignes) forment une base orthonormée \(\iff A\) inversible et \(A^{-1}=A^T\). Alors \(\det A=\pm1\), les valeurs propres réelles sont \(\pm1\), et \(O_n\) est un groupe. Dans une base orthonormée, \(u\) est orthogonal (resp. symétrique) si et seulement si sa matrice l\textquotesingle est (resp. est symétrique).
+
+\end{boxth}
+
+\begin{boxpf}
+
+\textbf{Preuve.}
+
+Le coefficient \((i,j)\) de \(A^TA\) est \(\langle C_i,C_j\rangle\) (produit des colonnes) : \(A^TA=I\iff\langle C_i,C_j\rangle=\delta_{ij}\). Comme \(A\) est carrée, \(A^TA=I\Rightarrow A^{-1}=A^T\). Puis \(\det A^T\det A=1\) donne \(\det A^2=1\). Si \(Ax=\lambda x\) avec \(x\ne0\), alors \(\|x\|=\|Ax\|=|\lambda|\|x\|\) donc \(|\lambda|=1\). Produit : \((AB)^T(AB)=B^TA^TAB=I\). ∎
+
+\end{boxpf}
+
+\begin{boxth}
+
+\textbf{Théorème 8 (spectral).} Si \(A\in\mathcal S_n(\mathbb R)\) (symétrique), il existe \(P\in O_n(\mathbb R)\) et \(D\) diagonale réelle avec \(A=PDP^T\). Les sous-espaces propres sont deux à deux orthogonaux.
+
+\end{boxth}
+
+\begin{boxpf}
+
+\textbf{Preuve.}
+
+\textbf{Orthogonalité des sous-espaces propres (démontrée).} Soit \(Ax=\lambda x\), \(Ay=\mu y\), \(\lambda\ne\mu\). Alors \(\lambda\langle x,y\rangle=\langle Ax,y\rangle=\langle x,A^Ty\rangle=\langle x,Ay\rangle=\mu\langle x,y\rangle\), donc \((\lambda-\mu)\langle x,y\rangle=0\) et \(\langle x,y\rangle=0\).
+
+\textbf{Diagonalisabilité (admise)} : \(\chi_A\) est scindé sur \(\mathbb R\) (toutes les racines complexes sont réelles : si \(AX=\lambda X\) avec \(X\in\mathbb C^n\), \(\lambda\bar X^TX=\bar X^TAX=\overline{(AX)}^TX=\bar\lambda\bar X^TX\) et \(\bar X^TX>0\)), et \(\dim E_\lambda=m_\lambda\) par récurrence sur l\textquotesingle orthogonal d\textquotesingle un vecteur propre. En concaténant des bases orthonormées des \(E_\lambda\) (orthogonaux entre eux), on obtient \(P\) orthogonale. ∎
+
+\end{boxpf}
+
+\begin{boxexm}
+
+\textbf{Exemple 4.} \(A=\begin{pmatrix}2&1\\1&2\end{pmatrix}\) : \(\chi=(X-3)(X-1)\), \(E_3=\mathrm{Vect}(1,1)\), \(E_1=\mathrm{Vect}(1,-1)\) orthogonaux ✓. \(P=\frac1{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}\), \(A=P\,\mathrm{diag}(3,1)P^T\). En conséquence la forme quadratique \(q(x,y)=2x^2+2xy+2y^2\) vaut \(3u^2+v^2\) dans la base orthonormée \((\frac{(1,1)}{\sqrt2},\frac{(1,-1)}{\sqrt2})\) : elle est définie positive.
+
+\end{boxexm}
+
+\begin{boxexm}
+
+\textbf{Exemple 5 (rotations et réflexions du plan).} \(O_2(\mathbb R)\) est formé des rotations \(R_\theta=\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix}\) (\(\det=1\)) et des réflexions \(S_\theta=\begin{pmatrix}\cos\theta&\sin\theta\\\sin\theta&-\cos\theta\end{pmatrix}\) (\(\det=-1\), symétrique de spectre \(\{1,-1\}\)). Les colonnes d\textquotesingle une matrice orthogonale \(2\times2\) sont unitaires donc de la forme \((\cos\theta,\sin\theta)\), et la seconde est orthogonale, égale à \(\pm(-\sin\theta,\cos\theta)\).
+
+\end{boxexm}
+
+\hypertarget{pp}{%
+\section{⚠ Pièges classiques (à connaître avant la colle)}\label{pp}}
+
+\begin{longtable}[]{@{}>{\raggedright\arraybackslash}p{0.470\linewidth}>{\raggedright\arraybackslash}p{0.470\linewidth}@{}}
+\toprule\noalign{}
+Faux & Correct \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(\langle x,y\rangle=0\Rightarrow x=0\) ou \(y=0\) & Faux : \(e_1\perp e_2\) ; le produit scalaire n\textquotesingle est pas intègre. \\
+Une famille orthogonale est libre & Seulement si les vecteurs sont \textbf{non nuls}. \\
+\(\|x+y\|=\|x\|+\|y\|\) toujours & Égalité \(\iff y=\lambda x\) avec \(\lambda\ge0\) (ou \(x=0\)) ; en général \(\le\). \\
+\(p_F(x)=\sum\langle x,v_i\rangle v_i\) pour une base quelconque de \(F\) & La formule exige une base \textbf{orthonormée}. \\
+\(F^\perp\) est supplémentaire de \(F\) partout & Vrai si \(F\) est de dimension finie ; en dimension infinie \(F^\perp\) peut être trop petit. \\
+\(A\) orthogonale \(\iff\det A=\pm1\) & Nécessaire mais pas suffisante : \(\begin{pmatrix}1&1\\0&1\end{pmatrix}\) a \(\det=1\) sans être orthogonale. \\
+Toute matrice symétrique complexe est diagonalisable & Le théorème spectral vaut pour le \textbf{réel} : \(\begin{pmatrix}1&i\\i&-1\end{pmatrix}\) est symétrique, non nulle, nilpotente. \\
+Des vecteurs propres d\textquotesingle une matrice quelconque sont orthogonaux & Seulement si la matrice est symétrique (ou normale). \\
+\end{longtable}
+
+\hypertarget{p6}{%
+\section{À savoir refaire (checklist de colle)}\label{p6}}
+
+\begin{itemize}
+\tightlist
+\item
+  Cauchy-Schwarz avec le cas d\textquotesingle égalité, et inégalité triangulaire.
+\item
+  Famille orthogonale libre ; coordonnées dans une base orthonormée ; Pythagore.
+\item
+  Gram-Schmidt (existence, formule).
+\item
+  Projection orthogonale : formule et meilleure approximation (Pythagore).
+\item
+  \(A\in O_n\iff A^TA=I\) ; \(\det=\pm1\) ; sous-espaces propres d\textquotesingle une symétrique orthogonaux.
+\end{itemize}
+
+Sources d\textquotesingle inspiration : programme officiel de deuxième année (PC). Rédaction, preuves et exemples propres à GiroMaths ; chaque exemple chiffré est recalculé avant publication.
+
+\hypertarget{muxe9thodes}{%
+\section{Méthodes}\label{muxe9thodes}}
+
+\begin{boxmeth}
+
+\hypertarget{me1}{}
+\textbf{Méthode 1 --- Montrer qu\textquotesingle une application est un produit scalaire.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Bilinéarité (linéarité en \(x\) + symétrie) et symétrie.
+\item
+  Positivité : \(\langle x,x\rangle\ge0\) (somme de carrés, intégrale d\textquotesingle un carré).
+\item
+  Définie : \(\langle x,x\rangle=0\Rightarrow x=0\) (continuité pour une intégrale : \(f^2\ge0\) continue d\textquotesingle intégrale nulle est nulle).
+\end{enumerate}
+
+\emph{Exemple.} \(\langle P,Q\rangle=\int_{-1}^1PQ\) sur \(\mathbb R[X]\) : un polynôme d\textquotesingle intégrale de carré nulle est nul.
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\hypertarget{me2}{}
+\textbf{Méthode 2 --- Appliquer Cauchy-Schwarz pour majorer.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Reconnaître \(\sum a_ib_i\) ou \(\int fg\).
+\item
+  Choisir \(b\) pour que \(\sum b_i^2\) soit simple.
+\item
+  Conclure et discuter le cas d\textquotesingle égalité.
+\end{enumerate}
+
+\emph{Exemple.} \((\sum_{i=1}^3a_i)^2\le3\sum a_i^2\) : avec \(a=(1,2,3)\), \(36\le42\).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\hypertarget{me3}{}
+\textbf{Méthode 3 --- Orthonormaliser avec Gram-Schmidt.}
+
+\begin{enumerate}
+\tightlist
+\item
+  \(e_1=v_1/\|v_1\|\).
+\item
+  \(w_k=v_k-\sum_{j\lt k}\langle v_k,e_j\rangle e_j\) puis \(e_k=w_k/\|w_k\|\).
+\item
+  Contrôler \(\langle e_i,e_j\rangle=0\).
+\end{enumerate}
+
+\emph{Exemple.} \(v_1=(1,1,0)\), \(v_2=(1,0,1)\) : \(e_1=\frac{(1,1,0)}{\sqrt2}\), \(w_2=(1,0,1)-\frac12(1,1,0)=(\frac12,-\frac12,1)\), \(\langle w_2,e_1\rangle=0\) ✓.
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\hypertarget{me4}{}
+\textbf{Méthode 4 --- Projeter orthogonalement.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Base orthonormée \((e_i)\) de \(F\) (sinon Gram-Schmidt).
+\item
+  \(p_F(x)=\sum\langle x,e_i\rangle e_i\).
+\item
+  Vérifier \(x-p_F(x)\perp F\).
+\item
+  Distance : \(d(x,F)^2=\|x\|^2-\|p_F(x)\|^2\).
+\end{enumerate}
+
+\emph{Exemple.} \(x=(1,2,3)\), \(F=\{x+y+z=0\}\) : \(p=(-1,0,1)\), \(d=2\sqrt3\) (\(d^2=12=14-2\)).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\hypertarget{me5}{}
+\textbf{Méthode 5 --- Projeter sur une droite ou un plan avec une base non orthogonale.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Écrire \(p(x)=\sum\alpha_iv_i\).
+\item
+  Imposer \(\langle x-p(x),v_j\rangle=0\) : système de Gram.
+\item
+  Résoudre le système.
+\end{enumerate}
+
+\emph{Exemple.} Projection sur \(\mathrm{Vect}(v)\) : \(\frac{\langle x,v\rangle}{\|v\|^2}v\).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\hypertarget{me6}{}
+\textbf{Méthode 6 --- Minimiser une distance (approximation aux moindres carrés).}
+
+\begin{enumerate}
+\tightlist
+\item
+  Reconnaître \(\|x-y\|^2\) avec \(y\in F\) un sous-espace.
+\item
+  Le minimum vaut \(\|x-p_F(x)\|^2\), atteint en \(y=p_F(x)\).
+\item
+  Calculer avec une base orthogonale de \(F\).
+\end{enumerate}
+
+\emph{Exemple.} \(\min_{a,b}\int_{-1}^1(x^2-ax-b)^2dx=\frac8{45}\) en \(a=0,\ b=\frac13\).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\hypertarget{me7}{}
+\textbf{Méthode 7 --- Vérifier qu\textquotesingle une matrice est orthogonale.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Calculer \(A^TA\), ou les produits scalaires des colonnes.
+\item
+  Ne pas oublier la norme \(1\) des colonnes.
+\item
+  Conclure \(A^{-1}=A^T\).
+\end{enumerate}
+
+\emph{Exemple.} \(\frac1{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}\) : colonnes de norme \(1\), produit scalaire \(\frac12-\frac12=0\) ✓.
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\hypertarget{me8}{}
+\textbf{Méthode 8 --- Diagonaliser une matrice symétrique en base orthonormée.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Valeurs propres par \(\chi_A\).
+\item
+  Base de chaque \(E_\lambda\) ; orthonormaliser (Gram-Schmidt) à l\textquotesingle intérieur d\textquotesingle un \(E_\lambda\) de dimension \(\ge2\) ; les \(E_\lambda\) distincts sont déjà orthogonaux.
+\item
+  \(P\) = matrice des colonnes orthonormées ; \(A=PDP^T\).
+\end{enumerate}
+
+\emph{Exemple.} \(\begin{pmatrix}2&1\\1&2\end{pmatrix}=P\,\mathrm{diag}(3,1)P^T\) avec \(P=\frac1{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}\).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\hypertarget{me9}{}
+\textbf{Méthode 9 --- Réduire une forme quadratique.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Écrire \(q(x)=X^TAX\) avec \(A\) symétrique (\(a_{ii}\) = coefficient de \(x_i^2\), \(a_{ij}\) = moitié du coefficient de \(x_ix_j\)).
+\item
+  Diagonaliser \(A\) en base orthonormée : \(q=\sum\lambda_iy_i^2\).
+\item
+  Signe des \(\lambda_i\) : définie positive si tous \(>0\).
+\end{enumerate}
+
+\emph{Exemple.} \(q=2x^2+2xy+2y^2\) : \(A=\begin{pmatrix}2&1\\1&2\end{pmatrix}\), \(q=3u^2+v^2\) : définie positive.
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\hypertarget{me10}{}
+\textbf{Méthode 10 --- Étudier une isométrie en dimension 2 ou 3.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Vérifier \(A^TA=I\) et calculer \(\det A\).
+\item
+  Dimension \(2\) : \(\det=1\Rightarrow\) rotation d\textquotesingle angle \(\theta\) (\(\cos\theta=\frac{\mathrm{tr}A}2\)) ; \(\det=-1\Rightarrow\) réflexion.
+\item
+  Dimension \(3\) : chercher \(\ker(A-I)\) (axe), l\textquotesingle angle vient de \(\mathrm{tr}A=1+2\cos\theta\).
+\end{enumerate}
+
+\emph{Exemple.} \(\begin{pmatrix}0&-1\\1&0\end{pmatrix}\) : \(\det=1\), \(\mathrm{tr}=0\), rotation d\textquotesingle angle \(\frac\pi2\).
+
+\end{boxmeth}
+
+\begin{longtable}[]{@{}>{\raggedright\arraybackslash}p{0.470\linewidth}>{\raggedright\arraybackslash}p{0.470\linewidth}@{}}
+\toprule\noalign{}
+Situation & Méthode \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Définir ou vérifier un produit scalaire & Méthode 1 \\
+Majorer une somme ou une intégrale & Méthode 2 \\
+Construire une base orthonormée & Méthode 3 \\
+Projection, distance, moindres carrés & Méthodes 4, 5, 6 \\
+Matrice orthogonale, isométrie & Méthodes 7 et 10 \\
+Matrice ou forme quadratique symétrique & Méthodes 8 et 9 \\
+\end{longtable}
+
+\hypertarget{exercices}{%
+\section{Exercices}\label{exercices}}
+
+\begin{boxex}
+
+\hypertarget{ex1}{}
+\hypertarget{exercice-1.-cauchy-schwarz}{%
+\subsection{Exercice 1. Cauchy-Schwarz}\label{exercice-1.-cauchy-schwarz}}
+
+Montrer que pour tous réels \(a,b,c\) : \((a+b+c)^2\le3(a^2+b^2+c^2)\), avec égalité si et seulement si \(a=b=c\).
+
+\textbf{Solution.} Cauchy-Schwarz dans \(\mathbb R^3\) pour \(x=(a,b,c)\) et \(y=(1,1,1)\) : \((a+b+c)^2\le(a^2+b^2+c^2)\times3\), égalité si et seulement si \(x\) et \(y\) sont colinéaires, c\textquotesingle est-à-dire \(a=b=c\) ✓.
+
+\end{boxex}
+
+\begin{boxex}
+
+\hypertarget{ex2}{}
+\hypertarget{exercice-2.-gram-schmidt-dans-mathbb-r_2x}{%
+\subsection{\texorpdfstring{Exercice 2. Gram-Schmidt dans \(\mathbb R_2[X]\)}{Exercice 2. Gram-Schmidt dans \textbackslash mathbb R\_2{[}X{]}}}\label{exercice-2.-gram-schmidt-dans-mathbb-r_2x}}
+
+Avec \(\langle P,Q\rangle=\int_{-1}^1PQ\), orthogonaliser \((1,X,X^2)\).
+
+\textbf{Solution.} \(\|1\|^2=2\) ; \(\langle X,1\rangle=0\) par parité, donc \(X\) est déjà orthogonal à \(1\) ; \(\langle X^2,1\rangle=\frac23\) et \(\langle X^2,X\rangle=0\) : \(w_3=X^2-\frac{2/3}{2}\cdot1=X^2-\frac13\) ✓. Contrôle : \(\langle X^2-\frac13,1\rangle=\frac23-\frac23=0\).
+
+\end{boxex}
+
+\begin{boxex}
+
+\hypertarget{ex3}{}
+\hypertarget{exercice-3.-distance-uxe0-un-sous-espace}{%
+\subsection{Exercice 3. Distance à un sous-espace}\label{exercice-3.-distance-uxe0-un-sous-espace}}
+
+Calculer \(\min_{a,b}\int_0^1(x^2-ax-b)^2dx\).
+
+\textbf{Solution.} On projette \(X^2\) sur \(\mathbb R_1[X]\) pour \(\int_0^1\). Le polynôme \(Q=X^2-X+\frac16\) est orthogonal à \(1\) (\(\int_0^1Q=\frac13-\frac12+\frac16=0\)) et à \(X\) (\(\int_0^1xQ=\frac14-\frac13+\frac1{12}=0\)), donc \(Q=X^2-p(X^2)\). Le minimum vaut \(\|Q\|^2=\int_0^1(x^2-x+\frac16)^2dx=\frac1{180}\) ✓.
+
+\end{boxex}
+
+\begin{boxex}
+
+\hypertarget{ex4}{}
+\hypertarget{exercice-4.-inuxe9galituxe9-intuxe9grale}{%
+\subsection{Exercice 4. ★★★ Inégalité intégrale}\label{exercice-4.-inuxe9galituxe9-intuxe9grale}}
+
+Soit \(f\) continue et strictement positive sur \([0,1]\). Montrer \(\int_0^1f\cdot\int_0^1\frac1f\ge1\), et étudier le cas d\textquotesingle égalité.
+
+\textbf{Solution.} Cauchy-Schwarz avec \(\sqrt f\) et \(1/\sqrt f\) : \(1=\left(\int_0^1\sqrt f\cdot\frac1{\sqrt f}\right)^2\le\int_0^1f\cdot\int_0^1\frac1f\) ✓. Égalité \(\iff\sqrt f\) et \(1/\sqrt f\) colinéaires \(\iff f\) constante (car \(f\cdot\frac1f\) de produit \(1\) : \(\sqrt f=\lambda/\sqrt f\), \(f=\lambda\)). Contrôle : \(f=1\) donne \(1\ge1\) ; \(f(x)=1+x\) : \(\int f=\frac32\), \(\int\frac1f=\ln2\), produit \(\approx1{,}04>1\).
+
+\end{boxex}
+
+\begin{boxex}
+
+\hypertarget{ex5}{}
+\hypertarget{exercice-5.-projecteurs-orthogonaux}{%
+\subsection{Exercice 5. ★★★ Projecteurs orthogonaux}\label{exercice-5.-projecteurs-orthogonaux}}
+
+Soit \(p\) un projecteur d\textquotesingle un espace euclidien (\(p^2=p\)). Montrer : \(p\) est orthogonal (i.e. \(\ker p\perp\mathrm{Im}\,p\)) si et seulement si \(p\) est symétrique.
+
+\textbf{Solution.} (\(\Rightarrow\)) Si \(\ker p\perp\mathrm{Im}\,p\), alors pour \(x,y\) : \(x=a+b\), \(y=a'+b'\) (\(a,a'\in\mathrm{Im}\,p\), \(b,b'\in\ker p\)), \(\langle p(x),y\rangle=\langle a,a'+b'\rangle=\langle a,a'\rangle\) et \(\langle x,p(y)\rangle=\langle a+b,a'\rangle=\langle a,a'\rangle\). (\(\Leftarrow\)) Si \(p\) est symétrique, pour \(x\in\ker p\), \(y=p(z)\in\mathrm{Im}\,p\) : \(\langle x,p(z)\rangle=\langle p(x),z\rangle=0\) ✓.
+
+\end{boxex}
+
+\begin{boxex}
+
+\hypertarget{ex6}{}
+\hypertarget{exercice-6.-matrices-orthogonales}{%
+\subsection{Exercice 6. ★★★ Matrices orthogonales}\label{exercice-6.-matrices-orthogonales}}
+
+Montrer qu\textquotesingle une matrice orthogonale triangulaire supérieure est diagonale, à coefficients \(\pm1\).
+
+\textbf{Solution.} Les colonnes de \(A\) sont orthonormées. La première colonne est \((a_{11},0,\dots,0)\), de norme \(1\) : \(a_{11}=\pm1\). La deuxième est \((a_{12},a_{22},0,\dots)\), orthogonale à la première : \(\pm a_{12}=0\), donc \(a_{12}=0\), puis \(a_{22}=\pm1\). Par récurrence, la colonne \(k\) est orthogonale aux \(k-1\) premières (\(=\pm e_1,\dots,\pm e_{k-1}\)) donc ses \(k-1\) premiers coefficients sont nuls, et \(a_{kk}=\pm1\) ✓.
+
+\end{boxex}
+
+\begin{boxex}
+
+\hypertarget{ex7}{}
+\hypertarget{exercice-7.-rotation-de-mathbb-r3}{%
+\subsection{\texorpdfstring{Exercice 7. Rotation de \(\mathbb R^3\)}{Exercice 7. Rotation de \textbackslash mathbb R\^{}3}}\label{exercice-7.-rotation-de-mathbb-r3}}
+
+Montrer que \(A=\frac13\begin{pmatrix}2&-1&2\\2&2&-1\\-1&2&2\end{pmatrix}\) est orthogonale et déterminer son axe et son angle.
+
+\textbf{Solution.} Colonnes : \(\frac19(4+4+1)=1\) (chaque colonne est de norme \(1\)), produit scalaire de la 1re et de la 2e : \(\frac19(-2+4-2)=0\), de la 1re et de la 3e : \(\frac19(4-2-2)=0\), 2e et 3e : \(\frac19(-2-2+4)=0\) ✓. \(\det A=1\) (calcul direct), donc rotation. Axe : \(\ker(A-I)\) : \(A(1,1,1)=\frac13(3,3,3)=(1,1,1)\), axe \(\mathrm{Vect}(1,1,1)\). \(\mathrm{tr}A=2=1+2\cos\theta\) donc \(\cos\theta=\frac12\), \(\theta=\pm\frac\pi3\) ✓.
+
+\end{boxex}
+
+\end{document}

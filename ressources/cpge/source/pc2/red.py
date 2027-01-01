@@ -1,0 +1,100 @@
+from helpers import *
+ID, TITRE, GLY = "red", "Réduction des endomorphismes et des matrices", "λ"
+RESUME = "Valeurs propres, sous-espaces propres, polynôme caractéristique, diagonalisation, trigonalisation, polynômes annulateurs, puissances de matrices et suites récurrentes. Preuves, méthodes, pièges, exercices niveau grandes prépas."
+COURS = r"""<div class="cr-intro"><b>Synthèse.</b> $\mathbb K=\mathbb R$ ou $\mathbb C$, $E$ de dimension finie $n$, $u\in\mathcal L(E)$, $A\in\mathcal M_n(\mathbb K)$. $\lambda$ est valeur propre $\iff\ker(u-\lambda\mathrm{id})\ne\{0\}\iff\chi_A(\lambda)=0$ avec $\chi_A=\det(XI_n-A)$. Les sous-espaces propres sont en somme directe ; $1\le\dim E_\lambda\le m_\lambda$. $A$ est diagonalisable $\iff\chi_A$ scindé et $\dim E_\lambda=m_\lambda$ pour tout $\lambda$ $\iff$ $A$ annulée par un polynôme scindé à racines simples. $A$ est trigonalisable $\iff\chi_A$ scindé (toujours vrai sur $\mathbb C$).
+<br><b>Niveau.</b> <span class="pc-st">★</span> programme ; <span class="pc-st">★★★</span> concours.</div>
+""" + th("r1", "1. Éléments propres") + r"""
+<div class="df"><b>Définition 1.</b> $\lambda\in\mathbb K$ est <em>valeur propre</em> de $u$ s'il existe $x\ne0$ tel que $u(x)=\lambda x$ ; $x$ est alors un <em>vecteur propre</em>, et $E_\lambda(u)=\ker(u-\lambda\,\mathrm{id})$ est le <em>sous-espace propre</em>. Le <em>spectre</em> $\mathrm{Sp}(u)$ est l'ensemble des valeurs propres. Le <em>polynôme caractéristique</em> de $A$ est $\chi_A=\det(XI_n-A)$, unitaire de degré $n$ : $\chi_A=X^n-\mathrm{tr}(A)X^{n-1}+\dots+(-1)^n\det A$.</div>
+<div class="th"><b>Proposition 2.</b> $\lambda\in\mathrm{Sp}(A)\iff\det(A-\lambda I_n)=0\iff\chi_A(\lambda)=0$. Deux matrices semblables ont même polynôme caractéristique, donc $\chi_u$ est bien défini.</div>
+""" + pf(r"""<p>(1) $\lambda$ valeur propre $\iff\ker(A-\lambda I_n)\ne\{0\}\iff A-\lambda I_n$ non injective $\iff$ non inversible (dimension finie) $\iff\det(A-\lambda I_n)=0$, et $\det(\lambda I_n-A)=(-1)^n\det(A-\lambda I_n)$.</p><p>(2) Si $B=P^{-1}AP$, alors $XI_n-B=P^{-1}(XI_n-A)P$ et le déterminant est multiplicatif : $\chi_B=\chi_A$. ∎</p>""") + r"""
+<div class="th"><b>Théorème 3 (sous-espaces propres en somme directe).</b> Des vecteurs propres associés à des valeurs propres deux à deux distinctes forment une famille libre. Donc les $E_\lambda$, $\lambda\in\mathrm{Sp}(u)$, sont en somme directe et $u$ a au plus $n$ valeurs propres.</div>
+""" + pf(r"""<p><b>Hypothèse.</b> $x_1,\dots,x_p$ non nuls, $u(x_i)=\lambda_ix_i$, les $\lambda_i$ distincts. Récurrence sur $p$ : le cas $p=1$ est clair ($x_1\ne0$).</p><p>(1) Soit $\sum_{i=1}^pa_ix_i=0$. En appliquant $u$ : $\sum a_i\lambda_ix_i=0$. En retranchant $\lambda_p$ fois la première relation : $\sum_{i=1}^{p-1}a_i(\lambda_i-\lambda_p)x_i=0$.</p><p>(2) Par hypothèse de récurrence, $a_i(\lambda_i-\lambda_p)=0$ pour $i<p$, donc $a_i=0$ car $\lambda_i\ne\lambda_p$. Il reste $a_px_p=0$, d'où $a_p=0$. ∎</p>""") + r"""
+<div class="th"><b>Théorème 4 (multiplicité).</b> Si $\lambda$ est racine de $\chi_u$ de multiplicité $m_\lambda$, alors $1\le\dim E_\lambda\le m_\lambda$.</div>
+""" + pf(r"""<p><b>Hypothèse.</b> $\lambda\in\mathrm{Sp}(u)$, $d=\dim E_\lambda\ge1$.</p><p>(1) Complétons une base $(e_1,\dots,e_d)$ de $E_\lambda$ en une base $\mathcal B$ de $E$. La matrice de $u$ dans $\mathcal B$ est $\begin{pmatrix}\lambda I_d&B\\0&C\end{pmatrix}$.</p><p>(2) Par le déterminant d'une matrice triangulaire par blocs, $\chi_u=(X-\lambda)^d\chi_C$, donc $(X-\lambda)^d$ divise $\chi_u$ : $d\le m_\lambda$. ∎</p>""") + r"""
+<div class="exm"><b>Exemple 1.</b> $A=\begin{pmatrix}4&1\\2&3\end{pmatrix}$ : $\chi_A=X^2-7X+10=(X-2)(X-5)$ ($\mathrm{tr}=7$, $\det=10$). $E_2=\mathrm{Vect}(1,-2)$, $E_5=\mathrm{Vect}(1,1)$ : $A(1,-2)=(2,-4)$ ✓, $A(1,1)=(5,5)$ ✓.</div>
+
+""" + th("r2", "2. Diagonalisation") + r"""
+<div class="df"><b>Définition 5.</b> $u$ est <em>diagonalisable</em> s'il existe une base de $E$ formée de vecteurs propres ; pour une matrice : $A=PDP^{-1}$ avec $D$ diagonale et $P$ inversible.</div>
+<div class="th"><b>Théorème 6 (caractérisations).</b> Sont équivalentes : (i) $u$ est diagonalisable ; (ii) $E=\bigoplus_{\lambda\in\mathrm{Sp}(u)}E_\lambda$ ; (iii) $\sum_\lambda\dim E_\lambda=n$ ; (iv) $\chi_u$ est scindé et $\dim E_\lambda=m_\lambda$ pour tout $\lambda$. Condition suffisante : $\chi_u$ scindé à racines simples ($n$ valeurs propres distinctes).</div>
+""" + pf(r"""<p>(i)$\Rightarrow$(ii) : une base de vecteurs propres répartit $E$ dans les $E_\lambda$ ; la somme est directe (Théorème 3) et égale à $E$. (ii)$\Rightarrow$(iii) : dimension d'une somme directe. (iii)$\Rightarrow$(i) : la réunion de bases des $E_\lambda$ est libre (somme directe) de cardinal $n$ : c'est une base.</p><p>(iii)$\Rightarrow$(iv) : $n=\sum\dim E_\lambda\le\sum m_\lambda\le\deg\chi_u=n$ (Théorème 4), donc égalités : $\sum m_\lambda=n$ ($\chi_u$ scindé) et $\dim E_\lambda=m_\lambda$. (iv)$\Rightarrow$(iii) : $\sum\dim E_\lambda=\sum m_\lambda=\deg\chi_u=n$.</p><p>Suffisance : $n$ valeurs propres distinctes donnent $n$ sous-espaces propres non nuls, donc $\sum\dim E_\lambda\ge n$, d'où (iii). ∎</p>""") + r"""
+<div class="exm"><b>Exemple 2.</b> Avec $A$ de l'exemple 1 : $P=\begin{pmatrix}1&1\\-2&1\end{pmatrix}$, $D=\mathrm{diag}(2,5)$, $A=PDP^{-1}$, d'où $A^n=\dfrac13\begin{pmatrix}2^n+2\cdot5^n&5^n-2^n\\2\cdot5^n-2^{n+1}&5^n+2^{n+1}\end{pmatrix}$ (contrôle $n=1$ : on retrouve $A$).</div>
+<div class="exm"><b>Exemple 3 (non diagonalisable).</b> $J=\begin{pmatrix}1&1\\0&1\end{pmatrix}$ : $\chi_J=(X-1)^2$ mais $E_1=\ker\begin{pmatrix}0&1\\0&0\end{pmatrix}=\mathrm{Vect}(e_1)$ est de dimension $1<2$.</div>
+
+""" + th("r3", "3. Polynômes annulateurs") + r"""
+<div class="th"><b>Proposition 7.</b> Si $P(u)=0$ ($P\ne0$), alors toute valeur propre de $u$ est racine de $P$.</div>
+""" + pf(r"""<p>Soit $x\ne0$ avec $u(x)=\lambda x$. Par récurrence $u^k(x)=\lambda^kx$, donc $P(u)(x)=P(\lambda)x$. Or $P(u)=0$ : $P(\lambda)x=0$ avec $x\ne0$, d'où $P(\lambda)=0$. ∎</p>""") + r"""
+<div class="th"><b>Théorème 8 (Cayley-Hamilton, admis).</b> $\chi_u(u)=0$.</div>
+<div class="th"><b>Théorème 9.</b> $u$ est diagonalisable $\iff$ il existe un polynôme scindé à racines simples qui annule $u$. (Les deux sens sont démontrés ci-dessous.)</div>
+""" + pf(r"""<p><b>Sens direct.</b> Si $u$ est diagonalisable dans une base $(e_i)$, avec $u(e_i)=\lambda_{(i)}e_i$, alors $P=\prod_{\lambda\in\mathrm{Sp}(u)}(X-\lambda)$ s'annule sur chaque $e_i$ (le facteur $X-\lambda_{(i)}$ l'annule, les facteurs commutent), donc $P(u)=0$.</p><p><b>Réciproque.</b> Soit $P=\prod_{j=1}^p(X-a_j)$ avec $a_j$ distincts et $P(u)=0$. Les polynômes $Q_j=\prod_{k\ne j}\frac{X-a_k}{a_j-a_k}$ (Lagrange) vérifient $\sum_jQ_j=1$, donc $x=\sum_jQ_j(u)(x)$ pour tout $x$. Et $(u-a_j)Q_j(u)(x)=\frac{P(u)(x)}{\prod_{k\ne j}(a_j-a_k)}=0$ : $Q_j(u)(x)\in\ker(u-a_j)$. Ainsi $E=\sum_j\ker(u-a_j)$, somme de sous-espaces propres (ou nuls) : $u$ est diagonalisable. ∎</p>""") + r"""
+<div class="exm"><b>Exemple 4.</b> $A=\begin{pmatrix}1&1&1\\1&1&1\\1&1&1\end{pmatrix}$ vérifie $A^2=3A$, donc $X(X-3)$ annule $A$ (scindé à racines simples) : $A$ est diagonalisable, de spectre $\subset\{0,3\}$ ; $\mathrm{rg}A=1$ donc $\dim E_0=2$, et $E_3=\mathrm{Vect}(1,1,1)$. De plus $A^n=3^{n-1}A$ pour $n\ge1$.</div>
+
+""" + th("r4", "4. Trigonalisation") + r"""
+<div class="th"><b>Théorème 10.</b> $u$ est trigonalisable (il existe une base où sa matrice est triangulaire supérieure) $\iff\chi_u$ est scindé. En particulier toute matrice complexe est trigonalisable, et les termes diagonaux sont les valeurs propres répétées selon leur multiplicité ; donc $\mathrm{tr}A=\sum\lambda_i$ et $\det A=\prod\lambda_i$.</div>
+""" + pf(r"""<p>($\Rightarrow$) Si la matrice $T$ est triangulaire supérieure de diagonale $(t_i)$, $\chi_u=\det(XI-T)=\prod(X-t_i)$, scindé.</p><p>($\Leftarrow$) Récurrence sur $n$. $n=1$ : clair. Soit $\chi_u$ scindé ; il a une racine $\lambda$, donc un vecteur propre $e_1$. Complétons en base $(e_1,\dots,e_n)$ ; la matrice est $\begin{pmatrix}\lambda&*\\0&C\end{pmatrix}$, et $\chi_u=(X-\lambda)\chi_C$ est scindé, donc $\chi_C$ aussi. Par hypothèse de récurrence, $C=Q^{-1}TQ$ avec $T$ triangulaire ; avec $\mathrm{diag}(1,Q)$ on triangularise la matrice entière. ∎</p>""") + r"""
+<div class="exm"><b>Exemple 5.</b> $A=\begin{pmatrix}3&-1\\1&1\end{pmatrix}$ : $\chi_A=X^2-4X+4=(X-2)^2$, $A-2I=\begin{pmatrix}1&-1\\1&-1\end{pmatrix}$ de rang $1$ : non diagonalisable. Avec $u=(1,1)$, $v=(1,0)$ : $Au=2u$, $Av=(3,1)=u+2v$, donc $A=P\begin{pmatrix}2&1\\0&2\end{pmatrix}P^{-1}$ avec $P=\begin{pmatrix}1&1\\1&0\end{pmatrix}$.</div>
+
+""" + th("r5", "5. Applications : puissances, suites, systèmes") + r"""
+<p>Si $A=PDP^{-1}$, alors $A^n=PD^nP^{-1}$. Pour une suite vectorielle $X_{n+1}=AX_n$, on a $X_n=A^nX_0$ : en base propre, chaque composante suit une suite géométrique $\lambda_i^n$. Une récurrence linéaire d'ordre $2$, $u_{n+2}=au_{n+1}+bu_n$, se ramène à $X_n=(u_{n+1},u_n)^T$ et à la matrice compagnon $\begin{pmatrix}a&b\\1&0\end{pmatrix}$ de polynôme caractéristique $X^2-aX-b$.</p>
+<div class="exm"><b>Exemple 6 (Fibonacci).</b> $F_{n+2}=F_{n+1}+F_n$, $F_0=0$, $F_1=1$ : $\chi=X^2-X-1$, racines $\varphi=\frac{1+\sqrt5}2$ et $\psi=\frac{1-\sqrt5}2$. Les suites $\varphi^n$ et $\psi^n$ vérifient la récurrence ; avec $F_0=0$, $F_1=1$ : $F_n=\frac{\varphi^n-\psi^n}{\sqrt5}$. Contrôle : $F_{10}=55$.</div>
+""" + piege([
+ (r"$\lambda$ est valeur propre si $\det(A-\lambda I)\ne0$", r"Valeur propre $\iff\det(A-\lambda I)=0$ ($A-\lambda I$ <em>non inversible</em>)."),
+ (r"$0$ n'est jamais valeur propre", r"$0\in\mathrm{Sp}(A)\iff A$ non inversible."),
+ (r"$\chi_A$ scindé $\Rightarrow A$ diagonalisable", r"Il faut de plus $\dim E_\lambda=m_\lambda$ ; $\begin{pmatrix}1&1\\0&1\end{pmatrix}$ est un contre-exemple."),
+ (r"Un vecteur propre peut être nul", r"Un vecteur propre est <b>non nul</b> par définition."),
+ (r"Somme de deux vecteurs propres = vecteur propre", r"Vrai seulement pour la <em>même</em> valeur propre ; $e_1+e_2$ n'est pas propre si $\lambda_1\ne\lambda_2$."),
+ (r"Valeurs propres de $A+B$ = sommes, de $AB$ = produits", r"Faux en général (vrai si $A,B$ sont diagonalisables dans une même base)."),
+ (r"Toute matrice réelle est diagonalisable sur $\mathbb R$", r"$\begin{pmatrix}0&-1\\1&0\end{pmatrix}$ : $\chi=X^2+1$ sans racine réelle ; elle est diagonalisable sur $\mathbb C$ seulement."),
+ (r"$P(A)=0\Rightarrow$ toute racine de $P$ est valeur propre", r"Seulement $\mathrm{Sp}(A)\subset\{\text{racines de }P\}$ : $X^2-X$ annule $0_n$, dont $1$ n'est pas valeur propre."),
+]) + savoir([
+ r"Somme directe des sous-espaces propres ; $\dim E_\lambda\le m_\lambda$.",
+ r"CNS de diagonalisabilité (trois formes) et condition suffisante.",
+ r"$\mathrm{Sp}(A)\subset$ racines d'un polynôme annulateur ; $P$ scindé à racines simples $\Rightarrow$ diagonalisable.",
+ r"Trigonalisation sur $\mathbb C$ ; $\mathrm{tr}A=\sum\lambda_i$, $\det A=\prod\lambda_i$.",
+ r"Calculer $A^n$ par diagonalisation, suites récurrentes par matrice compagnon.",
+]) + r"""<p class="pc-meta">Sources d'inspiration : programme officiel de deuxième année (PC). Rédaction, preuves et exemples propres à GiroMaths ; chaque exemple chiffré est recalculé avant publication.</p>
+"""
+METH = [
+ M(1, "Déterminer les valeurs propres", [r"Calculer $\chi_A(X)=\det(XI-A)$ (pour $2\times2$ : $X^2-\mathrm{tr}(A)X+\det A$).", r"Factoriser ; les racines dans $\mathbb K$ sont les valeurs propres.", r"Contrôler : somme des valeurs propres (avec multiplicité) $=\mathrm{tr}A$, produit $=\det A$."], r"$\begin{pmatrix}4&1\\2&3\end{pmatrix}$ : $X^2-7X+10$, racines $2$ et $5$ (somme $7$, produit $10$)."),
+ M(2, "Déterminer un sous-espace propre", [r"Résoudre $(A-\lambda I)X=0$ par pivot.", r"Exprimer les solutions avec des paramètres libres ; leur nombre est $\dim E_\lambda=n-\mathrm{rg}(A-\lambda I)$.", r"Vérifier $AX=\lambda X$ sur un vecteur de base."], r"$\lambda=5$ : $\begin{pmatrix}-1&1\\2&-2\end{pmatrix}X=0\Rightarrow x=y$, $E_5=\mathrm{Vect}(1,1)$."),
+ M(3, "Diagonaliser une matrice", [r"Calculer le spectre et les $\dim E_\lambda$.", r"Vérifier $\sum\dim E_\lambda=n$ (ou $\dim E_\lambda=m_\lambda$, $\chi$ scindé).", r"Concaténer des bases des $E_\lambda$ dans $P$ ; $D$ porte les $\lambda$ dans le même ordre.", r"Contrôler $AP=PD$."], r"$A=PDP^{-1}$, $P=\begin{pmatrix}1&1\\-2&1\end{pmatrix}$, $D=\mathrm{diag}(2,5)$ : $AP=\begin{pmatrix}2&5\\-4&5\end{pmatrix}=PD$ ✓."),
+ M(4, "Conclure vite sur la diagonalisabilité", [r"$n$ valeurs propres distinctes $\Rightarrow$ diagonalisable.", r"Valeur propre multiple : comparer $\dim E_\lambda=n-\mathrm{rg}(A-\lambda I)$ et $m_\lambda$.", r"Autrement, chercher un polynôme annulateur scindé à racines simples (ex. $A^2=A$, $A^2=I$, $A^3=A$)."], r"$A^2=3A$ $\Rightarrow$ $X(X-3)$ annule $A$ : diagonalisable."),
+ M(5, r"Calculer $A^n$", [r"Diagonaliser : $A^n=PD^nP^{-1}$.", r"Sinon trigonaliser $A=P(\lambda I+N)P^{-1}$ avec $N$ nilpotente : $(\lambda I+N)^n=\lambda^nI+n\lambda^{n-1}N$ si $N^2=0$.", r"Ou : division euclidienne de $X^n$ par un polynôme annulateur (reste de degré $<\deg$)."], r"$J=\begin{pmatrix}1&1\\0&1\end{pmatrix}=I+N$, $N^2=0$ : $J^n=I+nN=\begin{pmatrix}1&n\\0&1\end{pmatrix}$."),
+ M(6, "Utiliser un polynôme annulateur", [r"Trouver $P$ tel que $P(A)=0$ (relation de l'énoncé, Cayley-Hamilton).", r"Spectre $\subset$ racines de $P$.", r"Si $P$ est scindé à racines simples : diagonalisable ; si $P(0)\ne0$, $A$ est inversible et $A^{-1}$ est un polynôme en $A$."], r"$A^2-3A+2I=0\Rightarrow A(3I-A)=2I$, donc $A^{-1}=\frac{3I-A}2$."),
+ M(7, "Trigonaliser en dimension 2 ou 3", [r"Valeur propre $\lambda$ et vecteur propre $u$.", r"Compléter $u$ en une base ; écrire la matrice par blocs.", r"Répéter sur le bloc restant (ou choisir $v$ avec $(A-\lambda I)v=u$ si $\lambda$ double)."], r"$A=\begin{pmatrix}3&-1\\1&1\end{pmatrix}$, $u=(1,1)$, $v=(1,0)$ : $T=\begin{pmatrix}2&1\\0&2\end{pmatrix}$."),
+ M(8, r"Résoudre une suite récurrente linéaire ou un système $X_{n+1}=AX_n$", [r"Écrire la matrice (compagnon si ordre $2$).", r"Diagonaliser : $X_n=A^nX_0$.", r"Lire le résultat ou chercher directement $u_n=\alpha\lambda^n+\beta\mu^n$ et résoudre avec $u_0,u_1$."], r"Fibonacci : $F_n=\frac{\varphi^n-\psi^n}{\sqrt5}$, $F_{10}=55$."),
+ M(9, "Vérifier qu'une application est un endomorphisme diagonalisable (type concours)", [r"Écrire l'action sur une base adaptée ou sur des vecteurs bien choisis.", r"Chercher la relation polynomiale (ex. $u^2=u$ pour un projecteur, $u^2=\mathrm{id}$ pour une symétrie).", r"Déterminer $\ker(u-\lambda\mathrm{id})$ et additionner les dimensions."], r"Sur $\mathbb R_2[X]$, $u(P)=P(1-X)$ : $u^2=\mathrm{id}$, diagonalisable, $E_1=\mathrm{Vect}(1,X(1-X))$, $E_{-1}=\mathrm{Vect}(1-2X)$."),
+ M(10, r"Étudier les matrices qui commutent avec $A$", [r"Si $AB=BA$, $B$ laisse stable chaque $E_\lambda(A)$.", r"Si $A$ a $n$ valeurs propres distinctes, $B$ est diagonale dans la base propre de $A$ ; donc $B$ est un polynôme en $A$ (Lagrange).", r"Ainsi le commutant est de dimension $n$."], r"$A=\mathrm{diag}(1,2,3)$ : $B\in\mathrm{Vect}(I,A,A^2)$."),
+]
+CHOIX = r"""<table class="cr-pieges"><thead><tr><th>Situation</th><th>Méthode</th></tr></thead><tbody>
+<tr><td>Trouver spectre, sous-espaces propres</td><td>Méthodes 1 et 2</td></tr>
+<tr><td>Savoir si $A$ est diagonalisable</td><td>Méthodes 4 et 6</td></tr>
+<tr><td>Calculer $A^n$, suites, systèmes</td><td>Méthodes 3, 5, 8</td></tr>
+<tr><td>Matrice non diagonalisable</td><td>Méthode 7 puis 5 (nilpotente)</td></tr>
+<tr><td>Endomorphisme d'un espace de polynômes</td><td>Méthode 9</td></tr>
+<tr><td>Matrices commutant avec $A$</td><td>Méthode 10</td></tr>
+</tbody></table>
+"""
+EXOS = [
+ E(1, "Diagonaliser et calculer la puissance", r"Diagonaliser $A=\begin{pmatrix}4&1\\2&3\end{pmatrix}$ et calculer $A^n$.", r"$\chi_A=(X-2)(X-5)$, $E_2=\mathrm{Vect}(1,-2)$, $E_5=\mathrm{Vect}(1,1)$. Avec $P=\begin{pmatrix}1&1\\-2&1\end{pmatrix}$, $P^{-1}=\frac13\begin{pmatrix}1&-1\\2&1\end{pmatrix}$ : $A^n=P\,\mathrm{diag}(2^n,5^n)P^{-1}=\frac13\begin{pmatrix}2^n+2\cdot5^n&5^n-2^n\\2\cdot5^n-2^{n+1}&5^n+2^{n+1}\end{pmatrix}$ ✓ ($n=1$ redonne $A$ ; $n=2$ : $A^2=\begin{pmatrix}18&7\\14&11\end{pmatrix}$)."),
+ E(2, "Matrice de rang 1", r"Soit $A\in\mathcal M_3(\mathbb R)$ dont tous les coefficients valent $1$. Calculer $A^n$ et diagonaliser.", r"$A^2=3A$, donc $A^n=3^{n-1}A$ ($n\ge1$). $\mathrm{rg}A=1$ : $\dim E_0=2$ et $3$ est valeur propre ($A(1,1,1)=3(1,1,1)$) ; $\sum\dim E_\lambda=3$ : diagonalisable, semblable à $\mathrm{diag}(0,0,3)$ ✓ (trace $3$)."),
+ E(3, "Matrice non diagonalisable", r"Montrer que $A=\begin{pmatrix}3&-1\\1&1\end{pmatrix}$ n'est pas diagonalisable et calculer $A^n$.", r"$\chi_A=(X-2)^2$ et $\mathrm{rg}(A-2I)=1$ donc $\dim E_2=1<2$. Écrivons $A=2I+N$ avec $N=\begin{pmatrix}1&-1\\1&-1\end{pmatrix}$, $N^2=0$. Comme $I$ et $N$ commutent, $A^n=2^nI+n2^{n-1}N=\begin{pmatrix}2^n+n2^{n-1}&-n2^{n-1}\\n2^{n-1}&2^n-n2^{n-1}\end{pmatrix}$ ✓ ($n=1$ : $A$)."),
+ E(4, "★★★ Puissance d'une matrice d'ordre fini", r"Soit $A\in\mathcal M_n(\mathbb C)$ avec $A^3=A$. Montrer que $A$ est diagonalisable, de spectre inclus dans $\{-1,0,1\}$, et que $\mathrm{rg}A=\mathrm{tr}(A^2)$.", r"$X^3-X=X(X-1)(X+1)$ est scindé à racines simples et annule $A$ : diagonalisable, spectre $\subset\{-1,0,1\}$. Dans une base propre, $A=\mathrm{diag}(\varepsilon_1,\dots,\varepsilon_n)$ avec $\varepsilon_i\in\{-1,0,1\}$, donc $A^2=\mathrm{diag}(\varepsilon_i^2)$ et $\mathrm{tr}(A^2)=\#\{i:\varepsilon_i\ne0\}=\mathrm{rg}A$ ✓ (trace et rang invariants par similitude)."),
+ E(5, r"★★★ $AB$ et $BA$", r"Soit $A,B\in\mathcal M_n(\mathbb K)$. Montrer que $AB$ et $BA$ ont les mêmes valeurs propres non nulles.", r"Soit $\lambda\ne0$ et $X\ne0$ avec $ABX=\lambda X$. Posons $Y=BX$. Alors $BABX=\lambda BX$, soit $BAY=\lambda Y$. Et $Y\ne0$ car $Y=0\Rightarrow\lambda X=ABX=0$, absurde. Donc $\lambda\in\mathrm{Sp}(BA)$ ; la symétrie de l'énoncé donne l'autre inclusion ✓. (Pour $0$ : $AB$ non inversible $\iff\det A\det B=0\iff BA$ non inversible, donc $0$ aussi est commun.)"),
+ E(6, "★★★ Commutant", r"Soit $A\in\mathcal M_3(\mathbb R)$ ayant trois valeurs propres distinctes. Montrer que les matrices qui commutent avec $A$ sont les polynômes en $A$ et forment un espace de dimension $3$.", r"Écrivons $A=P\,\mathrm{diag}(\lambda_1,\lambda_2,\lambda_3)P^{-1}$. Si $AB=BA$, $B'=P^{-1}BP$ commute avec $D=\mathrm{diag}(\lambda_i)$ : $(B'D)_{ij}=b'_{ij}\lambda_j$ et $(DB')_{ij}=\lambda_ib'_{ij}$, donc $b'_{ij}(\lambda_i-\lambda_j)=0$ et $b'_{ij}=0$ pour $i\ne j$ : $B'$ est diagonale. Le polynôme de Lagrange $Q$ avec $Q(\lambda_i)=b'_{ii}$ (degré $\le2$) donne $Q(D)=B'$, donc $B=Q(A)$. Réciproquement un polynôme en $A$ commute avec $A$. $(I,A,A^2)$ est libre : un polynôme non nul de degré $\le2$ ne peut pas annuler les trois valeurs propres distinctes, donc $aI+bA+cA^2=0\Rightarrow a=b=c=0$. Dimension $3$ ✓."),
+ E(7, "Fibonacci", r"Calculer $F_{10}$ avec la formule de Binet.", r"$F_{10}=\frac{\varphi^{10}-\psi^{10}}{\sqrt5}$ avec $\varphi^2=\varphi+1$ : $\varphi^{10}=55\varphi+34$, $\psi^{10}=55\psi+34$, donc $F_{10}=\frac{55(\varphi-\psi)}{\sqrt5}=55$ ✓."),
+]
+def verifier():
+    import sympy as sp
+    A = sp.Matrix([[4, 1], [2, 3]]); n = sp.symbols('n', integer=True, positive=True)
+    assert A.charpoly().as_expr() == sp.symbols('lambda')**2 - 7*sp.symbols('lambda') + 10
+    P = sp.Matrix([[1, 1], [-2, 1]]); D = sp.diag(2, 5); assert A*P == P*D
+    for k in (1, 2, 5):
+        F = sp.Matrix([[2**k + 2*5**k, 5**k - 2**k], [2*5**k - 2**(k+1), 5**k + 2**(k+1)]]) / 3
+        assert A**k == F
+    assert A**2 == sp.Matrix([[18, 7], [14, 11]])
+    B = sp.Matrix([[3, -1], [1, 1]])
+    for k in range(1, 6):
+        assert B**k == sp.Matrix([[2**k + k*2**(k-1), -k*2**(k-1)], [k*2**(k-1), 2**k - k*2**(k-1)]])
+    J = sp.ones(3, 3); assert J**2 == 3*J and (J**4 == 27*J)
+    assert sp.fibonacci(10) == 55
+    phi = (1 + sp.sqrt(5))/2; assert sp.simplify(phi**10 - (55*phi + 34)) == 0

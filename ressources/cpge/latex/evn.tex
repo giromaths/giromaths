@@ -1,0 +1,500 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}\usepackage[T1]{fontenc}\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[a4paper,margin=1.6cm]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{longtable,array,booktabs,enumitem,hyperref}
+\usepackage{microtype}
+\hypersetup{colorlinks=true,linkcolor=cpge,urlcolor=cpge}
+\definecolor{cpge}{HTML}{991B1B}
+\setlength{\parindent}{0pt}\setlength{\parskip}{3pt}
+\setcounter{secnumdepth}{0}\sloppy\emergencystretch=2em
+\newcommand{\lt}{<}\providecommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}}
+\DeclareUnicodeCharacter{2605}{\ensuremath{\bigstar}}
+\DeclareUnicodeCharacter{220E}{\ensuremath{\blacksquare}}
+\DeclareUnicodeCharacter{2713}{\ensuremath{\checkmark}}
+\DeclareUnicodeCharacter{26A0}{\textbf{!}}
+\DeclareUnicodeCharacter{2102}{\ensuremath{\mathbb C}}\DeclareUnicodeCharacter{2124}{\ensuremath{\mathbb Z}}
+\DeclareUnicodeCharacter{3B8}{\ensuremath{\theta}}\DeclareUnicodeCharacter{21D2}{\ensuremath{\Rightarrow}}
+\DeclareUnicodeCharacter{21D0}{\ensuremath{\Leftarrow}}\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}\DeclareUnicodeCharacter{D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2022}{\ensuremath{\bullet}}
+\newtcolorbox{boxth}{colback=red!6,colframe=cpge,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxdf}{colback=white,colframe=cpge,boxrule=1pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxexm}{colback=green!5,colframe=green!45!black,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxatt}{colback=red!4,colframe=red!70!black,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxmeth}{colback=blue!4,colframe=blue!60!black,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxgl}{colback=yellow!12,colframe=orange!70!black,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxcex}{colback=gray!8,colframe=gray!70,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxintro}{colback=white,colframe=cpge,boxrule=0.8pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxex}{colback=white,colframe=gray!60,boxrule=0.6pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=5pt,after skip=5pt}
+\newenvironment{boxpf}{\begin{quote}\footnotesize\setlength{\parskip}{3pt}}{\end{quote}}
+\begin{document}
+\begin{center}{\Large\bfseries\color{cpge} Espaces vectoriels normés}\\[2pt]{\small Cours de CPGE \textbullet{} GiroMaths}\end{center}
+{\small\textit{Normes, normes usuelles et équivalence, suites, ouverts et fermés, continuité, applications linéaires continues, compacts et théorème des bornes atteintes. Preuves, méthodes, pièges, exercices niveau grandes prépas.}}
+
+\begin{boxintro}
+
+\textbf{Synthèse.} Une norme vérifie séparation, homogénéité, inégalité triangulaire. Sur \(\mathbb R^n\) : \(\|x\|_\infty\le\|x\|_2\le\|x\|_1\le n\|x\|_\infty\). En dimension finie, toutes les normes sont équivalentes (admis) : convergence, ouverts, fermés, continuité ne dépendent pas de la norme. \(F\) est fermé \(\iff\) toute suite de \(F\) convergente a sa limite dans \(F\) ; \(f\) est continue \(\iff\) l\textquotesingle image réciproque d\textquotesingle un ouvert est un ouvert. Une application linéaire \(u\) est continue \(\iff\exists C,\ \|u(x)\|\le C\|x\|\) (toujours vrai en dimension finie). Un compact est fermé borné (équivalence en dim. finie), et une fonction continue à valeurs réelles sur un compact est bornée et atteint ses bornes.\\
+\textbf{Niveau.} ★ programme ; ★★★ concours.
+
+\end{boxintro}
+
+\hypertarget{n1}{%
+\section{1. Normes}\label{n1}}
+
+\begin{boxdf}
+
+\textbf{Définition 1.} Une \emph{norme} sur \(E\) est une application \(N:E\to\mathbb R_+\) telle que : \(N(x)=0\Rightarrow x=0\) ; \(N(\lambda x)=|\lambda|N(x)\) ; \(N(x+y)\le N(x)+N(y)\). Distance \(d(x,y)=\|x-y\|\) ; boule ouverte \(B(a,r)=\{x:\|x-a\|\lt r\}\), boule fermée \(\overline B(a,r)\). Deux normes \(N_1,N_2\) sont \emph{équivalentes} s\textquotesingle il existe \(\alpha,\beta>0\) avec \(\alpha N_1\le N_2\le\beta N_1\).
+
+\end{boxdf}
+
+\begin{boxth}
+
+\textbf{Proposition 2 (normes usuelles).} Sur \(\mathbb R^n\) : \(\|x\|_1=\sum|x_i|\), \(\|x\|_2=\sqrt{\sum x_i^2}\), \(\|x\|_\infty=\max|x_i|\) sont des normes et \(\|x\|_\infty\le\|x\|_2\le\|x\|_1\le n\|x\|_\infty\). Sur \(\mathcal C([a,b])\) : \(\|f\|_\infty=\sup|f|\), \(\|f\|_1=\int|f|\), \(\|f\|_2=\sqrt{\int f^2}\) sont des normes.
+
+\end{boxth}
+
+\begin{boxpf}
+
+\textbf{Preuve.}
+
+(1) \textbf{Encadrement.} \(|x_j|\le\sqrt{\sum x_i^2}\) pour tout \(j\), d\textquotesingle où \(\|x\|_\infty\le\|x\|_2\). Ensuite \(\|x\|_2^2=\sum x_i^2\le\big(\sum|x_i|\big)^2=\|x\|_1^2\) (développer le carré : les produits croisés sont \(\ge0\)). Enfin \(\sum|x_i|\le n\max|x_i|\).
+
+(2) \textbf{Norme \(\|\cdot\|_1\) sur \(\mathcal C([a,b])\).} Homogénéité et inégalité triangulaire viennent de \(|f+g|\le|f|+|g|\) et de la croissance de l\textquotesingle intégrale. Séparation : si \(\int_a^b|f|=0\) avec \(|f|\) continue et positive, alors \(|f|=0\) (une fonction continue, positive, non nulle en un point est \(>0\) sur un intervalle, d\textquotesingle où une intégrale \(>0\)). ∎
+
+\end{boxpf}
+
+\begin{boxexm}
+
+\textbf{Exemple 1.} \(x=(1,-2,2)\) : \(\|x\|_1=5\), \(\|x\|_2=3\), \(\|x\|_\infty=2\), et \(2\le3\le5\le6\) ✓.
+
+\end{boxexm}
+
+\begin{boxexm}
+
+\textbf{Exemple 2 (normes non équivalentes).} Sur \(\mathcal C([0,1])\), \(f_n(x)=x^n\) : \(\|f_n\|_\infty=1\) mais \(\|f_n\|_1=\frac1{n+1}\to0\) ; il n\textquotesingle existe pas \(\alpha>0\) avec \(\alpha\|f\|_\infty\le\|f\|_1\). Les normes \(\|\cdot\|_1\) et \(\|\cdot\|_\infty\) ne sont pas équivalentes en dimension infinie.
+
+\end{boxexm}
+
+\hypertarget{n2}{%
+\section{2. Suites, ouverts, fermés}\label{n2}}
+
+\begin{boxdf}
+
+\textbf{Définition 3.} \(x_k\to\ell\) si \(\|x_k-\ell\|\to0\). \(U\) est \emph{ouvert} si \(\forall a\in U,\ \exists r>0,\ B(a,r)\subset U\) ; \(F\) est \emph{fermé} si son complémentaire est ouvert. \(a\) est adhérent à \(A\) si toute boule centrée en \(a\) rencontre \(A\) ; \(\overline A\) est l\textquotesingle ensemble des adhérents, \(\mathring A\) l\textquotesingle intérieur.
+
+\end{boxdf}
+
+\begin{boxth}
+
+\textbf{Théorème 4 (caractérisation séquentielle).} \(F\) est fermé \(\iff\) pour toute suite \((x_k)\in F^{\mathbb N}\) convergeant vers \(\ell\), \(\ell\in F\). Et \(a\in\overline A\iff a\) est limite d\textquotesingle une suite d\textquotesingle éléments de \(A\).
+
+\end{boxth}
+
+\begin{boxpf}
+
+\textbf{Preuve.}
+
+(\(\Rightarrow\)) Soit \(F\) fermé, \(x_k\in F\), \(x_k\to\ell\). Si \(\ell\notin F\), l\textquotesingle ouvert \(E\setminus F\) contient une boule \(B(\ell,r)\) ; pour \(k\) grand, \(x_k\in B(\ell,r)\), donc \(x_k\notin F\) : contradiction.
+
+(\(\Leftarrow\)) Si \(E\setminus F\) n\textquotesingle est pas ouvert, il existe \(a\notin F\) tel que chaque boule \(B(a,1/k)\) rencontre \(F\) : choisir \(x_k\in F\cap B(a,1/k)\). Alors \(x_k\to a\) avec \(x_k\in F\), donc \(a\in F\) : contradiction.
+
+Pour l\textquotesingle adhérence : \(a\in\overline A\iff\forall k,\ B(a,\frac1k)\cap A\ne\varnothing\), ce qui donne une suite \(x_k\to a\) ; réciproquement, une suite \(x_k\to a\) place des \(x_k\) dans toute boule centrée en \(a\). ∎
+
+\end{boxpf}
+
+\begin{boxexm}
+
+\textbf{Exemple 3.} \(H=\{(x,y)\in\mathbb R^2:xy\ge1\}\) est fermé : si \((x_k,y_k)\to(x,y)\) avec \(x_ky_k\ge1\), alors \(xy=\lim x_ky_k\ge1\). Mais \(\{xy>1\}\) est ouvert (image réciproque de \(]1,+\infty[\) par une fonction continue).
+
+\end{boxexm}
+
+\hypertarget{n3}{%
+\section{3. Continuité et applications linéaires}\label{n3}}
+
+\begin{boxth}
+
+\textbf{Proposition 5.} \(f:E\to F\) est continue en \(a\) \(\iff\) pour toute suite \(x_k\to a\), \(f(x_k)\to f(a)\). \(f\) est continue sur \(E\) \(\iff\) l\textquotesingle image réciproque de tout ouvert (resp. fermé) est un ouvert (resp. fermé). Les applications polynomiales, le déterminant, la trace, les normes sont continues en dimension finie.
+
+\end{boxth}
+
+\begin{boxth}
+
+\textbf{Théorème 6 (continuité d\textquotesingle une application linéaire).} Soit \(u:E\to F\) linéaire. Équivalent : (i) \(u\) est continue ; (ii) \(u\) est continue en \(0\) ; (iii) \(\exists C\ge0,\ \forall x,\ \|u(x)\|\le C\|x\|\). Si \(E\) est de dimension finie, \(u\) est toujours continue. La plus petite constante est \(\|u\|=\sup_{\|x\|\le1}\|u(x)\|\).
+
+\end{boxth}
+
+\begin{boxpf}
+
+\textbf{Preuve.}
+
+(i)\(\Rightarrow\)(ii) évident. (ii)\(\Rightarrow\)(iii) : par continuité en \(0\), il existe \(r>0\) tel que \(\|x\|\le r\Rightarrow\|u(x)\|\le1\). Pour \(x\ne0\), \(\left\|u\!\left(\frac{r}{\|x\|}x\right)\right\|\le1\) donc \(\|u(x)\|\le\frac1r\|x\|\). (iii)\(\Rightarrow\)(i) : \(\|u(x)-u(y)\|=\|u(x-y)\|\le C\|x-y\|\) : \(u\) est lipschitzienne. ∎
+
+\end{boxpf}
+
+\begin{boxexm}
+
+\textbf{Exemple 4.} \(\varphi(f)=\int_0^1f\) sur \((\mathcal C([0,1]),\|\cdot\|_\infty)\) : \(|\varphi(f)|\le\|f\|_\infty\), donc continue de norme \(\le1\) (égalité pour \(f=1\) : \(\|\varphi\|=1\)). En revanche \(D:P\mapsto P'\) sur \((\mathbb R[X],\|\cdot\|_\infty)\) (sup sur \([0,1]\)) n\textquotesingle est pas continue : \(\|X^n\|=1\) mais \(\|D(X^n)\|=n\).
+
+\end{boxexm}
+
+\hypertarget{n4}{%
+\section{4. Compacts}\label{n4}}
+
+\begin{boxdf}
+
+\textbf{Définition 7.} \(K\) est \emph{compact} si toute suite d\textquotesingle éléments de \(K\) admet une sous-suite qui converge vers un élément de \(K\).
+
+\end{boxdf}
+
+\begin{boxth}
+
+\textbf{Théorème 8.} (i) Un compact est fermé et borné. (ii) \textbf{En dimension finie}, les compacts sont exactement les fermés bornés (Bolzano-Weierstrass, admis). (iii) L\textquotesingle image d\textquotesingle un compact par une application continue est compacte ; donc une fonction continue \(f:K\to\mathbb R\) est bornée et atteint ses bornes.
+
+\end{boxth}
+
+\begin{boxpf}
+
+\textbf{Preuve.}
+
+(i) \emph{Fermé} : une suite de \(K\) convergente a toutes ses sous-suites convergentes vers sa limite, qui est donc dans \(K\). \emph{Borné} : sinon il existe \(x_k\in K\) avec \(\|x_k\|\ge k\) ; aucune sous-suite ne converge (une suite convergente est bornée).
+
+(iii) Soit \((y_k)\) dans \(f(K)\), \(y_k=f(x_k)\). Une sous-suite \(x_{\varphi(k)}\to x\in K\), et par continuité \(y_{\varphi(k)}\to f(x)\in f(K)\). Pour \(f\) réelle : \(f(K)\) est un compact de \(\mathbb R\), donc fermé borné : \(\sup f(K)\in f(K)\) est un maximum. ∎
+
+\end{boxpf}
+
+\begin{boxexm}
+
+\textbf{Exemple 5.} \(O_n(\mathbb R)\) est compact : fermé (image réciproque de \(\{I_n\}\) par \(A\mapsto A^TA\)) et borné (colonnes de norme \(1\), donc \(|a_{ij}|\le1\)). Le déterminant y atteint son maximum \(1\).
+
+\end{boxexm}
+
+\begin{boxexm}
+
+\textbf{Exemple 6.} Sur \(K=\{(x,y):x^2+y^2\le1\}\) (fermé borné de \(\mathbb R^2\)), \(f(x,y)=x+2y\) atteint son maximum : \(\sqrt5\) en \(\frac{(1,2)}{\sqrt5}\) (Cauchy-Schwarz : \(x+2y\le\sqrt5\sqrt{x^2+y^2}\)).
+
+\end{boxexm}
+
+\hypertarget{pp}{%
+\section{⚠ Pièges classiques (à connaître avant la colle)}\label{pp}}
+
+\begin{longtable}[]{@{}>{\raggedright\arraybackslash}p{0.470\linewidth}>{\raggedright\arraybackslash}p{0.470\linewidth}@{}}
+\toprule\noalign{}
+Faux & Correct \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Toutes les normes sont équivalentes & Seulement en dimension \textbf{finie} ; \(\|\cdot\|_1\) et \(\|\cdot\|_\infty\) sur \(\mathcal C([0,1])\) ne le sont pas. \\
+Un ensemble est soit ouvert soit fermé & \([0,1[\) n\textquotesingle est ni l\textquotesingle un ni l\textquotesingle autre ; \(\mathbb R\) et \(\varnothing\) sont les deux. \\
+Une suite bornée converge & Il faut en extraire une sous-suite (Bolzano-Weierstrass) : \((-1)^k\). \\
+Fermé borné \(\Rightarrow\) compact & Vrai en dimension finie ; faux en dimension infinie (la boule unité fermée n\textquotesingle est pas compacte). \\
+Toute application linéaire est continue & En dimension finie seulement ; \(P\mapsto P'\) sur \(\mathbb R[X]\) normé par \(\|\cdot\|_\infty\) ne l\textquotesingle est pas. \\
+La continuité dépend de la norme choisie & Non en dimension finie ; oui en dimension infinie. \\
+L\textquotesingle image d\textquotesingle un fermé par une continue est fermée & Faux : \(x\mapsto\frac1{1+x^2}\) envoie \(\mathbb R\) sur \(]0,1]\). Vrai avec un compact. \\
+Une fonction continue sur un ouvert borné est bornée & Le théorème des bornes suppose un \textbf{compact} : \(x\mapsto\frac1x\) sur \(]0,1]\). \\
+\end{longtable}
+
+\hypertarget{p6}{%
+\section{À savoir refaire (checklist de colle)}\label{p6}}
+
+\begin{itemize}
+\tightlist
+\item
+  Axiomes d\textquotesingle une norme ; \(\|\cdot\|_\infty\le\|\cdot\|_2\le\|\cdot\|_1\le n\|\cdot\|_\infty\) sur \(\mathbb R^n\).
+\item
+  Caractérisation séquentielle des fermés et de l\textquotesingle adhérence.
+\item
+  Linéaire continue \(\iff\|u(x)\|\le C\|x\|\).
+\item
+  Compacts : image continue, bornes atteintes ; fermé borné en dim. finie.
+\item
+  Montrer qu\textquotesingle un ensemble est ouvert/fermé par image réciproque.
+\end{itemize}
+
+Sources d\textquotesingle inspiration : programme officiel de deuxième année (PC). Rédaction, preuves et exemples propres à GiroMaths ; chaque exemple chiffré est recalculé avant publication.
+
+\hypertarget{muxe9thodes}{%
+\section{Méthodes}\label{muxe9thodes}}
+
+\begin{boxmeth}
+
+\hypertarget{me1}{}
+\textbf{Méthode 1 --- Montrer qu\textquotesingle une application est une norme.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Séparation : \(N(x)=0\Rightarrow x=0\).
+\item
+  Homogénéité \(N(\lambda x)=|\lambda|N(x)\).
+\item
+  Inégalité triangulaire (propriété de \(|\cdot|\), de sup, de \(\int\)).
+\end{enumerate}
+
+\emph{Exemple.} \(N(f)=\sup_{[0,1]}|f|+|f(0)|\) est une norme sur \(\mathcal C([0,1])\) (somme de deux semi-normes dont la première est une norme).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\hypertarget{me2}{}
+\textbf{Méthode 2 --- Comparer deux normes.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Chercher \(\alpha,\beta\) avec \(\alpha N_1\le N_2\le\beta N_1\).
+\item
+  En dimension finie, on sait déjà qu\textquotesingle elles sont équivalentes : on cherche seulement les constantes.
+\item
+  En dimension infinie, montrer la non-équivalence par une suite test.
+\end{enumerate}
+
+\emph{Exemple.} \(f_n=x^n\) : \(\|f_n\|_\infty=1\), \(\|f_n\|_1=\frac1{n+1}\).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\hypertarget{me3}{}
+\textbf{Méthode 3 --- Étudier la convergence d\textquotesingle une suite de vecteurs.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Composante par composante en dimension finie.
+\item
+  Ou majorer \(\|x_k-\ell\|\) par une suite de limite nulle.
+\end{enumerate}
+
+\emph{Exemple.} \(\left(\frac1k,(1+\frac1k)^k\right)\to(0,e)\) dans \(\mathbb R^2\).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\hypertarget{me4}{}
+\textbf{Méthode 4 --- Montrer qu\textquotesingle un ensemble est fermé ou ouvert.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Écrire \(A=f^{-1}(I)\) avec \(f\) continue : ouvert si \(I\) ouvert, fermé si \(I\) fermé.
+\item
+  Ou : suite de \(A\) convergente, passer à la limite dans la définition de \(A\).
+\item
+  Complémentaire, intersection finie d\textquotesingle ouverts, réunion de fermés finie.
+\end{enumerate}
+
+\emph{Exemple.} \(GL_n(\mathbb R)=\det^{-1}(\mathbb R^*)\) est ouvert.
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\hypertarget{me5}{}
+\textbf{Méthode 5 --- Montrer qu\textquotesingle un ensemble n\textquotesingle est pas fermé.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Construire une suite de \(A\) qui converge hors de \(A\).
+\end{enumerate}
+
+\emph{Exemple.} \(A=]0,1]\) : \(\frac1k\in A\) mais \(\frac1k\to0\notin A\).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\hypertarget{me6}{}
+\textbf{Méthode 6 --- Montrer qu\textquotesingle une application linéaire est continue et calculer sa norme.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Majorer \(\|u(x)\|\le C\|x\|\).
+\item
+  Exhiber \(x_0\) (ou une suite) réalisant l\textquotesingle égalité pour \(\|u\|=C\).
+\end{enumerate}
+
+\emph{Exemple.} \(\varphi(f)=\int_0^1f\) : \(\|\varphi\|=1\) pour \(\|\cdot\|_\infty\).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\hypertarget{me7}{}
+\textbf{Méthode 7 --- Montrer qu\textquotesingle une application linéaire n\textquotesingle est pas continue.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Trouver \(x_k\) avec \(\|x_k\|=1\) et \(\|u(x_k)\|\to+\infty\).
+\end{enumerate}
+
+\emph{Exemple.} \(P\mapsto P'\) : \(x_k=X^k\) donne \(\|u(x_k)\|=k\).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\hypertarget{me8}{}
+\textbf{Méthode 8 --- Utiliser la compacité pour un extremum.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Vérifier que l\textquotesingle ensemble est fermé borné en dimension finie.
+\item
+  \(f\) continue : le max et le min existent.
+\item
+  Localiser le point (multiplicateurs, symétrie, Cauchy-Schwarz).
+\end{enumerate}
+
+\emph{Exemple.} \(x+2y\) sur le disque unité : maximum \(\sqrt5\).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\hypertarget{me9}{}
+\textbf{Méthode 9 --- Montrer qu\textquotesingle un ensemble est compact.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Fermé + borné en dimension finie.
+\item
+  Ou image d\textquotesingle un compact par une application continue.
+\end{enumerate}
+
+\emph{Exemple.} \(O_n(\mathbb R)\) : fermé et \(|a_{ij}|\le1\).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\hypertarget{me10}{}
+\textbf{Méthode 10 --- Calculer une adhérence ou un intérieur.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Adhérence : limites de suites de \(A\).
+\item
+  Intérieur : les points où une boule est contenue dans \(A\).
+\item
+  Contrôler avec les cas simples (intervalles, segments).
+\end{enumerate}
+
+\emph{Exemple.} \(\overline{\mathbb Q}=\mathbb R\) ; \(\overline{]0,1[}=[0,1]\), \(\mathring{[0,1]}=]0,1[\).
+
+\end{boxmeth}
+
+\begin{longtable}[]{@{}>{\raggedright\arraybackslash}p{0.470\linewidth}>{\raggedright\arraybackslash}p{0.470\linewidth}@{}}
+\toprule\noalign{}
+Situation & Méthode \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Vérifier une norme, comparer des normes & Méthodes 1 et 2 \\
+Convergence d\textquotesingle une suite vectorielle & Méthode 3 \\
+Ouvert, fermé, adhérence & Méthodes 4, 5, 10 \\
+Application linéaire : continuité, norme & Méthodes 6 et 7 \\
+Extremum, compacité & Méthodes 8 et 9 \\
+\end{longtable}
+
+\hypertarget{exercices}{%
+\section{Exercices}\label{exercices}}
+
+\begin{boxex}
+
+\hypertarget{ex1}{}
+\hypertarget{exercice-1.-normes-usuelles}{%
+\subsection{Exercice 1. Normes usuelles}\label{exercice-1.-normes-usuelles}}
+
+Calculer \(\|x\|_1,\|x\|_2,\|x\|_\infty\) pour \(x=(3,-4,12)\) et vérifier l\textquotesingle encadrement.
+
+\textbf{Solution.} \(\|x\|_1=19\), \(\|x\|_2=\sqrt{9+16+144}=13\), \(\|x\|_\infty=12\), et \(12\le13\le19\le36\) ✓.
+
+\end{boxex}
+
+\begin{boxex}
+
+\hypertarget{ex2}{}
+\hypertarget{exercice-2.-un-fermuxe9}{%
+\subsection{Exercice 2. Un fermé}\label{exercice-2.-un-fermuxe9}}
+
+Montrer que \(F=\{(x,y)\in\mathbb R^2:x^2+y^2\le1\}\) est fermé et que \(U=\{x>0\}\) est ouvert.
+
+\textbf{Solution.} \(F=g^{-1}([0,1])\) avec \(g(x,y)=x^2+y^2\) continue ; \(U=p^{-1}(]0,+\infty[)\) avec \(p(x,y)=x\) continue ✓.
+
+\end{boxex}
+
+\begin{boxex}
+
+\hypertarget{ex3}{}
+\hypertarget{exercice-3.-non-uxe9quivalence}{%
+\subsection{Exercice 3. Non-équivalence}\label{exercice-3.-non-uxe9quivalence}}
+
+Montrer que \(\|\cdot\|_1\) et \(\|\cdot\|_\infty\) ne sont pas équivalentes sur \(\mathcal C([0,1])\) mais que \(\|f\|_1\le\|f\|_\infty\).
+
+\textbf{Solution.} \(\|f\|_1=\int_0^1|f|\le\int_0^1\|f\|_\infty=\|f\|_\infty\). Pas de réciproque : \(f_n=x^n\) donne \(\|f_n\|_\infty=1\) alors que \(\|f_n\|_1=\frac1{n+1}\) ; un \(\alpha>0\) tel que \(\alpha\|f_n\|_\infty\le\|f_n\|_1\) donnerait \(\alpha\le\frac1{n+1}\to0\) ✓.
+
+\end{boxex}
+
+\begin{boxex}
+
+\hypertarget{ex4}{}
+\hypertarget{exercice-4.-norme-dune-forme-linuxe9aire}{%
+\subsection{Exercice 4. ★★★ Norme d\textquotesingle une forme linéaire}\label{exercice-4.-norme-dune-forme-linuxe9aire}}
+
+Sur \((\mathcal C([0,1]),\|\cdot\|_\infty)\), soit \(\varphi(f)=\int_0^1f(t)t\,dt\). Montrer que \(\varphi\) est continue et calculer \(\|\varphi\|\).
+
+\textbf{Solution.} \(|\varphi(f)|\le\int_0^1|f(t)|t\,dt\le\|f\|_\infty\int_0^1t\,dt=\frac12\|f\|_\infty\), donc \(\|\varphi\|\le\frac12\). Avec \(f=1\) : \(\varphi(1)=\frac12\), \(\|1\|_\infty=1\), d\textquotesingle où \(\|\varphi\|=\frac12\) ✓.
+
+\end{boxex}
+
+\begin{boxex}
+
+\hypertarget{ex5}{}
+\hypertarget{exercice-5.-gl_n-est-dense}{%
+\subsection{\texorpdfstring{Exercice 5. ★★★ \(GL_n\) est dense}{Exercice 5. ★★★ GL\_n est dense}}\label{exercice-5.-gl_n-est-dense}}
+
+Montrer que \(GL_n(\mathbb C)\) est dense dans \(\mathcal M_n(\mathbb C)\).
+
+\textbf{Solution.} Soit \(A\in\mathcal M_n(\mathbb C)\). \(A\) n\textquotesingle a qu\textquotesingle un nombre fini de valeurs propres ; pour \(k\) assez grand, \(\frac1k\) n\textquotesingle en est pas une (les valeurs propres non nulles sont en nombre fini, et \(\frac1k\to0\)), donc \(A-\frac1kI\) est inversible. Alors \(A-\frac1kI\to A\) : toute matrice est limite de matrices inversibles ✓.
+
+\end{boxex}
+
+\begin{boxex}
+
+\hypertarget{ex6}{}
+\hypertarget{exercice-6.-compacituxe9-et-distance}{%
+\subsection{Exercice 6. ★★★ Compacité et distance}\label{exercice-6.-compacituxe9-et-distance}}
+
+Soit \(K\) compact non vide de \(\mathbb R^n\) et \(x\in\mathbb R^n\). Montrer qu\textquotesingle il existe \(k\in K\) avec \(\|x-k\|=d(x,K)\).
+
+\textbf{Solution.} \(f:y\mapsto\|x-y\|\) est continue (1-lipschitzienne par l\textquotesingle inégalité triangulaire) sur le compact \(K\) : elle y atteint son minimum en un \(k\in K\), et ce minimum est \(d(x,K)\) ✓.
+
+\end{boxex}
+
+\begin{boxex}
+
+\hypertarget{ex7}{}
+\hypertarget{exercice-7.-une-application-linuxe9aire-discontinue}{%
+\subsection{Exercice 7. Une application linéaire discontinue}\label{exercice-7.-une-application-linuxe9aire-discontinue}}
+
+Montrer que \(D:P\mapsto P'\) n\textquotesingle est pas continue sur \((\mathbb R[X],\|\cdot\|_\infty)\) où \(\|P\|_\infty=\sup_{[0,1]}|P|\).
+
+\textbf{Solution.} \(\|X^n\|_\infty=1\) et \(D(X^n)=nX^{n-1}\) de norme \(n\) : aucune constante \(C\) ne vérifie \(\|D(P)\|\le C\|P\|\) pour tout \(P\) ✓.
+
+\end{boxex}
+
+\end{document}

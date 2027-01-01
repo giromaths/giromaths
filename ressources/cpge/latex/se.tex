@@ -1,0 +1,480 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}\usepackage[T1]{fontenc}\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[a4paper,margin=1.6cm]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{longtable,array,booktabs,enumitem,hyperref}
+\usepackage{microtype}
+\hypersetup{colorlinks=true,linkcolor=cpge,urlcolor=cpge}
+\definecolor{cpge}{HTML}{991B1B}
+\setlength{\parindent}{0pt}\setlength{\parskip}{3pt}
+\setcounter{secnumdepth}{0}\sloppy\emergencystretch=2em
+\newcommand{\lt}{<}\providecommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}}
+\DeclareUnicodeCharacter{2605}{\ensuremath{\bigstar}}
+\DeclareUnicodeCharacter{220E}{\ensuremath{\blacksquare}}
+\DeclareUnicodeCharacter{2713}{\ensuremath{\checkmark}}
+\DeclareUnicodeCharacter{26A0}{\textbf{!}}
+\DeclareUnicodeCharacter{2102}{\ensuremath{\mathbb C}}\DeclareUnicodeCharacter{2124}{\ensuremath{\mathbb Z}}
+\DeclareUnicodeCharacter{3B8}{\ensuremath{\theta}}\DeclareUnicodeCharacter{21D2}{\ensuremath{\Rightarrow}}
+\DeclareUnicodeCharacter{21D0}{\ensuremath{\Leftarrow}}\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}\DeclareUnicodeCharacter{D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2022}{\ensuremath{\bullet}}
+\newtcolorbox{boxth}{colback=red!6,colframe=cpge,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxdf}{colback=white,colframe=cpge,boxrule=1pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxexm}{colback=green!5,colframe=green!45!black,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxatt}{colback=red!4,colframe=red!70!black,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxmeth}{colback=blue!4,colframe=blue!60!black,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxgl}{colback=yellow!12,colframe=orange!70!black,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxcex}{colback=gray!8,colframe=gray!70,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxintro}{colback=white,colframe=cpge,boxrule=0.8pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxex}{colback=white,colframe=gray!60,boxrule=0.6pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=5pt,after skip=5pt}
+\newenvironment{boxpf}{\begin{quote}\footnotesize\setlength{\parskip}{3pt}}{\end{quote}}
+\begin{document}
+\begin{center}{\Large\bfseries\color{cpge} Séries entières}\\[2pt]{\small Cours de CPGE \textbullet{} GiroMaths}\end{center}
+{\small\textit{Rayon de convergence, lemme d'Abel, opérations, dérivation et intégration terme à terme, développements usuels, équations différentielles. Preuves, méthodes, pièges, exercices niveau grandes prépas.}}
+
+\begin{boxintro}
+
+\textbf{Synthèse.} Il existe \(R\in[0,+\infty]\) tel que \(\sum a_nz^n\) converge absolument pour \(|z|\lt R\) et diverge grossièrement pour \(|z|>R\). Sur \(]-R,R[\) la somme \(f\) est \(\mathcal C^\infty\), dérivable et intégrable terme à terme (même rayon), et \(a_n=\frac{f^{(n)}(0)}{n!}\) (unicité du développement). Développements usuels : \(e^x=\sum\frac{x^n}{n!}\) (\(R=\infty\)), \(\frac1{1-x}=\sum x^n\), \(\ln(1+x)=\sum_{n\ge1}\frac{(-1)^{n-1}x^n}n\), \(\arctan x=\sum\frac{(-1)^nx^{2n+1}}{2n+1}\) (\(R=1\)).\\
+\textbf{Niveau.} ★ programme ; ★★★ concours.
+
+\end{boxintro}
+
+\hypertarget{a1}{%
+\section{1. Rayon de convergence}\label{a1}}
+
+\begin{boxth}
+
+\textbf{Lemme 1 (Abel).} Si la suite \((a_nz_0^n)\) est bornée, alors pour tout \(z\) avec \(|z|\lt |z_0|\), \(\sum a_nz^n\) converge absolument.
+
+\end{boxth}
+
+\begin{boxpf}
+
+\textbf{Preuve.}
+
+Soit \(M\ge0\) avec \(|a_nz_0^n|\le M\) pour tout \(n\), et \(q=\frac{|z|}{|z_0|}\lt 1\). Alors \(|a_nz^n|=|a_nz_0^n|\,q^n\le Mq^n\), terme général d\textquotesingle une série géométrique convergente : comparaison. ∎
+
+\end{boxpf}
+
+\begin{boxdf}
+
+\textbf{Définition 2.} Le \emph{rayon de convergence} est \(R=\sup\{r\ge0:(a_nr^n)\text{ bornée}\}\in[0,+\infty]\). La série converge absolument si \(|z|\lt R\) et diverge grossièrement si \(|z|>R\) ; \(]-R,R[\) est l\textquotesingle{}\emph{intervalle de convergence} (sur \(\mathbb R\)).
+
+\end{boxdf}
+
+\begin{boxth}
+
+\textbf{Proposition 3 (calcul de \(R\)).} (i) Si \(|a_n|\le|b_n|\) (ou \(a_n=O(b_n)\)), \(R_a\ge R_b\) ; si \(a_n\sim b_n\) (ou \(|a_n|\sim|b_n|\)), \(R_a=R_b\). (ii) Si \(\left|\frac{a_{n+1}}{a_n}\right|\to\ell\in[0,\infty]\), alors \(R=\frac1\ell\). (iii) Pour \(\alpha\in\mathbb R\), \(\sum n^\alpha z^n\) a pour rayon \(1\) ; \(\sum\frac{z^n}{n!}\) a pour rayon \(\infty\) ; \(\sum n!z^n\) a pour rayon \(0\).
+
+\end{boxth}
+
+\begin{boxpf}
+
+\textbf{Preuve.}
+
+(i) Si \(|a_n|\le|b_n|\) et \((b_nr^n)\) est bornée, alors \((a_nr^n)\) l\textquotesingle est aussi : \(R_a\ge R_b\) ; l\textquotesingle équivalence donne les deux inégalités. (ii) Pour \(z\ne0\), \(\left|\frac{a_{n+1}z^{n+1}}{a_nz^n}\right|\to\ell|z|\) ; d\textquotesingle après d\textquotesingle Alembert, convergence si \(\ell|z|\lt 1\) et divergence si \(\ell|z|>1\) : \(R=\frac1\ell\). (iii) Ce sont des applications de (ii). ∎
+
+\end{boxpf}
+
+\begin{boxexm}
+
+\textbf{Exemple 1.} \(\sum\frac{x^{2n}}{4^n}\) : en posant \(X=x^2\), géométrique de raison \(\frac X4\) : converge \(\iff|x|\lt 2\), \(R=2\) (d\textquotesingle Alembert ne s\textquotesingle applique pas directement sur \(a_n\) car \(a_{2n+1}=0\)). \(\sum\frac{n^2+1}{2^n}x^n\) : \(\frac{a_{n+1}}{a_n}\to\frac12\), \(R=2\).
+
+\end{boxexm}
+
+\hypertarget{a2}{%
+\section{2. Régularité de la somme}\label{a2}}
+
+\begin{boxth}
+
+\textbf{Théorème 4.} Soit \(f(x)=\sum a_nx^n\) de rayon \(R>0\). (i) La série converge normalement sur tout \([-r,r]\), \(r\lt R\) ; \(f\) est continue sur \(]-R,R[\). (ii) \(f\) est de classe \(\mathcal C^\infty\) et \(f^{(k)}(x)=\sum_{n\ge k}n(n-1)\cdots(n-k+1)a_nx^{n-k}\), de même rayon \(R\). (iii) Une primitive est \(\sum\frac{a_n}{n+1}x^{n+1}\), de rayon \(R\). (iv) \(a_n=\frac{f^{(n)}(0)}{n!}\) ; si \(f=0\) sur un voisinage de \(0\), tous les \(a_n\) sont nuls.
+
+\end{boxth}
+
+\begin{boxpf}
+
+\textbf{Preuve.}
+
+(1) \textbf{Normalité.} Pour \(r\lt R\), choisissons \(\rho\in]r,R[\) : \((a_n\rho^n)\) est bornée par \(M\), donc \(\sup_{[-r,r]}|a_nx^n|=|a_n|r^n\le M(r/\rho)^n\), terme général convergent : convergence normale, donc continuité (Théorème 3 de « Suites et séries de fonctions »).
+
+(2) \textbf{Même rayon pour la série dérivée.} \(n|a_n|r^{n-1}\le\frac Mr\cdot n(r/\rho)^n\) et \(\sum nq^n\) converge pour \(q\lt 1\). Donc \(\sum na_nx^{n-1}\) a un rayon \(\ge R\) ; comme \(|a_n|\le n|a_n|\) pour \(n\ge1\), son rayon est \(\le R\).
+
+(3) \textbf{Dérivation.} Les dérivées \(na_nx^{n-1}\) convergent normalement sur \([-r,r]\) : théorème de dérivation terme à terme, d\textquotesingle où \(f'=\sum na_nx^{n-1}\), puis \(\mathcal C^\infty\) par récurrence. L\textquotesingle intégration terme à terme (même rayon, par (2) appliqué à la primitive) suit. (4) \(f^{(n)}(0)=n!a_n\) par évaluation en \(0\). ∎
+
+\end{boxpf}
+
+\begin{boxexm}
+
+\textbf{Exemple 2.} À partir de \(\frac1{1-x}=\sum x^n\) (\(|x|\lt 1\)), en dérivant : \(\frac1{(1-x)^2}=\sum_{n\ge0}(n+1)x^n\) ; \(\sum_{n\ge1}nx^n=\frac x{(1-x)^2}\) ; \(\sum_{n\ge1}n^2x^n=\frac{x(1+x)}{(1-x)^3}\) (contrôle en \(x=\frac12\) : \(\sum\frac{n^2}{2^n}=\frac{(1/2)(3/2)}{1/8}=6\)). En intégrant : \(-\ln(1-x)=\sum_{n\ge1}\frac{x^n}n\), et \(\ln(1+x)=\sum_{n\ge1}\frac{(-1)^{n-1}x^n}n\).
+
+\end{boxexm}
+
+\begin{boxexm}
+
+\textbf{Exemple 3.} \(\arctan x=\int_0^x\frac{dt}{1+t^2}=\sum_{n\ge0}\frac{(-1)^nx^{2n+1}}{2n+1}\) pour \(|x|\lt 1\). Pour \(x=\frac12\) : \(\arctan\frac12=\frac12-\frac1{24}+\frac1{160}-\dots\approx0{,}4636\).
+
+\end{boxexm}
+
+\hypertarget{a3}{%
+\section{3. Développement en série entière, équations différentielles}\label{a3}}
+
+\begin{boxdf}
+
+\textbf{Définition 5.} \(f\) est \emph{développable en série entière} en \(0\) s\textquotesingle il existe \(R>0\) et une suite \((a_n)\) avec \(f(x)=\sum a_nx^n\) sur \(]-R,R[\). Alors \(a_n=\frac{f^{(n)}(0)}{n!}\) (unicité).
+
+\end{boxdf}
+
+\begin{boxth}
+
+\textbf{Proposition 6 (développements usuels).} Pour \(x\) réel : \(e^x=\sum\frac{x^n}{n!}\), \(\cos x=\sum\frac{(-1)^nx^{2n}}{(2n)!}\), \(\sin x=\sum\frac{(-1)^nx^{2n+1}}{(2n+1)!}\), \(\mathrm{ch}\,x=\sum\frac{x^{2n}}{(2n)!}\), \(\mathrm{sh}\,x=\sum\frac{x^{2n+1}}{(2n+1)!}\) (toute la droite) ; pour \(|x|\lt 1\) : \(\frac1{1-x}\), \(\ln(1+x)\), \(\arctan x\), \((1+x)^\alpha=\sum_{n\ge0}\frac{\alpha(\alpha-1)\cdots(\alpha-n+1)}{n!}x^n\).
+
+\end{boxth}
+
+\begin{boxpf}
+
+\textbf{Preuve.}
+
+Exponentielle : le reste de Taylor-Lagrange en \(0\) vérifie \(\left|e^x-\sum_{k\le n}\frac{x^k}{k!}\right|\le\frac{|x|^{n+1}}{(n+1)!}e^{|x|}\to0\). Sinus et cosinus : dérivées successives bornées par \(1\), même majoration. \((1+x)^\alpha\) : la fonction \(g\) somme de la série vérifie \((1+x)g'=\alpha g\) et \(g(0)=1\) (calcul coefficient par coefficient), donc \(g(x)=(1+x)^\alpha\) par unicité de la solution d\textquotesingle une équation linéaire d\textquotesingle ordre \(1\). ∎
+
+\end{boxpf}
+
+\begin{boxexm}
+
+\textbf{Exemple 4 (équation de Bessel).} On cherche \(y=\sum a_nx^n\) avec \(xy''+y'+xy=0\), \(y(0)=1\). Le coefficient de \(x^k\) donne \((k+1)^2a_{k+1}+a_{k-1}=0\) ; avec \(a_0=1\), \(y'(0)=a_1=0\) : \(a_{2n+1}=0\) et \(a_{2n}=\frac{(-1)^n}{4^n(n!)^2}\), soit \(J_0(x)=\sum_{n\ge0}\frac{(-1)^n}{(n!)^2}\left(\frac x2\right)^{2n}\), de rayon \(+\infty\) (\(a_2=-\frac14\), \(a_4=\frac1{64}\)).
+
+\end{boxexm}
+
+\begin{boxexm}
+
+\textbf{Exemple 5 (récurrence et série génératrice).} \(\frac1{1-x-x^2}=\sum_{n\ge0}F_{n+1}x^n\) (nombres de Fibonacci, \(F_1=F_2=1\)) de rayon \(\frac1\varphi=\frac{\sqrt5-1}2\approx0{,}618\), plus petite racine en module de \(1-x-x^2\) : en effet \((1-x-x^2)\sum F_{n+1}x^n=1\) équivaut à \(F_{n+1}=F_n+F_{n-1}\) pour \(n\ge2\).
+
+\end{boxexm}
+
+\hypertarget{pp}{%
+\section{⚠ Pièges classiques (à connaître avant la colle)}\label{pp}}
+
+\begin{longtable}[]{@{}>{\raggedright\arraybackslash}p{0.470\linewidth}>{\raggedright\arraybackslash}p{0.470\linewidth}@{}}
+\toprule\noalign{}
+Faux & Correct \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Le rayon de \(\sum a_{2n}x^{2n}\) se lit avec \(\frac{a_{n+1}}{a_n}\) directement & Les \(a_{2n+1}\) sont nuls : poser \(X=x^2\) ou utiliser d\textquotesingle Alembert sur \(|a_{2n+2}x^{2n+2}/(a_{2n}x^{2n})|\). \\
+La série converge sur le bord \(|x|=R\) & Rien n\textquotesingle est dit au bord : il faut l\textquotesingle étudier séparément (\(\sum x^n\) diverge en \(\pm1\), \(\sum\frac{x^n}n\) converge en \(-1\)). \\
+\(f\) est \(\mathcal C^\infty\) sur \(\mathbb R\) \(\Rightarrow f\) est DSE & Faux : \(e^{-1/x^2}\) est \(\mathcal C^\infty\) de série de Taylor nulle mais non nulle. \\
+La dérivée d\textquotesingle une série entière de rayon \(R\) a un rayon plus petit & Même rayon \(R\) pour la dérivée et pour la primitive. \\
+\(\frac{a_{n+1}}{a_n}\to\ell\Rightarrow R=\ell\) & \(R=\frac1\ell\) (inverse) avec \(\frac10=\infty\), \(\frac1\infty=0\). \\
+La série de \(f\cdot g\) est le produit des coefficients & C\textquotesingle est le \textbf{produit de Cauchy} : \(c_n=\sum_{k=0}^na_kb_{n-k}\). \\
+\(\sum a_nx^n\) converge uniformément sur \(]-R,R[\) & Seulement sur tout \([-r,r]\), \(r\lt R\) (ex. \(\sum x^n\)). \\
+Le rayon de \(f+g\) vaut \(\min(R_f,R_g)\) toujours & \(R_{f+g}\ge\min(R_f,R_g)\), égalité si \(R_f\ne R_g\). \\
+\end{longtable}
+
+\hypertarget{p6}{%
+\section{À savoir refaire (checklist de colle)}\label{p6}}
+
+\begin{itemize}
+\tightlist
+\item
+  Lemme d\textquotesingle Abel et définition du rayon ; calcul par d\textquotesingle Alembert et comparaison.
+\item
+  Continuité, dérivation, intégration terme à terme (même rayon).
+\item
+  Unicité du développement : \(a_n=f^{(n)}(0)/n!\).
+\item
+  Développements usuels, à refaire en quelques lignes.
+\item
+  Résoudre une ED par série entière (relation de récurrence).
+\end{itemize}
+
+Sources d\textquotesingle inspiration : programme officiel de deuxième année (PC). Rédaction, preuves et exemples propres à GiroMaths ; chaque exemple chiffré est recalculé avant publication.
+
+\hypertarget{muxe9thodes}{%
+\section{Méthodes}\label{muxe9thodes}}
+
+\begin{boxmeth}
+
+\hypertarget{me1}{}
+\textbf{Méthode 1 --- Calculer un rayon de convergence.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Essayer d\textquotesingle Alembert sur \(|a_{n+1}/a_n|\) (termes non nuls).
+\item
+  Sinon : encadrement ou comparaison \(a_n=O(b_n)\), ou lemme d\textquotesingle Abel.
+\item
+  Séries lacunaires : poser \(X=x^2\) ou travailler sur \(|a_nx^n|\).
+\end{enumerate}
+
+\emph{Exemple.} \(\sum\frac{n^2+1}{2^n}x^n\) : \(R=2\).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\hypertarget{me2}{}
+\textbf{Méthode 2 --- Étudier le bord de l\textquotesingle intervalle de convergence.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Remplacer \(x=\pm R\) et étudier la série numérique (CSSA, Riemann, équivalent).
+\end{enumerate}
+
+\emph{Exemple.} \(\sum\frac{x^n}{n}\) : diverge en \(1\), converge en \(-1\).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\hypertarget{me3}{}
+\textbf{Méthode 3 --- Trouver la somme d\textquotesingle une série entière.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Se ramener à une série connue (géométrique, exp) par dérivation/intégration, décalage d\textquotesingle indices.
+\item
+  Exprimer \(n\) ou \(\frac1n\) par dérivation ou intégration.
+\item
+  Vérifier en un point numérique.
+\end{enumerate}
+
+\emph{Exemple.} \(\sum_{n\ge1}n^2x^n=\frac{x(1+x)}{(1-x)^3}\), valeur \(6\) en \(\frac12\).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\hypertarget{me4}{}
+\textbf{Méthode 4 --- Développer en série entière.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Décomposer (éléments simples) en fonctions usuelles.
+\item
+  Ou dériver/intégrer un développement connu.
+\item
+  Ou résoudre une équation différentielle vérifiée par \(f\).
+\end{enumerate}
+
+\emph{Exemple.} \(\arctan x=\sum\frac{(-1)^nx^{2n+1}}{2n+1}\).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\hypertarget{me5}{}
+\textbf{Méthode 5 --- Utiliser le produit de Cauchy.}
+
+\begin{enumerate}
+\tightlist
+\item
+  \(c_n=\sum_{k=0}^na_kb_{n-k}\), rayon \(\ge\min(R_a,R_b)\).
+\end{enumerate}
+
+\emph{Exemple.} \(\frac1{(1-x)^2}\) : \(c_n=\sum_{k=0}^n1\cdot1=n+1\).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\hypertarget{me6}{}
+\textbf{Méthode 6 --- Résoudre une ED par série entière.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Poser \(y=\sum a_nx^n\) (rayon inconnu).
+\item
+  Reporter, identifier les coefficients de \(x^k\) : relation de récurrence.
+\item
+  Déterminer les \(a_n\), puis le rayon, puis justifier.
+\end{enumerate}
+
+\emph{Exemple.} Bessel : \(a_{2n}=\frac{(-1)^n}{4^n(n!)^2}\).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\hypertarget{me7}{}
+\textbf{Méthode 7 --- Calculer la somme d\textquotesingle une série numérique avec une série entière.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Reconnaître \(\sum a_nx_0^n\) avec \(x_0\) dans l\textquotesingle intervalle de convergence.
+\item
+  Évaluer \(f(x_0)\).
+\end{enumerate}
+
+\emph{Exemple.} \(\sum\frac{n}{2^n}=2\) ; \(\sum\frac1{n2^n}=\ln2\).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\hypertarget{me8}{}
+\textbf{Méthode 8 --- Série génératrice d\textquotesingle une suite récurrente.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Écrire \(G(x)=\sum u_nx^n\).
+\item
+  Multiplier la relation de récurrence par \(x^n\) et sommer.
+\item
+  Exprimer \(G\) comme fraction rationnelle ; retrouver \(u_n\) par décomposition.
+\end{enumerate}
+
+\emph{Exemple.} \(\sum F_{n+1}x^n=\frac1{1-x-x^2}\).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\hypertarget{me9}{}
+\textbf{Méthode 9 --- Montrer qu\textquotesingle une fonction est DSE.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Majorer le reste de Taylor ; ou
+\item
+  Exhiber une série entière solution d\textquotesingle une ED avec unicité ; ou
+\item
+  Se ramener aux usuels.
+\end{enumerate}
+
+\emph{Exemple.} \(e^x\) : reste \(\le\frac{|x|^{n+1}}{(n+1)!}e^{|x|}\).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\hypertarget{me10}{}
+\textbf{Méthode 10 --- Calculer une valeur approchée.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Écrire la somme de la série entière.
+\item
+  Majorer le reste (alterné : premier terme omis).
+\item
+  Arrêter quand le reste est \(\lt \varepsilon\).
+\end{enumerate}
+
+\emph{Exemple.} \(\arctan\frac12\approx\frac12-\frac1{24}+\frac1{160}=0{,}4646\) ; erreur \(\le\frac{1}{7\cdot2^7}\).
+
+\end{boxmeth}
+
+\begin{longtable}[]{@{}>{\raggedright\arraybackslash}p{0.470\linewidth}>{\raggedright\arraybackslash}p{0.470\linewidth}@{}}
+\toprule\noalign{}
+Situation & Méthode \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Rayon, bord & Méthodes 1 et 2 \\
+Somme d\textquotesingle une série entière ou numérique & Méthodes 3 et 7 \\
+Développement d\textquotesingle une fonction & Méthodes 4, 5, 9 \\
+Équation différentielle & Méthode 6 \\
+Suite récurrente, combinatoire & Méthode 8 \\
+Valeur approchée & Méthode 10 \\
+\end{longtable}
+
+\hypertarget{exercices}{%
+\section{Exercices}\label{exercices}}
+
+\begin{boxex}
+
+\hypertarget{ex1}{}
+\hypertarget{exercice-1.-rayons-de-convergence}{%
+\subsection{Exercice 1. Rayons de convergence}\label{exercice-1.-rayons-de-convergence}}
+
+Déterminer le rayon de \(\sum\frac{n!}{n^n}x^n\), \(\sum\frac{x^{2n}}{4^n}\) et \(\sum\sin(n)\,x^n\).
+
+\textbf{Solution.} (a) \(\frac{a_{n+1}}{a_n}=\left(\frac n{n+1}\right)^n\to\frac1e\) : \(R=e\). (b) \(R=2\). (c) \(|\sin n|\le1\) donc \(R\ge1\) ; \(\sin n\not\to0\) (sinon \(\sin(n+1)-\sin(n-1)=2\sin1\cos n\to0\) forcerait \(\cos n\to0\), impossible car \(\sin^2n+\cos^2n=1\)), donc divergence grossière pour \(|x|=1\) : \(R=1\) ✓.
+
+\end{boxex}
+
+\begin{boxex}
+
+\hypertarget{ex2}{}
+\hypertarget{exercice-2.-somme}{%
+\subsection{Exercice 2. Somme}\label{exercice-2.-somme}}
+
+Calculer \(\sum_{n\ge1}\frac{n^2}{2^n}\).
+
+\textbf{Solution.} \(\sum n^2x^n=\frac{x(1+x)}{(1-x)^3}\) ; en \(x=\frac12\) : \(\frac{\frac12\cdot\frac32}{\frac18}=6\) ✓ (contrôle : \(0{,}5+1+1{,}125+1+0{,}78+0{,}56+\dots\to6\)).
+
+\end{boxex}
+
+\begin{boxex}
+
+\hypertarget{ex3}{}
+\hypertarget{exercice-3.-dse-par-duxe9composition}{%
+\subsection{Exercice 3. DSE par décomposition}\label{exercice-3.-dse-par-duxe9composition}}
+
+Développer \(f(x)=\dfrac1{(1-x)(1-2x)}\) en série entière et donner le rayon.
+
+\textbf{Solution.} \(f=\frac{2}{1-2x}-\frac1{1-x}\), donc \(f(x)=\sum(2^{n+1}-1)x^n\) ; \(R=\frac12\) (pôle en \(\frac12\)). Contrôle : \(a_0=1\), \(a_1=3\) (\(f(x)=(1+x+\dots)(1+2x+\dots)=1+3x+\dots\)) ✓.
+
+\end{boxex}
+
+\begin{boxex}
+
+\hypertarget{ex4}{}
+\hypertarget{exercice-4.-fibonacci}{%
+\subsection{Exercice 4. ★★★ Fibonacci}\label{exercice-4.-fibonacci}}
+
+Montrer que \(\sum_{n\ge0}F_{n+1}x^n=\frac1{1-x-x^2}\) sur \(]-\frac1\varphi,\frac1\varphi[\) et en déduire \(F_n\).
+
+\textbf{Solution.} Posons \(G(x)=\sum F_{n+1}x^n\) de rayon \(R>0\) (\(F_n\le2^n\)). \((1-x-x^2)G=F_1+(F_2-F_1)x+\sum_{n\ge2}(F_{n+1}-F_n-F_{n-1})x^n=1\) ✓. Comme \(1-x-x^2=-(x-\frac1\varphi)(x+\varphi)\) (racines \(\frac1\varphi\approx0{,}618\) et \(-\varphi\)), \(R=\frac1\varphi\), et une décomposition en éléments simples redonne \(F_n=\frac{\varphi^n-\psi^n}{\sqrt5}\) ✓.
+
+\end{boxex}
+
+\begin{boxex}
+
+\hypertarget{ex5}{}
+\hypertarget{exercice-5.-bessel}{%
+\subsection{Exercice 5. ★★★ Bessel}\label{exercice-5.-bessel}}
+
+Trouver la série entière \(y=\sum a_nx^n\) solution de \(xy''+y'+xy=0\) avec \(y(0)=1\).
+
+\textbf{Solution.} \(xy''=\sum_{k\ge1}k(k-1)a_kx^{k-1}\), \(y'=\sum k\,a_kx^{k-1}\), \(xy=\sum a_kx^{k+1}\). Le coefficient de \(x^{k}\) (\(k\ge1\)) : \((k+1)^2a_{k+1}+a_{k-1}=0\), et pour \(k=0\) : \(a_1=0\). Donc \(a_{2n+1}=0\), \(a_{2n}=-\frac{a_{2n-2}}{(2n)^2}\), soit \(a_{2n}=\frac{(-1)^n}{4^n(n!)^2}\) ✓ ; rayon infini (d\textquotesingle Alembert).
+
+\end{boxex}
+
+\begin{boxex}
+
+\hypertarget{ex6}{}
+\hypertarget{exercice-6.-suxe9rie-numuxe9rique}{%
+\subsection{Exercice 6. ★★★ Série numérique}\label{exercice-6.-suxe9rie-numuxe9rique}}
+
+Calculer \(\sum_{n\ge1}\frac{(-1)^{n-1}}{n\,2^n}\).
+
+\textbf{Solution.} \(\ln(1+x)=\sum\frac{(-1)^{n-1}x^n}{n}\) pour \(|x|\lt 1\) : en \(x=\frac12\), la somme vaut \(\ln\frac32\approx0{,}4055\) ✓ (contrôle : \(0{,}5-0{,}125+0{,}0417-0{,}0156\approx0{,}401\)).
+
+\end{boxex}
+
+\begin{boxex}
+
+\hypertarget{ex7}{}
+\hypertarget{exercice-7.-dse-et-uxe9quation}{%
+\subsection{Exercice 7. DSE et équation}\label{exercice-7.-dse-et-uxe9quation}}
+
+Montrer que \(\cosh x=\sum\frac{x^{2n}}{(2n)!}\) vérifie \(y''=y\) et retrouver le développement.
+
+\textbf{Solution.} Écrivons \(y=\sum a_nx^n\) ; \(y''=\sum(n+2)(n+1)a_{n+2}x^n\). \(y''=y\) donne \(a_{n+2}=\frac{a_n}{(n+1)(n+2)}\). Avec \(y(0)=1\), \(y'(0)=0\) : \(a_{2n}=\frac1{(2n)!}\), \(a_{2n+1}=0\) ✓.
+
+\end{boxex}
+
+\end{document}

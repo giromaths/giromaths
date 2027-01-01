@@ -1,0 +1,460 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}\usepackage[T1]{fontenc}\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[a4paper,margin=1.6cm]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{longtable,array,booktabs,enumitem,hyperref}
+\usepackage{microtype}
+\hypersetup{colorlinks=true,linkcolor=cpge,urlcolor=cpge}
+\definecolor{cpge}{HTML}{991B1B}
+\setlength{\parindent}{0pt}\setlength{\parskip}{3pt}
+\setcounter{secnumdepth}{0}\sloppy\emergencystretch=2em
+\newcommand{\lt}{<}\providecommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}}
+\DeclareUnicodeCharacter{2605}{\ensuremath{\bigstar}}
+\DeclareUnicodeCharacter{220E}{\ensuremath{\blacksquare}}
+\DeclareUnicodeCharacter{2713}{\ensuremath{\checkmark}}
+\DeclareUnicodeCharacter{26A0}{\textbf{!}}
+\DeclareUnicodeCharacter{2102}{\ensuremath{\mathbb C}}\DeclareUnicodeCharacter{2124}{\ensuremath{\mathbb Z}}
+\DeclareUnicodeCharacter{3B8}{\ensuremath{\theta}}\DeclareUnicodeCharacter{21D2}{\ensuremath{\Rightarrow}}
+\DeclareUnicodeCharacter{21D0}{\ensuremath{\Leftarrow}}\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}\DeclareUnicodeCharacter{D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2022}{\ensuremath{\bullet}}
+\newtcolorbox{boxth}{colback=red!6,colframe=cpge,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxdf}{colback=white,colframe=cpge,boxrule=1pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxexm}{colback=green!5,colframe=green!45!black,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxatt}{colback=red!4,colframe=red!70!black,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxmeth}{colback=blue!4,colframe=blue!60!black,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxgl}{colback=yellow!12,colframe=orange!70!black,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxcex}{colback=gray!8,colframe=gray!70,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxintro}{colback=white,colframe=cpge,boxrule=0.8pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxex}{colback=white,colframe=gray!60,boxrule=0.6pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=5pt,after skip=5pt}
+\newenvironment{boxpf}{\begin{quote}\footnotesize\setlength{\parskip}{3pt}}{\end{quote}}
+\begin{document}
+\begin{center}{\Large\bfseries\color{cpge} Intégration sur un intervalle quelconque}\\[2pt]{\small Cours de CPGE \textbullet{} GiroMaths}\end{center}
+{\small\textit{Intégrales impropres, intégrabilité, comparaison, références de Riemann et exponentielle, intégration par parties, changement de variable, convergence dominée et intégration terme à terme. Preuves, méthodes, pièges, exercices niveau grandes prépas.}}
+
+\begin{boxintro}
+
+\textbf{Synthèse.} Pour \(f\) continue par morceaux sur \([a,b[\), \(\int_a^bf\) \emph{converge} si \(F(x)=\int_a^xf\) a une limite en \(b\). \(f\) est \emph{intégrable} si \(\int|f|\) converge ; intégrable \(\Rightarrow\) convergente. Références : \(\int_1^{+\infty}\frac{dt}{t^\alpha}\) converge \(\iff\alpha>1\) ; \(\int_0^1\frac{dt}{t^\alpha}\) converge \(\iff\alpha\lt 1\) ; \(\int_0^{+\infty}e^{-at}dt\) converge \(\iff a>0\). Comparaison par \(\le\), \(=O\), \(\sim\) (fonctions positives). Théorèmes de \textbf{convergence dominée} et d\textquotesingle{}\textbf{intégration terme à terme}.\\
+\textbf{Niveau.} ★ programme ; ★★★ concours.
+
+\end{boxintro}
+
+\hypertarget{i1}{%
+\section{1. Intégrale convergente et intégrabilité}\label{i1}}
+
+\begin{boxdf}
+
+\textbf{Définition 1.} Soit \(f:[a,b[\to\mathbb K\) continue par morceaux (\(b\in\mathbb R\cup\{+\infty\}\)). L\textquotesingle intégrale \(\int_a^bf\) \emph{converge} si \(x\mapsto\int_a^xf\) admet une limite finie quand \(x\to b^-\) ; cette limite est \(\int_a^bf\). Sur \(]a,b[\) : on coupe en \(c\in]a,b[\) et chaque morceau doit converger. \(f\) est \emph{intégrable} sur \(I\) si \(\int_I|f|\) converge.
+
+\end{boxdf}
+
+\begin{boxth}
+
+\textbf{Proposition 2 (références).} (i) \(\int_1^{+\infty}t^{-\alpha}dt\) converge \(\iff\alpha>1\) (valeur \(\frac1{\alpha-1}\)). (ii) \(\int_0^1t^{-\alpha}dt\) converge \(\iff\alpha\lt 1\) (valeur \(\frac1{1-\alpha}\)). (iii) \(\int_0^{+\infty}e^{-at}dt=\frac1a\) pour \(a>0\). (iv) \(\int_0^1\ln t\,dt=-1\). En \(0\) et en \(+\infty\) on ne peut pas intégrer \(t^{-\alpha}\) sur \(]0,+\infty[\) entier (jamais convergent).
+
+\end{boxth}
+
+\begin{boxpf}
+
+\textbf{Preuve.}
+
+(i) Pour \(\alpha\ne1\), \(\int_1^X t^{-\alpha}dt=\frac{X^{1-\alpha}-1}{1-\alpha}\), qui a une limite finie quand \(X\to+\infty\) \(\iff1-\alpha\lt 0\) ; pour \(\alpha=1\), \(\ln X\to\infty\). (ii) De même \(\int_\varepsilon^1t^{-\alpha}dt=\frac{1-\varepsilon^{1-\alpha}}{1-\alpha}\) converge quand \(\varepsilon\to0\iff1-\alpha>0\) ; pour \(\alpha=1\), \(-\ln\varepsilon\to\infty\). (iii) \(\int_0^Xe^{-at}dt=\frac{1-e^{-aX}}a\). (iv) \(\int_\varepsilon^1\ln t=[t\ln t-t]_\varepsilon^1=-1-\varepsilon\ln\varepsilon+\varepsilon\to-1\). ∎
+
+\end{boxpf}
+
+\begin{boxth}
+
+\textbf{Théorème 3 (comparaison).} Soit \(f,g\) continues par morceaux sur \([a,b[\). (i) Si \(0\le f\le g\) et \(\int g\) converge, \(\int f\) converge ; (ii) si \(f=O(g)\) ou \(f\sim g\) en \(b\) avec \(g\ge0\), et \(g\) intégrable, alors \(f\) est intégrable ; pour \(f,g\ge0\) équivalentes, même nature. (iii) Intégrable \(\Rightarrow\) convergente, et \(\left|\int f\right|\le\int|f|\).
+
+\end{boxth}
+
+\begin{boxpf}
+
+\textbf{Preuve.}
+
+(i) \(x\mapsto\int_a^xf\) est croissante (car \(f\ge0\)) et majorée par \(\int_a^bg\) : elle converge. (ii) Au voisinage de \(b\), \(|f|\le C\,g\) : application de (i) à \(|f|\). (iii) Posons \(f^\pm=\max(\pm f,0)\) (\(f\) réelle) ; \(0\le f^\pm\le|f|\), donc \(\int f^\pm\) convergent et \(f=f^+-f^-\). Pour l\textquotesingle inégalité, passer à la limite dans \(\left|\int_a^xf\right|\le\int_a^x|f|\). ∎
+
+\end{boxpf}
+
+\begin{boxexm}
+
+\textbf{Exemple 1.} \(\int_0^{+\infty}\frac{dt}{1+t^2}=\frac\pi2\). \(\int_0^{+\infty}t^ne^{-t}dt=n!\) (IPP récurrente). \(\frac{1}{\sqrt{t}(1+t)}\) est intégrable sur \(]0,+\infty[\) : équivalent à \(t^{-1/2}\) en \(0\) (\(\alpha=\frac12\lt 1\)), à \(t^{-3/2}\) en \(+\infty\) (\(\alpha=\frac32>1\)) ; et \(\int_0^\infty\frac{dt}{\sqrt t(1+t)}=\pi\) (poser \(t=u^2\)).
+
+\end{boxexm}
+
+\begin{boxexm}
+
+\textbf{Exemple 2 (convergente non intégrable).} \(\int_1^{+\infty}\frac{\sin t}t\,dt\) converge : IPP \(=\left[-\frac{\cos t}t\right]_1^X-\int_1^X\frac{\cos t}{t^2}dt\), et \(\frac{\cos t}{t^2}\) est intégrable. Elle n\textquotesingle est pas absolument convergente : \(\frac{|\sin t|}t\ge\frac{\sin^2t}t=\frac{1-\cos2t}{2t}\), où \(\int\frac{dt}t\) diverge et \(\int\frac{\cos2t}t\) converge.
+
+\end{boxexm}
+
+\hypertarget{i2}{%
+\section{2. Calcul : IPP et changement de variable}\label{i2}}
+
+\textbf{Intégration par parties.} Si \(u,v\) sont \(\mathcal C^1\) sur \(]a,b[\) et que \([uv]_a^b\) existe (limites aux bornes), alors \(\int_a^bu'v\) et \(\int_a^buv'\) sont de même nature, et \(\int_a^bu'v=[uv]_a^b-\int_a^buv'\). \textbf{Changement de variable.} Si \(\varphi:]\alpha,\beta[\to]a,b[\) est une bijection strictement monotone de classe \(\mathcal C^1\) et \(f\) continue, \(\int_a^bf(x)dx=\int_\alpha^\beta f(\varphi(t))\,|\varphi'(t)|\,dt\), les deux intégrales étant de même nature.
+
+\begin{boxexm}
+
+\textbf{Exemple 3.} \(\Gamma(x)=\int_0^{+\infty}t^{x-1}e^{-t}dt\) pour \(x>0\) : intégrable (\(t^{x-1}e^{-t}\sim t^{x-1}\) en \(0\), \(\alpha=1-x\lt 1\) ; \(=o(t^{-2})\) en \(+\infty\)). IPP : \(\Gamma(x+1)=x\Gamma(x)\), donc \(\Gamma(n+1)=n!\) ; \(\Gamma(1)=1\), \(\Gamma(\frac12)=\sqrt\pi\), \(\Gamma(\frac32)=\frac{\sqrt\pi}2\).
+
+\end{boxexm}
+
+\hypertarget{i3}{%
+\section{3. Convergence dominée et intégration terme à terme}\label{i3}}
+
+\begin{boxth}
+
+\textbf{Théorème 4 (convergence dominée, admis).} Soit \((f_n)\) continues par morceaux sur \(I\) telles que : (i) \(f_n\to f\) simplement, \(f\) continue par morceaux ; (ii) il existe \(\varphi\) continue par morceaux, positive, \textbf{intégrable}, avec \(|f_n|\le\varphi\) pour tout \(n\) (\emph{domination}). Alors \(f_n,f\) sont intégrables et \(\int_If_n\to\int_If\).
+
+\end{boxth}
+
+\begin{boxth}
+
+\textbf{Théorème 5 (intégration terme à terme, admis).} Soit \((f_n)\) continues par morceaux intégrables sur \(I\), avec \(\sum f_n\) qui converge simplement vers \(S\) continue par morceaux, et \(\sum\int_I|f_n|\lt \infty\). Alors \(S\) est intégrable et \(\int_I\sum f_n=\sum\int_If_n\).
+
+\end{boxth}
+
+\begin{boxexm}
+
+\textbf{Exemple 4.} \(\int_0^n\left(1-\frac tn\right)^ndt=\frac n{n+1}\to1\). Par domination : \(\left(1-\frac tn\right)^n\mathbf 1_{[0,n]}\to e^{-t}\) et \(\left(1-\frac tn\right)^n\le e^{-t}\) (car \(\ln(1-u)\le-u\)), donc la limite est \(\int_0^\infty e^{-t}dt=1\) ✓.
+
+\end{boxexm}
+
+\begin{boxexm}
+
+\textbf{Exemple 5.} \(\int_0^1\frac{\ln t}{1-t}dt=-\sum_{n\ge1}\frac1{n^2}=-\frac{\pi^2}6\). En effet \(\frac{\ln t}{1-t}=\sum_{n\ge1}t^{n-1}\ln t\) et \(\int_0^1t^{n-1}\ln t\,dt=-\frac1{n^2}\) (IPP) ; comme \(\int_0^1|t^{n-1}\ln t|=\frac1{n^2}\) est sommable, l\textquotesingle intégration terme à terme est permise.
+
+\end{boxexm}
+
+\hypertarget{pp}{%
+\section{⚠ Pièges classiques (à connaître avant la colle)}\label{pp}}
+
+\begin{longtable}[]{@{}>{\raggedright\arraybackslash}p{0.470\linewidth}>{\raggedright\arraybackslash}p{0.470\linewidth}@{}}
+\toprule\noalign{}
+Faux & Correct \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(f\) continue sur \(]a,b[\) et \(\int_a^bf\) converge \(\Rightarrow f\to0\) & Faux : \(\int_0^{+\infty}\sin(t^2)\,dt\) converge (intégrale de Fresnel) alors que \(\sin(t^2)\) ne tend pas vers \(0\). \\
+\(\int_{-\infty}^{+\infty}f=\lim_{A\to\infty}\int_{-A}^Af\) & Il faut des \textbf{deux} limites indépendantes ; \(\int t\,dt\) diverge bien que \(\int_{-A}^At\,dt=0\). \\
+Convergente \(\Rightarrow\) intégrable & Faux : \(\frac{\sin t}t\) sur \([1,+\infty[\) converge sans être intégrable. \\
+\(f\sim g\Rightarrow\int f\) et \(\int g\) de même nature & Seulement si \(f,g\) sont de signe constant (même piège que pour les séries). \\
+\(\int_0^{+\infty}\frac{dt}{t^\alpha}\) converge pour un \(\alpha\) & Jamais : il faut \(\alpha\lt 1\) en \(0\) et \(\alpha>1\) en \(+\infty\). \\
+Domination : \(|f_n|\le C\) suffit & Il faut \(\varphi\) \textbf{intégrable} sur l\textquotesingle intervalle entier ; une constante ne l\textquotesingle est pas sur \(\mathbb R_+\). \\
+Intégrer par parties sans vérifier que le crochet existe & Le crochet \([uv]_a^b\) doit avoir des limites finies aux bornes. \\
+Le changement de variable \(t=1/u\) est toujours inoffensif & Il change les bornes \(0\leftrightarrow\infty\) ; avec le jacobien \(|\varphi'|\), ne pas oublier la valeur absolue. \\
+\end{longtable}
+
+\hypertarget{p6}{%
+\section{À savoir refaire (checklist de colle)}\label{p6}}
+
+\begin{itemize}
+\tightlist
+\item
+  Définitions : convergente, intégrable ; absolue \(\Rightarrow\) convergente.
+\item
+  Références de Riemann en \(0\) et \(+\infty\), exponentielle, \(\ln\).
+\item
+  Comparaison (\(\le\), \(O\), \(\sim\)) pour les fonctions positives.
+\item
+  IPP et changement de variable avec crochet/bornes.
+\item
+  Énoncer convergence dominée et intégration terme à terme, trouver la domination.
+\end{itemize}
+
+Sources d\textquotesingle inspiration : programme officiel de deuxième année (PC). Rédaction, preuves et exemples propres à GiroMaths ; chaque exemple chiffré est recalculé avant publication.
+
+\hypertarget{muxe9thodes}{%
+\section{Méthodes}\label{muxe9thodes}}
+
+\begin{boxmeth}
+
+\hypertarget{me1}{}
+\textbf{Méthode 1 --- Étudier l\textquotesingle intégrabilité d\textquotesingle une fonction.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Repérer les \textbf{points à problème} (bornes infinies, singularités).
+\item
+  Un équivalent ou une majoration en chaque point.
+\item
+  Comparer à Riemann/exponentielle.
+\end{enumerate}
+
+\emph{Exemple.} \(\frac{\ln t}{\sqrt t}\) sur \(]0,1]\) : \(|\ln t|=o(t^{-1/4})\), donc \(=o(t^{-3/4})\) : intégrable.
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\hypertarget{me2}{}
+\textbf{Méthode 2 --- Comparer avec une fonction de référence.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Vérifier les signes (fonctions positives).
+\item
+  \(f\le g\), \(f=O(g)\) ou \(f\sim g\).
+\item
+  Conclure sur la nature.
+\end{enumerate}
+
+\emph{Exemple.} \(\frac1{\sqrt t(1+t)}\) : \(t^{-1/2}\) en \(0\), \(t^{-3/2}\) en \(\infty\) : intégrable.
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\hypertarget{me3}{}
+\textbf{Méthode 3 --- Étudier une intégrale convergente non absolument.}
+
+\begin{enumerate}
+\tightlist
+\item
+  IPP pour faire apparaître une intégrale absolument convergente.
+\item
+  Montrer que \(\int|f|\) diverge par minoration.
+\end{enumerate}
+
+\emph{Exemple.} \(\frac{\sin t}t\) sur \([1,\infty[\).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\hypertarget{me4}{}
+\textbf{Méthode 4 --- Calculer par IPP.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Choisir \(u'\) (facile à intégrer) et \(v\) (dérivation simplifie).
+\item
+  Vérifier que le crochet converge aux bornes.
+\item
+  Recommencer si besoin.
+\end{enumerate}
+
+\emph{Exemple.} \(\int_0^\infty t^ne^{-t}dt=n!\) (\(n\) IPP).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\hypertarget{me5}{}
+\textbf{Méthode 5 --- Changer de variable.}
+
+\begin{enumerate}
+\tightlist
+\item
+  \(x=\varphi(t)\) bijection \(\mathcal C^1\) strictement monotone.
+\item
+  Transformer bornes et \(dx=\varphi'(t)dt\).
+\item
+  Vérifier la nature (même).
+\end{enumerate}
+
+\emph{Exemple.} \(t=u^2\) : \(\int_0^\infty\frac{dt}{\sqrt t(1+t)}=\int_0^\infty\frac{2du}{1+u^2}=\pi\).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\hypertarget{me6}{}
+\textbf{Méthode 6 --- Appliquer la convergence dominée.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Limite simple de \(f_n(t)\).
+\item
+  Domination \(|f_n|\le\varphi\), \(\varphi\) intégrable, \textbf{indépendante de \(n\)}.
+\item
+  Conclure \(\int f_n\to\int f\).
+\end{enumerate}
+
+\emph{Exemple.} \(\int_0^n(1-\frac tn)^n\to1\), domination par \(e^{-t}\).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\hypertarget{me7}{}
+\textbf{Méthode 7 --- Intervertir somme et intégrale.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Écrire \(f=\sum f_n\) (série de fonctions).
+\item
+  Calculer \(\int|f_n|\) et vérifier que \(\sum\int|f_n|\lt \infty\).
+\item
+  Permuter puis évaluer la série numérique.
+\end{enumerate}
+
+\emph{Exemple.} \(\int_0^1\frac{\ln t}{1-t}dt=-\frac{\pi^2}6\).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\hypertarget{me8}{}
+\textbf{Méthode 8 --- Étudier une intégrale dépendant d\textquotesingle un paramètre.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Domaine de convergence (critère de comparaison selon le paramètre).
+\item
+  Régularité : voir chapitre suivant.
+\end{enumerate}
+
+\emph{Exemple.} \(\Gamma(x)\) converge \(\iff x>0\).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\hypertarget{me9}{}
+\textbf{Méthode 9 --- Calculer l\textquotesingle intégrale de référence par symétrie.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Parité ou imparité pour ramener \(]-\infty,+\infty[\) à \([0,+\infty[\).
+\item
+  Changement de variable \(t\mapsto\frac1t\) ou \(t\mapsto-t\).
+\item
+  Relier à une intégrale connue.
+\end{enumerate}
+
+\emph{Exemple.} \(\int_{-\infty}^{+\infty}\frac{dt}{1+t^2}=2\int_0^{+\infty}\frac{dt}{1+t^2}=\pi\).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\hypertarget{me10}{}
+\textbf{Méthode 10 --- Étudier une suite d\textquotesingle intégrales.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Prouver un équivalent par changement de variable.
+\item
+  Ou appliquer la convergence dominée après \(t=u/n\).
+\end{enumerate}
+
+\emph{Exemple.} \(\int_0^1t^n\,dt=\frac1{n+1}\).
+
+\end{boxmeth}
+
+\begin{longtable}[]{@{}>{\raggedright\arraybackslash}p{0.470\linewidth}>{\raggedright\arraybackslash}p{0.470\linewidth}@{}}
+\toprule\noalign{}
+Situation & Méthode \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Nature d\textquotesingle une intégrale impropre & Méthodes 1 et 2 \\
+Convergence sans intégrabilité & Méthode 3 \\
+Calcul & Méthodes 4, 5, 9 \\
+Limite d\textquotesingle une suite d\textquotesingle intégrales & Méthodes 6 et 10 \\
+Permuter \(\sum\) et \(\int\) & Méthode 7 \\
+Intégrale à paramètre & Méthode 8 puis chapitre suivant \\
+\end{longtable}
+
+\hypertarget{exercices}{%
+\section{Exercices}\label{exercices}}
+
+\begin{boxex}
+
+\hypertarget{ex1}{}
+\hypertarget{exercice-1.-nature}{%
+\subsection{Exercice 1. Nature}\label{exercice-1.-nature}}
+
+Étudier l\textquotesingle intégrabilité de \(\dfrac{1}{\sqrt t(1+t)}\) sur \(]0,+\infty[\) et calculer l\textquotesingle intégrale.
+
+\textbf{Solution.} En \(0\) : \(\sim t^{-1/2}\), \(\alpha=\frac12\lt 1\) : intégrable. En \(+\infty\) : \(\sim t^{-3/2}\), \(\alpha=\frac32>1\) : intégrable. Avec \(t=u^2\) : \(\int_0^\infty\frac{2u\,du}{u(1+u^2)}=2\cdot\frac\pi2=\pi\) ✓.
+
+\end{boxex}
+
+\begin{boxex}
+
+\hypertarget{ex2}{}
+\hypertarget{exercice-2.-valeur}{%
+\subsection{Exercice 2. Valeur}\label{exercice-2.-valeur}}
+
+Calculer \(\int_0^{+\infty}te^{-t}dt\) et \(\int_0^1\ln t\,dt\).
+
+\textbf{Solution.} IPP : \(\int_0^Xte^{-t}dt=[-te^{-t}]_0^X+\int_0^Xe^{-t}dt=1-(X+1)e^{-X}\to1\). \(\int_0^1\ln t\,dt=-1\) (Proposition 2) ✓.
+
+\end{boxex}
+
+\begin{boxex}
+
+\hypertarget{ex3}{}
+\hypertarget{exercice-3.-fonction-gamma}{%
+\subsection{\texorpdfstring{Exercice 3. Fonction \(\Gamma\)}{Exercice 3. Fonction \textbackslash Gamma}}\label{exercice-3.-fonction-gamma}}
+
+Montrer que \(\Gamma(x+1)=x\Gamma(x)\) et calculer \(\Gamma(\frac52)\) sachant \(\Gamma(\frac12)=\sqrt\pi\).
+
+\textbf{Solution.} IPP avec \(u=e^{-t}\), \(v=t^x\) : \(\Gamma(x+1)=[-t^xe^{-t}]_0^\infty+x\int_0^\infty t^{x-1}e^{-t}dt=x\Gamma(x)\) (crochet nul aux bornes pour \(x>0\)). Donc \(\Gamma(\frac52)=\frac32\cdot\frac12\Gamma(\frac12)=\frac34\sqrt\pi\approx1{,}3293\) ✓.
+
+\end{boxex}
+
+\begin{boxex}
+
+\hypertarget{ex4}{}
+\hypertarget{exercice-4.-convergente-non-absolument}{%
+\subsection{Exercice 4. ★★★ Convergente non absolument}\label{exercice-4.-convergente-non-absolument}}
+
+Montrer que \(\int_0^{+\infty}\frac{\sin t}t\,dt\) converge mais que \(\frac{\sin t}t\) n\textquotesingle est pas intégrable sur \(]0,+\infty[\).
+
+\textbf{Solution.} En \(0\), \(\frac{\sin t}t\to1\) (prolongeable en \(0\)). Sur \([1,\infty[\) : IPP (Exemple 2) donne la convergence. Pas d\textquotesingle intégrabilité : \(\int_{k\pi}^{(k+1)\pi}\frac{|\sin t|}t\,dt\ge\frac2{(k+1)\pi}\), série harmonique divergente ✓.
+
+\end{boxex}
+
+\begin{boxex}
+
+\hypertarget{ex5}{}
+\hypertarget{exercice-5.-convergence-dominuxe9e}{%
+\subsection{Exercice 5. ★★★ Convergence dominée}\label{exercice-5.-convergence-dominuxe9e}}
+
+Calculer \(\lim\int_0^{+\infty}\frac{dt}{(1+t/n)^n\,(1+t^2)}\).
+
+\textbf{Solution.} Pour \(t\) fixé, \((1+\frac tn)^{-n}\to e^{-t}\). Domination : \((1+\frac tn)^{-n}\le1\) (car \(1+\frac tn\ge1\)), donc \(|f_n|\le\frac1{1+t^2}\), intégrable. Limite \(=\int_0^\infty\frac{e^{-t}}{1+t^2}dt\approx0{,}6214\) ✓.
+
+\end{boxex}
+
+\begin{boxex}
+
+\hypertarget{ex6}{}
+\hypertarget{exercice-6.-intuxe9grale-et-suxe9rie}{%
+\subsection{Exercice 6. ★★★ Intégrale et série}\label{exercice-6.-intuxe9grale-et-suxe9rie}}
+
+Calculer \(\int_0^1\frac{\ln t}{1-t}dt\).
+
+\textbf{Solution.} Pour \(t\in]0,1[\), \(\frac{\ln t}{1-t}=\sum_{n\ge1}t^{n-1}\ln t\). Par IPP, \(\int_0^1t^{n-1}\ln t\,dt=\left[\frac{t^n}n\ln t\right]_0^1-\int_0^1\frac{t^{n-1}}n\,dt=-\frac1{n^2}\), et \(\int_0^1|t^{n-1}\ln t|=\frac1{n^2}\) est le terme général d\textquotesingle une série convergente : l\textquotesingle intégration terme à terme est permise et \(\int_0^1\frac{\ln t}{1-t}dt=-\sum\frac1{n^2}=-\frac{\pi^2}6\approx-1{,}645\) ✓.
+
+\end{boxex}
+
+\begin{boxex}
+
+\hypertarget{ex7}{}
+\hypertarget{exercice-7.-uxe9quivalent}{%
+\subsection{Exercice 7. Équivalent}\label{exercice-7.-uxe9quivalent}}
+
+Montrer que \(\int_0^1t^n\,dt\sim\frac1n\) et que \(\int_0^{\pi/2}\sin^nt\,dt\to0\).
+
+\textbf{Solution.} Première : \(=\frac1{n+1}\sim\frac1n\). Seconde : \(\sin^nt\to0\) sur \([0,\frac\pi2[\), \(0\le\sin^nt\le1\) (domination par \(1\), intégrable sur le segment) : limite \(0\) ✓.
+
+\end{boxex}
+
+\end{document}

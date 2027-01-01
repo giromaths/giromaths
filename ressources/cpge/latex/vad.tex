@@ -1,0 +1,495 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}\usepackage[T1]{fontenc}\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[a4paper,margin=1.6cm]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{longtable,array,booktabs,enumitem,hyperref}
+\usepackage{microtype}
+\hypersetup{colorlinks=true,linkcolor=cpge,urlcolor=cpge}
+\definecolor{cpge}{HTML}{991B1B}
+\setlength{\parindent}{0pt}\setlength{\parskip}{3pt}
+\setcounter{secnumdepth}{0}\sloppy\emergencystretch=2em
+\newcommand{\lt}{<}\providecommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}}
+\DeclareUnicodeCharacter{2605}{\ensuremath{\bigstar}}
+\DeclareUnicodeCharacter{220E}{\ensuremath{\blacksquare}}
+\DeclareUnicodeCharacter{2713}{\ensuremath{\checkmark}}
+\DeclareUnicodeCharacter{26A0}{\textbf{!}}
+\DeclareUnicodeCharacter{2102}{\ensuremath{\mathbb C}}\DeclareUnicodeCharacter{2124}{\ensuremath{\mathbb Z}}
+\DeclareUnicodeCharacter{3B8}{\ensuremath{\theta}}\DeclareUnicodeCharacter{21D2}{\ensuremath{\Rightarrow}}
+\DeclareUnicodeCharacter{21D0}{\ensuremath{\Leftarrow}}\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}\DeclareUnicodeCharacter{D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2022}{\ensuremath{\bullet}}
+\newtcolorbox{boxth}{colback=red!6,colframe=cpge,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxdf}{colback=white,colframe=cpge,boxrule=1pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxexm}{colback=green!5,colframe=green!45!black,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxatt}{colback=red!4,colframe=red!70!black,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxmeth}{colback=blue!4,colframe=blue!60!black,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxgl}{colback=yellow!12,colframe=orange!70!black,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxcex}{colback=gray!8,colframe=gray!70,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxintro}{colback=white,colframe=cpge,boxrule=0.8pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxex}{colback=white,colframe=gray!60,boxrule=0.6pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=5pt,after skip=5pt}
+\newenvironment{boxpf}{\begin{quote}\footnotesize\setlength{\parskip}{3pt}}{\end{quote}}
+\begin{document}
+\begin{center}{\Large\bfseries\color{cpge} Probabilités et variables aléatoires discrètes}\\[2pt]{\small Cours de CPGE \textbullet{} GiroMaths}\end{center}
+{\small\textit{Espaces probabilisés, variables aléatoires discrètes, espérance et variance, lois usuelles (Bernoulli, binomiale, géométrique, Poisson), fonctions génératrices, inégalités de Markov et Bienaymé-Tchebychev. Preuves, méthodes, pièges, exercices niveau grandes prépas.}}
+
+\begin{boxintro}
+
+\textbf{Synthèse.} Une probabilité est \(\sigma\)-additive ; continuité croissante/décroissante. \(X\) discrète à valeurs dans \(\mathbb N\) : loi \((p_n)\), \(E(X)=\sum np_n\) (si la série converge), \(V(X)=E(X^2)-E(X)^2\). Transfert : \(E(\varphi(X))=\sum\varphi(x)P(X=x)\). Lois : \(\mathcal B(p)\), \(\mathcal B(n,p)\) (\(E=np\), \(V=np(1-p)\)), géométrique \(\mathcal G(p)\) (\(E=\frac1p\), \(V=\frac{1-p}{p^2}\)), Poisson \(\mathcal P(\lambda)\) (\(E=V=\lambda\)). Fonction génératrice \(G_X(t)=E(t^X)\) : \(E(X)=G_X'(1)\), \(G_{X+Y}=G_XG_Y\) si indépendantes. Markov : \(P(X\ge a)\le\frac{E(X)}a\) ; Bienaymé-Tchebychev : \(P(|X-E(X)|\ge\varepsilon)\le\frac{V(X)}{\varepsilon^2}\).\\
+\textbf{Niveau.} ★ programme ; ★★★ concours.
+
+\end{boxintro}
+
+\hypertarget{v1}{%
+\section{1. Espaces probabilisés}\label{v1}}
+
+\begin{boxdf}
+
+\textbf{Définition 1.} Un \emph{espace probabilisé} est \((\Omega,\mathcal A,P)\) : \(\mathcal A\) est une tribu de parties de \(\Omega\) (contient \(\Omega\), stable par complémentaire et réunion dénombrable) et \(P:\mathcal A\to[0,1]\) vérifie \(P(\Omega)=1\) et \(\sigma\)-additivité : \(P\left(\bigsqcup A_n\right)=\sum P(A_n)\) pour des événements deux à deux disjoints.
+
+\end{boxdf}
+
+\begin{boxth}
+
+\textbf{Proposition 2 (continuité monotone).} Si \((A_n)\) est croissante, \(P(\bigcup A_n)=\lim P(A_n)\) ; si \((A_n)\) est décroissante, \(P(\bigcap A_n)=\lim P(A_n)\). Sous-additivité : \(P(\bigcup A_n)\le\sum P(A_n)\). Formule des probabilités totales et de Bayes pour un système complet dénombrable.
+
+\end{boxth}
+
+\begin{boxpf}
+
+\textbf{Preuve.}
+
+(1) Croissante : \(B_0=A_0\), \(B_n=A_n\setminus A_{n-1}\) sont deux à deux disjoints, \(\bigsqcup B_n=\bigcup A_n\) et \(A_N=\bigsqcup_{n\le N}B_n\). Par \(\sigma\)-additivité, \(P(\bigcup A_n)=\sum P(B_n)=\lim\sum_{n\le N}P(B_n)=\lim P(A_N)\).
+
+(2) Décroissante : passer aux complémentaires. (3) Sous-additivité : les \(B_n=A_n\setminus\bigcup_{k\lt n}A_k\) sont disjoints et \(P(B_n)\le P(A_n)\). ∎
+
+\end{boxpf}
+
+\begin{boxexm}
+
+\textbf{Exemple 1.} On lance un dé équilibré indéfiniment. \(A_n\) = « pas de 6 lors des \(n\) premiers lancers » (\(P=(\frac56)^n\to0\), suite décroissante) : \(P(\text{jamais de }6)=\lim(\tfrac56)^n=0\). Donc un 6 finit presque sûrement par apparaître.
+
+\end{boxexm}
+
+\hypertarget{v2}{%
+\section{2. Variables aléatoires discrètes, espérance, variance}\label{v2}}
+
+\begin{boxdf}
+
+\textbf{Définition 3.} \(X:\Omega\to E\) est une \emph{variable aléatoire discrète} si \(X(\Omega)\) est au plus dénombrable et si chaque \(\{X=x\}\) est un événement. Sa loi est \((P(X=x))_x\), de somme \(1\). \(X\) à valeurs réelles est d\textquotesingle{}\emph{espérance finie} si \(\sum|x|P(X=x)\lt \infty\) ; alors \(E(X)=\sum xP(X=x)\). \(V(X)=E((X-E(X))^2)=E(X^2)-E(X)^2\) si \(E(X^2)\lt \infty\) ; \(\sigma=\sqrt V\).
+
+\end{boxdf}
+
+\begin{boxth}
+
+\textbf{Théorème 4 (propriétés).} (i) Linéarité de \(E\) ; croissance. (ii) Transfert. (iii) \(V(aX+b)=a^2V(X)\). (iv) Si \(X,Y\) sont indépendantes, \(V(X+Y)=V(X)+V(Y)\) et \(E(XY)=E(X)E(Y)\). (v) Pour \(X\) à valeurs dans \(\mathbb N\), \(E(X)=\sum_{n\ge1}P(X\ge n)\).
+
+\end{boxth}
+
+\begin{boxpf}
+
+\textbf{Preuve.}
+
+(iii) \(V(aX+b)=E((aX+b-aE(X)-b)^2)=a^2V(X)\). (iv) \(E(XY)=\sum_{x,y}xyP(X=x)P(Y=y)=E(X)E(Y)\) (sommabilité : \(\sum|x|P\sum|y|P\lt \infty\)), puis \(V(X+Y)=V(X)+V(Y)+2(E(XY)-E(X)E(Y))\). (v) \(\sum_{n\ge1}P(X\ge n)=\sum_{n\ge1}\sum_{k\ge n}P(X=k)=\sum_kkP(X=k)\) (termes positifs, permutation permise). ∎
+
+\end{boxpf}
+
+\begin{boxth}
+
+\textbf{Théorème 5 (inégalités).} Markov : si \(X\ge0\), \(a>0\), \(P(X\ge a)\le\frac{E(X)}a\). Bienaymé-Tchebychev : si \(E(X^2)\lt \infty\), \(P(|X-E(X)|\ge\varepsilon)\le\frac{V(X)}{\varepsilon^2}\). Loi faible des grands nombres : si \(X_i\) sont indépendantes de même loi, \(S_n=\sum_{i\le n}X_i\), alors \(P\left(\left|\frac{S_n}n-m\right|\ge\varepsilon\right)\le\frac{\sigma^2}{n\varepsilon^2}\to0\).
+
+\end{boxth}
+
+\begin{boxpf}
+
+\textbf{Preuve.}
+
+Markov : \(X\ge a\mathbf 1_{\{X\ge a\}}\), donc \(E(X)\ge aP(X\ge a)\). Tchebychev : appliquer Markov à \((X-E(X))^2\) avec le seuil \(\varepsilon^2\). Loi faible : \(E(S_n/n)=m\) et \(V(S_n/n)=\frac{n\sigma^2}{n^2}=\frac{\sigma^2}n\) par indépendance, puis Tchebychev. ∎
+
+\end{boxpf}
+
+\begin{boxexm}
+
+\textbf{Exemple 2.} On lance \(3600\) fois une pièce équilibrée : \(E(S)=1800\), \(V(S)=900\). Tchebychev : \(P(|S-1800|\ge100)\le\frac{900}{10000}=0{,}09\).
+
+\end{boxexm}
+
+\hypertarget{v3}{%
+\section{3. Lois usuelles et fonctions génératrices}\label{v3}}
+
+\begin{boxth}
+
+\textbf{Proposition 6.} (i) \(X\sim\mathcal B(n,p)\) : \(P(X=k)=\binom nkp^k(1-p)^{n-k}\), \(E=np\), \(V=np(1-p)\). (ii) \(X\sim\mathcal G(p)\) (rang du premier succès) : \(P(X=k)=(1-p)^{k-1}p\), \(E=\frac1p\), \(V=\frac{1-p}{p^2}\) ; \emph{sans mémoire} : \(P(X>m+n\mid X>m)=P(X>n)\). (iii) \(X\sim\mathcal P(\lambda)\) : \(P(X=k)=e^{-\lambda}\frac{\lambda^k}{k!}\), \(E=V=\lambda\). (iv) Approximation : si \(X_n\sim\mathcal B(n,\frac\lambda n)\), \(P(X_n=k)\to e^{-\lambda}\frac{\lambda^k}{k!}\).
+
+\end{boxth}
+
+\begin{boxpf}
+
+\textbf{Preuve.}
+
+(ii) \(P(X>n)=(1-p)^n\) donc \(P(X>m+n\mid X>m)=\frac{(1-p)^{m+n}}{(1-p)^m}=(1-p)^n\). Espérance : \(E(X)=\sum_{n\ge1}P(X\ge n)=\sum_{n\ge1}(1-p)^{n-1}=\frac1p\). Variance : \(E(X(X-1))=\sum k(k-1)(1-p)^{k-1}p=p(1-p)\cdot\frac{2}{p^3}=\frac{2(1-p)}{p^2}\) (dérivée seconde de \(\sum x^k\)), donc \(V=E(X(X-1))+E(X)-E(X)^2=\frac{2(1-p)}{p^2}+\frac1p-\frac1{p^2}=\frac{1-p}{p^2}\).
+
+(iii) \(E(X)=\sum_kke^{-\lambda}\frac{\lambda^k}{k!}=\lambda e^{-\lambda}\sum_{k\ge1}\frac{\lambda^{k-1}}{(k-1)!}=\lambda\) ; \(E(X(X-1))=\lambda^2\), \(V=\lambda^2+\lambda-\lambda^2=\lambda\).
+
+(iv) \(\binom nk\left(\frac\lambda n\right)^k\left(1-\frac\lambda n\right)^{n-k}=\frac{n(n-1)\cdots(n-k+1)}{n^k}\frac{\lambda^k}{k!}\left(1-\frac\lambda n\right)^n\left(1-\frac\lambda n\right)^{-k}\to\frac{\lambda^k}{k!}e^{-\lambda}\). ∎
+
+\end{boxpf}
+
+\begin{boxdf}
+
+\textbf{Définition 7.} Pour \(X\) à valeurs dans \(\mathbb N\), \(G_X(t)=E(t^X)=\sum P(X=n)t^n\), série entière de rayon \(\ge1\), définie au moins sur \([-1,1]\).
+
+\end{boxdf}
+
+\begin{boxth}
+
+\textbf{Théorème 8.} \(G_X\) caractérise la loi de \(X\) ; si \(E(X)\lt \infty\), \(E(X)=G_X'(1)\) ; si \(E(X^2)\lt \infty\), \(V(X)=G_X''(1)+G_X'(1)-G_X'(1)^2\) ; si \(X,Y\) sont indépendantes, \(G_{X+Y}=G_XG_Y\).
+
+\end{boxth}
+
+\begin{boxpf}
+
+\textbf{Preuve.}
+
+(1) Les coefficients d\textquotesingle une série entière sont déterminés par sa somme (unicité) : \(P(X=n)=\frac{G_X^{(n)}(0)}{n!}\). (2) Dérivation terme à terme : \(G'(1)=\sum nP(X=n)\), \(G''(1)=\sum n(n-1)P(X=n)=E(X^2)-E(X)\). (3) \(t^{X+Y}=t^Xt^Y\) et \(E(t^Xt^Y)=E(t^X)E(t^Y)\) par indépendance. ∎
+
+\end{boxpf}
+
+\begin{boxexm}
+
+\textbf{Exemple 3.} \(\mathcal P(\lambda)\) : \(G(t)=e^{\lambda(t-1)}\), \(G'(1)=\lambda\), \(G''(1)=\lambda^2\). Si \(X\sim\mathcal P(\lambda)\), \(Y\sim\mathcal P(\mu)\) indépendantes, \(G_{X+Y}=e^{(\lambda+\mu)(t-1)}\) : \(X+Y\sim\mathcal P(\lambda+\mu)\).
+
+\end{boxexm}
+
+\begin{boxexm}
+
+\textbf{Exemple 4 (collectionneur).} Un dé équilibré : le nombre de lancers pour voir chaque face est \(T=T_1+\dots+T_6\) avec \(T_k\sim\mathcal G\left(\frac{7-k}6\right)\) (attente d\textquotesingle une nouvelle face quand \(k-1\) sont déjà vues), donc \(E(T)=6\left(1+\frac12+\frac13+\frac14+\frac15+\frac16\right)=\frac{147}{10}=14{,}7\).
+
+\end{boxexm}
+
+\hypertarget{pp}{%
+\section{⚠ Pièges classiques (à connaître avant la colle)}\label{pp}}
+
+\begin{longtable}[]{@{}>{\raggedright\arraybackslash}p{0.470\linewidth}>{\raggedright\arraybackslash}p{0.470\linewidth}@{}}
+\toprule\noalign{}
+Faux & Correct \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(E(XY)=E(X)E(Y)\) toujours & Seulement si indépendantes (ou non corrélées). \\
+\(V(X+Y)=V(X)+V(Y)\) toujours & Il faut \(\mathrm{Cov}(X,Y)=0\) ; en général \(V(X+Y)=V(X)+V(Y)+2\mathrm{Cov}(X,Y)\). \\
+Toute variable discrète a une espérance & Non : \(P(X=n)=\frac{6}{\pi^2n^2}\) n\textquotesingle a pas d\textquotesingle espérance finie (série harmonique). \\
+\(P(A\cup B)=P(A)+P(B)\) & Seulement si \(A\cap B=\varnothing\) ; sinon \(-P(A\cap B)\). \\
+Indépendantes deux à deux \(\Rightarrow\) mutuellement indépendantes & Faux ; il faut le produit pour toute sous-famille. \\
+Loi géométrique : compter les échecs ou les essais sans préciser & \(\mathcal G(p)\) compte le \textbf{rang du premier succès}, valeurs dans \(\mathbb N^*\), \(E=\frac1p\). \\
+Markov pour une variable de signe quelconque & Il faut \(X\ge0\). \\
+\(G_X'(1)\) pour une série de rayon \(1\) sans justification & L\textquotesingle existence de \(G_X'(1)\) équivaut à \(E(X)\lt \infty\) (à justifier). \\
+\end{longtable}
+
+\hypertarget{p6}{%
+\section{À savoir refaire (checklist de colle)}\label{p6}}
+
+\begin{itemize}
+\tightlist
+\item
+  Continuité monotone, sous-additivité, probabilités totales.
+\item
+  Espérance, variance, transfert, linéarité ; cas indépendant.
+\item
+  Markov, Bienaymé-Tchebychev, loi faible des grands nombres.
+\item
+  Lois usuelles : espérance et variance (au moins géométrique et Poisson avec preuve).
+\item
+  Fonction génératrice : \(E\), \(V\), somme de variables indépendantes.
+\end{itemize}
+
+Sources d\textquotesingle inspiration : programme officiel de deuxième année (PC). Rédaction, preuves et exemples propres à GiroMaths ; chaque exemple chiffré est recalculé avant publication.
+
+\hypertarget{muxe9thodes}{%
+\section{Méthodes}\label{muxe9thodes}}
+
+\begin{boxmeth}
+
+\hypertarget{me1}{}
+\textbf{Méthode 1 --- Modéliser une expérience.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Définir \(\Omega\) et les événements.
+\item
+  Décrire l\textquotesingle indépendance des essais.
+\item
+  Identifier la loi (binomiale, géométrique, Poisson).
+\end{enumerate}
+
+\emph{Exemple.} Rang du premier 6 : \(\mathcal G(\frac16)\).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\hypertarget{me2}{}
+\textbf{Méthode 2 --- Utiliser la continuité monotone.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Écrire l\textquotesingle événement comme union croissante ou intersection décroissante.
+\item
+  Passer à la limite.
+\end{enumerate}
+
+\emph{Exemple.} \(P(\text{jamais de }6)=\lim(\frac56)^n=0\).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\hypertarget{me3}{}
+\textbf{Méthode 3 --- Calculer une espérance par la formule des queues.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Vérifier les valeurs dans \(\mathbb N\).
+\item
+  \(E(X)=\sum_{n\ge1}P(X\ge n)\).
+\item
+  Sommer (géométrique).
+\end{enumerate}
+
+\emph{Exemple.} \(\mathcal G(p)\) : \(E=\frac1p\).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\hypertarget{me4}{}
+\textbf{Méthode 4 --- Calculer une variance.}
+
+\begin{enumerate}
+\tightlist
+\item
+  \(V=E(X^2)-E(X)^2\) ou via \(E(X(X-1))\).
+\item
+  Indépendance : additivité.
+\end{enumerate}
+
+\emph{Exemple.} Poisson : \(E(X(X-1))=\lambda^2\), \(V=\lambda\).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\hypertarget{me5}{}
+\textbf{Méthode 5 --- Fonction génératrice.}
+
+\begin{enumerate}
+\tightlist
+\item
+  \(G_X(t)=\sum P(X=n)t^n\).
+\item
+  Dériver en \(1\) pour \(E\) et \(V\).
+\item
+  Produit pour une somme indépendante.
+\end{enumerate}
+
+\emph{Exemple.} \(X+Y\sim\mathcal P(\lambda+\mu)\).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\hypertarget{me6}{}
+\textbf{Méthode 6 --- Loi d\textquotesingle une somme de variables indépendantes.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Produit de convolution, ou produit des \(G\).
+\item
+  Reconnaître une loi connue.
+\end{enumerate}
+
+\emph{Exemple.} Binomiales de même \(p\) : \(\mathcal B(n,p)+\mathcal B(m,p)=\mathcal B(n+m,p)\).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\hypertarget{me7}{}
+\textbf{Méthode 7 --- Inégalité de Markov / Tchebychev.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Identifier \(E(X)\) et \(V(X)\).
+\item
+  Choisir le seuil.
+\item
+  Conclure par la majoration.
+\end{enumerate}
+
+\emph{Exemple.} \(P(|S-1800|\ge100)\le0{,}09\).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\hypertarget{me8}{}
+\textbf{Méthode 8 --- Loi conditionnelle, sans mémoire.}
+
+\begin{enumerate}
+\tightlist
+\item
+  \(P(X>m+n\mid X>m)=P(X>n)\) pour une géométrique.
+\item
+  Utiliser pour calculer des espérances conditionnelles.
+\end{enumerate}
+
+\emph{Exemple.} Attente restante indépendante du passé.
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\hypertarget{me9}{}
+\textbf{Méthode 9 --- Approximation de Poisson.}
+
+\begin{enumerate}
+\tightlist
+\item
+  \(n\) grand, \(p\) petit, \(np\to\lambda\).
+\item
+  Remplacer \(\mathcal B(n,p)\) par \(\mathcal P(np)\).
+\end{enumerate}
+
+\emph{Exemple.} \(\mathcal B(1000,0{,}002)\approx\mathcal P(2)\).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\hypertarget{me10}{}
+\textbf{Méthode 10 --- Décomposer en indicatrices.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Écrire \(X=\sum\mathbf 1_{A_i}\).
+\item
+  Linéarité de \(E\) (sans indépendance).
+\item
+  Variance : covariances des indicatrices.
+\end{enumerate}
+
+\emph{Exemple.} Nombre de points fixes d\textquotesingle une permutation : \(E=1\).
+
+\end{boxmeth}
+
+\begin{longtable}[]{@{}>{\raggedright\arraybackslash}p{0.470\linewidth}>{\raggedright\arraybackslash}p{0.470\linewidth}@{}}
+\toprule\noalign{}
+Situation & Méthode \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Modélisation, limites d\textquotesingle événements & Méthodes 1 et 2 \\
+Espérance, variance & Méthodes 3, 4, 10 \\
+Somme de variables indépendantes & Méthodes 5 et 6 \\
+Majoration d\textquotesingle une probabilité & Méthode 7 \\
+Loi géométrique, Poisson & Méthodes 8 et 9 \\
+\end{longtable}
+
+\hypertarget{exercices}{%
+\section{Exercices}\label{exercices}}
+
+\begin{boxex}
+
+\hypertarget{ex1}{}
+\hypertarget{exercice-1.-binomiale}{%
+\subsection{Exercice 1. Binomiale}\label{exercice-1.-binomiale}}
+
+\(X\sim\mathcal B(10,0{,}3)\). Calculer \(E(X)\), \(V(X)\) et \(P(X=3)\).
+
+\textbf{Solution.} \(E=3\), \(V=10\cdot0{,}3\cdot0{,}7=2{,}1\), \(P(X=3)=\binom{10}3(0{,}3)^3(0{,}7)^7=120\times0{,}027\times0{,}0823543\approx0{,}2668\) ✓.
+
+\end{boxex}
+
+\begin{boxex}
+
+\hypertarget{ex2}{}
+\hypertarget{exercice-2.-guxe9omuxe9trique}{%
+\subsection{Exercice 2. Géométrique}\label{exercice-2.-guxe9omuxe9trique}}
+
+Un dé équilibré. Rang \(X\) du premier \(6\). Calculer \(E(X)\), \(V(X)\) et \(P(X\ge4)\).
+
+\textbf{Solution.} \(X\sim\mathcal G(\frac16)\) : \(E=6\), \(V=\frac{5/6}{1/36}=30\), \(P(X\ge4)=(\frac56)^3=\frac{125}{216}\approx0{,}5787\) ✓.
+
+\end{boxex}
+
+\begin{boxex}
+
+\hypertarget{ex3}{}
+\hypertarget{exercice-3.-poisson}{%
+\subsection{Exercice 3. Poisson}\label{exercice-3.-poisson}}
+
+\(X\sim\mathcal P(2)\). Calculer \(P(X=0)\), \(P(X\ge1)\) et \(E(X^2)\).
+
+\textbf{Solution.} \(P(X=0)=e^{-2}\approx0{,}1353\), \(P(X\ge1)=1-e^{-2}\approx0{,}8647\), \(E(X^2)=V+E^2=2+4=6\) ✓.
+
+\end{boxex}
+
+\begin{boxex}
+
+\hypertarget{ex4}{}
+\hypertarget{exercice-4.-somme-de-poisson}{%
+\subsection{Exercice 4. ★★★ Somme de Poisson}\label{exercice-4.-somme-de-poisson}}
+
+Montrer que la somme de deux variables de Poisson indépendantes est de loi de Poisson.
+
+\textbf{Solution.} \(G_X(t)G_Y(t)=e^{\lambda(t-1)}e^{\mu(t-1)}=e^{(\lambda+\mu)(t-1)}=G_{\mathcal P(\lambda+\mu)}(t)\) ; la fonction génératrice caractérise la loi ✓.
+
+\end{boxex}
+
+\begin{boxex}
+
+\hypertarget{ex5}{}
+\hypertarget{exercice-5.-collectionneur-de-coupons}{%
+\subsection{Exercice 5. ★★★ Collectionneur de coupons}\label{exercice-5.-collectionneur-de-coupons}}
+
+Calculer le nombre moyen de lancers d\textquotesingle un dé pour obtenir les \(6\) faces.
+
+\textbf{Solution.} \(T=\sum_{k=1}^6T_k\) avec \(T_k\sim\mathcal G\left(\frac{7-k}6\right)\), \(E(T_k)=\frac6{7-k}\) : \(E(T)=6\left(\frac11+\frac12+\dots+\frac16\right)=6\cdot\frac{49}{20}=\frac{147}{10}=14{,}7\) ✓.
+
+\end{boxex}
+
+\begin{boxex}
+
+\hypertarget{ex6}{}
+\hypertarget{exercice-6.-tchebychev}{%
+\subsection{Exercice 6. ★★★ Tchebychev}\label{exercice-6.-tchebychev}}
+
+On lance \(3600\) fois une pièce équilibrée. Majorer \(P(|S-1800|\ge100)\).
+
+\textbf{Solution.} \(V(S)=3600\cdot\frac14=900\), donc \(P\le\frac{900}{100^2}=0{,}09\) ✓ (en pratique, \(\approx0{,}0009\)).
+
+\end{boxex}
+
+\begin{boxex}
+
+\hypertarget{ex7}{}
+\hypertarget{exercice-7.-points-fixes}{%
+\subsection{Exercice 7. ★★★ Points fixes}\label{exercice-7.-points-fixes}}
+
+Soit \(X\) le nombre de points fixes d\textquotesingle une permutation aléatoire uniforme de \(\{1,\dots,n\}\). Calculer \(E(X)\).
+
+\textbf{Solution.} \(X=\sum_{i=1}^n\mathbf 1_{\{\sigma(i)=i\}}\) avec \(P(\sigma(i)=i)=\frac1n\) : \(E(X)=n\cdot\frac1n=1\) (linéarité, sans indépendance) ✓.
+
+\end{boxex}
+
+\end{document}

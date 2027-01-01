@@ -1,0 +1,482 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}\usepackage[T1]{fontenc}\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[a4paper,margin=1.6cm]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{longtable,array,booktabs,enumitem,hyperref}
+\usepackage{microtype}
+\hypersetup{colorlinks=true,linkcolor=cpge,urlcolor=cpge}
+\definecolor{cpge}{HTML}{991B1B}
+\setlength{\parindent}{0pt}\setlength{\parskip}{3pt}
+\setcounter{secnumdepth}{0}\sloppy\emergencystretch=2em
+\newcommand{\lt}{<}\providecommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}}
+\DeclareUnicodeCharacter{2605}{\ensuremath{\bigstar}}
+\DeclareUnicodeCharacter{220E}{\ensuremath{\blacksquare}}
+\DeclareUnicodeCharacter{2713}{\ensuremath{\checkmark}}
+\DeclareUnicodeCharacter{26A0}{\textbf{!}}
+\DeclareUnicodeCharacter{2102}{\ensuremath{\mathbb C}}\DeclareUnicodeCharacter{2124}{\ensuremath{\mathbb Z}}
+\DeclareUnicodeCharacter{3B8}{\ensuremath{\theta}}\DeclareUnicodeCharacter{21D2}{\ensuremath{\Rightarrow}}
+\DeclareUnicodeCharacter{21D0}{\ensuremath{\Leftarrow}}\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}\DeclareUnicodeCharacter{D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2022}{\ensuremath{\bullet}}
+\newtcolorbox{boxth}{colback=red!6,colframe=cpge,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxdf}{colback=white,colframe=cpge,boxrule=1pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxexm}{colback=green!5,colframe=green!45!black,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxatt}{colback=red!4,colframe=red!70!black,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxmeth}{colback=blue!4,colframe=blue!60!black,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxgl}{colback=yellow!12,colframe=orange!70!black,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxcex}{colback=gray!8,colframe=gray!70,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxintro}{colback=white,colframe=cpge,boxrule=0.8pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxex}{colback=white,colframe=gray!60,boxrule=0.6pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=5pt,after skip=5pt}
+\newenvironment{boxpf}{\begin{quote}\footnotesize\setlength{\parskip}{3pt}}{\end{quote}}
+\begin{document}
+\begin{center}{\Large\bfseries\color{cpge} Systèmes différentiels linéaires}\\[2pt]{\small Cours de CPGE \textbullet{} GiroMaths}\end{center}
+{\small\textit{Exponentielle de matrice, systèmes différentiels linéaires à coefficients constants, variation des constantes, équations scalaires d'ordre 2, wronskien. Preuves, méthodes, pièges, exercices niveau grandes prépas.}}
+
+\begin{boxintro}
+
+\textbf{Synthèse.} \(e^A=\sum\frac{A^k}{k!}\) converge pour toute matrice ; \(t\mapsto e^{tA}\) est dérivable de dérivée \(Ae^{tA}\) ; \(e^{A+B}=e^Ae^B\) si \(AB=BA\) ; \(e^{PDP^{-1}}=Pe^DP^{-1}\). Le problème de Cauchy \(X'=AX\), \(X(t_0)=X_0\) a pour unique solution \(X(t)=e^{(t-t_0)A}X_0\) ; l\textquotesingle ensemble des solutions est un espace de dimension \(n\). Avec second membre : \(X(t)=e^{tA}\left(X_0+\int_0^te^{-sA}B(s)ds\right)\). Équation scalaire \(y''+py'+qy=r\) : système \(2\times2\) ; wronskien \(W'=-pW\).\\
+\textbf{Niveau.} ★ programme ; ★★★ concours.
+
+\end{boxintro}
+
+\hypertarget{d1}{%
+\section{1. Exponentielle d\textquotesingle une matrice}\label{d1}}
+
+\begin{boxdf}
+
+\textbf{Définition 1.} Pour \(A\in\mathcal M_n(\mathbb K)\), \(e^A=\sum_{k=0}^{+\infty}\frac{A^k}{k!}\) (série absolument convergente dans \(\mathcal M_n(\mathbb K)\) pour une norme sous-multiplicative \(\|AB\|\le\|A\|\|B\|\), car \(\sum\frac{\|A\|^k}{k!}=e^{\|A\|}\)).
+
+\end{boxdf}
+
+\begin{boxth}
+
+\textbf{Proposition 2.} (i) \(e^0=I\) ; \(e^{P^{-1}AP}=P^{-1}e^AP\) ; \(e^{\mathrm{diag}(\lambda_i)}=\mathrm{diag}(e^{\lambda_i})\). (ii) Si \(AB=BA\) alors \(e^{A+B}=e^Ae^B\) ; en particulier \(e^A\) est inversible d\textquotesingle inverse \(e^{-A}\). (iii) \(t\mapsto e^{tA}\) est de classe \(\mathcal C^\infty\) et \(\frac d{dt}e^{tA}=Ae^{tA}=e^{tA}A\). (iv) \(\det e^A=e^{\mathrm{tr}A}\).
+
+\end{boxth}
+
+\begin{boxpf}
+
+\textbf{Preuve.}
+
+(i) Les puissances de \(P^{-1}AP\) sont \(P^{-1}A^kP\), et \(M\mapsto P^{-1}MP\) est linéaire continue : on passe à la somme. Pour \(D\) diagonale, \(D^k=\mathrm{diag}(\lambda_i^k)\).
+
+(ii) Produit de Cauchy de deux séries absolument convergentes (valable ici car \(A,B\) commutent et le binôme de Newton s\textquotesingle applique) : \(e^Ae^B=\sum_n\sum_{k+l=n}\frac{A^kB^l}{k!l!}=\sum_n\frac{(A+B)^n}{n!}\) ; puis \(e^Ae^{-A}=e^0=I\).
+
+(iii) Les séries \(\sum\frac{t^kA^k}{k!}\) et \(\sum\frac{t^{k-1}A^k}{(k-1)!}\) convergent normalement sur tout segment : dérivation terme à terme, \(\frac d{dt}e^{tA}=\sum_{k\ge1}\frac{t^{k-1}A^k}{(k-1)!}=Ae^{tA}\).
+
+(iv) On trigonalise sur \(\mathbb C\) : \(A=PTP^{-1}\), \(T\) triangulaire de diagonale \((\lambda_i)\). Alors \(e^T\) est triangulaire de diagonale \((e^{\lambda_i})\), donc \(\det e^A=\det e^T=\prod e^{\lambda_i}=e^{\sum\lambda_i}=e^{\mathrm{tr}A}\). ∎
+
+\end{boxpf}
+
+\begin{boxexm}
+
+\textbf{Exemple 1.} \(A=\begin{pmatrix}4&1\\2&3\end{pmatrix}=PDP^{-1}\), \(D=\mathrm{diag}(2,5)\), \(P=\begin{pmatrix}1&1\\-2&1\end{pmatrix}\) : \(e^{tA}=P\,\mathrm{diag}(e^{2t},e^{5t})P^{-1}=\frac13\begin{pmatrix}e^{2t}+2e^{5t}&e^{5t}-e^{2t}\\2e^{5t}-2e^{2t}&e^{5t}+2e^{2t}\end{pmatrix}\). En \(t=0\) on trouve \(I\) ✓. \(\det e^A=e^{7}=e^{\mathrm{tr}A}\) ✓ (\(e^2\cdot e^5\)).
+
+\end{boxexm}
+
+\begin{boxexm}
+
+\textbf{Exemple 2 (nilpotente).} \(A=\begin{pmatrix}3&-1\\1&1\end{pmatrix}=2I+N\), \(N^2=0\) : \(e^{tA}=e^{2t}e^{tN}=e^{2t}(I+tN)=e^{2t}\begin{pmatrix}1+t&-t\\t&1-t\end{pmatrix}\). Pour \(J=\begin{pmatrix}0&1\\-1&0\end{pmatrix}\) : \(J^2=-I\), \(e^{tJ}=\cos t\,I+\sin t\,J=\begin{pmatrix}\cos t&\sin t\\-\sin t&\cos t\end{pmatrix}\).
+
+\end{boxexm}
+
+\hypertarget{d2}{%
+\section{2. Systèmes différentiels linéaires}\label{d2}}
+
+\begin{boxth}
+
+\textbf{Théorème 3 (Cauchy, coefficients constants).} Soit \(A\in\mathcal M_n(\mathbb K)\) et \(B:I\to\mathbb K^n\) continue. Pour \(t_0\in I\), \(X_0\in\mathbb K^n\), le problème \(X'=AX+B(t)\), \(X(t_0)=X_0\) a une unique solution sur \(I\), donnée par \(X(t)=e^{(t-t_0)A}X_0+\int_{t_0}^te^{(t-s)A}B(s)\,ds\). L\textquotesingle ensemble des solutions de \(X'=AX\) est un espace de dimension \(n\) (de base \(t\mapsto e^{tA}e_j\)) ; celui de \(X'=AX+B\) est un espace affine de même direction.
+
+\end{boxth}
+
+\begin{boxpf}
+
+\textbf{Preuve.}
+
+(1) \textbf{Unicité.} Si \(X\) est solution, posons \(Y(t)=e^{-(t-t_0)A}X(t)\). Alors \(Y'=-Ae^{-(t-t_0)A}X+e^{-(t-t_0)A}(AX+B)=e^{-(t-t_0)A}B(t)\) (les deux \(A\) commutent avec l\textquotesingle exponentielle). Donc \(Y(t)=X_0+\int_{t_0}^te^{-(s-t_0)A}B(s)ds\), ce qui détermine \(X\).
+
+(2) \textbf{Existence.} La formule de \(X\) est \(\mathcal C^1\) et vérifie l\textquotesingle équation par le calcul inverse. (3) \textbf{Dimension.} \(X_0\mapsto e^{(t-t_0)A}X_0\) est un isomorphisme de \(\mathbb K^n\) sur l\textquotesingle espace des solutions. ∎
+
+\end{boxpf}
+
+\begin{boxexm}
+
+\textbf{Exemple 3.} \(X'=AX\) avec \(A=\begin{pmatrix}4&1\\2&3\end{pmatrix}\) : \(X(t)=c_1e^{2t}\begin{pmatrix}1\\-2\end{pmatrix}+c_2e^{5t}\begin{pmatrix}1\\1\end{pmatrix}\). Pour \(X(0)=(3,0)\) : \(c_1+c_2=3\), \(-2c_1+c_2=0\) donc \(c_1=1\), \(c_2=2\) ; \(x(t)=e^{2t}+2e^{5t}\), \(y(t)=-2e^{2t}+2e^{5t}\). Contrôle : \(x'=2e^{2t}+10e^{5t}=4x+y=4e^{2t}+8e^{5t}-2e^{2t}+2e^{5t}\) ✓.
+
+\end{boxexm}
+
+\begin{boxexm}
+
+\textbf{Exemple 4 (stabilité).} Si toutes les valeurs propres de \(A\) sont de partie réelle \(\lt 0\), alors toute solution tend vers \(0\). Pour \(A=\begin{pmatrix}-1&1\\0&-2\end{pmatrix}\) (valeurs propres \(-1,-2\)) : \(x=c_1e^{-t}+c_2e^{-2t}\to0\) ; pour \(A=\begin{pmatrix}0&-1\\1&0\end{pmatrix}\) (valeurs propres \(\pm i\)), les solutions tournent à vitesse constante sur des cercles.
+
+\end{boxexm}
+
+\hypertarget{d3}{%
+\section{3. Équations scalaires d\textquotesingle ordre 2}\label{d3}}
+
+\begin{boxth}
+
+\textbf{Théorème 4.} Soit \(p,q,r\) continues sur \(I\). L\textquotesingle équation \(y''+p(t)y'+q(t)y=r(t)\) admet, pour \((t_0,a,b)\), une unique solution avec \(y(t_0)=a\), \(y'(t_0)=b\). L\textquotesingle ensemble des solutions de l\textquotesingle équation homogène est de dimension \(2\). Si \((y_1,y_2)\) sont deux solutions de l\textquotesingle équation homogène, leur \emph{wronskien} \(W=y_1y_2'-y_1'y_2\) vérifie \(W'=-pW\) ; il est donc soit identiquement nul, soit jamais nul, et \((y_1,y_2)\) est une base si et seulement si \(W(t_0)\ne0\).
+
+\end{boxth}
+
+\begin{boxpf}
+
+\textbf{Preuve.}
+
+(1) Le système \(X=(y,y')^T\) vérifie \(X'=\begin{pmatrix}0&1\\-q&-p\end{pmatrix}X+\begin{pmatrix}0\\r\end{pmatrix}\) : Cauchy-Lipschitz linéaire (admis pour coefficients non constants) donne existence, unicité, dimension \(2\).
+
+(2) \textbf{Wronskien.} \(W'=y_1y_2''-y_1''y_2=y_1(-py_2'-qy_2)-(-py_1'-qy_1)y_2=-p(y_1y_2'-y_1'y_2)=-pW\), donc \(W(t)=W(t_0)\exp\left(-\int_{t_0}^tp\right)\).
+
+(3) Si \(W(t_0)\ne0\), les vecteurs \((y_i(t_0),y_i'(t_0))\) sont libres, donc \((y_1,y_2)\) aussi. Réciproquement, si \(W(t_0)=0\), ces vecteurs sont liés : une combinaison non triviale \(y=\lambda y_1+\mu y_2\) a \(y(t_0)=y'(t_0)=0\), donc \(y=0\) par unicité. ∎
+
+\end{boxpf}
+
+\begin{boxth}
+
+\textbf{Proposition 5 (variation de la constante).} Si \((y_1,y_2)\) est une base de l\textquotesingle équation homogène, une solution particulière est \(y_p=u_1y_1+u_2y_2\) où \(u_1'y_1+u_2'y_2=0\) et \(u_1'y_1'+u_2'y_2'=r\), soit \(u_1'=-\frac{r\,y_2}W\), \(u_2'=\frac{r\,y_1}W\).
+
+\end{boxth}
+
+\begin{boxexm}
+
+\textbf{Exemple 5.} \(y''+y=\frac1{\cos t}\) sur \(]-\frac\pi2,\frac\pi2[\) : base \((\cos,\sin)\), \(W=\cos^2+\sin^2=1\), \(u_1'=-\frac{\sin t}{\cos t}\), \(u_2'=1\). \(u_1=\ln\cos t\), \(u_2=t\), donc \(y_p=\cos t\ln(\cos t)+t\sin t\) ; vérification par dérivation : \(y_p''+y_p=\frac1{\cos t}\) ✓.
+
+\end{boxexm}
+
+\begin{boxexm}
+
+\textbf{Exemple 6 (Euler).} \(y''-\frac2{t^2}y=0\) sur \(]0,\infty[\) : \(y_1=t^2\), \(y_2=t^{-1}\) ; \(W=t^2\cdot(-t^{-2})-2t\cdot t^{-1}=-1-2=-3\) constant car \(p=0\) ✓.
+
+\end{boxexm}
+
+\hypertarget{pp}{%
+\section{⚠ Pièges classiques (à connaître avant la colle)}\label{pp}}
+
+\begin{longtable}[]{@{}>{\raggedright\arraybackslash}p{0.470\linewidth}>{\raggedright\arraybackslash}p{0.470\linewidth}@{}}
+\toprule\noalign{}
+Faux & Correct \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(e^{A+B}=e^Ae^B\) toujours & Seulement si \(AB=BA\) ; sinon faux en général. \\
+\(e^A\) est la matrice des \(e^{a_{ij}}\) & Faux : \(e^A\) est définie par la série ; seul le cas diagonal est coefficient par coefficient. \\
+La solution de \(X'=AX\) est \(e^{At}\) (matrice) & C\textquotesingle est \(e^{tA}X_0\) (vecteur) ; les colonnes de \(e^{tA}\) sont les solutions de base. \\
+Une solution peut s\textquotesingle annuler en un point sans être nulle & Non pour \(X'=AX\) : si \(X(t_0)=0\), alors \(X\equiv0\) (unicité). De même \(y(t_0)=y'(t_0)=0\Rightarrow y=0\). \\
+Le wronskien de deux solutions peut s\textquotesingle annuler en un point seulement & Il est nul partout ou jamais (formule de Liouville). \\
+Variation de la constante : oublier l\textquotesingle équation \(u_1'y_1+u_2'y_2=0\) & Elle est imposée pour que \(y_p'=u_1y_1'+u_2y_2'\). \\
+Solutions complexes conjuguées : on garde \(e^{\lambda t}\) complexe & Pour des solutions réelles, prendre partie réelle et imaginaire : \(e^{\alpha t}(\cos\beta t,\sin\beta t)\). \\
+Solutions d\textquotesingle ordre \(2\) à coefficients non constants se déterminent par l\textquotesingle équation caractéristique & Elle ne sert qu\textquotesingle à coefficients constants ; sinon Euler, séries entières, wronskien. \\
+\end{longtable}
+
+\hypertarget{p6}{%
+\section{À savoir refaire (checklist de colle)}\label{p6}}
+
+\begin{itemize}
+\tightlist
+\item
+  Définition et propriétés de \(e^A\) (commutation, dérivée, \(\det e^A=e^{\mathrm{tr}A}\)).
+\item
+  Formule de Duhamel / variation de la constante pour un système.
+\item
+  Dimension de l\textquotesingle espace des solutions ; unicité par la valeur initiale.
+\item
+  Wronskien et formule de Liouville \(W'=-pW\).
+\item
+  Résoudre un système par diagonalisation ou trigonalisation.
+\end{itemize}
+
+Sources d\textquotesingle inspiration : programme officiel de deuxième année (PC). Rédaction, preuves et exemples propres à GiroMaths ; chaque exemple chiffré est recalculé avant publication.
+
+\hypertarget{muxe9thodes}{%
+\section{Méthodes}\label{muxe9thodes}}
+
+\begin{boxmeth}
+
+\hypertarget{me1}{}
+\textbf{Méthode 1 --- Calculer \(e^{tA}\) (matrice diagonalisable).}
+
+\begin{enumerate}
+\tightlist
+\item
+  Diagonaliser \(A=PDP^{-1}\).
+\item
+  \(e^{tA}=Pe^{tD}P^{-1}\) avec \(e^{tD}=\mathrm{diag}(e^{\lambda_it})\).
+\item
+  Contrôler \(e^{0\cdot A}=I\) et la dérivée en \(0\) (\(=A\)).
+\end{enumerate}
+
+\emph{Exemple.} \(\begin{pmatrix}4&1\\2&3\end{pmatrix}\) : voir exemple 1.
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\hypertarget{me2}{}
+\textbf{Méthode 2 --- Calculer \(e^{tA}\) (matrice non diagonalisable).}
+
+\begin{enumerate}
+\tightlist
+\item
+  Écrire \(A=\lambda I+N\) avec \(N\) nilpotente (ou trigonaliser).
+\item
+  \(e^{tA}=e^{\lambda t}\sum_{k\lt p}\frac{t^kN^k}{k!}\) (\(N^p=0\)).
+\end{enumerate}
+
+\emph{Exemple.} \(e^{tA}=e^{2t}(I+tN)\) pour \(A=2I+N\), \(N^2=0\).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\hypertarget{me3}{}
+\textbf{Méthode 3 --- Résoudre \(X'=AX\) par diagonalisation.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Valeurs propres, vecteurs propres.
+\item
+  \(X=\sum c_ie^{\lambda_it}v_i\).
+\item
+  Déterminer les \(c_i\) avec \(X(0)\).
+\end{enumerate}
+
+\emph{Exemple.} \((x,y)=(e^{2t}+2e^{5t},-2e^{2t}+2e^{5t})\).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\hypertarget{me4}{}
+\textbf{Méthode 4 --- Valeurs propres complexes.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Pour \(\lambda=\alpha+i\beta\) et \(v=v_1+iv_2\) propre, \(e^{\lambda t}v\) est solution complexe.
+\item
+  Partie réelle et imaginaire donnent deux solutions réelles.
+\end{enumerate}
+
+\emph{Exemple.} \(A=\begin{pmatrix}0&-1\\1&0\end{pmatrix}\) : \((\cos t,\sin t)\) et \((-\sin t,\cos t)\).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\hypertarget{me5}{}
+\textbf{Méthode 5 --- Système avec second membre.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Solution générale de l\textquotesingle homogène.
+\item
+  Variation de la constante : \(X=e^{tA}C(t)\), \(C'=e^{-tA}B\).
+\item
+  Ou solution particulière de forme proposée (polynôme/exponentielle).
+\end{enumerate}
+
+\emph{Exemple.} \(X'=AX+B\) : \(X=e^{tA}(X_0+\int_0^te^{-sA}B(s)ds)\).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\hypertarget{me6}{}
+\textbf{Méthode 6 --- Ramener une équation d\textquotesingle ordre \(n\) à un système.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Poser \(X=(y,y',\dots,y^{(n-1)})\).
+\item
+  Matrice compagnon.
+\item
+  Retrouver \(y\) comme première composante.
+\end{enumerate}
+
+\emph{Exemple.} \(y''+y=0\) : \(A=\begin{pmatrix}0&1\\-1&0\end{pmatrix}\).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\hypertarget{me7}{}
+\textbf{Méthode 7 --- Utiliser le wronskien.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Calculer \(W=y_1y_2'-y_1'y_2\).
+\item
+  \(W(t_0)\ne0\iff\) base.
+\item
+  Formule de Liouville \(W'=-pW\).
+\end{enumerate}
+
+\emph{Exemple.} \(t^2\) et \(t^{-1}\) : \(W=-3\ne0\).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\hypertarget{me8}{}
+\textbf{Méthode 8 --- Variation de la constante (ordre 2).}
+
+\begin{enumerate}
+\tightlist
+\item
+  Base \((y_1,y_2)\), \(W\).
+\item
+  \(u_1'=-\frac{ry_2}W\), \(u_2'=\frac{ry_1}W\).
+\item
+  Primitiver et conclure.
+\end{enumerate}
+
+\emph{Exemple.} \(y''+y=\frac1{\cos t}\), \(y_p=\cos t\ln\cos t+t\sin t\).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\hypertarget{me9}{}
+\textbf{Méthode 9 --- Trouver une seconde solution connaissant la première.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Poser \(y_2=zy_1\).
+\item
+  \(z'\) vérifie une équation du premier ordre (ou \(W=\) formule de Liouville).
+\end{enumerate}
+
+\emph{Exemple.} \(y''-\frac2{t^2}y=0\), \(y_1=t^2\) : \(W=-3\Rightarrow y_2=t^{-1}\).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\hypertarget{me10}{}
+\textbf{Méthode 10 --- Étudier le comportement en \(+\infty\).}
+
+\begin{enumerate}
+\tightlist
+\item
+  Partie réelle des valeurs propres.
+\item
+  Toutes \(\lt 0\) : solutions \(\to0\) ; une \(>0\) : divergence générique.
+\end{enumerate}
+
+\emph{Exemple.} \(A=\begin{pmatrix}-1&1\\0&-2\end{pmatrix}\) : toute solution \(\to0\).
+
+\end{boxmeth}
+
+\begin{longtable}[]{@{}>{\raggedright\arraybackslash}p{0.470\linewidth}>{\raggedright\arraybackslash}p{0.470\linewidth}@{}}
+\toprule\noalign{}
+Situation & Méthode \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(X'=AX\), \(A\) diagonalisable & Méthodes 1 et 3 \\
+\(A\) non diagonalisable & Méthode 2 \\
+Valeurs propres complexes & Méthode 4 \\
+Second membre & Méthode 5 \\
+Ordre 2, coefficients non constants & Méthodes 7, 8, 9 \\
+Comportement asymptotique & Méthode 10 \\
+\end{longtable}
+
+\hypertarget{exercices}{%
+\section{Exercices}\label{exercices}}
+
+\begin{boxex}
+
+\hypertarget{ex1}{}
+\hypertarget{exercice-1.-systuxe8me-2times2}{%
+\subsection{\texorpdfstring{Exercice 1. Système \(2\times2\)}{Exercice 1. Système 2\textbackslash times2}}\label{exercice-1.-systuxe8me-2times2}}
+
+Résoudre \(x'=4x+y\), \(y'=2x+3y\) avec \(x(0)=3\), \(y(0)=0\).
+
+\textbf{Solution.} \(A=\begin{pmatrix}4&1\\2&3\end{pmatrix}\) : \(X=c_1e^{2t}(1,-2)+c_2e^{5t}(1,1)\) ; \(c_1=1\), \(c_2=2\) : \(x=e^{2t}+2e^{5t}\), \(y=-2e^{2t}+2e^{5t}\). Contrôle en \(t=0\) : \((3,0)\) et \(x'(0)=12=4\cdot3+0\) ✓.
+
+\end{boxex}
+
+\begin{boxex}
+
+\hypertarget{ex2}{}
+\hypertarget{exercice-2.-exponentielle-dune-nilpotente}{%
+\subsection{Exercice 2. Exponentielle d\textquotesingle une nilpotente}\label{exercice-2.-exponentielle-dune-nilpotente}}
+
+Calculer \(e^{tA}\) pour \(A=\begin{pmatrix}0&1&0\\0&0&1\\0&0&0\end{pmatrix}\).
+
+\textbf{Solution.} \(A^2=\begin{pmatrix}0&0&1\\0&0&0\\0&0&0\end{pmatrix}\), \(A^3=0\) : \(e^{tA}=I+tA+\frac{t^2}2A^2=\begin{pmatrix}1&t&t^2/2\\0&1&t\\0&0&1\end{pmatrix}\) ✓ (\(\det=1=e^{\mathrm{tr}}\)).
+
+\end{boxex}
+
+\begin{boxex}
+
+\hypertarget{ex3}{}
+\hypertarget{exercice-3.-rotation}{%
+\subsection{Exercice 3. Rotation}\label{exercice-3.-rotation}}
+
+Résoudre \(x'=-y\), \(y'=x\) avec \((x,y)(0)=(1,0)\).
+
+\textbf{Solution.} \(A=\begin{pmatrix}0&-1\\1&0\end{pmatrix}\), \(e^{tA}=\begin{pmatrix}\cos t&-\sin t\\\sin t&\cos t\end{pmatrix}\) : \((x,y)=(\cos t,\sin t)\) ✓ (\(x^2+y^2=1\) conservé).
+
+\end{boxex}
+
+\begin{boxex}
+
+\hypertarget{ex4}{}
+\hypertarget{exercice-4.-det-eaemathrmtra}{%
+\subsection{\texorpdfstring{Exercice 4. ★★★ \(\det e^A=e^{\mathrm{tr}A}\)}{Exercice 4. ★★★ \textbackslash det e\^{}A=e\^{}\{\textbackslash mathrm\{tr\}A\}}}\label{exercice-4.-det-eaemathrmtra}}
+
+Vérifier sur \(A=\begin{pmatrix}4&1\\2&3\end{pmatrix}\) et démontrer en général.
+
+\textbf{Solution.} Pour \(A\) : \(\det e^A=e^2e^5=e^7=e^{\mathrm{tr}A}\) ✓. Preuve générale : trigonaliser sur \(\mathbb C\), \(A=PTP^{-1}\), \(e^T\) triangulaire de diagonale \(e^{\lambda_i}\).
+
+\end{boxex}
+
+\begin{boxex}
+
+\hypertarget{ex5}{}
+\hypertarget{exercice-5.-variation-de-la-constante}{%
+\subsection{Exercice 5. ★★★ Variation de la constante}\label{exercice-5.-variation-de-la-constante}}
+
+Résoudre \(y''+y=\frac1{\cos t}\) sur \(]-\frac\pi2,\frac\pi2[\).
+
+\textbf{Solution.} Base \((\cos,\sin)\), \(W=1\). \(u_1'=-\tan t\Rightarrow u_1=\ln\cos t\) ; \(u_2'=1\Rightarrow u_2=t\). Solutions : \(y=(A+\ln\cos t)\cos t+(B+t)\sin t\) ✓ (vérifier : \(y_p'=-\sin t\ln\cos t-\sin t+\sin t+t\cos t\), \(y_p''=\dots\), \(y_p''+y_p=\frac1{\cos t}\)).
+
+\end{boxex}
+
+\begin{boxex}
+
+\hypertarget{ex6}{}
+\hypertarget{exercice-6.-commutation-et-exponentielle}{%
+\subsection{Exercice 6. ★★★ Commutation et exponentielle}\label{exercice-6.-commutation-et-exponentielle}}
+
+Trouver \(A,B\) avec \(e^{A+B}\ne e^Ae^B\).
+
+\textbf{Solution.} Prendre \(A=\begin{pmatrix}0&1\\0&0\end{pmatrix}\), \(B=\begin{pmatrix}0&0\\1&0\end{pmatrix}\) (\(AB\ne BA\)). \(e^A=\begin{pmatrix}1&1\\0&1\end{pmatrix}\), \(e^B=\begin{pmatrix}1&0\\1&1\end{pmatrix}\), \(e^Ae^B=\begin{pmatrix}2&1\\1&1\end{pmatrix}\). \(A+B=\begin{pmatrix}0&1\\1&0\end{pmatrix}\) : \(e^{A+B}=\mathrm{ch}1\,I+\mathrm{sh}1\,(A+B)=\begin{pmatrix}\mathrm{ch}1&\mathrm{sh}1\\\mathrm{sh}1&\mathrm{ch}1\end{pmatrix}\ne e^Ae^B\) ✓.
+
+\end{boxex}
+
+\begin{boxex}
+
+\hypertarget{ex7}{}
+\hypertarget{exercice-7.-wronskien}{%
+\subsection{Exercice 7. Wronskien}\label{exercice-7.-wronskien}}
+
+Montrer que \(t^2\) et \(t^{-1}\) forment une base des solutions de \(t^2y''-2y=0\) sur \(]0,\infty[\).
+
+\textbf{Solution.} \((t^2)''=2\), \(t^2\cdot2-2t^2=0\) ✓ ; \((t^{-1})''=2t^{-3}\), \(t^2\cdot2t^{-3}-2t^{-1}=0\) ✓. \(W=t^2(-t^{-2})-2t\,t^{-1}=-3\ne0\) : libres, donc base (dimension \(2\)) ✓.
+
+\end{boxex}
+
+\end{document}

@@ -1,0 +1,438 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}\usepackage[T1]{fontenc}\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[a4paper,margin=1.6cm]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{longtable,array,booktabs,enumitem,hyperref}
+\usepackage{microtype}
+\hypersetup{colorlinks=true,linkcolor=cpge,urlcolor=cpge}
+\definecolor{cpge}{HTML}{991B1B}
+\setlength{\parindent}{0pt}\setlength{\parskip}{3pt}
+\setcounter{secnumdepth}{0}\sloppy\emergencystretch=2em
+\newcommand{\lt}{<}\providecommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}}
+\DeclareUnicodeCharacter{2605}{\ensuremath{\bigstar}}
+\DeclareUnicodeCharacter{220E}{\ensuremath{\blacksquare}}
+\DeclareUnicodeCharacter{2713}{\ensuremath{\checkmark}}
+\DeclareUnicodeCharacter{26A0}{\textbf{!}}
+\DeclareUnicodeCharacter{2102}{\ensuremath{\mathbb C}}\DeclareUnicodeCharacter{2124}{\ensuremath{\mathbb Z}}
+\DeclareUnicodeCharacter{3B8}{\ensuremath{\theta}}\DeclareUnicodeCharacter{21D2}{\ensuremath{\Rightarrow}}
+\DeclareUnicodeCharacter{21D0}{\ensuremath{\Leftarrow}}\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}\DeclareUnicodeCharacter{D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2022}{\ensuremath{\bullet}}
+\newtcolorbox{boxth}{colback=red!6,colframe=cpge,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxdf}{colback=white,colframe=cpge,boxrule=1pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxexm}{colback=green!5,colframe=green!45!black,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxatt}{colback=red!4,colframe=red!70!black,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxmeth}{colback=blue!4,colframe=blue!60!black,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxgl}{colback=yellow!12,colframe=orange!70!black,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxcex}{colback=gray!8,colframe=gray!70,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxintro}{colback=white,colframe=cpge,boxrule=0.8pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxex}{colback=white,colframe=gray!60,boxrule=0.6pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=5pt,after skip=5pt}
+\newenvironment{boxpf}{\begin{quote}\footnotesize\setlength{\parskip}{3pt}}{\end{quote}}
+\begin{document}
+\begin{center}{\Large\bfseries\color{cpge} Intégrales à paramètre}\\[2pt]{\small Cours de CPGE \textbullet{} GiroMaths}\end{center}
+{\small\textit{Continuité et dérivation sous le signe intégrale (domination locale), fonction gamma, transformée de Laplace, intégrale gaussienne. Preuves, méthodes, pièges, exercices niveau grandes prépas.}}
+
+\begin{boxintro}
+
+\textbf{Synthèse.} Soit \(F(x)=\int_If(x,t)\,dt\). \textbf{Continuité} : si \(x\mapsto f(x,t)\) est continue pour tout \(t\), \(t\mapsto f(x,t)\) continue par morceaux, et \(|f(x,t)|\le\varphi(t)\) pour tout \(x\) dans un intervalle \(J\) (ou tout segment de \(J\)) avec \(\varphi\) intégrable, alors \(F\) est continue sur \(J\). \textbf{Dérivation} : si de plus \(\partial_xf(x,t)\) existe, est continue en \(x\), cpm en \(t\), et \(|\partial_xf(x,t)|\le\psi(t)\) (intégrable, sur tout segment de \(J\)), alors \(F\) est \(\mathcal C^1\) et \(F'(x)=\int_I\partial_xf(x,t)\,dt\). Exemples : \(\Gamma\), transformée de Laplace, intégrale de Gauss.\\
+\textbf{Niveau.} ★ programme ; ★★★ concours.
+
+\end{boxintro}
+
+\hypertarget{p1}{%
+\section{1. Continuité sous l\textquotesingle intégrale}\label{p1}}
+
+\begin{boxth}
+
+\textbf{Théorème 1 (continuité, domination).} Soit \(f:J\times I\to\mathbb K\) (\(I,J\) intervalles) telle que : (i) \(\forall t\), \(x\mapsto f(x,t)\) est continue sur \(J\) ; (ii) \(\forall x\), \(t\mapsto f(x,t)\) est continue par morceaux et intégrable ; (iii) il existe \(\varphi\) continue par morceaux positive intégrable sur \(I\) telle que \(|f(x,t)|\le\varphi(t)\) pour tout \((x,t)\in J\times I\). Alors \(F(x)=\int_If(x,t)dt\) est définie et continue sur \(J\). \textbf{La domination peut se faire sur tout segment de \(J\)} (continuité étant locale).
+
+\end{boxth}
+
+\begin{boxpf}
+
+\textbf{Preuve.}
+
+\textbf{Hypothèses.} Fixons \(x_0\in J\) et une suite \(x_k\to x_0\) dans \(J\). Posons \(g_k(t)=f(x_k,t)\).
+
+(1) Pour tout \(t\), \(g_k(t)\to f(x_0,t)\) par (i) (convergence simple), et \(f(x_0,\cdot)\) est continue par morceaux.
+
+(2) \(|g_k|\le\varphi\) intégrable, indépendante de \(k\).
+
+(3) Par convergence dominée : \(F(x_k)=\int g_k\to\int f(x_0,t)dt=F(x_0)\). Ceci pour toute suite \(x_k\to x_0\) : \(F\) est continue en \(x_0\). ∎
+
+\end{boxpf}
+
+\begin{boxexm}
+
+\textbf{Exemple 1 (fonction \(\Gamma\)).} \(\Gamma(x)=\int_0^\infty t^{x-1}e^{-t}dt\) est continue sur \(]0,+\infty[\). Sur \([a,b]\subset]0,\infty[\) : \(t^{x-1}e^{-t}\le\varphi(t)=t^{a-1}e^{-t}\) si \(t\le1\) et \(t^{b-1}e^{-t}\) si \(t\ge1\) ; \(\varphi\) est intégrable. Sur \(]0,\infty[\) tout entier, aucune domination uniforme n\textquotesingle existe : il faut travailler sur des segments.
+
+\end{boxexm}
+
+\hypertarget{p2}{%
+\section{2. Dérivation sous l\textquotesingle intégrale}\label{p2}}
+
+\begin{boxth}
+
+\textbf{Théorème 2 (Leibniz).} Soit \(f:J\times I\to\mathbb K\) telle que : (i) \(\forall x\), \(t\mapsto f(x,t)\) est intégrable ; (ii) \(\forall t\), \(x\mapsto f(x,t)\) est de classe \(\mathcal C^1\) ; (iii) \(\forall x\), \(t\mapsto\partial_xf(x,t)\) est continue par morceaux ; (iv) hypothèse de domination : \(\forall x\in J\) (ou \(x\) dans tout segment de \(J\)), \(|\partial_xf(x,t)|\le\psi(t)\) avec \(\psi\) intégrable. Alors \(F\) est de classe \(\mathcal C^1\) sur \(J\) et \(F'(x)=\int_I\partial_xf(x,t)\,dt\). Par récurrence, si \(f\) est \(\mathcal C^k\) en \(x\) avec dominations successives, \(F\) est \(\mathcal C^k\) et \(F^{(k)}=\int\partial_x^kf\,dt\).
+
+\end{boxth}
+
+\begin{boxpf}
+
+\textbf{Preuve.}
+
+(1) \textbf{Accroissements.} Pour \(h\ne0\) avec \(x,x+h\in J\) : \(\frac{F(x+h)-F(x)}h=\int_I\frac{f(x+h,t)-f(x,t)}h\,dt\).
+
+(2) \textbf{Limite simple.} Pour tout \(t\), \(\frac{f(x+h,t)-f(x,t)}h\to\partial_xf(x,t)\) quand \(h\to0\).
+
+(3) \textbf{Domination.} Par l\textquotesingle inégalité des accroissements finis, \(\left|\frac{f(x+h,t)-f(x,t)}h\right|\le\sup_{y}|\partial_xf(y,t)|\le\psi(t)\), intégrable.
+
+(4) \textbf{Conclusion.} Convergence dominée (le long de toute suite \(h_k\to0\)) : \(F'(x)=\int\partial_xf(x,t)dt\). Cette fonction est continue par le Théorème 1 appliqué à \(\partial_xf\), donc \(F\in\mathcal C^1\). ∎
+
+\end{boxpf}
+
+\begin{boxexm}
+
+\textbf{Exemple 2 (Laplace).} \(L(x)=\int_0^\infty e^{-xt}dt=\frac1x\) (\(x>0\)). Sur \([a,\infty[\), \(|\partial_x^k e^{-xt}|=t^ke^{-xt}\le t^ke^{-at}\) intégrable : \(L\) est \(\mathcal C^\infty\) et \((-1)^kL^{(k)}(x)=\int_0^\infty t^ke^{-xt}dt=\frac{k!}{x^{k+1}}\) ✓ (on retrouve \(\Gamma(k+1)=k!\) en \(x=1\)).
+
+\end{boxexm}
+
+\begin{boxexm}
+
+\textbf{Exemple 3.} \(F(x)=\int_0^1\frac{\ln(1+xt)}t\,dt\) pour \(x\ge0\) : \(\partial_x\frac{\ln(1+xt)}t=\frac1{1+xt}\in]0,1]\), dominé par \(1\) (intégrable sur \([0,1]\)) ; donc \(F'(x)=\int_0^1\frac{dt}{1+xt}=\frac{\ln(1+x)}x\) pour \(x>0\). En particulier \(F(1)=\int_0^1\frac{\ln(1+t)}t\,dt=\frac{\pi^2}{12}\) (série : \(\sum\frac{(-1)^{n-1}}{n^2}\)).
+
+\end{boxexm}
+
+\begin{boxexm}
+
+\textbf{Exemple 4 (intégrale de Gauss à paramètre).} On admet \(\int_0^\infty e^{-t^2}dt=\frac{\sqrt\pi}2\). Soit \(\varphi(x)=\int_0^\infty e^{-t^2}\cos(xt)dt\). Domination : \(|\partial_x(\ldots)|=|te^{-t^2}\sin(xt)|\le te^{-t^2}\), intégrable ; donc \(\varphi'(x)=-\int_0^\infty te^{-t^2}\sin(xt)dt\). IPP avec \(u=-\frac12e^{-t^2}\) : \(\varphi'(x)=-\frac x2\varphi(x)\). D\textquotesingle où \(\varphi(x)=\frac{\sqrt\pi}2e^{-x^2/4}\).
+
+\end{boxexm}
+
+\hypertarget{pp}{%
+\section{⚠ Pièges classiques (à connaître avant la colle)}\label{pp}}
+
+\begin{longtable}[]{@{}>{\raggedright\arraybackslash}p{0.470\linewidth}>{\raggedright\arraybackslash}p{0.470\linewidth}@{}}
+\toprule\noalign{}
+Faux & Correct \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Il suffit que \(f(x,\cdot)\) soit intégrable pour chaque \(x\) & Il faut une \textbf{domination uniforme en \(x\)} par une fonction intégrable (sur des segments de \(J\)). \\
+Dominer sur \(]0,+\infty[\) entier & Échoue souvent (\(\Gamma\), Laplace) : dominer sur tout segment \([a,b]\) (\(0\lt a\lt b\)) ou sur \([a,\infty[\). \\
+\(F'(x)=\int\partial_xf\) toujours & Il faut la domination de \(\partial_xf\) ; sinon l\textquotesingle échange peut être faux. \\
+La domination peut dépendre de \(x\) & \(\varphi(t)\) ne dépend \textbf{pas} de \(x\). \\
+Dominer par une constante sur \([0,+\infty[\) & Une constante n\textquotesingle est pas intégrable sur une longueur infinie. \\
+Oublier de vérifier la continuité/cpm en \(t\) & Les hypothèses (ii)--(iii) font partie du théorème. \\
+Conclure à la limite \(x\to\infty\) sans justifier & Utiliser la convergence dominée (suite \(x_k\to\infty\)) avec la même domination. \\
+La dérivée d\textquotesingle une intégrale à bornes variables est \(\int\partial_x f\) & Avec bornes dépendant de \(x\) : \(\frac d{dx}\int_a^{u(x)}f(t)dt=u'(x)f(u(x))\) (ou Leibniz général). \\
+\end{longtable}
+
+\hypertarget{p6}{%
+\section{À savoir refaire (checklist de colle)}\label{p6}}
+
+\begin{itemize}
+\tightlist
+\item
+  Énoncer le théorème de continuité et la domination locale.
+\item
+  Énoncer le théorème de dérivation (classe \(\mathcal C^1\)).
+\item
+  \(\Gamma\) et Laplace : \(\mathcal C^\infty\) sur \(]0,\infty[\) avec dominations.
+\item
+  Méthode « équation différentielle en le paramètre » (Gauss).
+\end{itemize}
+
+Sources d\textquotesingle inspiration : programme officiel de deuxième année (PC). Rédaction, preuves et exemples propres à GiroMaths ; chaque exemple chiffré est recalculé avant publication.
+
+\hypertarget{muxe9thodes}{%
+\section{Méthodes}\label{muxe9thodes}}
+
+\begin{boxmeth}
+
+\hypertarget{me1}{}
+\textbf{Méthode 1 --- Établir qu\textquotesingle une intégrale à paramètre est définie.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Fixer \(x\) ; étudier l\textquotesingle intégrabilité en \(t\) aux bornes.
+\item
+  Déterminer l\textquotesingle ensemble des \(x\) admissibles.
+\end{enumerate}
+
+\emph{Exemple.} \(\int_0^\infty\frac{e^{-xt}}{1+t^2}dt\) est définie pour \(x\ge0\).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\hypertarget{me2}{}
+\textbf{Méthode 2 --- Prouver la continuité.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Continuité de \(x\mapsto f(x,t)\).
+\item
+  Domination \(|f(x,t)|\le\varphi(t)\) sur un segment \([a,b]\subset J\).
+\item
+  Conclure sur tout segment, donc sur \(J\).
+\end{enumerate}
+
+\emph{Exemple.} \(\Gamma\) continue sur \(]0,\infty[\).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\hypertarget{me3}{}
+\textbf{Méthode 3 --- Prouver le caractère \(\mathcal C^1\) (ou \(\mathcal C^k\)).}
+
+\begin{enumerate}
+\tightlist
+\item
+  Calculer \(\partial_xf\).
+\item
+  Dominer \(|\partial_xf|\le\psi(t)\) sur tout segment.
+\item
+  Appliquer Leibniz ; continuité de \(F'\).
+\end{enumerate}
+
+\emph{Exemple.} Laplace : \(\mathcal C^\infty\).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\hypertarget{me4}{}
+\textbf{Méthode 4 --- Trouver la limite en un point ou à l\textquotesingle infini.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Limite simple en \(t\) de \(f(x,t)\) quand \(x\to x_0\).
+\item
+  Domination (suite \(x_k\)).
+\item
+  Permuter \(\lim\) et \(\int\).
+\end{enumerate}
+
+\emph{Exemple.} \(\int_0^\infty\frac{e^{-xt}}{1+t^2}dt\to0\) quand \(x\to\infty\) (domination par \(\frac1{1+t^2}\)).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\hypertarget{me5}{}
+\textbf{Méthode 5 --- Obtenir une équation différentielle en \(x\).}
+
+\begin{enumerate}
+\tightlist
+\item
+  Dériver sous le signe (\(\mathcal C^1\)).
+\item
+  IPP pour relier \(F'\) et \(F\).
+\item
+  Résoudre l\textquotesingle équation linéaire ; constante par valeur particulière.
+\end{enumerate}
+
+\emph{Exemple.} Gauss : \(\varphi'=-\frac x2\varphi\), \(\varphi(0)=\frac{\sqrt\pi}2\).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\hypertarget{me6}{}
+\textbf{Méthode 6 --- Calculer une intégrale par dérivation sous l\textquotesingle intégrale.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Introduire un paramètre \(x\) dans l\textquotesingle intégrande.
+\item
+  Dériver : l\textquotesingle intégrale obtenue est plus simple.
+\item
+  Primitiver en \(x\) et fixer la constante.
+\end{enumerate}
+
+\emph{Exemple.} \(F(x)=\int_0^1\frac{\ln(1+xt)}t\,dt\), \(F'(x)=\frac{\ln(1+x)}x\).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\hypertarget{me7}{}
+\textbf{Méthode 7 --- Étudier le comportement asymptotique.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Majoration/minoration de l\textquotesingle intégrande.
+\item
+  Convergence dominée après changement de variable \(t=u/x\).
+\end{enumerate}
+
+\emph{Exemple.} \(L(x)=\frac1x\) décroît vers \(0\).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\hypertarget{me8}{}
+\textbf{Méthode 8 --- Étudier les variations et la convexité de \(F\).}
+
+\begin{enumerate}
+\tightlist
+\item
+  \(F'\) et \(F''\) par dérivation sous le signe.
+\item
+  Signe de l\textquotesingle intégrande.
+\end{enumerate}
+
+\emph{Exemple.} \(\Gamma''=\int t^{x-1}(\ln t)^2e^{-t}dt>0\) : \(\Gamma\) convexe.
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\hypertarget{me9}{}
+\textbf{Méthode 9 --- Permuter deux intégrales (Fubini, admis pour continues sur pavé).}
+
+\begin{enumerate}
+\tightlist
+\item
+  Vérifier l\textquotesingle intégrabilité de \(|f|\) sur le produit.
+\item
+  Permuter.
+\end{enumerate}
+
+\emph{Exemple.} \(\int_0^1\int_0^1\frac{dt\,dx}{1+xt}\).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\hypertarget{me10}{}
+\textbf{Méthode 10 --- Étudier la transformée de Laplace.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Domaine \(x>x_0\).
+\item
+  Dérivées : \(L^{(k)}=\int(-t)^kf(t)e^{-xt}dt\).
+\item
+  Limites en \(\infty\).
+\end{enumerate}
+
+\emph{Exemple.} \(L[\sin](x)=\frac1{1+x^2}\).
+
+\end{boxmeth}
+
+\begin{longtable}[]{@{}>{\raggedright\arraybackslash}p{0.470\linewidth}>{\raggedright\arraybackslash}p{0.470\linewidth}@{}}
+\toprule\noalign{}
+Situation & Méthode \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Domaine de définition & Méthode 1 \\
+Continuité, limites & Méthodes 2 et 4 \\
+Dérivabilité, classe \(\mathcal C^k\) & Méthode 3 \\
+Calcul explicite & Méthodes 5 et 6 \\
+Variations, convexité & Méthode 8 \\
+\end{longtable}
+
+\hypertarget{exercices}{%
+\section{Exercices}\label{exercices}}
+
+\begin{boxex}
+
+\hypertarget{ex1}{}
+\hypertarget{exercice-1.-laplace}{%
+\subsection{Exercice 1. Laplace}\label{exercice-1.-laplace}}
+
+Calculer \(\int_0^\infty t\,e^{-xt}dt\) pour \(x>0\) en dérivant \(\int_0^\infty e^{-xt}dt\).
+
+\textbf{Solution.} \(L(x)=\frac1x\). Domination de \(\partial_xe^{-xt}=-te^{-xt}\) par \(te^{-at}\) sur \([a,\infty[\) : \(L'(x)=-\int te^{-xt}dt=-\frac1{x^2}\), donc \(\int_0^\infty te^{-xt}dt=\frac1{x^2}\) ✓ (en \(x=1\) : \(1!=1\)).
+
+\end{boxex}
+
+\begin{boxex}
+
+\hypertarget{ex2}{}
+\hypertarget{exercice-2.-continuituxe9}{%
+\subsection{Exercice 2. Continuité}\label{exercice-2.-continuituxe9}}
+
+Montrer que \(F(x)=\int_0^{+\infty}\frac{e^{-xt}}{1+t^2}dt\) est continue sur \([0,+\infty[\) et que \(F(x)\to0\) quand \(x\to+\infty\).
+
+\textbf{Solution.} Pour \(x\ge0\) : \(\left|\frac{e^{-xt}}{1+t^2}\right|\le\frac1{1+t^2}\), intégrable. Continuité sur \([0,\infty[\) ✓. Pour la limite : \(\frac{e^{-xt}}{1+t^2}\to0\) pour tout \(t>0\), même domination : \(F(x)\to0\) ✓.
+
+\end{boxex}
+
+\begin{boxex}
+
+\hypertarget{ex3}{}
+\hypertarget{exercice-3.-leibniz}{%
+\subsection{Exercice 3. Leibniz}\label{exercice-3.-leibniz}}
+
+Calculer \(F(x)=\int_0^1\frac{\ln(1+xt)}t\,dt\) pour \(x\ge0\) en fonction de \(F'\).
+
+\textbf{Solution.} Domination de \(\frac1{1+xt}\) par \(1\) : \(F'(x)=\frac{\ln(1+x)}x\) pour \(x>0\). Donc \(F(x)=\int_0^x\frac{\ln(1+u)}u\,du\) (\(F(0)=0\)) ; \(F(1)=\frac{\pi^2}{12}\approx0{,}822\) ✓.
+
+\end{boxex}
+
+\begin{boxex}
+
+\hypertarget{ex4}{}
+\hypertarget{exercice-4.-gauss}{%
+\subsection{Exercice 4. ★★★ Gauss}\label{exercice-4.-gauss}}
+
+On admet \(\int_0^\infty e^{-t^2}dt=\frac{\sqrt\pi}2\). Montrer \(\int_0^\infty e^{-t^2}\cos(xt)dt=\frac{\sqrt\pi}2e^{-x^2/4}\).
+
+\textbf{Solution.} Domination de \(\partial_x=-te^{-t^2}\sin(xt)\) par \(te^{-t^2}\) : \(\varphi'(x)=-\int_0^\infty te^{-t^2}\sin(xt)dt\). IPP (\(u=-\frac12e^{-t^2}\), \(v=\sin(xt)\)) : \(\varphi'(x)=-\left[-\frac12e^{-t^2}\sin(xt)\right]_0^\infty-\frac x2\int_0^\infty e^{-t^2}\cos(xt)dt=-\frac x2\varphi(x)\). Avec \(\varphi(0)=\frac{\sqrt\pi}2\) : \(\varphi(x)=\frac{\sqrt\pi}2e^{-x^2/4}\) ✓.
+
+\end{boxex}
+
+\begin{boxex}
+
+\hypertarget{ex5}{}
+\hypertarget{exercice-5.-transformuxe9e-de-sinus-cardinal}{%
+\subsection{Exercice 5. ★★★ Transformée de sinus cardinal}\label{exercice-5.-transformuxe9e-de-sinus-cardinal}}
+
+Montrer que \(F(x)=\int_0^\infty e^{-xt}\frac{\sin t}t\,dt\) vérifie \(F(x)=\frac\pi2-\arctan x\) pour \(x>0\).
+
+\textbf{Solution.} Sur \([a,\infty[\) (\(a>0\)) : \(|\partial_xf|=|e^{-xt}\sin t|\le e^{-at}\), intégrable ; \(F\in\mathcal C^1\) et \(F'(x)=-\int_0^\infty e^{-xt}\sin t\,dt=-\frac1{1+x^2}\). Donc \(F=c-\arctan x\). Limite en \(+\infty\) : \(|f|\le e^{-t}\) (pour \(x\ge1\), car \(\left|\frac{\sin t}t\right|\le1\)), \(f\to0\) : \(F(x)\to0\), donc \(c=\frac\pi2\) ✓.
+
+\end{boxex}
+
+\begin{boxex}
+
+\hypertarget{ex6}{}
+\hypertarget{exercice-6.-gamma-convexe}{%
+\subsection{\texorpdfstring{Exercice 6. ★★★ \(\Gamma\) convexe}{Exercice 6. ★★★ \textbackslash Gamma convexe}}\label{exercice-6.-gamma-convexe}}
+
+Montrer que \(\Gamma\) est de classe \(\mathcal C^2\) sur \(]0,+\infty[\) et convexe.
+
+\textbf{Solution.} Sur \([a,b]\subset]0,\infty[\), \(\left|\partial_x^2(t^{x-1}e^{-t})\right|=t^{x-1}(\ln t)^2e^{-t}\) est dominé par \(\psi(t)=(\ln t)^2\max(t^{a-1},t^{b-1})e^{-t}\), intégrable (\((\ln t)^2t^{a-1}\) intégrable en \(0\) car \(a>0\)). Donc \(\Gamma''(x)=\int_0^\infty t^{x-1}(\ln t)^2e^{-t}dt>0\) : convexe ✓.
+
+\end{boxex}
+
+\begin{boxex}
+
+\hypertarget{ex7}{}
+\hypertarget{exercice-7.-limite}{%
+\subsection{Exercice 7. Limite}\label{exercice-7.-limite}}
+
+Calculer \(\lim_{x\to0^+}\int_0^1\frac{dt}{1+xt^2}\) et \(\lim_{x\to+\infty}\int_0^1\frac{x\,dt}{1+x^2t^2}\).
+
+\textbf{Solution.} Première : domination par \(1\) ; limite \(\int_0^11=1\). Seconde : \(\int_0^1\frac{x\,dt}{1+x^2t^2}=\arctan x\to\frac\pi2\) (calcul direct, la domination échoue : \(\frac x{1+x^2t^2}\to0\) pour \(t>0\), limite des intégrales \(\ne\) intégrale de la limite \(0\)) ✓.
+
+\end{boxex}
+
+\end{document}

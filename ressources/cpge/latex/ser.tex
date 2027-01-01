@@ -1,0 +1,514 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}\usepackage[T1]{fontenc}\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[a4paper,margin=1.6cm]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{longtable,array,booktabs,enumitem,hyperref}
+\usepackage{microtype}
+\hypersetup{colorlinks=true,linkcolor=cpge,urlcolor=cpge}
+\definecolor{cpge}{HTML}{991B1B}
+\setlength{\parindent}{0pt}\setlength{\parskip}{3pt}
+\setcounter{secnumdepth}{0}\sloppy\emergencystretch=2em
+\newcommand{\lt}{<}\providecommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}}
+\DeclareUnicodeCharacter{2605}{\ensuremath{\bigstar}}
+\DeclareUnicodeCharacter{220E}{\ensuremath{\blacksquare}}
+\DeclareUnicodeCharacter{2713}{\ensuremath{\checkmark}}
+\DeclareUnicodeCharacter{26A0}{\textbf{!}}
+\DeclareUnicodeCharacter{2102}{\ensuremath{\mathbb C}}\DeclareUnicodeCharacter{2124}{\ensuremath{\mathbb Z}}
+\DeclareUnicodeCharacter{3B8}{\ensuremath{\theta}}\DeclareUnicodeCharacter{21D2}{\ensuremath{\Rightarrow}}
+\DeclareUnicodeCharacter{21D0}{\ensuremath{\Leftarrow}}\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}\DeclareUnicodeCharacter{D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2022}{\ensuremath{\bullet}}
+\newtcolorbox{boxth}{colback=red!6,colframe=cpge,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxdf}{colback=white,colframe=cpge,boxrule=1pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxexm}{colback=green!5,colframe=green!45!black,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxatt}{colback=red!4,colframe=red!70!black,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxmeth}{colback=blue!4,colframe=blue!60!black,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxgl}{colback=yellow!12,colframe=orange!70!black,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxcex}{colback=gray!8,colframe=gray!70,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxintro}{colback=white,colframe=cpge,boxrule=0.8pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxex}{colback=white,colframe=gray!60,boxrule=0.6pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=5pt,after skip=5pt}
+\newenvironment{boxpf}{\begin{quote}\footnotesize\setlength{\parskip}{3pt}}{\end{quote}}
+\begin{document}
+\begin{center}{\Large\bfseries\color{cpge} Séries numériques}\\[2pt]{\small Cours de CPGE \textbullet{} GiroMaths}\end{center}
+{\small\textit{Convergence, séries de référence, critères de comparaison, d'Alembert, comparaison série-intégrale, séries alternées, convergence absolue, restes et sommes. Preuves, méthodes, pièges, exercices niveau grandes prépas.}}
+
+\begin{boxintro}
+
+\textbf{Synthèse.} \(\sum u_n\) converge si \(S_N=\sum_{n\le N}u_n\) a une limite ; alors \(u_n\to0\) (la réciproque est fausse). Références : \(\sum q^n\) converge \(\iff|q|\lt 1\), \(\sum\frac1{n^\alpha}\) converge \(\iff\alpha>1\). Pour \(u_n\ge0\) : comparaison (\(\le\), \(=O\), \(\sim\)), d\textquotesingle Alembert, comparaison à une intégrale. Convergence absolue \(\Rightarrow\) convergence. Séries alternées : si \(|u_n|\downarrow0\), \(\sum(-1)^nu_n\) converge et \(|R_n|\le u_{n+1}\).\\
+\textbf{Niveau.} ★ programme ; ★★★ concours.
+
+\end{boxintro}
+
+\hypertarget{s1}{%
+\section{1. Convergence et séries de référence}\label{s1}}
+
+\begin{boxdf}
+
+\textbf{Définition 1.} La série \(\sum u_n\) \emph{converge} si la suite des sommes partielles \(S_N=\sum_{n=0}^Nu_n\) converge ; sa limite est la somme \(S=\sum_{n=0}^{+\infty}u_n\) et le \emph{reste} est \(R_N=S-S_N=\sum_{n>N}u_n\to0\). Si \(u_n\not\to0\), la série \emph{diverge grossièrement}.
+
+\end{boxdf}
+
+\begin{boxth}
+
+\textbf{Proposition 2 (références).} (i) \(\sum q^n\) converge \(\iff|q|\lt 1\), de somme \(\frac1{1-q}\). (ii) Séries de Riemann : \(\sum_{n\ge1}\frac1{n^\alpha}\) converge \(\iff\alpha>1\). (iii) \(\sum\frac{x^n}{n!}=e^x\) converge pour tout \(x\).
+
+\end{boxth}
+
+\begin{boxpf}
+
+\textbf{Preuve.}
+
+(i) Pour \(q\ne1\), \(S_N=\frac{1-q^{N+1}}{1-q}\) ; elle converge \(\iff q^{N}\) converge \(\iff|q|\lt 1\), de limite \(\frac1{1-q}\). Pour \(|q|\ge1\), \(q^n\not\to0\) : divergence grossière.
+
+(ii) Voir le Théorème 5 (comparaison série-intégrale) avec \(f(t)=t^{-\alpha}\), ou, pour \(\alpha=1\) : \(S_{2N}-S_N=\sum_{n=N+1}^{2N}\frac1n\ge N\cdot\frac1{2N}=\frac12\), donc \((S_N)\) n\textquotesingle est pas de Cauchy. (iii) Taylor avec reste intégral, ou d\textquotesingle Alembert (Théorème 4). ∎
+
+\end{boxpf}
+
+\begin{boxexm}
+
+\textbf{Exemple 1 (télescopage).} \(\sum_{n\ge1}\frac1{n(n+1)}=\sum\left(\frac1n-\frac1{n+1}\right)\) : \(S_N=1-\frac1{N+1}\to1\). Et \(\sum_{n\ge1}\frac n{2^n}=2\) (dérivée de \(\sum x^n\) en \(x=\frac12\) : \(\sum nx^{n}=\frac x{(1-x)^2}\), valant \(\frac{1/2}{1/4}=2\)).
+
+\end{boxexm}
+
+\hypertarget{s2}{%
+\section{2. Séries à termes positifs}\label{s2}}
+
+\begin{boxth}
+
+\textbf{Théorème 3 (comparaison).} Soit \(0\le u_n\le v_n\) (à partir d\textquotesingle un certain rang). Si \(\sum v_n\) converge, \(\sum u_n\) converge ; si \(\sum u_n\) diverge, \(\sum v_n\) diverge. Mêmes conclusions si \(u_n=O(v_n)\) ; et si \(u_n\sim v_n\) avec \(u_n,v_n\ge0\), les deux séries ont même nature. Une série à termes positifs converge \(\iff\) ses sommes partielles sont majorées.
+
+\end{boxth}
+
+\begin{boxpf}
+
+\textbf{Preuve.}
+
+Pour des termes positifs, \((S_N)\) est croissante ; elle converge si et seulement si elle est majorée. Si \(u_n\le v_n\) et \(\sum v_n\) converge, \(S_N(u)\le S_N(v)\le\sum v_n\) : majorée, donc convergente. Si \(u_n=O(v_n)\), \(u_n\le Cv_n\) à partir d\textquotesingle un rang, on se ramène au cas précédent avec \(Cv_n\). Si \(u_n\sim v_n\), alors \(u_n=O(v_n)\) et \(v_n=O(u_n)\) : chaque série est dominée par l\textquotesingle autre. ∎
+
+\end{boxpf}
+
+\begin{boxth}
+
+\textbf{Théorème 4 (d\textquotesingle Alembert).} Soit \(u_n>0\) avec \(\frac{u_{n+1}}{u_n}\to\ell\). Si \(\ell\lt 1\), \(\sum u_n\) converge ; si \(\ell>1\), elle diverge grossièrement ; si \(\ell=1\), on ne peut pas conclure.
+
+\end{boxth}
+
+\begin{boxpf}
+
+\textbf{Preuve.}
+
+Si \(\ell\lt 1\), choisissons \(q\in]\ell,1[\) : à partir d\textquotesingle un rang \(n_0\), \(u_{n+1}\le qu_n\), donc \(u_n\le q^{n-n_0}u_{n_0}\) : dominée par une série géométrique convergente. Si \(\ell>1\), \(u_{n+1}\ge u_n\) à partir d\textquotesingle un rang : \(u_n\) ne tend pas vers \(0\). Pour \(\ell=1\) : \(\sum\frac1n\) et \(\sum\frac1{n^2}\) ont toutes deux un quotient \(\to1\), de natures différentes. ∎
+
+\end{boxpf}
+
+\begin{boxth}
+
+\textbf{Théorème 5 (comparaison série-intégrale).} Si \(f:[1,+\infty[\to\mathbb R_+\) est continue décroissante, \(\sum f(n)\) et \(\int_1^{+\infty}f\) ont même nature, et \(\int_{n}^{n+1}f\le f(n)\le\int_{n-1}^nf\).
+
+\end{boxth}
+
+\begin{boxpf}
+
+\textbf{Preuve.}
+
+(1) Comme \(f\) décroît, pour \(t\in[n,n+1]\) : \(f(n+1)\le f(t)\le f(n)\), donc \(f(n+1)\le\int_n^{n+1}f\le f(n)\).
+
+(2) En sommant de \(n=1\) à \(N-1\) : \(\sum_{n=2}^Nf(n)\le\int_1^Nf\le\sum_{n=1}^{N-1}f(n)\).
+
+(3) \(F(N)=\int_1^Nf\) est croissante ; si elle est bornée, les sommes partielles aussi (première inégalité), et réciproquement (seconde). ∎
+
+\end{boxpf}
+
+\begin{boxexm}
+
+\textbf{Exemple 2.} Avec \(f(t)=\frac1t\) : \(\ln(N+1)\le H_N=\sum_{n\le N}\frac1n\le1+\ln N\), donc \(H_N\sim\ln N\) et \(\sum\frac1n\) diverge. Avec \(f(t)=\frac1{t^2}\) : \(\sum_{n=1}^N\frac1{n^2}\le1+\int_1^N\frac{dt}{t^2}=2-\frac1N\lt 2\) : convergence (la somme vaut \(\frac{\pi^2}6\approx1{,}645\)).
+
+\end{boxexm}
+
+\begin{boxexm}
+
+\textbf{Exemple 3 (Bertrand).} \(\sum_{n\ge2}\frac1{n\ln n}\) diverge (\(\int\frac{dt}{t\ln t}=\ln\ln t\to\infty\)) ; \(\sum_{n\ge2}\frac1{n\ln^2n}\) converge (\(\int\frac{dt}{t\ln^2t}=-\frac1{\ln t}\) converge).
+
+\end{boxexm}
+
+\hypertarget{s3}{%
+\section{3. Séries alternées et absolument convergentes}\label{s3}}
+
+\begin{boxth}
+
+\textbf{Théorème 6 (convergence absolue).} Si \(\sum|u_n|\) converge, alors \(\sum u_n\) converge et \(\left|\sum u_n\right|\le\sum|u_n|\).
+
+\end{boxth}
+
+\begin{boxpf}
+
+\textbf{Preuve.}
+
+(1) Posons \(u_n^+=\max(u_n,0)\) et \(u_n^-=\max(-u_n,0)\) ; \(0\le u_n^\pm\le|u_n|\), donc \(\sum u_n^\pm\) convergent par comparaison. (2) \(u_n=u_n^+-u_n^-\) : différence de deux séries convergentes. (3) Inégalité : passer à la limite dans \(|\sum_{n\le N}u_n|\le\sum_{n\le N}|u_n|\). ∎
+
+\end{boxpf}
+
+\begin{boxth}
+
+\textbf{Théorème 7 (séries alternées, CSSA).} Si \((a_n)\) est positive, décroissante, de limite nulle, alors \(\sum(-1)^na_n\) converge, sa somme \(S\) est comprise entre deux sommes partielles consécutives, et le reste vérifie \(|R_N|\le a_{N+1}\), avec le signe de \((-1)^{N+1}\).
+
+\end{boxth}
+
+\begin{boxpf}
+
+\textbf{Preuve.}
+
+(1) \textbf{Suites adjacentes.} Posons \(S_N=\sum_{n\le N}(-1)^na_n\). Alors \(S_{2N+2}-S_{2N}=-a_{2N+1}+a_{2N+2}\le0\) : \((S_{2N})\) décroît ; \(S_{2N+3}-S_{2N+1}=a_{2N+2}-a_{2N+3}\ge0\) : \((S_{2N+1})\) croît ; et \(S_{2N+1}-S_{2N}=-a_{2N+1}\to0\).
+
+(2) Les deux suites sont adjacentes : elles convergent vers une même limite \(S\), et \(S_{2N+1}\le S\le S_{2N}\). Donc \((S_N)\) converge.
+
+(3) \(S\) est encadrée par \(S_N\) et \(S_{N+1}\), d\textquotesingle où \(|S-S_N|\le|S_{N+1}-S_N|=a_{N+1}\). ∎
+
+\end{boxpf}
+
+\begin{boxexm}
+
+\textbf{Exemple 4.} \(\sum_{n\ge1}\frac{(-1)^{n-1}}n=\ln2\approx0{,}693\) converge (CSSA), mais pas absolument : convergence \emph{conditionnelle}. \(\sum_{n\ge0}\frac{(-1)^n}{n!}=e^{-1}\) ; par CSSA, \(S_4=1-1+\frac12-\frac16+\frac1{24}=\frac38=0{,}375\) approche \(e^{-1}=0{,}3679\) à moins de \(\frac1{120}\) ✓ (\(0{,}0071\lt 0{,}0083\)).
+
+\end{boxexm}
+
+\begin{boxexm}
+
+\textbf{Exemple 5 (l\textquotesingle équivalent trompe sur les alternées).} \(u_n=\frac{(-1)^n}{\sqrt n}\) et \(v_n=\frac{(-1)^n}{\sqrt n}+\frac1n\) sont équivalentes mais \(\sum u_n\) converge (CSSA) et \(\sum v_n\) diverge (\(\sum\frac1n\) diverge et \(\sum u_n\) converge).
+
+\end{boxexm}
+
+\hypertarget{pp}{%
+\section{⚠ Pièges classiques (à connaître avant la colle)}\label{pp}}
+
+\begin{longtable}[]{@{}>{\raggedright\arraybackslash}p{0.470\linewidth}>{\raggedright\arraybackslash}p{0.470\linewidth}@{}}
+\toprule\noalign{}
+Faux & Correct \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(u_n\to0\Rightarrow\sum u_n\) converge & Faux : \(\sum\frac1n\) diverge. Seule la réciproque est vraie. \\
+\(u_n\sim v_n\Rightarrow\sum u_n\) et \(\sum v_n\) de même nature & Seulement si les termes sont de \textbf{signe constant} (exemple 5). \\
+D\textquotesingle Alembert avec \(\ell=1\) donne la convergence & Il ne conclut pas : \(\frac1n\) et \(\frac1{n^2}\) ont \(\ell=1\). \\
+CSSA avec seulement \(a_n\to0\) & Il faut aussi \(a_n\) \textbf{décroissante} (au moins à partir d\textquotesingle un rang) ; sinon la série peut diverger. \\
+Une série convergente est absolument convergente & Faux : \(\sum\frac{(-1)^n}n\) est seulement semi-convergente. \\
+On peut réordonner les termes d\textquotesingle une série convergente & Vrai seulement pour les séries absolument convergentes (Riemann). \\
+\(\sum(u_n+v_n)\) converge \(\Rightarrow\sum u_n\) et \(\sum v_n\) convergent & Faux : \(u_n=\frac1n,\ v_n=-\frac1n\). \\
+Comparaison série-intégrale sans monotonie & La décroissance de \(f\) est indispensable pour encadrer \(f(n)\). \\
+\end{longtable}
+
+\hypertarget{p6}{%
+\section{À savoir refaire (checklist de colle)}\label{p6}}
+
+\begin{itemize}
+\tightlist
+\item
+  Géométrique, Riemann ; condition nécessaire \(u_n\to0\).
+\item
+  Comparaison (positifs) : inégalité, \(O\), équivalent ; d\textquotesingle Alembert (avec preuve).
+\item
+  Comparaison série-intégrale (encadrement et conséquence sur \(H_N\)).
+\item
+  CSSA avec majoration du reste ; convergence absolue \(\Rightarrow\) convergence.
+\item
+  Savoir repérer que l\textquotesingle équivalence n\textquotesingle est pas fiable pour les séries de signe variable.
+\end{itemize}
+
+Sources d\textquotesingle inspiration : programme officiel de deuxième année (PC). Rédaction, preuves et exemples propres à GiroMaths ; chaque exemple chiffré est recalculé avant publication.
+
+\hypertarget{muxe9thodes}{%
+\section{Méthodes}\label{muxe9thodes}}
+
+\begin{boxmeth}
+
+\hypertarget{me1}{}
+\textbf{Méthode 1 --- Repérer la divergence grossière.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Calculer \(\lim u_n\).
+\item
+  Si elle est non nulle ou n\textquotesingle existe pas : divergence.
+\item
+  Sinon le critère est insuffisant : il faut un autre test.
+\end{enumerate}
+
+\emph{Exemple.} \(u_n=\frac n{n+1}\to1\) : \(\sum u_n\) diverge.
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\hypertarget{me2}{}
+\textbf{Méthode 2 --- Comparer à une série de référence (termes positifs).}
+
+\begin{enumerate}
+\tightlist
+\item
+  Trouver un équivalent \(u_n\sim\frac{c}{n^\alpha}\) ou \(c\,q^n\).
+\item
+  Conclure par la nature de la référence.
+\item
+  Sinon encadrer \(0\le u_n\le v_n\).
+\end{enumerate}
+
+\emph{Exemple.} \(\frac{n+1}{n^3+2}\sim\frac1{n^2}\) : converge.
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\hypertarget{me3}{}
+\textbf{Méthode 3 --- Utiliser un développement asymptotique (termes de signe non constant).}
+
+\begin{enumerate}
+\tightlist
+\item
+  Développer \(u_n=a_n+b_n\) avec \(a_n\) alternée (CSSA) ou de terme général connu.
+\item
+  Le reste doit être absolument sommable (\(O(n^{-\alpha})\), \(\alpha>1\)).
+\item
+  Conclure série par série.
+\end{enumerate}
+
+\emph{Exemple.} \(\ln\!\left(1+\frac{(-1)^n}{\sqrt n}\right)=\frac{(-1)^n}{\sqrt n}-\frac1{2n}+O(n^{-3/2})\) : diverge.
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\hypertarget{me4}{}
+\textbf{Méthode 4 --- Appliquer d\textquotesingle Alembert ou Cauchy.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Calculer \(\frac{u_{n+1}}{u_n}\) (factorielles, puissances).
+\item
+  \(\ell\lt 1\) : converge ; \(\ell>1\) : diverge.
+\item
+  \(\ell=1\) : changer de critère.
+\end{enumerate}
+
+\emph{Exemple.} \(u_n=\frac{n!}{n^n}\) : \(\frac{u_{n+1}}{u_n}=\left(\frac n{n+1}\right)^n\to\frac1e\lt 1\) : converge.
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\hypertarget{me5}{}
+\textbf{Méthode 5 --- Étudier une série alternée.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Écrire \(u_n=(-1)^na_n\) avec \(a_n>0\).
+\item
+  Vérifier \(a_n\downarrow0\) (dérivée, quotient).
+\item
+  Conclure par CSSA ; tester aussi la convergence absolue.
+\end{enumerate}
+
+\emph{Exemple.} \(\frac{(-1)^n}{\ln n}\) : CSSA, mais \(\sum\frac1{\ln n}\) diverge (semi-convergente).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\hypertarget{me6}{}
+\textbf{Méthode 6 --- Comparaison série-intégrale.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Écrire \(u_n=f(n)\) avec \(f\) décroissante positive.
+\item
+  Encadrer \(\int_n^{n+1}f\le u_n\le\int_{n-1}^nf\).
+\item
+  Conclure sur la nature ou sur un équivalent des sommes.
+\end{enumerate}
+
+\emph{Exemple.} \(H_N\sim\ln N\) ; \(\sum\frac1{n\ln^2n}\) converge.
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\hypertarget{me7}{}
+\textbf{Méthode 7 --- Calculer la somme d\textquotesingle une série.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Télescopage (décomposition en éléments simples).
+\item
+  Séries géométrique ou exponentielle dérivées.
+\item
+  Ou une intégrale / série entière connue.
+\end{enumerate}
+
+\emph{Exemple.} \(\sum_{n\ge1}\frac1{n(n+1)}=1\) ; \(\sum_{n\ge1}\frac{n}{2^n}=2\).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\hypertarget{me8}{}
+\textbf{Méthode 8 --- Majorer un reste.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Série alternée : \(|R_N|\le a_{N+1}\).
+\item
+  Termes positifs : encadrer par une intégrale ou une géométrique.
+\end{enumerate}
+
+\emph{Exemple.} \(e^{-1}\approx S_4=\frac38\) à \(\frac1{120}\) près.
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\hypertarget{me9}{}
+\textbf{Méthode 9 --- Étudier une série dépendant d\textquotesingle un paramètre.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Discuter selon les valeurs du paramètre.
+\item
+  Traiter à part les cas limites (\(\alpha=1\), \(q=\pm1\)).
+\item
+  Utiliser Riemann/Bertrand.
+\end{enumerate}
+
+\emph{Exemple.} \(\sum\frac1{n^a\ln^bn}\) : converge \(\iff a>1\) ou (\(a=1\) et \(b>1\)).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\hypertarget{me10}{}
+\textbf{Méthode 10 --- Passer de \(u_n\) à \(\sum u_n\) par sommation de relations de comparaison.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Si \(u_n\sim v_n\) positifs et \(\sum v_n\) diverge, alors \(\sum_{k\le n}u_k\sim\sum_{k\le n}v_k\).
+\item
+  Si \(\sum v_n\) converge, \(\sum_{k>n}u_k\sim\sum_{k>n}v_k\) (restes).
+\end{enumerate}
+
+\emph{Exemple.} \(u_n=\frac1n\) : \(S_n\sim\ln n\) ; \(u_n=\frac1{n^2}\) : \(R_n\sim\frac1n\).
+
+\end{boxmeth}
+
+\begin{longtable}[]{@{}>{\raggedright\arraybackslash}p{0.470\linewidth}>{\raggedright\arraybackslash}p{0.470\linewidth}@{}}
+\toprule\noalign{}
+Forme de \(u_n\) & Méthode \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Ne tend pas vers \(0\) & Méthode 1 \\
+Positifs, équivalent simple & Méthode 2 \\
+Factorielles, puissances & Méthode 4 \\
+Signe alterné & Méthodes 5 et 3 \\
+Fonction monotone de \(n\) & Méthode 6 \\
+Calcul d\textquotesingle une somme ou d\textquotesingle un reste & Méthodes 7, 8 et 10 \\
+\end{longtable}
+
+\hypertarget{exercices}{%
+\section{Exercices}\label{exercices}}
+
+\begin{boxex}
+
+\hypertarget{ex1}{}
+\hypertarget{exercice-1.-tuxe9lescopage}{%
+\subsection{Exercice 1. Télescopage}\label{exercice-1.-tuxe9lescopage}}
+
+Calculer \(\sum_{n\ge1}\frac1{n(n+2)}\).
+
+\textbf{Solution.} \(\frac1{n(n+2)}=\frac12\left(\frac1n-\frac1{n+2}\right)\), donc \(S_N=\frac12\left(1+\frac12-\frac1{N+1}-\frac1{N+2}\right)\to\frac34\) ✓.
+
+\end{boxex}
+
+\begin{boxex}
+
+\hypertarget{ex2}{}
+\hypertarget{exercice-2.-dalembert}{%
+\subsection{Exercice 2. D\textquotesingle Alembert}\label{exercice-2.-dalembert}}
+
+Étudier la série \(\sum\frac{n!}{n^n}\).
+
+\textbf{Solution.} \(\frac{u_{n+1}}{u_n}=\frac{(n+1)!\,n^n}{(n+1)^{n+1}n!}=\left(\frac n{n+1}\right)^n=\left(1+\frac1n\right)^{-n}\to\frac1e\lt 1\) : converge ✓.
+
+\end{boxex}
+
+\begin{boxex}
+
+\hypertarget{ex3}{}
+\hypertarget{exercice-3.-alternuxe9e}{%
+\subsection{Exercice 3. Alternée}\label{exercice-3.-alternuxe9e}}
+
+Montrer que \(\sum\frac{(-1)^n}{\sqrt n}\) converge, mais pas absolument.
+
+\textbf{Solution.} \(\frac1{\sqrt n}\downarrow0\) : CSSA. \(\sum\frac1{\sqrt n}\) diverge (Riemann \(\alpha=\frac12\)) ✓.
+
+\end{boxex}
+
+\begin{boxex}
+
+\hypertarget{ex4}{}
+\hypertarget{exercice-4.-uxe9quivalent-piuxe9geux}{%
+\subsection{Exercice 4. ★★★ Équivalent piégeux}\label{exercice-4.-uxe9quivalent-piuxe9geux}}
+
+Étudier \(\sum\ln\!\left(1+\frac{(-1)^n}{\sqrt n}\right)\), \(n\ge2\).
+
+\textbf{Solution.} \(\ln(1+x)=x-\frac{x^2}2+O(x^3)\) avec \(x=\frac{(-1)^n}{\sqrt n}\) : \(u_n=\frac{(-1)^n}{\sqrt n}-\frac1{2n}+O(n^{-3/2})\). Le premier terme est le terme général d\textquotesingle une série convergente (CSSA), le troisième est absolument sommable, mais \(\sum\frac1{2n}\) diverge : la série \(\sum u_n\) diverge (vers \(-\infty\)) ✓. Les \(u_n\) sont équivalents à \(\frac{(-1)^n}{\sqrt n}\), dont la série converge : l\textquotesingle équivalent ne donne pas la nature.
+
+\end{boxex}
+
+\begin{boxex}
+
+\hypertarget{ex5}{}
+\hypertarget{exercice-5.-bertrand}{%
+\subsection{Exercice 5. ★★★ Bertrand}\label{exercice-5.-bertrand}}
+
+Étudier \(\sum_{n\ge2}\frac1{n(\ln n)^\beta}\) selon \(\beta>0\).
+
+\textbf{Solution.} \(f(t)=\frac1{t(\ln t)^\beta}\) est continue décroissante ; \(\int_2^X f=\left[\frac{(\ln t)^{1-\beta}}{1-\beta}\right]_2^X\) pour \(\beta\ne1\), qui converge si et seulement si \(\beta>1\) ; pour \(\beta=1\) : \(\ln\ln X\to\infty\). Donc la série converge \(\iff\beta>1\) ✓.
+
+\end{boxex}
+
+\begin{boxex}
+
+\hypertarget{ex6}{}
+\hypertarget{exercice-6.-sommes-et-restes}{%
+\subsection{Exercice 6. ★★★ Sommes et restes}\label{exercice-6.-sommes-et-restes}}
+
+Montrer que \(H_N=\sum_{n=1}^N\frac1n=\ln N+\gamma+o(1)\) (existence de \(\gamma\)).
+
+\textbf{Solution.} Posons \(w_n=H_n-\ln n\). Alors \(w_n-w_{n-1}=\frac1n-\ln\frac n{n-1}=\frac1n+\ln\left(1-\frac1n\right)=-\frac1{2n^2}+O(n^{-3})\), terme général d\textquotesingle une série absolument convergente. Donc \((w_n)\) converge vers une limite \(\gamma\approx0{,}5772\) ✓.
+
+\end{boxex}
+
+\begin{boxex}
+
+\hypertarget{ex7}{}
+\hypertarget{exercice-7.-convergence-absolue}{%
+\subsection{Exercice 7. Convergence absolue}\label{exercice-7.-convergence-absolue}}
+
+Montrer que \(\sum\frac{\sin n}{n^2}\) converge.
+
+\textbf{Solution.} \(\left|\frac{\sin n}{n^2}\right|\le\frac1{n^2}\), terme général d\textquotesingle une série de Riemann convergente : convergence absolue, donc convergence ✓.
+
+\end{boxex}
+
+\end{document}
