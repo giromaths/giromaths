@@ -1,0 +1,568 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}\usepackage[T1]{fontenc}\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[a4paper,margin=1.6cm]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{longtable,array,booktabs,enumitem,hyperref}
+\usepackage{microtype}
+\hypersetup{colorlinks=true,linkcolor=cpge,urlcolor=cpge}
+\definecolor{cpge}{HTML}{991B1B}
+\setlength{\parindent}{0pt}\setlength{\parskip}{3pt}
+\setcounter{secnumdepth}{0}\sloppy\emergencystretch=2em
+\newcommand{\lt}{<}\providecommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}}
+\DeclareUnicodeCharacter{2605}{\ensuremath{\bigstar}}
+\DeclareUnicodeCharacter{220E}{\ensuremath{\blacksquare}}
+\DeclareUnicodeCharacter{2713}{\ensuremath{\checkmark}}
+\DeclareUnicodeCharacter{26A0}{\textbf{!}}
+\DeclareUnicodeCharacter{2102}{\ensuremath{\mathbb C}}\DeclareUnicodeCharacter{2124}{\ensuremath{\mathbb Z}}
+\DeclareUnicodeCharacter{3B8}{\ensuremath{\theta}}\DeclareUnicodeCharacter{21D2}{\ensuremath{\Rightarrow}}
+\DeclareUnicodeCharacter{21D0}{\ensuremath{\Leftarrow}}\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}\DeclareUnicodeCharacter{D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2022}{\ensuremath{\bullet}}
+\newtcolorbox{boxth}{colback=red!6,colframe=cpge,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxdf}{colback=white,colframe=cpge,boxrule=1pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxexm}{colback=green!5,colframe=green!45!black,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxatt}{colback=red!4,colframe=red!70!black,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxmeth}{colback=blue!4,colframe=blue!60!black,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxgl}{colback=yellow!12,colframe=orange!70!black,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxcex}{colback=gray!8,colframe=gray!70,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxintro}{colback=white,colframe=cpge,boxrule=0.8pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxex}{colback=white,colframe=gray!60,boxrule=0.6pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=5pt,after skip=5pt}
+\newenvironment{boxpf}{\begin{quote}\footnotesize\setlength{\parskip}{3pt}}{\end{quote}}
+\begin{document}
+\begin{center}{\Large\bfseries\color{cpge} Réduction des endomorphismes et des matrices}\\[2pt]{\small Cours de CPGE \textbullet{} GiroMaths}\end{center}
+{\small\textit{Valeurs propres, sous-espaces propres, polynôme caractéristique, diagonalisation, trigonalisation, polynômes annulateurs, puissances de matrices et suites récurrentes. Preuves, méthodes, pièges, exercices niveau grandes prépas.}}
+
+\begin{boxintro}
+
+\textbf{Synthèse.} \(\mathbb K=\mathbb R\) ou \(\mathbb C\), \(E\) de dimension finie \(n\), \(u\in\mathcal L(E)\), \(A\in\mathcal M_n(\mathbb K)\). \(\lambda\) est valeur propre \(\iff\ker(u-\lambda\mathrm{id})\ne\{0\}\iff\chi_A(\lambda)=0\) avec \(\chi_A=\det(XI_n-A)\). Les sous-espaces propres sont en somme directe ; \(1\le\dim E_\lambda\le m_\lambda\). \(A\) est diagonalisable \(\iff\chi_A\) scindé et \(\dim E_\lambda=m_\lambda\) pour tout \(\lambda\) \(\iff\) \(A\) annulée par un polynôme scindé à racines simples. \(A\) est trigonalisable \(\iff\chi_A\) scindé (toujours vrai sur \(\mathbb C\)).\\
+\textbf{Niveau.} ★ programme ; ★★★ concours.
+
+\end{boxintro}
+
+\hypertarget{r1}{%
+\section{1. Éléments propres}\label{r1}}
+
+\begin{boxdf}
+
+\textbf{Définition 1.} \(\lambda\in\mathbb K\) est \emph{valeur propre} de \(u\) s\textquotesingle il existe \(x\ne0\) tel que \(u(x)=\lambda x\) ; \(x\) est alors un \emph{vecteur propre}, et \(E_\lambda(u)=\ker(u-\lambda\,\mathrm{id})\) est le \emph{sous-espace propre}. Le \emph{spectre} \(\mathrm{Sp}(u)\) est l\textquotesingle ensemble des valeurs propres. Le \emph{polynôme caractéristique} de \(A\) est \(\chi_A=\det(XI_n-A)\), unitaire de degré \(n\) : \(\chi_A=X^n-\mathrm{tr}(A)X^{n-1}+\dots+(-1)^n\det A\).
+
+\end{boxdf}
+
+\begin{boxth}
+
+\textbf{Proposition 2.} \(\lambda\in\mathrm{Sp}(A)\iff\det(A-\lambda I_n)=0\iff\chi_A(\lambda)=0\). Deux matrices semblables ont même polynôme caractéristique, donc \(\chi_u\) est bien défini.
+
+\end{boxth}
+
+\begin{boxpf}
+
+\textbf{Preuve.}
+
+(1) \(\lambda\) valeur propre \(\iff\ker(A-\lambda I_n)\ne\{0\}\iff A-\lambda I_n\) non injective \(\iff\) non inversible (dimension finie) \(\iff\det(A-\lambda I_n)=0\), et \(\det(\lambda I_n-A)=(-1)^n\det(A-\lambda I_n)\).
+
+(2) Si \(B=P^{-1}AP\), alors \(XI_n-B=P^{-1}(XI_n-A)P\) et le déterminant est multiplicatif : \(\chi_B=\chi_A\). ∎
+
+\end{boxpf}
+
+\begin{boxth}
+
+\textbf{Théorème 3 (sous-espaces propres en somme directe).} Des vecteurs propres associés à des valeurs propres deux à deux distinctes forment une famille libre. Donc les \(E_\lambda\), \(\lambda\in\mathrm{Sp}(u)\), sont en somme directe et \(u\) a au plus \(n\) valeurs propres.
+
+\end{boxth}
+
+\begin{boxpf}
+
+\textbf{Preuve.}
+
+\textbf{Hypothèse.} \(x_1,\dots,x_p\) non nuls, \(u(x_i)=\lambda_ix_i\), les \(\lambda_i\) distincts. Récurrence sur \(p\) : le cas \(p=1\) est clair (\(x_1\ne0\)).
+
+(1) Soit \(\sum_{i=1}^pa_ix_i=0\). En appliquant \(u\) : \(\sum a_i\lambda_ix_i=0\). En retranchant \(\lambda_p\) fois la première relation : \(\sum_{i=1}^{p-1}a_i(\lambda_i-\lambda_p)x_i=0\).
+
+(2) Par hypothèse de récurrence, \(a_i(\lambda_i-\lambda_p)=0\) pour \(i\lt p\), donc \(a_i=0\) car \(\lambda_i\ne\lambda_p\). Il reste \(a_px_p=0\), d\textquotesingle où \(a_p=0\). ∎
+
+\end{boxpf}
+
+\begin{boxth}
+
+\textbf{Théorème 4 (multiplicité).} Si \(\lambda\) est racine de \(\chi_u\) de multiplicité \(m_\lambda\), alors \(1\le\dim E_\lambda\le m_\lambda\).
+
+\end{boxth}
+
+\begin{boxpf}
+
+\textbf{Preuve.}
+
+\textbf{Hypothèse.} \(\lambda\in\mathrm{Sp}(u)\), \(d=\dim E_\lambda\ge1\).
+
+(1) Complétons une base \((e_1,\dots,e_d)\) de \(E_\lambda\) en une base \(\mathcal B\) de \(E\). La matrice de \(u\) dans \(\mathcal B\) est \(\begin{pmatrix}\lambda I_d&B\\0&C\end{pmatrix}\).
+
+(2) Par le déterminant d\textquotesingle une matrice triangulaire par blocs, \(\chi_u=(X-\lambda)^d\chi_C\), donc \((X-\lambda)^d\) divise \(\chi_u\) : \(d\le m_\lambda\). ∎
+
+\end{boxpf}
+
+\begin{boxexm}
+
+\textbf{Exemple 1.} \(A=\begin{pmatrix}4&1\\2&3\end{pmatrix}\) : \(\chi_A=X^2-7X+10=(X-2)(X-5)\) (\(\mathrm{tr}=7\), \(\det=10\)). \(E_2=\mathrm{Vect}(1,-2)\), \(E_5=\mathrm{Vect}(1,1)\) : \(A(1,-2)=(2,-4)\) ✓, \(A(1,1)=(5,5)\) ✓.
+
+\end{boxexm}
+
+\hypertarget{r2}{%
+\section{2. Diagonalisation}\label{r2}}
+
+\begin{boxdf}
+
+\textbf{Définition 5.} \(u\) est \emph{diagonalisable} s\textquotesingle il existe une base de \(E\) formée de vecteurs propres ; pour une matrice : \(A=PDP^{-1}\) avec \(D\) diagonale et \(P\) inversible.
+
+\end{boxdf}
+
+\begin{boxth}
+
+\textbf{Théorème 6 (caractérisations).} Sont équivalentes : (i) \(u\) est diagonalisable ; (ii) \(E=\bigoplus_{\lambda\in\mathrm{Sp}(u)}E_\lambda\) ; (iii) \(\sum_\lambda\dim E_\lambda=n\) ; (iv) \(\chi_u\) est scindé et \(\dim E_\lambda=m_\lambda\) pour tout \(\lambda\). Condition suffisante : \(\chi_u\) scindé à racines simples (\(n\) valeurs propres distinctes).
+
+\end{boxth}
+
+\begin{boxpf}
+
+\textbf{Preuve.}
+
+(i)\(\Rightarrow\)(ii) : une base de vecteurs propres répartit \(E\) dans les \(E_\lambda\) ; la somme est directe (Théorème 3) et égale à \(E\). (ii)\(\Rightarrow\)(iii) : dimension d\textquotesingle une somme directe. (iii)\(\Rightarrow\)(i) : la réunion de bases des \(E_\lambda\) est libre (somme directe) de cardinal \(n\) : c\textquotesingle est une base.
+
+(iii)\(\Rightarrow\)(iv) : \(n=\sum\dim E_\lambda\le\sum m_\lambda\le\deg\chi_u=n\) (Théorème 4), donc égalités : \(\sum m_\lambda=n\) (\(\chi_u\) scindé) et \(\dim E_\lambda=m_\lambda\). (iv)\(\Rightarrow\)(iii) : \(\sum\dim E_\lambda=\sum m_\lambda=\deg\chi_u=n\).
+
+Suffisance : \(n\) valeurs propres distinctes donnent \(n\) sous-espaces propres non nuls, donc \(\sum\dim E_\lambda\ge n\), d\textquotesingle où (iii). ∎
+
+\end{boxpf}
+
+\begin{boxexm}
+
+\textbf{Exemple 2.} Avec \(A\) de l\textquotesingle exemple 1 : \(P=\begin{pmatrix}1&1\\-2&1\end{pmatrix}\), \(D=\mathrm{diag}(2,5)\), \(A=PDP^{-1}\), d\textquotesingle où \(A^n=\dfrac13\begin{pmatrix}2^n+2\cdot5^n&5^n-2^n\\2\cdot5^n-2^{n+1}&5^n+2^{n+1}\end{pmatrix}\) (contrôle \(n=1\) : on retrouve \(A\)).
+
+\end{boxexm}
+
+\begin{boxexm}
+
+\textbf{Exemple 3 (non diagonalisable).} \(J=\begin{pmatrix}1&1\\0&1\end{pmatrix}\) : \(\chi_J=(X-1)^2\) mais \(E_1=\ker\begin{pmatrix}0&1\\0&0\end{pmatrix}=\mathrm{Vect}(e_1)\) est de dimension \(1\lt 2\).
+
+\end{boxexm}
+
+\hypertarget{r3}{%
+\section{3. Polynômes annulateurs}\label{r3}}
+
+\begin{boxth}
+
+\textbf{Proposition 7.} Si \(P(u)=0\) (\(P\ne0\)), alors toute valeur propre de \(u\) est racine de \(P\).
+
+\end{boxth}
+
+\begin{boxpf}
+
+\textbf{Preuve.}
+
+Soit \(x\ne0\) avec \(u(x)=\lambda x\). Par récurrence \(u^k(x)=\lambda^kx\), donc \(P(u)(x)=P(\lambda)x\). Or \(P(u)=0\) : \(P(\lambda)x=0\) avec \(x\ne0\), d\textquotesingle où \(P(\lambda)=0\). ∎
+
+\end{boxpf}
+
+\begin{boxth}
+
+\textbf{Théorème 8 (Cayley-Hamilton, admis).} \(\chi_u(u)=0\).
+
+\end{boxth}
+
+\begin{boxth}
+
+\textbf{Théorème 9.} \(u\) est diagonalisable \(\iff\) il existe un polynôme scindé à racines simples qui annule \(u\). (Les deux sens sont démontrés ci-dessous.)
+
+\end{boxth}
+
+\begin{boxpf}
+
+\textbf{Preuve.}
+
+\textbf{Sens direct.} Si \(u\) est diagonalisable dans une base \((e_i)\), avec \(u(e_i)=\lambda_{(i)}e_i\), alors \(P=\prod_{\lambda\in\mathrm{Sp}(u)}(X-\lambda)\) s\textquotesingle annule sur chaque \(e_i\) (le facteur \(X-\lambda_{(i)}\) l\textquotesingle annule, les facteurs commutent), donc \(P(u)=0\).
+
+\textbf{Réciproque.} Soit \(P=\prod_{j=1}^p(X-a_j)\) avec \(a_j\) distincts et \(P(u)=0\). Les polynômes \(Q_j=\prod_{k\ne j}\frac{X-a_k}{a_j-a_k}\) (Lagrange) vérifient \(\sum_jQ_j=1\), donc \(x=\sum_jQ_j(u)(x)\) pour tout \(x\). Et \((u-a_j)Q_j(u)(x)=\frac{P(u)(x)}{\prod_{k\ne j}(a_j-a_k)}=0\) : \(Q_j(u)(x)\in\ker(u-a_j)\). Ainsi \(E=\sum_j\ker(u-a_j)\), somme de sous-espaces propres (ou nuls) : \(u\) est diagonalisable. ∎
+
+\end{boxpf}
+
+\begin{boxexm}
+
+\textbf{Exemple 4.} \(A=\begin{pmatrix}1&1&1\\1&1&1\\1&1&1\end{pmatrix}\) vérifie \(A^2=3A\), donc \(X(X-3)\) annule \(A\) (scindé à racines simples) : \(A\) est diagonalisable, de spectre \(\subset\{0,3\}\) ; \(\mathrm{rg}A=1\) donc \(\dim E_0=2\), et \(E_3=\mathrm{Vect}(1,1,1)\). De plus \(A^n=3^{n-1}A\) pour \(n\ge1\).
+
+\end{boxexm}
+
+\hypertarget{r4}{%
+\section{4. Trigonalisation}\label{r4}}
+
+\begin{boxth}
+
+\textbf{Théorème 10.} \(u\) est trigonalisable (il existe une base où sa matrice est triangulaire supérieure) \(\iff\chi_u\) est scindé. En particulier toute matrice complexe est trigonalisable, et les termes diagonaux sont les valeurs propres répétées selon leur multiplicité ; donc \(\mathrm{tr}A=\sum\lambda_i\) et \(\det A=\prod\lambda_i\).
+
+\end{boxth}
+
+\begin{boxpf}
+
+\textbf{Preuve.}
+
+(\(\Rightarrow\)) Si la matrice \(T\) est triangulaire supérieure de diagonale \((t_i)\), \(\chi_u=\det(XI-T)=\prod(X-t_i)\), scindé.
+
+(\(\Leftarrow\)) Récurrence sur \(n\). \(n=1\) : clair. Soit \(\chi_u\) scindé ; il a une racine \(\lambda\), donc un vecteur propre \(e_1\). Complétons en base \((e_1,\dots,e_n)\) ; la matrice est \(\begin{pmatrix}\lambda&*\\0&C\end{pmatrix}\), et \(\chi_u=(X-\lambda)\chi_C\) est scindé, donc \(\chi_C\) aussi. Par hypothèse de récurrence, \(C=Q^{-1}TQ\) avec \(T\) triangulaire ; avec \(\mathrm{diag}(1,Q)\) on triangularise la matrice entière. ∎
+
+\end{boxpf}
+
+\begin{boxexm}
+
+\textbf{Exemple 5.} \(A=\begin{pmatrix}3&-1\\1&1\end{pmatrix}\) : \(\chi_A=X^2-4X+4=(X-2)^2\), \(A-2I=\begin{pmatrix}1&-1\\1&-1\end{pmatrix}\) de rang \(1\) : non diagonalisable. Avec \(u=(1,1)\), \(v=(1,0)\) : \(Au=2u\), \(Av=(3,1)=u+2v\), donc \(A=P\begin{pmatrix}2&1\\0&2\end{pmatrix}P^{-1}\) avec \(P=\begin{pmatrix}1&1\\1&0\end{pmatrix}\).
+
+\end{boxexm}
+
+\hypertarget{r5}{%
+\section{5. Applications : puissances, suites, systèmes}\label{r5}}
+
+Si \(A=PDP^{-1}\), alors \(A^n=PD^nP^{-1}\). Pour une suite vectorielle \(X_{n+1}=AX_n\), on a \(X_n=A^nX_0\) : en base propre, chaque composante suit une suite géométrique \(\lambda_i^n\). Une récurrence linéaire d\textquotesingle ordre \(2\), \(u_{n+2}=au_{n+1}+bu_n\), se ramène à \(X_n=(u_{n+1},u_n)^T\) et à la matrice compagnon \(\begin{pmatrix}a&b\\1&0\end{pmatrix}\) de polynôme caractéristique \(X^2-aX-b\).
+
+\begin{boxexm}
+
+\textbf{Exemple 6 (Fibonacci).} \(F_{n+2}=F_{n+1}+F_n\), \(F_0=0\), \(F_1=1\) : \(\chi=X^2-X-1\), racines \(\varphi=\frac{1+\sqrt5}2\) et \(\psi=\frac{1-\sqrt5}2\). Les suites \(\varphi^n\) et \(\psi^n\) vérifient la récurrence ; avec \(F_0=0\), \(F_1=1\) : \(F_n=\frac{\varphi^n-\psi^n}{\sqrt5}\). Contrôle : \(F_{10}=55\).
+
+\end{boxexm}
+
+\hypertarget{pp}{%
+\section{⚠ Pièges classiques (à connaître avant la colle)}\label{pp}}
+
+\begin{longtable}[]{@{}>{\raggedright\arraybackslash}p{0.470\linewidth}>{\raggedright\arraybackslash}p{0.470\linewidth}@{}}
+\toprule\noalign{}
+Faux & Correct \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(\lambda\) est valeur propre si \(\det(A-\lambda I)\ne0\) & Valeur propre \(\iff\det(A-\lambda I)=0\) (\(A-\lambda I\) \emph{non inversible}). \\
+\(0\) n\textquotesingle est jamais valeur propre & \(0\in\mathrm{Sp}(A)\iff A\) non inversible. \\
+\(\chi_A\) scindé \(\Rightarrow A\) diagonalisable & Il faut de plus \(\dim E_\lambda=m_\lambda\) ; \(\begin{pmatrix}1&1\\0&1\end{pmatrix}\) est un contre-exemple. \\
+Un vecteur propre peut être nul & Un vecteur propre est \textbf{non nul} par définition. \\
+Somme de deux vecteurs propres = vecteur propre & Vrai seulement pour la \emph{même} valeur propre ; \(e_1+e_2\) n\textquotesingle est pas propre si \(\lambda_1\ne\lambda_2\). \\
+Valeurs propres de \(A+B\) = sommes, de \(AB\) = produits & Faux en général (vrai si \(A,B\) sont diagonalisables dans une même base). \\
+Toute matrice réelle est diagonalisable sur \(\mathbb R\) & \(\begin{pmatrix}0&-1\\1&0\end{pmatrix}\) : \(\chi=X^2+1\) sans racine réelle ; elle est diagonalisable sur \(\mathbb C\) seulement. \\
+\(P(A)=0\Rightarrow\) toute racine de \(P\) est valeur propre & Seulement \(\mathrm{Sp}(A)\subset\{\text{racines de }P\}\) : \(X^2-X\) annule \(0_n\), dont \(1\) n\textquotesingle est pas valeur propre. \\
+\end{longtable}
+
+\hypertarget{p6}{%
+\section{À savoir refaire (checklist de colle)}\label{p6}}
+
+\begin{itemize}
+\tightlist
+\item
+  Somme directe des sous-espaces propres ; \(\dim E_\lambda\le m_\lambda\).
+\item
+  CNS de diagonalisabilité (trois formes) et condition suffisante.
+\item
+  \(\mathrm{Sp}(A)\subset\) racines d\textquotesingle un polynôme annulateur ; \(P\) scindé à racines simples \(\Rightarrow\) diagonalisable.
+\item
+  Trigonalisation sur \(\mathbb C\) ; \(\mathrm{tr}A=\sum\lambda_i\), \(\det A=\prod\lambda_i\).
+\item
+  Calculer \(A^n\) par diagonalisation, suites récurrentes par matrice compagnon.
+\end{itemize}
+
+Sources d\textquotesingle inspiration : programme officiel de deuxième année (PC). Rédaction, preuves et exemples propres à GiroMaths ; chaque exemple chiffré est recalculé avant publication.
+
+\hypertarget{muxe9thodes}{%
+\section{Méthodes}\label{muxe9thodes}}
+
+\begin{boxmeth}
+
+\hypertarget{me1}{}
+\textbf{Méthode 1 --- Déterminer les valeurs propres.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Calculer \(\chi_A(X)=\det(XI-A)\) (pour \(2\times2\) : \(X^2-\mathrm{tr}(A)X+\det A\)).
+\item
+  Factoriser ; les racines dans \(\mathbb K\) sont les valeurs propres.
+\item
+  Contrôler : somme des valeurs propres (avec multiplicité) \(=\mathrm{tr}A\), produit \(=\det A\).
+\end{enumerate}
+
+\emph{Exemple.} \(\begin{pmatrix}4&1\\2&3\end{pmatrix}\) : \(X^2-7X+10\), racines \(2\) et \(5\) (somme \(7\), produit \(10\)).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\hypertarget{me2}{}
+\textbf{Méthode 2 --- Déterminer un sous-espace propre.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Résoudre \((A-\lambda I)X=0\) par pivot.
+\item
+  Exprimer les solutions avec des paramètres libres ; leur nombre est \(\dim E_\lambda=n-\mathrm{rg}(A-\lambda I)\).
+\item
+  Vérifier \(AX=\lambda X\) sur un vecteur de base.
+\end{enumerate}
+
+\emph{Exemple.} \(\lambda=5\) : \(\begin{pmatrix}-1&1\\2&-2\end{pmatrix}X=0\Rightarrow x=y\), \(E_5=\mathrm{Vect}(1,1)\).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\hypertarget{me3}{}
+\textbf{Méthode 3 --- Diagonaliser une matrice.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Calculer le spectre et les \(\dim E_\lambda\).
+\item
+  Vérifier \(\sum\dim E_\lambda=n\) (ou \(\dim E_\lambda=m_\lambda\), \(\chi\) scindé).
+\item
+  Concaténer des bases des \(E_\lambda\) dans \(P\) ; \(D\) porte les \(\lambda\) dans le même ordre.
+\item
+  Contrôler \(AP=PD\).
+\end{enumerate}
+
+\emph{Exemple.} \(A=PDP^{-1}\), \(P=\begin{pmatrix}1&1\\-2&1\end{pmatrix}\), \(D=\mathrm{diag}(2,5)\) : \(AP=\begin{pmatrix}2&5\\-4&5\end{pmatrix}=PD\) ✓.
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\hypertarget{me4}{}
+\textbf{Méthode 4 --- Conclure vite sur la diagonalisabilité.}
+
+\begin{enumerate}
+\tightlist
+\item
+  \(n\) valeurs propres distinctes \(\Rightarrow\) diagonalisable.
+\item
+  Valeur propre multiple : comparer \(\dim E_\lambda=n-\mathrm{rg}(A-\lambda I)\) et \(m_\lambda\).
+\item
+  Autrement, chercher un polynôme annulateur scindé à racines simples (ex. \(A^2=A\), \(A^2=I\), \(A^3=A\)).
+\end{enumerate}
+
+\emph{Exemple.} \(A^2=3A\) \(\Rightarrow\) \(X(X-3)\) annule \(A\) : diagonalisable.
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\hypertarget{me5}{}
+\textbf{Méthode 5 --- Calculer \(A^n\).}
+
+\begin{enumerate}
+\tightlist
+\item
+  Diagonaliser : \(A^n=PD^nP^{-1}\).
+\item
+  Sinon trigonaliser \(A=P(\lambda I+N)P^{-1}\) avec \(N\) nilpotente : \((\lambda I+N)^n=\lambda^nI+n\lambda^{n-1}N\) si \(N^2=0\).
+\item
+  Ou : division euclidienne de \(X^n\) par un polynôme annulateur (reste de degré \(\lt \deg\)).
+\end{enumerate}
+
+\emph{Exemple.} \(J=\begin{pmatrix}1&1\\0&1\end{pmatrix}=I+N\), \(N^2=0\) : \(J^n=I+nN=\begin{pmatrix}1&n\\0&1\end{pmatrix}\).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\hypertarget{me6}{}
+\textbf{Méthode 6 --- Utiliser un polynôme annulateur.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Trouver \(P\) tel que \(P(A)=0\) (relation de l\textquotesingle énoncé, Cayley-Hamilton).
+\item
+  Spectre \(\subset\) racines de \(P\).
+\item
+  Si \(P\) est scindé à racines simples : diagonalisable ; si \(P(0)\ne0\), \(A\) est inversible et \(A^{-1}\) est un polynôme en \(A\).
+\end{enumerate}
+
+\emph{Exemple.} \(A^2-3A+2I=0\Rightarrow A(3I-A)=2I\), donc \(A^{-1}=\frac{3I-A}2\).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\hypertarget{me7}{}
+\textbf{Méthode 7 --- Trigonaliser en dimension 2 ou 3.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Valeur propre \(\lambda\) et vecteur propre \(u\).
+\item
+  Compléter \(u\) en une base ; écrire la matrice par blocs.
+\item
+  Répéter sur le bloc restant (ou choisir \(v\) avec \((A-\lambda I)v=u\) si \(\lambda\) double).
+\end{enumerate}
+
+\emph{Exemple.} \(A=\begin{pmatrix}3&-1\\1&1\end{pmatrix}\), \(u=(1,1)\), \(v=(1,0)\) : \(T=\begin{pmatrix}2&1\\0&2\end{pmatrix}\).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\hypertarget{me8}{}
+\textbf{Méthode 8 --- Résoudre une suite récurrente linéaire ou un système \(X_{n+1}=AX_n\).}
+
+\begin{enumerate}
+\tightlist
+\item
+  Écrire la matrice (compagnon si ordre \(2\)).
+\item
+  Diagonaliser : \(X_n=A^nX_0\).
+\item
+  Lire le résultat ou chercher directement \(u_n=\alpha\lambda^n+\beta\mu^n\) et résoudre avec \(u_0,u_1\).
+\end{enumerate}
+
+\emph{Exemple.} Fibonacci : \(F_n=\frac{\varphi^n-\psi^n}{\sqrt5}\), \(F_{10}=55\).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\hypertarget{me9}{}
+\textbf{Méthode 9 --- Vérifier qu\textquotesingle une application est un endomorphisme diagonalisable (type concours).}
+
+\begin{enumerate}
+\tightlist
+\item
+  Écrire l\textquotesingle action sur une base adaptée ou sur des vecteurs bien choisis.
+\item
+  Chercher la relation polynomiale (ex. \(u^2=u\) pour un projecteur, \(u^2=\mathrm{id}\) pour une symétrie).
+\item
+  Déterminer \(\ker(u-\lambda\mathrm{id})\) et additionner les dimensions.
+\end{enumerate}
+
+\emph{Exemple.} Sur \(\mathbb R_2[X]\), \(u(P)=P(1-X)\) : \(u^2=\mathrm{id}\), diagonalisable, \(E_1=\mathrm{Vect}(1,X(1-X))\), \(E_{-1}=\mathrm{Vect}(1-2X)\).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\hypertarget{me10}{}
+\textbf{Méthode 10 --- Étudier les matrices qui commutent avec \(A\).}
+
+\begin{enumerate}
+\tightlist
+\item
+  Si \(AB=BA\), \(B\) laisse stable chaque \(E_\lambda(A)\).
+\item
+  Si \(A\) a \(n\) valeurs propres distinctes, \(B\) est diagonale dans la base propre de \(A\) ; donc \(B\) est un polynôme en \(A\) (Lagrange).
+\item
+  Ainsi le commutant est de dimension \(n\).
+\end{enumerate}
+
+\emph{Exemple.} \(A=\mathrm{diag}(1,2,3)\) : \(B\in\mathrm{Vect}(I,A,A^2)\).
+
+\end{boxmeth}
+
+\begin{longtable}[]{@{}>{\raggedright\arraybackslash}p{0.470\linewidth}>{\raggedright\arraybackslash}p{0.470\linewidth}@{}}
+\toprule\noalign{}
+Situation & Méthode \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Trouver spectre, sous-espaces propres & Méthodes 1 et 2 \\
+Savoir si \(A\) est diagonalisable & Méthodes 4 et 6 \\
+Calculer \(A^n\), suites, systèmes & Méthodes 3, 5, 8 \\
+Matrice non diagonalisable & Méthode 7 puis 5 (nilpotente) \\
+Endomorphisme d\textquotesingle un espace de polynômes & Méthode 9 \\
+Matrices commutant avec \(A\) & Méthode 10 \\
+\end{longtable}
+
+\hypertarget{exercices}{%
+\section{Exercices}\label{exercices}}
+
+\begin{boxex}
+
+\hypertarget{ex1}{}
+\hypertarget{exercice-1.-diagonaliser-et-calculer-la-puissance}{%
+\subsection{Exercice 1. Diagonaliser et calculer la puissance}\label{exercice-1.-diagonaliser-et-calculer-la-puissance}}
+
+Diagonaliser \(A=\begin{pmatrix}4&1\\2&3\end{pmatrix}\) et calculer \(A^n\).
+
+\textbf{Solution.} \(\chi_A=(X-2)(X-5)\), \(E_2=\mathrm{Vect}(1,-2)\), \(E_5=\mathrm{Vect}(1,1)\). Avec \(P=\begin{pmatrix}1&1\\-2&1\end{pmatrix}\), \(P^{-1}=\frac13\begin{pmatrix}1&-1\\2&1\end{pmatrix}\) : \(A^n=P\,\mathrm{diag}(2^n,5^n)P^{-1}=\frac13\begin{pmatrix}2^n+2\cdot5^n&5^n-2^n\\2\cdot5^n-2^{n+1}&5^n+2^{n+1}\end{pmatrix}\) ✓ (\(n=1\) redonne \(A\) ; \(n=2\) : \(A^2=\begin{pmatrix}18&7\\14&11\end{pmatrix}\)).
+
+\end{boxex}
+
+\begin{boxex}
+
+\hypertarget{ex2}{}
+\hypertarget{exercice-2.-matrice-de-rang-1}{%
+\subsection{Exercice 2. Matrice de rang 1}\label{exercice-2.-matrice-de-rang-1}}
+
+Soit \(A\in\mathcal M_3(\mathbb R)\) dont tous les coefficients valent \(1\). Calculer \(A^n\) et diagonaliser.
+
+\textbf{Solution.} \(A^2=3A\), donc \(A^n=3^{n-1}A\) (\(n\ge1\)). \(\mathrm{rg}A=1\) : \(\dim E_0=2\) et \(3\) est valeur propre (\(A(1,1,1)=3(1,1,1)\)) ; \(\sum\dim E_\lambda=3\) : diagonalisable, semblable à \(\mathrm{diag}(0,0,3)\) ✓ (trace \(3\)).
+
+\end{boxex}
+
+\begin{boxex}
+
+\hypertarget{ex3}{}
+\hypertarget{exercice-3.-matrice-non-diagonalisable}{%
+\subsection{Exercice 3. Matrice non diagonalisable}\label{exercice-3.-matrice-non-diagonalisable}}
+
+Montrer que \(A=\begin{pmatrix}3&-1\\1&1\end{pmatrix}\) n\textquotesingle est pas diagonalisable et calculer \(A^n\).
+
+\textbf{Solution.} \(\chi_A=(X-2)^2\) et \(\mathrm{rg}(A-2I)=1\) donc \(\dim E_2=1\lt 2\). Écrivons \(A=2I+N\) avec \(N=\begin{pmatrix}1&-1\\1&-1\end{pmatrix}\), \(N^2=0\). Comme \(I\) et \(N\) commutent, \(A^n=2^nI+n2^{n-1}N=\begin{pmatrix}2^n+n2^{n-1}&-n2^{n-1}\\n2^{n-1}&2^n-n2^{n-1}\end{pmatrix}\) ✓ (\(n=1\) : \(A\)).
+
+\end{boxex}
+
+\begin{boxex}
+
+\hypertarget{ex4}{}
+\hypertarget{exercice-4.-puissance-dune-matrice-dordre-fini}{%
+\subsection{Exercice 4. ★★★ Puissance d\textquotesingle une matrice d\textquotesingle ordre fini}\label{exercice-4.-puissance-dune-matrice-dordre-fini}}
+
+Soit \(A\in\mathcal M_n(\mathbb C)\) avec \(A^3=A\). Montrer que \(A\) est diagonalisable, de spectre inclus dans \(\{-1,0,1\}\), et que \(\mathrm{rg}A=\mathrm{tr}(A^2)\).
+
+\textbf{Solution.} \(X^3-X=X(X-1)(X+1)\) est scindé à racines simples et annule \(A\) : diagonalisable, spectre \(\subset\{-1,0,1\}\). Dans une base propre, \(A=\mathrm{diag}(\varepsilon_1,\dots,\varepsilon_n)\) avec \(\varepsilon_i\in\{-1,0,1\}\), donc \(A^2=\mathrm{diag}(\varepsilon_i^2)\) et \(\mathrm{tr}(A^2)=\#\{i:\varepsilon_i\ne0\}=\mathrm{rg}A\) ✓ (trace et rang invariants par similitude).
+
+\end{boxex}
+
+\begin{boxex}
+
+\hypertarget{ex5}{}
+\hypertarget{exercice-5.-ab-et-ba}{%
+\subsection{\texorpdfstring{Exercice 5. ★★★ \(AB\) et \(BA\)}{Exercice 5. ★★★ AB et BA}}\label{exercice-5.-ab-et-ba}}
+
+Soit \(A,B\in\mathcal M_n(\mathbb K)\). Montrer que \(AB\) et \(BA\) ont les mêmes valeurs propres non nulles.
+
+\textbf{Solution.} Soit \(\lambda\ne0\) et \(X\ne0\) avec \(ABX=\lambda X\). Posons \(Y=BX\). Alors \(BABX=\lambda BX\), soit \(BAY=\lambda Y\). Et \(Y\ne0\) car \(Y=0\Rightarrow\lambda X=ABX=0\), absurde. Donc \(\lambda\in\mathrm{Sp}(BA)\) ; la symétrie de l\textquotesingle énoncé donne l\textquotesingle autre inclusion ✓. (Pour \(0\) : \(AB\) non inversible \(\iff\det A\det B=0\iff BA\) non inversible, donc \(0\) aussi est commun.)
+
+\end{boxex}
+
+\begin{boxex}
+
+\hypertarget{ex6}{}
+\hypertarget{exercice-6.-commutant}{%
+\subsection{Exercice 6. ★★★ Commutant}\label{exercice-6.-commutant}}
+
+Soit \(A\in\mathcal M_3(\mathbb R)\) ayant trois valeurs propres distinctes. Montrer que les matrices qui commutent avec \(A\) sont les polynômes en \(A\) et forment un espace de dimension \(3\).
+
+\textbf{Solution.} Écrivons \(A=P\,\mathrm{diag}(\lambda_1,\lambda_2,\lambda_3)P^{-1}\). Si \(AB=BA\), \(B'=P^{-1}BP\) commute avec \(D=\mathrm{diag}(\lambda_i)\) : \((B'D)_{ij}=b'_{ij}\lambda_j\) et \((DB')_{ij}=\lambda_ib'_{ij}\), donc \(b'_{ij}(\lambda_i-\lambda_j)=0\) et \(b'_{ij}=0\) pour \(i\ne j\) : \(B'\) est diagonale. Le polynôme de Lagrange \(Q\) avec \(Q(\lambda_i)=b'_{ii}\) (degré \(\le2\)) donne \(Q(D)=B'\), donc \(B=Q(A)\). Réciproquement un polynôme en \(A\) commute avec \(A\). \((I,A,A^2)\) est libre : un polynôme non nul de degré \(\le2\) ne peut pas annuler les trois valeurs propres distinctes, donc \(aI+bA+cA^2=0\Rightarrow a=b=c=0\). Dimension \(3\) ✓.
+
+\end{boxex}
+
+\begin{boxex}
+
+\hypertarget{ex7}{}
+\hypertarget{exercice-7.-fibonacci}{%
+\subsection{Exercice 7. Fibonacci}\label{exercice-7.-fibonacci}}
+
+Calculer \(F_{10}\) avec la formule de Binet.
+
+\textbf{Solution.} \(F_{10}=\frac{\varphi^{10}-\psi^{10}}{\sqrt5}\) avec \(\varphi^2=\varphi+1\) : \(\varphi^{10}=55\varphi+34\), \(\psi^{10}=55\psi+34\), donc \(F_{10}=\frac{55(\varphi-\psi)}{\sqrt5}=55\) ✓.
+
+\end{boxex}
+
+\end{document}

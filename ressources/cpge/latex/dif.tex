@@ -1,0 +1,497 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}\usepackage[T1]{fontenc}\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[a4paper,margin=1.6cm]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{longtable,array,booktabs,enumitem,hyperref}
+\usepackage{microtype}
+\hypersetup{colorlinks=true,linkcolor=cpge,urlcolor=cpge}
+\definecolor{cpge}{HTML}{991B1B}
+\setlength{\parindent}{0pt}\setlength{\parskip}{3pt}
+\setcounter{secnumdepth}{0}\sloppy\emergencystretch=2em
+\newcommand{\lt}{<}\providecommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}}
+\DeclareUnicodeCharacter{2605}{\ensuremath{\bigstar}}
+\DeclareUnicodeCharacter{220E}{\ensuremath{\blacksquare}}
+\DeclareUnicodeCharacter{2713}{\ensuremath{\checkmark}}
+\DeclareUnicodeCharacter{26A0}{\textbf{!}}
+\DeclareUnicodeCharacter{2102}{\ensuremath{\mathbb C}}\DeclareUnicodeCharacter{2124}{\ensuremath{\mathbb Z}}
+\DeclareUnicodeCharacter{3B8}{\ensuremath{\theta}}\DeclareUnicodeCharacter{21D2}{\ensuremath{\Rightarrow}}
+\DeclareUnicodeCharacter{21D0}{\ensuremath{\Leftarrow}}\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}\DeclareUnicodeCharacter{D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2022}{\ensuremath{\bullet}}
+\newtcolorbox{boxth}{colback=red!6,colframe=cpge,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxdf}{colback=white,colframe=cpge,boxrule=1pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxexm}{colback=green!5,colframe=green!45!black,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxatt}{colback=red!4,colframe=red!70!black,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxmeth}{colback=blue!4,colframe=blue!60!black,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxgl}{colback=yellow!12,colframe=orange!70!black,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxcex}{colback=gray!8,colframe=gray!70,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxintro}{colback=white,colframe=cpge,boxrule=0.8pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxex}{colback=white,colframe=gray!60,boxrule=0.6pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=5pt,after skip=5pt}
+\newenvironment{boxpf}{\begin{quote}\footnotesize\setlength{\parskip}{3pt}}{\end{quote}}
+\begin{document}
+\begin{center}{\Large\bfseries\color{cpge} Calcul différentiel et extrema}\\[2pt]{\small Cours de CPGE \textbullet{} GiroMaths}\end{center}
+{\small\textit{Dérivées partielles, classes C¹ et C², gradient, règle de la chaîne, Schwarz, points critiques, hessienne, extrema libres et liés. Preuves, méthodes, pièges, exercices niveau grandes prépas.}}
+
+\begin{boxintro}
+
+\textbf{Synthèse.} Pour \(f:U\subset\mathbb R^p\to\mathbb R\) de classe \(\mathcal C^1\) : \(f(a+h)=f(a)+\langle\nabla f(a),h\rangle+o(\|h\|)\), dérivée selon \(v\) : \(D_vf(a)=\langle\nabla f(a),v\rangle\), règle de la chaîne \((f\circ\gamma)'=\langle\nabla f(\gamma),\gamma'\rangle\). Schwarz (\(\mathcal C^2\)) : \(\partial_{ij}f=\partial_{ji}f\). Extremum local en un point intérieur \(\Rightarrow\nabla f=0\) ; pour \(f\in\mathcal C^2\), Taylor-Young \(f(a+h)=f(a)+\frac12h^TH_f(a)h+o(\|h\|^2)\) : hessienne définie positive \(\Rightarrow\) minimum local strict, définie négative \(\Rightarrow\) maximum, valeurs propres de signes opposés \(\Rightarrow\) point selle. Sur un compact, \(f\) continue atteint ses bornes. Extremum lié : \(\nabla f=\lambda\nabla g\) (multiplicateurs de Lagrange).\\
+\textbf{Niveau.} ★ programme ; ★★★ concours.
+
+\end{boxintro}
+
+\hypertarget{c1}{%
+\section{\texorpdfstring{1. Dérivées partielles, classe \(\mathcal C^1\), gradient}{1. Dérivées partielles, classe \textbackslash mathcal C\^{}1, gradient}}\label{c1}}
+
+\begin{boxdf}
+
+\textbf{Définition 1.} \(\partial_if(a)=\lim_{t\to0}\frac{f(a+te_i)-f(a)}t\). \(f\) est de classe \(\mathcal C^1\) sur l\textquotesingle ouvert \(U\) si toutes les dérivées partielles existent et sont continues. Le \emph{gradient} est \(\nabla f(a)=(\partial_1f(a),\dots,\partial_pf(a))\).
+
+\end{boxdf}
+
+\begin{boxth}
+
+\textbf{Théorème 2 (développement au premier ordre, admis).} Si \(f\in\mathcal C^1(U)\), alors \(f\) est différentiable : \(f(a+h)=f(a)+\sum_i\partial_if(a)h_i+o(\|h\|)\). Conséquences : (i) pour tout \(v\), \(D_vf(a)=\langle\nabla f(a),v\rangle\) ; (ii) \(f\) est continue ; (iii) pour un arc \(\gamma\in\mathcal C^1\), \((f\circ\gamma)'(t)=\langle\nabla f(\gamma(t)),\gamma'(t)\rangle\) ; (iv) \(\nabla f(a)\) est orthogonal à la ligne de niveau en \(a\) et indique la direction de plus grande croissance.
+
+\end{boxth}
+
+\begin{boxth}
+
+\textbf{Proposition 3 (direction de plus grande pente).} Si \(\nabla f(a)\ne0\), parmi les vecteurs unitaires \(v\), \(D_vf(a)\) est maximal pour \(v=\frac{\nabla f(a)}{\|\nabla f(a)\|}\), de valeur \(\|\nabla f(a)\|\).
+
+\end{boxth}
+
+\begin{boxpf}
+
+\textbf{Preuve.}
+
+Par Cauchy-Schwarz, \(D_vf(a)=\langle\nabla f(a),v\rangle\le\|\nabla f(a)\|\,\|v\|=\|\nabla f(a)\|\), avec égalité si et seulement si \(v\) est colinéaire à \(\nabla f(a)\), de même sens. ∎
+
+\end{boxpf}
+
+\begin{boxexm}
+
+\textbf{Exemple 1.} \(f(x,y)=x^2y+e^{xy}\) : \(\nabla f=(2xy+ye^{xy},\ x^2+xe^{xy})\), en \((1,0)\) : \((0,2)\). Pour \(\gamma(t)=(t,t^2)\) : \((f\circ\gamma)'(1)=\langle\nabla f(1,1),\gamma'(1)\rangle\) avec \(\nabla f(1,1)=(2+e,\ 1+e)\), \(\gamma'(1)=(1,2)\) : \(4+3e\). Contrôle direct : \(f(\gamma(t))=t^4+e^{t^3}\) de dérivée \(4t^3+3t^2e^{t^3}\), soit \(4+3e\) en \(1\) ✓.
+
+\end{boxexm}
+
+\begin{boxexm}
+
+\textbf{Exemple 2 (homogénéité, Euler).} Si \(f\) est \(\mathcal C^1\) et homogène de degré \(k\) (\(f(\lambda x)=\lambda^kf(x)\)), alors \(\sum x_i\partial_if=kf\) : on dérive \(\lambda\mapsto f(\lambda x)\) en \(\lambda=1\). Par exemple \(f=x^3+xy^2\) (\(k=3\)) : \(x(3x^2+y^2)+y(2xy)=3x^3+3xy^2=3f\) ✓.
+
+\end{boxexm}
+
+\hypertarget{c2}{%
+\section{\texorpdfstring{2. Classe \(\mathcal C^2\), Schwarz, Taylor-Young}{2. Classe \textbackslash mathcal C\^{}2, Schwarz, Taylor-Young}}\label{c2}}
+
+\begin{boxth}
+
+\textbf{Théorème 4 (Schwarz, admis).} Si \(f\in\mathcal C^2(U)\), alors \(\partial_i\partial_jf=\partial_j\partial_if\). La \emph{hessienne} \(H_f(a)=(\partial_{ij}f(a))\) est symétrique réelle.
+
+\end{boxth}
+
+\begin{boxth}
+
+\textbf{Théorème 5 (Taylor-Young à l\textquotesingle ordre 2, admis).} Si \(f\in\mathcal C^2(U)\), \(f(a+h)=f(a)+\langle\nabla f(a),h\rangle+\frac12h^TH_f(a)h+o(\|h\|^2)\).
+
+\end{boxth}
+
+\hypertarget{c3}{%
+\section{3. Extrema}\label{c3}}
+
+\begin{boxth}
+
+\textbf{Théorème 6 (condition nécessaire).} Si \(f\in\mathcal C^1(U)\) (\(U\) ouvert) a un extremum local en \(a\in U\), alors \(\nabla f(a)=0\) (\(a\) est un \emph{point critique}).
+
+\end{boxth}
+
+\begin{boxpf}
+
+\textbf{Preuve.}
+
+Pour chaque \(i\), \(\varphi_i(t)=f(a+te_i)\) est une fonction d\textquotesingle une variable qui a un extremum local en \(t=0\) intérieur au domaine, donc \(\varphi_i'(0)=\partial_if(a)=0\). ∎
+
+\end{boxpf}
+
+\begin{boxth}
+
+\textbf{Théorème 7 (condition suffisante d\textquotesingle ordre 2).} Soit \(f\in\mathcal C^2(U)\) et \(a\) point critique. (i) Si \(H_f(a)\) a toutes ses valeurs propres \(>0\), \(f\) a un minimum local strict en \(a\) ; (ii) si toutes \(\lt 0\), un maximum local strict ; (iii) si deux valeurs propres sont de signes strictement opposés, \(a\) est un point selle (pas d\textquotesingle extremum) ; (iv) sinon (valeur propre nulle) on ne peut pas conclure. En dimension \(2\) avec \(r=f_{xx}\), \(s=f_{xy}\), \(t=f_{yy}\) : \(rt-s^2>0\) et \(r>0\) \(\Rightarrow\) minimum ; \(rt-s^2>0\), \(r\lt 0\) \(\Rightarrow\) maximum ; \(rt-s^2\lt 0\Rightarrow\) selle.
+
+\end{boxth}
+
+\begin{boxpf}
+
+\textbf{Preuve.}
+
+(1) \textbf{Cas (i).} \(H=H_f(a)\) est symétrique réelle : diagonalisable en base orthonormée ; si \(\mu>0\) est sa plus petite valeur propre, \(h^THh\ge\mu\|h\|^2\).
+
+(2) Taylor-Young avec \(\nabla f(a)=0\) : \(f(a+h)-f(a)=\frac12h^THh+o(\|h\|^2)\ge\frac\mu2\|h\|^2+o(\|h\|^2)>0\) pour \(h\ne0\) petit : minimum local strict. (ii) par \(-f\).
+
+(3) \textbf{Cas (iii).} Soit \(Hu=\lambda u\), \(Hv=\mu v\) avec \(\lambda>0>\mu\), unitaires. Pour \(h=tu\) : \(f(a+tu)-f(a)=\frac\lambda2t^2+o(t^2)>0\) ; pour \(h=tv\) : \(\frac\mu2t^2+o(t^2)\lt 0\) : pas d\textquotesingle extremum.
+
+(4) En dimension 2, \(\det H=rt-s^2=\lambda\mu\) et \(\mathrm{tr}H=r+t=\lambda+\mu\) donnent les signes. ∎
+
+\end{boxpf}
+
+\begin{boxexm}
+
+\textbf{Exemple 3.} \(f(x,y)=x^2+xy+y^2-3x\) : \(\nabla f=(2x+y-3,\ x+2y)=0\Rightarrow(2,-1)\). \(H=\begin{pmatrix}2&1\\1&2\end{pmatrix}\), valeurs propres \(1,3>0\) : minimum local strict, \(f(2,-1)=4-2+1-6=-3\). C\textquotesingle est un minimum global (\(f\) est un trinôme à forme quadratique définie positive).
+
+\end{boxexm}
+
+\begin{boxexm}
+
+\textbf{Exemple 4.} \(f(x,y)=x^3+y^3-3xy\) : \(\nabla f=(3x^2-3y,\ 3y^2-3x)=0\iff y=x^2\) et \(x=y^2\), donc \(x=x^4\) : \((0,0)\) et \((1,1)\). \(H=\begin{pmatrix}6x&-3\\-3&6y\end{pmatrix}\) : en \((0,0)\), \(\det=-9\lt 0\) : selle. En \((1,1)\) : \(\det=27>0\), \(r=6>0\) : minimum local, \(f(1,1)=-1\) (non global : \(f(-3,0)=-27\)).
+
+\end{boxexm}
+
+\begin{boxth}
+
+\textbf{Théorème 8 (extrema liés, Lagrange, admis).} Soit \(f,g\in\mathcal C^1(U)\), \(\Gamma=\{g=0\}\). Si \(f|_\Gamma\) a un extremum local en \(a\) avec \(\nabla g(a)\ne0\), alors il existe \(\lambda\) tel que \(\nabla f(a)=\lambda\nabla g(a)\).
+
+\end{boxth}
+
+\begin{boxexm}
+
+\textbf{Exemple 5.} Maximiser \(xy\) sur \(x^2+y^2=1\) : \(\nabla(xy)=(y,x)=\lambda(2x,2y)\) donne \(y=2\lambda x\), \(x=2\lambda y\), donc \(x^2=y^2=\frac12\) et \(xy=\pm\frac12\) : maximum \(\frac12\) en \(\pm(\frac1{\sqrt2},\frac1{\sqrt2})\) ; existence par compacité du cercle ✓.
+
+\end{boxexm}
+
+\begin{boxexm}
+
+\textbf{Exemple 6 (équation aux dérivées partielles).} \(\partial_x\partial_yF=0\) sur \(\mathbb R^2\) : \(\partial_yF\) est fonction de \(y\) seule, donc \(F(x,y)=\phi(x)+\psi(y)\). L\textquotesingle équation des cordes \(f_{xx}=f_{yy}\) devient \(\partial_u\partial_vF=0\) avec \(u=x+y\), \(v=x-y\) (règle de la chaîne) : \(f=\phi(x+y)+\psi(x-y)\).
+
+\end{boxexm}
+
+\hypertarget{pp}{%
+\section{⚠ Pièges classiques (à connaître avant la colle)}\label{pp}}
+
+\begin{longtable}[]{@{}>{\raggedright\arraybackslash}p{0.470\linewidth}>{\raggedright\arraybackslash}p{0.470\linewidth}@{}}
+\toprule\noalign{}
+Faux & Correct \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Les dérivées partielles existent \(\Rightarrow f\) continue & Faux : \(f(x,y)=\frac{xy}{x^2+y^2}\), \(f(0,0)=0\) a des dérivées partielles en \(0\) mais n\textquotesingle est pas continue en \(0\). Il faut \(\mathcal C^1\). \\
+\(\nabla f(a)=0\Rightarrow\) extremum & Condition nécessaire seulement : point selle \(f=x^2-y^2\) en \(0\), ou \(x^3\) en dimension 1. \\
+\(\det H>0\Rightarrow\) minimum & Il faut aussi \(r>0\) ; \(\det H>0\) et \(r\lt 0\) donne un maximum. \\
+\(\det H=0\Rightarrow\) selle & Aucune conclusion : \(x^4+y^4\) (min), \(-x^4-y^4\) (max), \(x^4-y^4\) (selle) ont la même hessienne nulle en \(0\). \\
+\((f\circ\gamma)'=f'(\gamma)\gamma'\) avec produits de dérivées partielles & Il faut \(\sum\partial_if(\gamma)\gamma_i'\) (somme sur les composantes). \\
+Extremum sur le bord en cherchant seulement \(\nabla f=0\) & Un extremum global sur un compact peut être sur le bord : étudier le bord séparément. \\
+Schwarz vrai pour \(f\) quelconque & Il faut \(f\in\mathcal C^2\) ; des contre-exemples existent sinon. \\
+Le gradient est tangent à la ligne de niveau & Il lui est \textbf{orthogonal}. \\
+\end{longtable}
+
+\hypertarget{p6}{%
+\section{À savoir refaire (checklist de colle)}\label{p6}}
+
+\begin{itemize}
+\tightlist
+\item
+  \(f\in\mathcal C^1\) : \(f(a+h)=f(a)+\langle\nabla f,h\rangle+o\), dérivée directionnelle, règle de la chaîne.
+\item
+  Points critiques : condition nécessaire (\(\nabla f=0\)) avec preuve.
+\item
+  Classification par la hessienne (\(rt-s^2\) et \(r\)) avec preuve.
+\item
+  Extremum sur un compact (bord) et multiplicateurs de Lagrange.
+\item
+  EDP simples : \(\partial_x\partial_yF=0\), changement de variables.
+\end{itemize}
+
+Sources d\textquotesingle inspiration : programme officiel de deuxième année (PC). Rédaction, preuves et exemples propres à GiroMaths ; chaque exemple chiffré est recalculé avant publication.
+
+\hypertarget{muxe9thodes}{%
+\section{Méthodes}\label{muxe9thodes}}
+
+\begin{boxmeth}
+
+\hypertarget{me1}{}
+\textbf{Méthode 1 --- Calculer un gradient et une dérivée directionnelle.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Dériver par rapport à chaque variable (les autres étant constantes).
+\item
+  \(D_vf=\langle\nabla f,v\rangle\) pour \(v\) unitaire si l\textquotesingle énoncé le demande.
+\end{enumerate}
+
+\emph{Exemple.} \(f=x^2y+e^{xy}\) : \(\nabla f(1,0)=(0,2)\).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\hypertarget{me2}{}
+\textbf{Méthode 2 --- Appliquer la règle de la chaîne.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Écrire \(g(t)=f(\gamma(t))\) ou \(g(u,v)=f(x(u,v),y(u,v))\).
+\item
+  Somme des produits \(\partial_if\times\partial\,(\text{composante})\).
+\item
+  Contrôler en composant d\textquotesingle abord.
+\end{enumerate}
+
+\emph{Exemple.} \((f\circ\gamma)'(1)=4+3e\).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\hypertarget{me3}{}
+\textbf{Méthode 3 --- Passer en coordonnées polaires.}
+
+\begin{enumerate}
+\tightlist
+\item
+  \(x=r\cos\theta\), \(y=r\sin\theta\).
+\item
+  \(\partial_r=\cos\theta\,\partial_x+\sin\theta\,\partial_y\).
+\item
+  Exprimer \(\nabla f\) ou \(\Delta f\) en \((r,\theta)\).
+\end{enumerate}
+
+\emph{Exemple.} \(f=x^2+y^2=r^2\) : \(\partial_rf=2r\).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\hypertarget{me4}{}
+\textbf{Méthode 4 --- Trouver les points critiques.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Résoudre le système \(\nabla f=0\).
+\item
+  Factoriser ou substituer ; ne pas oublier de solutions.
+\end{enumerate}
+
+\emph{Exemple.} \(x^3+y^3-3xy\) : \((0,0)\) et \((1,1)\).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\hypertarget{me5}{}
+\textbf{Méthode 5 --- Classer un point critique.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Calculer la hessienne en le point.
+\item
+  Dimension \(2\) : \(rt-s^2\) et \(r\).
+\item
+  \(\det=0\) : étudier directement \(f(a+h)-f(a)\).
+\end{enumerate}
+
+\emph{Exemple.} \((1,1)\) : \(\det=27>0\), \(r=6>0\) : minimum local.
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\hypertarget{me6}{}
+\textbf{Méthode 6 --- Extrema sur un compact.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Justifier que le domaine est compact (fermé borné en dimension finie).
+\item
+  Chercher les points critiques à l\textquotesingle intérieur.
+\item
+  Étudier \(f\) sur la frontière (paramétrage ou Lagrange).
+\item
+  Comparer toutes les valeurs obtenues.
+\end{enumerate}
+
+\emph{Exemple.} \(x^2+y^2\) sur \(\{xy=1\}\) n\textquotesingle est pas compact ; \(xy\) sur le disque unité : points critiques \((0,0)\) (selle) et bord : \(\max=\frac12\), \(\min=-\frac12\).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\hypertarget{me7}{}
+\textbf{Méthode 7 --- Multiplicateurs de Lagrange.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Écrire \(g=0\) et vérifier \(\nabla g\ne0\).
+\item
+  Résoudre \(\nabla f=\lambda\nabla g\), \(g=0\).
+\item
+  Comparer les valeurs ; compacité pour conclure.
+\end{enumerate}
+
+\emph{Exemple.} \(xy\) sur le cercle : \(\max=\frac12\).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\hypertarget{me8}{}
+\textbf{Méthode 8 --- Montrer qu\textquotesingle un extremum est global.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Forme quadratique définie positive.
+\item
+  Ou minoration directe (\(f(x,y)\ge f(a)\)).
+\item
+  Ou tendre vers \(+\infty\) à l\textquotesingle infini + compacité.
+\end{enumerate}
+
+\emph{Exemple.} \(x^2+xy+y^2-3x\ge-3\).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\hypertarget{me9}{}
+\textbf{Méthode 9 --- Résoudre une EDP simple.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Changement de variables (règle de la chaîne).
+\item
+  \(\partial_x\partial_yF=0\Rightarrow F=\phi(x)+\psi(y)\).
+\item
+  Vérifier la classe \(\mathcal C^2\).
+\end{enumerate}
+
+\emph{Exemple.} \(f_{xx}=f_{yy}\iff f=\phi(x+y)+\psi(x-y)\).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\hypertarget{me10}{}
+\textbf{Méthode 10 --- Homogénéité (Euler).}
+
+\begin{enumerate}
+\tightlist
+\item
+  \(f(\lambda x)=\lambda^kf(x)\).
+\item
+  Dériver en \(\lambda\) en \(1\) : \(x\cdot\nabla f=kf\).
+\end{enumerate}
+
+\emph{Exemple.} \(x^3+xy^2\), \(k=3\).
+
+\end{boxmeth}
+
+\begin{longtable}[]{@{}>{\raggedright\arraybackslash}p{0.470\linewidth}>{\raggedright\arraybackslash}p{0.470\linewidth}@{}}
+\toprule\noalign{}
+Situation & Méthode \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Gradient, dérivée, composée & Méthodes 1, 2, 3 \\
+Extremum libre & Méthodes 4, 5, 8 \\
+Extremum sur un compact, sous contrainte & Méthodes 6 et 7 \\
+Équation aux dérivées partielles & Méthode 9 \\
+Fonction homogène & Méthode 10 \\
+\end{longtable}
+
+\hypertarget{exercices}{%
+\section{Exercices}\label{exercices}}
+
+\begin{boxex}
+
+\hypertarget{ex1}{}
+\hypertarget{exercice-1.-gradient}{%
+\subsection{Exercice 1. Gradient}\label{exercice-1.-gradient}}
+
+Calculer le gradient de \(f(x,y)=x^2y+e^{xy}\) en \((1,0)\) et la dérivée selon \(v=\frac{(3,4)}5\).
+
+\textbf{Solution.} \(\partial_xf=2xy+ye^{xy}=0\), \(\partial_yf=x^2+xe^{xy}=1+1=2\) : \(\nabla f=(0,2)\). \(D_vf=\frac{4\cdot2}5=\frac85\) ✓.
+
+\end{boxex}
+
+\begin{boxex}
+
+\hypertarget{ex2}{}
+\hypertarget{exercice-2.-points-critiques}{%
+\subsection{Exercice 2. Points critiques}\label{exercice-2.-points-critiques}}
+
+Étudier les extrema de \(f(x,y)=x^3+y^3-3xy\).
+
+\textbf{Solution.} Points critiques \((0,0)\) et \((1,1)\) ; selle en \((0,0)\) (\(\det H=-9\)), minimum local en \((1,1)\) (\(f=-1\)), non global ✓.
+
+\end{boxex}
+
+\begin{boxex}
+
+\hypertarget{ex3}{}
+\hypertarget{exercice-3.-minimum-global}{%
+\subsection{Exercice 3. Minimum global}\label{exercice-3.-minimum-global}}
+
+Montrer que \(f(x,y)=x^2+xy+y^2-3x\) est minorée par \(-3\).
+
+\textbf{Solution.} \(f+3=\left(x+\frac y2-\frac32\right)^2+\frac34(y+1)^2\ge0\) (à vérifier : \(\left(x+\frac y2-\frac32\right)^2=x^2+xy+\frac{y^2}4-3x-\frac32y+\frac94\), plus \(\frac34y^2+\frac32y+\frac34\) : total \(x^2+xy+y^2-3x+3\) ✓). Minimum \(-3\) en \((2,-1)\) ✓.
+
+\end{boxex}
+
+\begin{boxex}
+
+\hypertarget{ex4}{}
+\hypertarget{exercice-4.-lagrange}{%
+\subsection{Exercice 4. ★★★ Lagrange}\label{exercice-4.-lagrange}}
+
+Minimiser \(x^2+y^2\) sous la contrainte \(xy=1\).
+
+\textbf{Solution.} Le domaine \(\{xy=1\}\) n\textquotesingle est pas compact, mais \(x^2+y^2\ge2|xy|=2\) avec égalité si \(|x|=|y|=1\) : minimum \(2\) en \((1,1),(-1,-1)\). Par Lagrange : \((2x,2y)=\lambda(y,x)\), donc \(x^2=y^2\), \(x=\pm y\), avec \(xy=1\) : \(x=y=\pm1\) ✓.
+
+\end{boxex}
+
+\begin{boxex}
+
+\hypertarget{ex5}{}
+\hypertarget{exercice-5.-uxe9quation-des-cordes}{%
+\subsection{Exercice 5. ★★★ Équation des cordes}\label{exercice-5.-uxe9quation-des-cordes}}
+
+Déterminer les \(f\in\mathcal C^2(\mathbb R^2)\) avec \(f_{xx}=f_{yy}\).
+
+\textbf{Solution.} Posons \(u=x+y\), \(v=x-y\) et \(F(u,v)=f(x,y)\). Règle de la chaîne : \(f_x=F_u+F_v\), \(f_y=F_u-F_v\), donc \(f_{xx}=F_{uu}+2F_{uv}+F_{vv}\), \(f_{yy}=F_{uu}-2F_{uv}+F_{vv}\). Alors \(f_{xx}-f_{yy}=4F_{uv}=0\), d\textquotesingle où \(F=\phi(u)+\psi(v)\) : \(f=\phi(x+y)+\psi(x-y)\) ✓.
+
+\end{boxex}
+
+\begin{boxex}
+
+\hypertarget{ex6}{}
+\hypertarget{exercice-6.-extremum-sur-un-compact}{%
+\subsection{Exercice 6. ★★★ Extremum sur un compact}\label{exercice-6.-extremum-sur-un-compact}}
+
+Déterminer \(\max\) et \(\min\) de \(f(x,y)=xy\) sur le disque \(x^2+y^2\le1\).
+
+\textbf{Solution.} Compact, \(f\) continue : extrema atteints. Intérieur : \(\nabla f=(y,x)=0\) en \((0,0)\), valeur \(0\) (selle). Bord : \(x=\cos\theta\), \(y=\sin\theta\), \(f=\frac12\sin2\theta\in[-\frac12,\frac12]\). Max \(\frac12\), min \(-\frac12\) ✓.
+
+\end{boxex}
+
+\begin{boxex}
+
+\hypertarget{ex7}{}
+\hypertarget{exercice-7.-euler}{%
+\subsection{Exercice 7. Euler}\label{exercice-7.-euler}}
+
+Vérifier l\textquotesingle identité d\textquotesingle Euler pour \(f=\frac{x^2}{y}\) (\(k=1\)).
+
+\textbf{Solution.} \(f_x=\frac{2x}y\), \(f_y=-\frac{x^2}{y^2}\), \(xf_x+yf_y=\frac{2x^2}y-\frac{x^2}y=\frac{x^2}y=1\cdot f\) ✓.
+
+\end{boxex}
+
+\end{document}
