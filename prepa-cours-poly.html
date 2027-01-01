@@ -81,6 +81,7 @@
 <br><b>Niveau.</b> <span class="pc-st">★</span> programme ; <span class="pc-st">★★★</span> concours.</div>
 
 <h2 class="pc-th" id="p1">1. Degré et division euclidienne</h2>
+<div class="df dfb"><b>Définition (polynôme).</b> Un <b>polynôme</b> à coefficients dans $\mathbb K$ est une suite $(a_k)_{k\in\mathbb N}$ de scalaires nulle à partir d'un certain rang, notée $P=\sum a_kX^k$ ; $\mathbb K[X]$ est l'ensemble de ces polynômes. Deux polynômes sont égaux si et seulement si ils ont les mêmes coefficients. La somme se fait coefficient par coefficient et le produit est $\big(\sum a_kX^k\big)\big(\sum b_kX^k\big)=\sum c_nX^n$ avec $c_n=\sum_{k=0}^na_kb_{n-k}$ : $\mathbb K[X]$ est un espace vectoriel et un anneau commutatif. À $P$ on associe la fonction polynomiale $x\mapsto P(x)=\sum a_kx^k$ ; $a$ est une <b>racine</b> de $P$ si $P(a)=0$.</div>
 <p>Pour $P=\sum a_kX^k\ne0$, $\deg P=\max\{k:a_k\ne0\}$ et $\deg0=-\infty$. Alors $\deg(P+Q)\le\max(\deg P,\deg Q)$ et $\deg(PQ)=\deg P+\deg Q$ (le produit des coefficients dominants n'est pas nul dans un corps). En particulier $PQ=0\Rightarrow P=0$ ou $Q=0$.</p>
 <div class="th"><b>Théorème 1 (division euclidienne).</b> Pour $A,B\in\mathbb K[X]$ avec $B\ne0$, il existe un unique couple $(Q,R)$ tel que $A=BQ+R$ et $\deg R\lt \deg B$.</div>
 <details class="pf"><summary>Preuve</summary><p><b>Hypothèses.</b> $\mathbb K$ est un corps, $A,B\in\mathbb K[X]$, $B\ne0$ ; on convient $\deg0=-\infty$.</p>

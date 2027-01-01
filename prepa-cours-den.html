@@ -81,6 +81,7 @@
 <br><b>Niveau.</b> <span class="pc-st">★</span> programme ; <span class="pc-st">★★★</span> concours. Les preuves sont exigibles.</div>
 
 <h2 class="pc-th" id="n1">1. Cardinaux et modèles de base</h2>
+<div class="df dfb"><b>Définition (ensemble fini, cardinal).</b> Un ensemble $A$ est <b>fini</b> s'il est vide ou s'il existe une bijection $\{1,\dots,n\}\to A$ pour un entier $n\ge1$ ; cet entier $n$ est unique, c'est le <b>cardinal</b> de $A$, noté $|A|$ (ou $\operatorname{Card}A$), et $|\varnothing|=0$. Une <b>partition</b> de $A$ est une famille de parties non vides, deux à deux disjointes, de réunion $A$.</div>
 <div class="th"><b>Proposition 1.</b> Pour $A,B$ finis : (i) $|A\cup B|=|A|+|B|-|A\cap B|$ ; (ii) $|A\times B|=|A|\,|B|$ ; (iii) s'il existe une bijection $A\to B$ alors $|A|=|B|$ (<b>principe des bergers</b>) ; (iv) si $A\subset E$ : $|E\setminus A|=|E|-|A|$ (<b>complémentaire</b>).</div>
 <details class="pf"><summary>Preuve</summary><p><b>Cadre.</b> Un ensemble $A$ est de cardinal $n$ s'il existe une bijection $\{1,\dots,n\}\to A$. On utilise le <b>principe additif</b> : si $A,B$ finis sont <i>disjoints</i>, $|A\sqcup B|=|A|+|B|$ (on numérote $A$ de $1$ à $|A|$, puis $B$ de $|A|+1$ à $|A|+|B|$).</p>
 <p>(i) <b>Réunion.</b> $A=(A\setminus B)\sqcup(A\cap B)$ donc $|A\setminus B|=|A|-|A\cap B|$ ; de même $|B\setminus A|=|B|-|A\cap B|$. Or $A\cup B=(A\setminus B)\sqcup(A\cap B)\sqcup(B\setminus A)$ (réunion disjointe), d'où $|A\cup B|=|A|-|A\cap B|+|A\cap B|+|B|-|A\cap B|=|A|+|B|-|A\cap B|$.</p>
